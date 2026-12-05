@@ -167,7 +167,7 @@ story. Don't turn this file into a batch changelog; that's `git log`.
   `catchphrases` stems that ask for a character whose name is the show title.
   The commoner miss is a premise reveal: the `catchphrases` answer appears
   inside a tv-catchphrases quote ("…they killed Kenny!", "Seacrest out!").
-  Grep each catchphrases answer across tv-catchphrases question text. Keep stems bare: `Which TV show is "X" from?` (wordier stems flood validate).
+  Grep each catchphrases answer across tv-catchphrases question text. The same reveal hits friends/big-bang-theory/film-tv answers ("Pivot!", "Bazinga!", "Smelly Cat", "Threat Level Midnight"). Keep stems bare: `Which TV show is "X" from?` (wordier stems flood validate).
   Cut very short generic quotes. Prefer fewer recognizable quotes over padding.
 - **friends / big-bang-theory:** an actor-"known for" stem must not name the
   role, because that answers the existing "who plays X" question in its premise.

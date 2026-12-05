@@ -3,21 +3,21 @@
     "id": "friends",
     "name": "Friends",
     "file": "questions/friends.json",
-    "questionCount": 972,
+    "questionCount": 961,
     "difficultyCounts": {
-      "easy": 167,
-      "medium": 582,
-      "hard": 223
+      "easy": 166,
+      "medium": 574,
+      "hard": 221
     }
   },
   {
     "id": "big-bang-theory",
     "name": "The Big Bang Theory",
     "file": "questions/big-bang-theory.json",
-    "questionCount": 945,
+    "questionCount": 944,
     "difficultyCounts": {
       "easy": 123,
-      "medium": 562,
+      "medium": 561,
       "hard": 260
     }
   },
@@ -205,21 +205,21 @@
     "name": "Catchphrases",
     "file": "questions/catchphrases.json",
     "dupeGroup": "general",
-    "questionCount": 928,
+    "questionCount": 926,
     "difficultyCounts": {
       "easy": 159,
-      "medium": 703,
-      "hard": 66
+      "medium": 702,
+      "hard": 65
     }
   },
   {
     "id": "tv-catchphrases",
     "name": "TV Show Catchphrases",
     "file": "questions/tv-catchphrases.json",
-    "questionCount": 800,
+    "questionCount": 770,
     "difficultyCounts": {
-      "easy": 172,
-      "medium": 570,
+      "easy": 162,
+      "medium": 550,
       "hard": 58
     }
   }
