@@ -1219,6 +1219,7 @@ function renderCategoryList() {
     const btn = document.createElement("button");
     const isSelected = state.selectedCategoryIds.has(cat.id);
     btn.className = "category-card" + (isSelected ? " selected" : "");
+    btn.setAttribute("aria-pressed", String(isSelected));
     const count = categoryCountAt(cat, "any");
     btn.disabled = count === 0;
     const statLine = categoryStatsLine(stats, cat.id);
@@ -1332,6 +1333,7 @@ function renderSettingsScreen() {
   for (const mode of MODE_OPTIONS) {
     const btn = document.createElement("button");
     btn.className = "toggle-btn" + (state.settings.mode === mode.id ? " active" : "");
+    btn.setAttribute("aria-pressed", String(state.settings.mode === mode.id));
     btn.textContent = mode.label;
     btn.addEventListener("click", () => {
       state.settings.mode = mode.id;
@@ -1348,6 +1350,7 @@ function renderSettingsScreen() {
   for (const count of COUNT_OPTIONS) {
     const btn = document.createElement("button");
     btn.className = "toggle-btn" + (state.settings.count === count ? " active" : "");
+    btn.setAttribute("aria-pressed", String(state.settings.count === count));
     btn.textContent = count;
     btn.addEventListener("click", () => {
       state.settings.count = count;
@@ -1361,6 +1364,7 @@ function renderSettingsScreen() {
   for (const diff of DIFFICULTY_OPTIONS) {
     const btn = document.createElement("button");
     btn.className = "toggle-btn" + (state.settings.difficulty === diff.id ? " active" : "");
+    btn.setAttribute("aria-pressed", String(state.settings.difficulty === diff.id));
     const count = filterByDifficulty(combinedQuestions, diff.id).length;
     btn.innerHTML = `${diff.label}<span class="toggle-btn-count">${count}</span>`;
     btn.addEventListener("click", () => {
