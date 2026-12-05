@@ -4,7 +4,8 @@
 // flags structural quality issues. Zero dependencies, zero API calls —
 // meant to be run after every batch of newly-drafted questions.
 //
-// Usage: node scripts/validate.js
+// Usage: node scripts/validate.js [--all] [--update-baseline]
+//   Prints only warnings not in audit/validate-baseline.json (see report()).
 
 const fs = require("fs");
 const path = require("path");
@@ -12,6 +13,8 @@ const path = require("path");
 const ROOT = path.join(__dirname, "..");
 const DATA_DIR = path.join(ROOT, "data");
 const CATEGORIES_FILE = path.join(DATA_DIR, "categories.json");
+// Outside data/ so updating it never changes a served file.
+const BASELINE_FILE = path.join(ROOT, "audit", "validate-baseline.json");
 
 const REQUIRED_OPTION_COUNT = 4;
 const DIFFICULTIES = new Set(["easy", "medium", "hard"]);
@@ -49,6 +52,25 @@ const SAME_ANSWER_MIN_OVERLAP = 0.55;
 const MAX_QUESTION_LENGTH = 600;
 const MAX_OPTION_LENGTH = 300;
 const MAX_ID_LENGTH = 64;
+// Answer-leak via option length: a sentence-length correct answer among short
+// distractors can be picked without knowing anything. Flags an answer of at
+// least ANSWER_LEAK_MIN_LENGTH chars that is more than ANSWER_LEAK_RATIO times
+// the longest distractor. Replaced audit.js's old "distractors <=22, answer
+// >=45" rule (a strict subset) after a 2026-12-04 corpus triage found ~380
+// hits under this rule, most of them real.
+const ANSWER_LEAK_MIN_LENGTH = 30;
+const ANSWER_LEAK_RATIO = 2;
+
+function answerLengthLeak(q) {
+  if (!q || !Array.isArray(q.options) || typeof q.answer !== "string") return null;
+  const distractors = q.options.filter((o) => typeof o === "string" && o !== q.answer);
+  if (distractors.length === 0) return null;
+  const longest = Math.max(...distractors.map((o) => o.length));
+  if (q.answer.length >= ANSWER_LEAK_MIN_LENGTH && q.answer.length > ANSWER_LEAK_RATIO * longest) {
+    return { answerLength: q.answer.length, longestDistractor: longest };
+  }
+  return null;
+}
 
 let errors = [];
 let warnings = [];
@@ -186,6 +208,10 @@ function validateQuestion(q, categoryId, file, seenIds) {
         err(`${where}: "answer" ("${q.answer}") does not exactly match any option (check punctuation/casing)`);
       } else if (matches > 1) {
         err(`${where}: "answer" matches more than one option — options must be unique`);
+      }
+      const leak = answerLengthLeak(q);
+      if (leak) {
+        warn(`${where}: possible answer-leak by length: answer is ${leak.answerLength} chars vs. longest distractor ${leak.longestDistractor} — trim the answer or lengthen the distractors`);
       }
     }
   }
@@ -361,18 +387,45 @@ function main() {
   process.exit(errors.length > 0 ? 1 : 0);
 }
 
+// Reviewed warnings. Hundreds of standing warnings (judgment calls already
+// made) used to bury the few a new batch adds, so a warning listed here is
+// counted but not printed. Refresh it with --update-baseline only after
+// reading every new warning; --all prints everything.
+function loadBaseline() {
+  if (!fs.existsSync(BASELINE_FILE)) return new Set();
+  return new Set(JSON.parse(fs.readFileSync(BASELINE_FILE, "utf8")));
+}
+
+function splitWarnings(all, baseline) {
+  const fresh = all.filter((w) => !baseline.has(w));
+  const current = new Set(all);
+  const resolved = [...baseline].filter((w) => !current.has(w)).length;
+  return { fresh, reviewed: all.length - fresh.length, resolved };
+}
+
 function report() {
-  console.log(`\n${errors.length} error(s), ${warnings.length} warning(s)\n`);
+  const args = process.argv.slice(2);
+  if (args.includes("--update-baseline") && !errors.length) {
+    fs.writeFileSync(BASELINE_FILE, JSON.stringify([...new Set(warnings)].sort(), null, 2) + "\n");
+    console.log(`Baseline updated: ${new Set(warnings).size} reviewed warning(s) in ${path.relative(ROOT, BASELINE_FILE)}.`);
+  }
+  const showAll = args.includes("--all");
+  const { fresh, reviewed, resolved } = splitWarnings(warnings, loadBaseline());
+  console.log(`\n${errors.length} error(s), ${warnings.length} warning(s): ${fresh.length} new, ${reviewed} already reviewed${resolved ? `, ${resolved} reviewed one(s) no longer occur` : ""}\n`);
   if (errors.length) {
     console.log("ERRORS (must fix):");
     for (const e of errors) console.log("  ✗ " + e);
   }
-  if (warnings.length) {
-    console.log("\nWARNINGS (review, may be fine):");
-    for (const w of warnings) console.log("  ! " + w);
+  const shown = showAll ? warnings : fresh;
+  if (shown.length) {
+    console.log(`\n${showAll ? "WARNINGS" : "NEW WARNINGS"} (review, may be fine):`);
+    for (const w of shown) console.log("  ! " + w);
   }
-  if (!errors.length && !warnings.length) {
-    console.log("All clear.");
+  if (fresh.length && !showAll) {
+    console.log("\nAfter reviewing the new warnings: node scripts/validate.js --update-baseline");
+  }
+  if (!errors.length && !fresh.length) {
+    console.log(warnings.length ? "No new warnings (--all lists the reviewed ones)." : "All clear.");
   }
 }
 
@@ -387,6 +440,8 @@ module.exports = {
   nearDuplicatePairs,
   NEAR_DUPLICATE_THRESHOLD,
   normalizeAnswer,
+  answerLengthLeak,
+  splitWarnings,
   MAX_ANSWER_GROUP_SIZE,
   MIN_ANSWER_DUPLICATE_LENGTH,
   SAME_ANSWER_MIN_OVERLAP,

@@ -3,22 +3,22 @@
     "id": "friends",
     "name": "Friends",
     "file": "questions/friends.json",
-    "questionCount": 1000,
+    "questionCount": 982,
     "difficultyCounts": {
-      "easy": 170,
-      "medium": 602,
-      "hard": 228
+      "easy": 167,
+      "medium": 591,
+      "hard": 224
     }
   },
   {
     "id": "big-bang-theory",
     "name": "The Big Bang Theory",
     "file": "questions/big-bang-theory.json",
-    "questionCount": 1000,
+    "questionCount": 948,
     "difficultyCounts": {
-      "easy": 135,
-      "medium": 594,
-      "hard": 271
+      "easy": 123,
+      "medium": 565,
+      "hard": 260
     }
   },
   {
@@ -38,11 +38,11 @@
     "name": "Geography",
     "file": "questions/geography.json",
     "dupeGroup": "general",
-    "questionCount": 1461,
+    "questionCount": 1451,
     "difficultyCounts": {
-      "easy": 291,
-      "medium": 884,
-      "hard": 286
+      "easy": 290,
+      "medium": 879,
+      "hard": 282
     }
   },
   {
@@ -62,11 +62,11 @@
     "name": "Animals & Nature",
     "file": "questions/animals-nature.json",
     "dupeGroup": "general",
-    "questionCount": 1500,
+    "questionCount": 1485,
     "difficultyCounts": {
-      "easy": 294,
-      "medium": 861,
-      "hard": 345
+      "easy": 291,
+      "medium": 850,
+      "hard": 344
     }
   },
   {
@@ -74,11 +74,11 @@
     "name": "Space & Astronomy",
     "file": "questions/space-astronomy.json",
     "dupeGroup": "general",
-    "questionCount": 1139,
+    "questionCount": 1133,
     "difficultyCounts": {
-      "easy": 258,
+      "easy": 253,
       "medium": 618,
-      "hard": 263
+      "hard": 262
     }
   },
   {
@@ -86,11 +86,11 @@
     "name": "Arts & Literature",
     "file": "questions/arts-literature.json",
     "dupeGroup": "general",
-    "questionCount": 1637,
+    "questionCount": 1617,
     "difficultyCounts": {
-      "easy": 321,
-      "medium": 893,
-      "hard": 423
+      "easy": 309,
+      "medium": 887,
+      "hard": 421
     }
   },
   {
@@ -98,11 +98,11 @@
     "name": "Film & TV",
     "file": "questions/film-tv.json",
     "dupeGroup": "general",
-    "questionCount": 1509,
+    "questionCount": 1493,
     "difficultyCounts": {
-      "easy": 550,
-      "medium": 691,
-      "hard": 268
+      "easy": 547,
+      "medium": 679,
+      "hard": 267
     }
   },
   {
@@ -110,10 +110,10 @@
     "name": "Music",
     "file": "questions/music.json",
     "dupeGroup": "general",
-    "questionCount": 1100,
+    "questionCount": 1092,
     "difficultyCounts": {
-      "easy": 370,
-      "medium": 544,
+      "easy": 365,
+      "medium": 541,
       "hard": 186
     }
   },
@@ -134,11 +134,11 @@
     "name": "Food & Drink",
     "file": "questions/food-drink.json",
     "dupeGroup": "general",
-    "questionCount": 1500,
+    "questionCount": 1492,
     "difficultyCounts": {
-      "easy": 428,
-      "medium": 794,
-      "hard": 278
+      "easy": 425,
+      "medium": 791,
+      "hard": 276
     }
   },
   {
@@ -146,11 +146,11 @@
     "name": "Mythology & Religion",
     "file": "questions/mythology-religion.json",
     "dupeGroup": "general",
-    "questionCount": 772,
+    "questionCount": 771,
     "difficultyCounts": {
       "easy": 221,
       "medium": 413,
-      "hard": 138
+      "hard": 137
     }
   },
   {
@@ -158,10 +158,10 @@
     "name": "World Cultures & Languages",
     "file": "questions/world-cultures.json",
     "dupeGroup": "general",
-    "questionCount": 1563,
+    "questionCount": 1553,
     "difficultyCounts": {
-      "easy": 417,
-      "medium": 892,
+      "easy": 413,
+      "medium": 886,
       "hard": 254
     }
   },
@@ -170,22 +170,22 @@
     "name": "General Knowledge",
     "file": "questions/general.json",
     "dupeGroup": "general",
-    "questionCount": 1899,
+    "questionCount": 1893,
     "difficultyCounts": {
       "easy": 619,
-      "medium": 950,
-      "hard": 330
+      "medium": 945,
+      "hard": 329
     }
   },
   {
     "id": "business-brands",
     "name": "Business & Brands",
     "file": "questions/business-brands.json",
-    "questionCount": 1978,
+    "questionCount": 1958,
     "difficultyCounts": {
-      "easy": 471,
-      "medium": 1238,
-      "hard": 269
+      "easy": 463,
+      "medium": 1227,
+      "hard": 268
     }
   },
   {
@@ -193,11 +193,11 @@
     "name": "Civics, Law & Economics",
     "file": "questions/civics-law-economics.json",
     "dupeGroup": "general",
-    "questionCount": 1265,
+    "questionCount": 1259,
     "difficultyCounts": {
-      "easy": 301,
-      "medium": 650,
-      "hard": 314
+      "easy": 299,
+      "medium": 647,
+      "hard": 313
     }
   },
   {

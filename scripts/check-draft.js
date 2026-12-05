@@ -68,6 +68,7 @@ const {
   NEAR_DUPLICATE_THRESHOLD,
   normalizeAnswer,
   normalize,
+  answerLengthLeak,
   MAX_ANSWER_GROUP_SIZE,
   MIN_ANSWER_DUPLICATE_LENGTH,
   SAME_ANSWER_MIN_OVERLAP,
@@ -216,6 +217,12 @@ function checkAnswerLeak(q, i) {
   if (re.test(normQuestion)) {
     hits.push(
       `draft[${i}]: answer "${q.answer}" appears verbatim in the question text — "${q.question}"`
+    );
+  }
+  const lengthLeak = answerLengthLeak(q);
+  if (lengthLeak) {
+    hits.push(
+      `draft[${i}]: answer is ${lengthLeak.answerLength} chars vs. longest distractor ${lengthLeak.longestDistractor} — guessable by length; trim it or lengthen the distractors`
     );
   }
   return hits;

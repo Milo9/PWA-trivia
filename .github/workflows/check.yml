@@ -1,0 +1,24 @@
+# Runs the same checks as `npm run ship` on every push and pull request, so a
+# push made without ship (or from another machine) can't slip past them.
+# No npm install: the unit tests and validate have no dependencies, and the
+# Playwright suites stay local.
+name: check
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Unit tests
+        run: node --test
+      - name: Validate questions
+        run: node scripts/validate.js
+      - name: Service worker hashes match the served files
+        run: node -e "require('./scripts/stamp-version.js').assertStampCurrent()"

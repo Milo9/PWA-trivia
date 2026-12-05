@@ -133,9 +133,11 @@ story. Don't turn this file into a batch changelog; that's `git log`.
      answer checks.
   6. Read the whole draft as `index | answer | question`:
      `node -e "require('<draft>').forEach((q,i)=>console.log(i,'|',q.answer,'|',q.question))"`.
-- **After merging, and after any rewording fix, rerun `npm run validate`.** Grep
-  its warnings for your new ID range or entities. "0 errors" says nothing about
-  duplicate warnings.
+- **After merging, and after any rewording fix, rerun `npm run validate`.** It
+  prints only warnings missing from `audit/validate-baseline.json`. Read every
+  new one, fix the real ones, then run `validate -- --update-baseline` so the
+  judgment calls stop printing. Never refresh the baseline unread. "0 errors"
+  says nothing about duplicate warnings.
 - **Several files for the same category → one union draft** (tag each entry
   with its source file and index), checked once, then fully read; cross-file
   merges are where reversed-direction duplicates concentrate. Files or waves
@@ -264,8 +266,11 @@ use judgment for the obviously fine.
 - **Fill-in-the-blank fragments:** every question must be a direct question
   ending in `?`.
 - **Answer-leak via option-length/format, not text:** a long correct answer next
-  to short distractors; trim the answer to match. Finder: options where every
-  distractor is ≤22 characters and the answer ≥45 (`audit.js next` flags these).
+  to short distractors; trim the answer to match. `answerLengthLeak` in
+  `validate.js` (answer ≥30 characters and more than twice the longest
+  distractor) is a validate warning, a check-draft advisory and an `audit.js
+  next` lead. Answers padded with parentheticals, Latin names or reasons
+  ("Monotremes (egg-laying mammals)") are the usual cause.
 - **Answer-leak via a discriminating word in the stem** that appears in the answer
   but no distractor. Reword the stem.
 
@@ -280,8 +285,11 @@ use judgment for the obviously fine.
   with no overlap floor; `GENERIC_ANSWER_KEYS` excluded).
   `--full-answer-audit` lists every corpus match for each draft answer across
   the whole corpus, ignoring dupeGroup, above the 6-character floor.
-- `validate` carries ~394 standing warnings. New ones hide among them, so grep
-  for what you just touched.
+- `validate` carries ~390 reviewed warnings in its baseline (`--all` prints
+  them). A reworded question's warnings come back as new, which is intended.
+- **Shortening an answer can expose a duplicate** that the old long answer hid
+  from the same-answer checks. After trimming answers, rerun validate and group
+  the new answers across the corpus.
 
 ## Auditing existing questions for accuracy
 

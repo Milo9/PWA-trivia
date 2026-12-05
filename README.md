@@ -43,6 +43,8 @@ data/categories.json             — category manifest (id, name, file, plus
                                     question counts stamped at ship time)
 data/questions/<category>.json   — one array of questions per category
 scripts/validate.js              — schema + duplicate + quality checks
+audit/validate-baseline.json     — validate warnings already reviewed (not reprinted)
+.github/workflows/check.yml      — CI: unit tests, validate, stamp freshness on push
 scripts/check-draft.js           — pre-merge check for a not-yet-added batch
 scripts/analyze.js               — difficulty/answer-position/topic coverage report
 scripts/find-gaps.js             — topics used only as a wrong answer, never correct
@@ -178,6 +180,10 @@ tokens and re-auditing shouldn't:
    have low question-text overlap — the whole-corpus version of the
    same-fact-different-wording check `check-draft.js` runs on a single
    batch.
+   Only warnings missing from `audit/validate-baseline.json` are printed
+   (`--all` prints every one). Once each new warning has been read and the
+   real problems fixed, `node scripts/validate.js --update-baseline` records
+   the rest as reviewed.
 5. Fix anything flagged. Warnings aren't automatically wrong — e.g. two
    genuinely different questions can share enough wording to get flagged;
    use judgment (or ask Claude to look at the specific pair) rather than

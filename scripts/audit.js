@@ -28,7 +28,7 @@
 
 const fs = require("fs");
 const path = require("path");
-const { normalizeAnswer, MIN_ANSWER_DUPLICATE_LENGTH } = require("./validate.js");
+const { normalizeAnswer, MIN_ANSWER_DUPLICATE_LENGTH, answerLengthLeak } = require("./validate.js");
 
 const ROOT = path.join(__dirname, "..");
 const DATA_DIR = path.join(ROOT, "data");
@@ -49,14 +49,8 @@ const DIFFICULTY_RANK = { hard: 0, medium: 1, easy: 2 };
 // against a handful of genuinely generic answers (colors, round numbers)
 // flooding a chunk's output if the length floor alone doesn't filter them.
 const MAX_ANSWER_MATCHES_SHOWN = 5;
-// Answer-leak-via-option-length heuristic (CLAUDE.md "Answer-leak via
-// option-length/format, not text"): the correct option is a full sentence
-// while distractors are short names/phrases, so the answer is visually
-// identifiable without any content knowledge. Thresholds copied from the
-// tuned one-off grep (docs/lessons-learned.md) that found ~100+ corpus candidates this
-// way — noisy in isolation, so treat every hit as a lead, not a verdict.
-const ANSWER_LEAK_MAX_DISTRACTOR_LENGTH = 22;
-const ANSWER_LEAK_MIN_ANSWER_LENGTH = 45;
+// Answer-leak-via-option-length: the rule (answerLengthLeak) lives in
+// validate.js, shared with check-draft.js, so all three tools agree.
 
 // CLAUDE.md "Malformed options carrying leaked drafting reasoning, not a
 // hedge": the drafting agent's own self-correction ends up verbatim in an
@@ -476,13 +470,10 @@ function printAnswerMatches(q, indexes) {
 // a lead, not a verdict — a long correct answer next to short-but-plausible
 // distractors isn't inherently wrong.
 function printAnswerLeakWarning(q) {
-  if (!q || !Array.isArray(q.options) || typeof q.answer !== "string") return;
-  const distractorLengths = q.options.filter((o) => o !== q.answer).map((o) => o.length);
-  if (distractorLengths.length === 0) return;
-  const maxDistractor = Math.max(...distractorLengths);
-  if (maxDistractor <= ANSWER_LEAK_MAX_DISTRACTOR_LENGTH && q.answer.length >= ANSWER_LEAK_MIN_ANSWER_LENGTH) {
+  const leak = answerLengthLeak(q);
+  if (leak) {
     console.log(
-      `    ! possible answer-leak: answer is ${q.answer.length} chars vs. longest distractor ${maxDistractor} chars`
+      `    ! possible answer-leak: answer is ${leak.answerLength} chars vs. longest distractor ${leak.longestDistractor} chars`
     );
   }
 }

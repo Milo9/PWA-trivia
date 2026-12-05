@@ -24,3 +24,21 @@ test("nearDuplicatePairs matches a brute-force all-pairs scan", () => {
     assert.deepEqual(nearDuplicatePairs(sets, threshold), expected);
   }
 });
+
+const { answerLengthLeak, splitWarnings } = require("../scripts/validate.js");
+
+test("answerLengthLeak flags a long answer among much shorter distractors", () => {
+  const q = (answer, ...distractors) => ({ answer, options: [answer, ...distractors] });
+  assert.deepEqual(answerLengthLeak(q("A dagger-like inner toe claw on its legs", "A venomous bite", "Electric feathers", "A strong beak")), { answerLength: 40, longestDistractor: 17 });
+  // Long but balanced: not a leak.
+  assert.equal(answerLengthLeak(q("The Lord of the Rings: The Return of the King", "Master and Commander: The Far Side", "Lost in Translation", "Mystic River")), null);
+  // Short answers never count, however short the distractors are.
+  assert.equal(answerLengthLeak(q("Sleeping sickness", "Malaria", "Dengue", "Polio")), null);
+  // The old audit.js rule (distractors <= 22, answer >= 45) is a subset.
+  assert.ok(answerLengthLeak(q("x".repeat(45), "y".repeat(22), "z", "w")));
+});
+
+test("splitWarnings separates new warnings from the reviewed baseline", () => {
+  const result = splitWarnings(["a", "b", "c"], new Set(["b", "c", "gone"]));
+  assert.deepEqual(result, { fresh: ["a"], reviewed: 2, resolved: 1 });
+});
