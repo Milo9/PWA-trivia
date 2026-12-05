@@ -320,9 +320,12 @@ use judgment for the obviously fine.
   entries.
 - Duplicate pairs needing explicit tracking live only in `audit/backlog.json`.
 - **Orphan chunks of generic layers** (music basics, world-cultures dress and
-  holidays) re-draft older questions at about 50%, and most hits are premise
-  reveals that `next` doesn't flag. For each question, regex-grep its key term
-  across every category's question *and* answer text before judging it.
+  holidays, mythology-religion easy/medium, food-drink brand identity)
+  re-draft older questions at about 50%, and most hits are premise reveals
+  that `next` doesn't flag. For each question, regex-grep its key term across
+  every category's question *and* answer text before judging it. Watch for
+  sibling pairs inside the same batch too (brand-history stem naming what
+  the brand-identity sibling asks; Scylla/Charybdis-style mirrors).
 
 ## Known backlog / do-not-re-flag
 
