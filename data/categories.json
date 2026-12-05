@@ -134,10 +134,10 @@
     "name": "Food & Drink",
     "file": "questions/food-drink.json",
     "dupeGroup": "general",
-    "questionCount": 1447,
+    "questionCount": 1446,
     "difficultyCounts": {
       "easy": 405,
-      "medium": 766,
+      "medium": 765,
       "hard": 276
     }
   },
@@ -146,11 +146,11 @@
     "name": "Mythology & Religion",
     "file": "questions/mythology-religion.json",
     "dupeGroup": "general",
-    "questionCount": 771,
+    "questionCount": 710,
     "difficultyCounts": {
-      "easy": 221,
-      "medium": 413,
-      "hard": 137
+      "easy": 190,
+      "medium": 385,
+      "hard": 135
     }
   },
   {
