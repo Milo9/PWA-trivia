@@ -319,6 +319,10 @@ use judgment for the obviously fine.
   WebSearch there. The 12 categories split from `general` have no `topics.json`
   entries.
 - Duplicate pairs needing explicit tracking live only in `audit/backlog.json`.
+- **Orphan chunks of generic layers** (music basics, world-cultures dress and
+  holidays) re-draft older questions at about 50%, and most hits are premise
+  reveals that `next` doesn't flag. For each question, regex-grep its key term
+  across every category's question *and* answer text before judging it.
 
 ## Known backlog / do-not-re-flag
 

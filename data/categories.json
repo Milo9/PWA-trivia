@@ -110,10 +110,10 @@
     "name": "Music",
     "file": "questions/music.json",
     "dupeGroup": "general",
-    "questionCount": 1092,
+    "questionCount": 1070,
     "difficultyCounts": {
-      "easy": 365,
-      "medium": 541,
+      "easy": 351,
+      "medium": 533,
       "hard": 186
     }
   },
@@ -158,10 +158,10 @@
     "name": "World Cultures & Languages",
     "file": "questions/world-cultures.json",
     "dupeGroup": "general",
-    "questionCount": 1553,
+    "questionCount": 1513,
     "difficultyCounts": {
-      "easy": 413,
-      "medium": 886,
+      "easy": 399,
+      "medium": 860,
       "hard": 254
     }
   },

@@ -1356,11 +1356,11 @@
         "music-944",
         "music-945"
       ],
-      "status": "pending",
-      "startedAt": null,
-      "completedAt": null,
-      "issuesFound": null,
-      "notes": null
+      "status": "done",
+      "startedAt": "2026-12-04",
+      "completedAt": "2026-12-04",
+      "issuesFound": 25,
+      "notes": "Generic-music layer heavily duplicated: cut oboe tuning (music-601), banjo (915), MTV (776), sitar (748), kora (745), trombone (general-836), guitar strings (general-246); premise-answered Jackson 5 (969), Messiah/Handel (025/110/795), Auld Lang Syne (arts-literature-324). Haydn did not mentor Mozart; 'Take the A Train' is Strayhorn's (music-612); Madama Butterfly answered general-2643; Eurovision 1956 answered music-286; claves stem said flamenco (castanets, music-1021); ambiguous distractors (fife, autoharp, looping, Mass, chill genres); self-answering bag/slide/cassette/independently stems."
     },
     {
       "chunkId": "music-p3-001",
@@ -1398,11 +1398,11 @@
         "music-1021",
         "music-1022"
       ],
-      "status": "pending",
-      "startedAt": null,
-      "completedAt": null,
-      "issuesFound": null,
-      "notes": null
+      "status": "done",
+      "startedAt": "2026-12-04",
+      "completedAt": "2026-12-04",
+      "issuesFound": 12,
+      "notes": "Cut duplicates: tango (music-758), chord (general-834), ABBA Waterloo (music-652), tuba (general-567/music-291), samba (music-752), blues (general-2494), major scale (general-569), Glastonbury (music-896); premise-answered Springsteen (music-441), ukulele (music-068), bass drum (business-brands-1964); accordion vs concertina ambiguous."
     },
     {
       "chunkId": "sports-p3-000",
@@ -2533,11 +2533,11 @@
         "world-cultures-1609",
         "world-cultures-1610"
       ],
-      "status": "pending",
-      "startedAt": null,
-      "completedAt": null,
-      "issuesFound": null,
-      "notes": null
+      "status": "done",
+      "startedAt": "2026-12-04",
+      "completedAt": "2026-12-04",
+      "issuesFound": 25,
+      "notes": "Generic dress/textile/dwelling layer re-drafted older world-cultures questions: cut duplicates or premise-answered pairs for Romansh (1358), South Africa 11 languages (stale; 306 says 12), Tamil (816), lederhosen (1117), dirndl (1116), keffiyeh (1122), dashiki (general-862), qipao (703/1120), kente (311/498), number four (1149), Islamic calendar (mythology-719), judo (general-1192), chess (general-2331), wayang (1220), fez (1125), thobe (1121), bogolan (1401), molas (1307), rebozo (500), batik (497), yurt (general-857), rondavel (1106), igloo (1113); self-answering Chinese lunar calendar and Andean weaving."
     },
     {
       "chunkId": "world-cultures-p3-001",
@@ -2582,11 +2582,11 @@
         "world-cultures-1612",
         "world-cultures-1616"
       ],
-      "status": "pending",
-      "startedAt": null,
-      "completedAt": null,
-      "issuesFound": null,
-      "notes": null
+      "status": "done",
+      "startedAt": "2026-12-04",
+      "completedAt": "2026-12-04",
+      "issuesFound": 17,
+      "notes": "Cut duplicates/premise-answered: chullo (1303), sari (general-072), kilt (general-032), poncho (1124), Bastille Day (general-068/966), Cinco de Mayo (history-731), St Patrick's (general-096), maple leaf (general-381), kiwi (general-1395), feng shui (1156), yoga (general-2376), tepee (1096/1609), conical hat (1452, self-answering), zodiac count (1554 premise), geisha (1128). Lungi and qigong distractors also fit."
     },
     {
       "chunkId": "general-p3-000",
