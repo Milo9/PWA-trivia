@@ -1762,11 +1762,11 @@
         "food-drink-1205",
         "food-drink-1206"
       ],
-      "status": "pending",
-      "startedAt": null,
-      "completedAt": null,
-      "issuesFound": null,
-      "notes": null
+      "status": "done",
+      "startedAt": "2026-12-04",
+      "completedAt": "2026-12-04",
+      "issuesFound": 9,
+      "notes": "Cut duplicates of older food-drink questions: chiffonade (959), hops preservation (1152), pretzel monks (787), five-spice (1036), wasabi horseradish (149), peanut legume (559/805), ice cream cone 1904 (008); chocolate as a drink (general-2169 premise). 1184 premise 'gives curries yellow color' answered general-2507. Hard brand facts verified."
     },
     {
       "chunkId": "food-drink-p3-001",
@@ -1823,11 +1823,11 @@
         "food-drink-1257",
         "food-drink-1258"
       ],
-      "status": "pending",
-      "startedAt": null,
-      "completedAt": null,
-      "issuesFound": null,
-      "notes": null
+      "status": "done",
+      "startedAt": "2026-12-04",
+      "completedAt": "2026-12-04",
+      "issuesFound": 16,
+      "notes": "Cut self-answering Gorgonzola/Comte/Pavlova; cut duplicates or premise-answered: sassafras (general-2166), yams (1062), balsamic barrels (1045), peppercorns (417), miso koji (182), gochugaru (370), injera fermentation (043), pesto Genoa (419/563); atole/horchata stem wrongly said corn (Mexican horchata is rice). Premise leaks reworded: Sidecar 'cognac' (810), mascarpone 'tiramisu' (025), Fritos 'Doolin' (business-brands-495)."
     },
     {
       "chunkId": "food-drink-p3-002",
@@ -1884,11 +1884,11 @@
         "food-drink-1393",
         "food-drink-1394"
       ],
-      "status": "pending",
-      "startedAt": null,
-      "completedAt": null,
-      "issuesFound": null,
-      "notes": null
+      "status": "done",
+      "startedAt": "2026-12-04",
+      "completedAt": "2026-12-04",
+      "issuesFound": 11,
+      "notes": "Cut self-answering Grey Poupon ad and Log Cabin tin; Ocean Spray cranberry dup (1297); malformed Chef Boyardee stem (premise in business-brands-1326). Reworded premise leaks of brand-identity siblings (Hellmann's mayo, Lipton tea, Bush's beans, Nutella hazelnut, Birds Eye frozen), Barilla superlative, Bob's Red Mill ESOP wording."
     },
     {
       "chunkId": "food-drink-p3-003",
@@ -1945,11 +1945,11 @@
         "food-drink-1459",
         "food-drink-1460"
       ],
-      "status": "pending",
-      "startedAt": null,
-      "completedAt": null,
-      "issuesFound": null,
-      "notes": null
+      "status": "done",
+      "startedAt": "2026-12-04",
+      "completedAt": "2026-12-04",
+      "issuesFound": 3,
+      "notes": "Cut Sprite 'Obey Your Thirst' dup (business-brands-785). Hot Tamales stem dropped unverified 'licorice'; Ring Pop/Topps tense (Topps cards sold to Fanatics 2022). Annie's Bernie verified."
     },
     {
       "chunkId": "food-drink-p3-004",
@@ -2006,11 +2006,11 @@
         "food-drink-1320",
         "food-drink-1321"
       ],
-      "status": "pending",
-      "startedAt": null,
-      "completedAt": null,
-      "issuesFound": null,
-      "notes": null
+      "status": "done",
+      "startedAt": "2026-12-04",
+      "completedAt": "2026-12-04",
+      "issuesFound": 13,
+      "notes": "Cut self-answering brand stems (Wheat Thins, Nilla, Hawaiian Punch, Reddi-wip, V8, onion 'tear-inducing'); premise-answered by siblings (Chef Boyardee business-brands-1326, McCormick 1244, Philadelphia 1285, Arizona 1314); duplicates Martini (691/912), Cosmopolitan (697/913), honey never spoils (animals-nature-156)."
     },
     {
       "chunkId": "food-drink-p3-005",
@@ -2067,11 +2067,11 @@
         "food-drink-1416",
         "food-drink-1425"
       ],
-      "status": "pending",
-      "startedAt": null,
-      "completedAt": null,
-      "issuesFound": null,
-      "notes": null
+      "status": "done",
+      "startedAt": "2026-12-04",
+      "completedAt": "2026-12-04",
+      "issuesFound": 8,
+      "notes": "Cut self-answering brand stems (Saltines, Cheerios O-shape, Cinnamon Toast Crunch toast, Sam Adams, Baileys Irish, Funyuns onion); Jimmy Dean sausage premise-answered by 1433. Good Humor distractors all said 'only' (answer leak)."
     },
     {
       "chunkId": "food-drink-p3-006",
@@ -2082,11 +2082,11 @@
         "food-drink-1442",
         "food-drink-1458"
       ],
-      "status": "pending",
-      "startedAt": null,
-      "completedAt": null,
-      "issuesFound": null,
-      "notes": null
+      "status": "done",
+      "startedAt": "2026-12-04",
+      "completedAt": "2026-12-04",
+      "issuesFound": 2,
+      "notes": "Fresca distractors Dr Pepper Snapple/Keurig Dr Pepper were the same company; Laffy Taffy 'Riddles' distractor defensible (jokes are riddle-form)."
     },
     {
       "chunkId": "mythology-religion-p3-000",
