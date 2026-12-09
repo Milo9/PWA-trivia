@@ -61,6 +61,44 @@ test("buildRound balances a mixed round across categories of very different size
   }
 });
 
+test("buildRound draws from every selected category, not just the first ones listed", () => {
+  // Select All (19 categories) with a 10-question round used to draw only
+  // from the first 10 categories in categories.json, in a fixed cycle.
+  const cats = Array.from({ length: 19 }, (_, i) => makeCategory(`cat${i}`, 30));
+  const rng = seededRng(42);
+  const drawn = new Set();
+  const orders = new Set();
+  for (let i = 0; i < 50; i++) {
+    const { questions } = L.buildRound(cats, { mode: "standard", count: 10, difficulty: "any" }, {}, rng);
+    assert.equal(new Set(questions.map((q) => q.category)).size, 10, "still one question per category");
+    for (const q of questions) drawn.add(q.category);
+    orders.add(questions.map((q) => q.category).join());
+  }
+  assert.equal(drawn.size, 19);
+  assert.ok(orders.size > 1, "category order varies between rounds");
+});
+
+test("buildRound doesn't play a mixed round as a fixed category cycle", () => {
+  const cats = ["a", "b", "c"].map((id) => makeCategory(id, 30));
+  const { questions } = L.buildRound(cats, { mode: "standard", count: 9, difficulty: "any" }, {}, seededRng(3));
+  const order = questions.map((q) => q.category).join("");
+  assert.notEqual(order, order.slice(0, 3).repeat(3), `order ${order} is a fixed cycle`);
+});
+
+test("lifelineEliminations picks two distinct wrong options", () => {
+  const q = { options: ["A", "B", "C", "D"], answer: "C" };
+  const rng = seededRng(9);
+  const seen = new Set();
+  for (let i = 0; i < 40; i++) {
+    const out = L.lifelineEliminations(q, rng);
+    assert.equal(out.length, 2);
+    assert.equal(new Set(out).size, 2);
+    assert.ok(!out.includes("C"));
+    seen.add(out.slice().sort().join());
+  }
+  assert.equal(seen.size, 3, "every pair of wrong options can come up");
+});
+
 test("buildRound skips already-seen questions until a category's pool runs dry", () => {
   const cat = makeCategory("c", 12);
   const seen = { c: new Set(cat.questions.slice(0, 7).map((q) => q.id)) };

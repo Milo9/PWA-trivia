@@ -33,7 +33,20 @@ test("legacy rounds derive score, lives, streak and resume position from valid a
   assert.equal(actual.lives, 2);
   assert.equal(actual.currentIndex, 1);
   assert.equal(actual.answers[0].id, question.id);
-  assert.deepEqual(actual.seenByCat.history, [question.id]);
+  assert.equal(actual.seenByCat, undefined, "the old write-only seen copy is dropped");
+  assert.deepEqual(actual.eliminatedOptions, []);
+});
+
+test("the 50:50's removed options survive only as two wrong options of the current question", () => {
+  const two = { ...question, id: "history-002" };
+  const base = () => ({ ...saved(), mode: "standard", roundQuestions: [question, two], lifelineUsed: true });
+  assert.deepEqual(S.round({ ...base(), eliminatedOptions: ["B", "C"] }).eliminatedOptions, ["B", "C"]);
+  for (const bad of [["A", "B"], ["B", "B"], ["B"], ["B", "Z"], "B,C", null]) {
+    assert.deepEqual(S.round({ ...base(), eliminatedOptions: bad }).eliminatedOptions, [], JSON.stringify(bad));
+  }
+  assert.deepEqual(S.round({ ...base(), lifelineUsed: false, eliminatedOptions: ["B", "C"] }).eliminatedOptions, []);
+  // Once every question is answered there's no current question to apply them to.
+  assert.deepEqual(S.round({ ...base(), answers: [{ selected: "A" }, { selected: "A" }], eliminatedOptions: ["B", "C"] }).eliminatedOptions, []);
 });
 
 test("feedback recovery keeps malformed records exportable without recursive wrapping", () => {

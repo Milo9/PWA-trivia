@@ -92,16 +92,22 @@
     const mode = v.mode === "survival" ? "survival" : "standard";
     const lives = mode === "survival" ? SURVIVAL_LIVES - (answers.length - score) : 0;
     if (lives < 0) return null;
-    const seenByCat = {};
-    if (object(v.seenByCat)) for (const [id, values] of Object.entries(v.seenByCat)) {
-      if (categoryId(id) && Array.isArray(values)) seenByCat[id] = values.filter(questionId);
-    }
+    // The 50:50's two removed options, kept so a reload doesn't bring them
+    // back. Only valid for the current, unanswered question: two distinct
+    // wrong options of it. Anything else (older saves, stale data) drops it.
+    const current = v.roundQuestions[answers.length];
+    const eliminated = v.lifelineUsed === true && current && Array.isArray(v.eliminatedOptions)
+      && v.eliminatedOptions.length === 2 && new Set(v.eliminatedOptions).size === 2
+      && v.eliminatedOptions.every(o => current.options.includes(o) && o !== current.answer)
+      ? v.eliminatedOptions.slice() : [];
+    // Older saves also carry a `seenByCat` copy of the seen history; nothing
+    // reads it (seen ids are persisted per answer), so it's ignored.
     return {
       v: 1, roundId: typeof v.roundId === "string" && /^[A-Za-z0-9_-]{1,80}$/.test(v.roundId) ? v.roundId : null,
       revision: count(v.revision), savedAt: count(v.savedAt),
       currentCategoryIds: [...new Set(v.currentCategoryIds)], roundQuestions: v.roundQuestions,
       currentIndex: answers.length, answers, score, streak, bestStreak, mode, lives,
-      lifelineUsed: v.lifelineUsed === true, seenByCat, settings: { ...settings(v.settings), mode },
+      lifelineUsed: v.lifelineUsed === true, eliminatedOptions: eliminated, settings: { ...settings(v.settings), mode },
     };
   }
 

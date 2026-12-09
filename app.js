@@ -187,9 +187,9 @@ document.getElementById("storage-reload-btn").onclick = () => window.location.re
 const {
   SURVIVAL_LIVES,
   SURVIVAL_POOL_CAP,
-  shuffle,
   filterByDifficulty,
   buildRound,
+  lifelineEliminations,
   reconcileResume,
   starRating,
   defaultStats,
@@ -309,8 +309,8 @@ const state = {
   bestStreak: 0,
   answers: [], // { id, question, options, correctAnswer, selected, wasCorrect, category }
   appBuild: 0, // build number from version.json, stamped onto feedback reports
-  seenByCat: {}, // { [categoryId]: Set<questionId> } — this round's in-progress seen tracking
   lifelineUsed: false, // 50/50 lifeline, one per round
+  eliminatedOptions: [], // the 50/50's removed options on the current, unanswered question
   mode: "standard", // "standard" | "survival" — mirrors settings.mode for the active round
   lives: 0, // survival mode only
 };
@@ -1212,7 +1212,25 @@ function categoryStatsLine(stats, catId) {
   return `${Math.round((s.totalCorrect / s.totalQuestions) * 100)}% avg`;
 }
 
+// The picker and settings screens rebuild their buttons on every tap; this
+// puts keyboard focus back on the rebuilt twin of whatever button had it,
+// instead of dropping it to <body>.
+function keepFocus(container, render) {
+  const active = document.activeElement;
+  const key = active && container.contains(active) ? active.dataset.focusKey : undefined;
+  render();
+  if (key === undefined) return;
+  const twin = [...container.querySelectorAll("[data-focus-key]")].find((b) => b.dataset.focusKey === key);
+  if (twin && !twin.disabled) twin.focus();
+}
+
 function renderCategoryList() {
+  keepFocus(el.categoryList, renderCategoryCards);
+  el.categoriesStatus.textContent = "";
+  renderSelectionBar();
+}
+
+function renderCategoryCards() {
   el.categoryList.innerHTML = "";
   const stats = loadStats();
   for (const cat of state.categories) {
@@ -1234,11 +1252,10 @@ function renderCategoryList() {
     `;
     btn.querySelector(".category-name").textContent = cat.name;
     btn.querySelector(".category-meta").textContent = metaLine;
+    btn.dataset.focusKey = cat.id;
     btn.addEventListener("click", () => toggleCategorySelection(cat.id));
     el.categoryList.appendChild(btn);
   }
-  el.categoriesStatus.textContent = "";
-  renderSelectionBar();
 }
 
 function renderCategoryCounts() {
@@ -1326,6 +1343,10 @@ function settingsTitle(categories) {
 }
 
 function renderSettingsScreen() {
+  keepFocus(el.screenSettings, renderSettingsControls);
+}
+
+function renderSettingsControls() {
   el.settingsCategoryName.textContent = settingsTitle(state.pendingCategories);
   const combinedQuestions = state.pendingCategories.flatMap((c) => c.questions);
 
@@ -1335,6 +1356,7 @@ function renderSettingsScreen() {
     btn.className = "toggle-btn" + (state.settings.mode === mode.id ? " active" : "");
     btn.setAttribute("aria-pressed", String(state.settings.mode === mode.id));
     btn.textContent = mode.label;
+    btn.dataset.focusKey = `mode:${mode.id}`;
     btn.addEventListener("click", () => {
       state.settings.mode = mode.id;
       savePickerState();
@@ -1352,6 +1374,7 @@ function renderSettingsScreen() {
     btn.className = "toggle-btn" + (state.settings.count === count ? " active" : "");
     btn.setAttribute("aria-pressed", String(state.settings.count === count));
     btn.textContent = count;
+    btn.dataset.focusKey = `count:${count}`;
     btn.addEventListener("click", () => {
       state.settings.count = count;
       savePickerState();
@@ -1367,6 +1390,7 @@ function renderSettingsScreen() {
     btn.setAttribute("aria-pressed", String(state.settings.difficulty === diff.id));
     const count = filterByDifficulty(combinedQuestions, diff.id).length;
     btn.innerHTML = `${diff.label}<span class="toggle-btn-count">${count}</span>`;
+    btn.dataset.focusKey = `difficulty:${diff.id}`;
     btn.addEventListener("click", () => {
       state.settings.difficulty = diff.id;
       savePickerState();
@@ -1420,13 +1444,11 @@ const ACTIVE_ROUND_KEY = "offline-trivia:active-round"; // pre-2026-11 single sa
 function roundStorageKey(id) { return `offline-trivia:round:${id}`; }
 
 function saveActiveRound() {
-  const seenByCat = {};
-  for (const catId of Object.keys(state.seenByCat)) seenByCat[catId] = Array.from(state.seenByCat[catId]);
   const snapshot = {
     v: 1, roundId: state.roundId, revision: state.roundRevision + 1, savedAt: Date.now(),
     currentCategoryIds: state.currentCategories.map(c => c.id), roundQuestions: state.roundQuestions,
     currentIndex: state.currentIndex, score: state.score, streak: state.streak, bestStreak: state.bestStreak,
-    answers: state.answers, seenByCat, lifelineUsed: state.lifelineUsed, mode: state.mode, lives: state.lives, settings: state.roundSettings,
+    answers: state.answers, lifelineUsed: state.lifelineUsed, eliminatedOptions: state.eliminatedOptions, mode: state.mode, lives: state.lives, settings: state.roundSettings,
   };
   const ok = writeStored(roundStorageKey(state.roundId), snapshot);
   if (ok) { state.roundRevision = snapshot.revision; state.roundPersisted = true; }
@@ -1584,10 +1606,7 @@ async function tryResumeActiveRound() {
   state.mode = savedMode;
   state.lives = savedLives;
   state.roundSettings = saved.settings; // StorageLogic.round always fills settings
-  state.seenByCat = {};
-  for (const catId of Object.keys(saved.seenByCat)) {
-    state.seenByCat[catId] = new Set(saved.seenByCat[catId]);
-  }
+  state.eliminatedOptions = saved.eliminatedOptions;
   state.currentIndex = currentIndex;
   if (!state.roundPersisted) saveActiveRound();
 
@@ -1721,7 +1740,6 @@ async function startRound(categories, settings) {
     // reaching a question still permanently burned it out of the pool. A
     // category whose pool ran dry had its history cleared, though, and that
     // needs persisting now so the next round sees the same starting point.
-    state.seenByCat = round.seenByCat;
     for (const catId of round.resetCategoryIds) {
       const seen = loadSeenIds(catId);
       for (const q of filterByDifficulty(categories.find(cat => cat.id === catId).questions, settings.difficulty)) seen.delete(q.id);
@@ -1734,6 +1752,7 @@ async function startRound(categories, settings) {
     state.bestStreak = 0;
     state.answers = [];
     state.lifelineUsed = false;
+    state.eliminatedOptions = [];
     state.lives = state.mode === "survival" ? SURVIVAL_LIVES : 0;
     saveActiveRound();
     showScreen("quiz");
@@ -1863,26 +1882,30 @@ function renderQuestion() {
     btn.addEventListener("click", () => selectAnswer(opt));
     el.optionsList.appendChild(btn);
   });
+  if (state.answers.length === state.currentIndex) applyEliminations();
 }
 
 el.lifelineBtn.addEventListener("click", () => {
   const index = state.currentIndex, roundId = state.roundId;
   withStorageLock(`round:${roundId}`, () => {
     if (currentScreen !== "quiz" || state.currentIndex !== index || state.roundId !== roundId || state.answers.length !== index || state.lifelineUsed || !roundIsCurrent()) return;
-    const q = state.roundQuestions[state.currentIndex];
-    const wrongButtons = [...el.optionsList.children].filter(
-      (btn) => btn.dataset.option !== q.answer
-    );
-    const toEliminate = shuffle(wrongButtons).slice(0, 2);
-    for (const btn of toEliminate) {
-      btn.disabled = true;
-      btn.classList.add("eliminated");
-    }
+    state.eliminatedOptions = lifelineEliminations(state.roundQuestions[state.currentIndex]);
+    applyEliminations();
     state.lifelineUsed = true;
     el.lifelineBtn.classList.add("layout-hidden");
     saveActiveRound();
   });
 });
+
+// Greys out the 50/50's removed options; renderQuestion calls it too, so a
+// resumed round shows the same two options removed.
+function applyEliminations() {
+  for (const btn of el.optionsList.children) {
+    if (!state.eliminatedOptions.includes(btn.dataset.option)) continue;
+    btn.disabled = true;
+    btn.classList.add("eliminated");
+  }
+}
 
 function markOptionResult(btn, symbol) {
   // Color alone isn't enough (colorblind-friendly) — pair it with a symbol.
@@ -1923,8 +1946,7 @@ async function selectAnswer(selected) {
       category: q.category,
     });
 
-    if (!state.seenByCat[q.category]) state.seenByCat[q.category] = new Set();
-    state.seenByCat[q.category].add(q.id);
+    state.eliminatedOptions = [];
     withStorageLock("seen", () => {
       const seen = loadSeenIds(q.category);
       seen.add(q.id);
@@ -2067,6 +2089,7 @@ function abandonRound() {
   state.bestStreak = 0;
   state.answers = [];
   state.lifelineUsed = false;
+  state.eliminatedOptions = [];
   state.lives = 0;
 }
 

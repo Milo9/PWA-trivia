@@ -56,7 +56,10 @@
     const nextSeen = {};
     for (const cat of categories) nextSeen[cat.id] = new Set(seenByCat[cat.id] || []);
 
-    const pools = categories.map((cat) => {
+    // Pool order is shuffled: with more categories selected than questions
+    // requested (Select All = 19 categories, 10 questions), a fixed order
+    // meant the last categories in categories.json were never drawn at all.
+    const pools = shuffle(categories, rng).map((cat) => {
       const filtered = filterByDifficulty(cat.questions, settings.difficulty);
       return {
         cat,
@@ -93,8 +96,15 @@
       if (!progressed) break;
     }
 
-    const questions = picked.map((q) => ({ ...q, shuffledOptions: shuffle(q.options, rng) }));
+    // Round-robin picks come out as a fixed A, B, C, A, B, C cycle; shuffle the
+    // play order so the balance holds without the pattern.
+    const questions = shuffle(picked, rng).map((q) => ({ ...q, shuffledOptions: shuffle(q.options, rng) }));
     return { questions, seenByCat: nextSeen, resetCategoryIds };
+  }
+
+  // The 50:50 lifeline: two of the question's wrong options, at random.
+  function lifelineEliminations(question, rng = Math.random) {
+    return shuffle(question.options.filter((o) => o !== question.answer), rng).slice(0, 2);
   }
 
   // Works out where a saved round should pick back up. The index is only
@@ -197,6 +207,7 @@
     filterByDifficulty,
     requestedCountFor,
     buildRound,
+    lifelineEliminations,
     reconcileResume,
     starRating,
     dateKey,
