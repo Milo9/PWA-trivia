@@ -34,7 +34,9 @@ required.
   unanswered questions count as misses. The streak lives in `stats.daily`,
   recorded in the same transaction as the game, and survives Reset
   Stats. Results share as a spoiler-free 🟩🟥 grid. Daily #1 was
-  2026-12-09.
+  2026-12-09. Settled 2026-12-09: the daily draws from every category,
+  the show ones included, and the share text carries no link (the app
+  has no public URL).
 
 ## Project layout
 
