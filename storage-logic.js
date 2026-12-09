@@ -8,6 +8,7 @@
   const count = (v, fallback = 0) => Number.isSafeInteger(v) && v >= 0 ? v : fallback;
   const categoryId = (v) => typeof v === "string" && /^[a-z0-9-]{1,40}$/.test(v);
   const questionId = (v) => typeof v === "string" && /^[a-z0-9-]+-[0-9]{3,}$/.test(v) && v.length <= 64;
+  const date = (v) => typeof v === "string" && /^\d{4}-\d{2}-\d{2}$/.test(v);
   const text = (v, max) => typeof v === "string" && v.length > 0 && v.length <= max;
   const options = (v) => Array.isArray(v) && v.length === 4 && v.every(s => text(s, 300)) && new Set(v).size === 4;
   // The round-length choices; app.js renders its count picker from this.
@@ -60,6 +61,15 @@
       const score = Math.min(count(v.lastGame.score), total);
       result.lastGame = { score, total, pct: score / total * 100, mode: v.lastGame.mode === "survival" ? "survival" : "standard" };
     }
+    // Daily Challenge streak. Missing (older stats) reads as never played.
+    const d = object(v.daily) ? v.daily : {};
+    const lastResults = typeof d.lastResults === "string" && /^[01]{1,40}$/.test(d.lastResults) ? d.lastResults : "";
+    result.daily = date(d.lastDate)
+      ? {
+          lastDate: d.lastDate, streak: Math.max(1, count(d.streak)), bestStreak: Math.max(1, count(d.streak), count(d.bestStreak)),
+          played: Math.max(1, count(d.played)), lastScore: [...lastResults].filter(r => r === "1").length, lastTotal: lastResults.length, lastResults,
+        }
+      : { lastDate: null, streak: 0, bestStreak: count(d.bestStreak), played: count(d.played), lastScore: 0, lastTotal: 0, lastResults: "" };
     result.completedRoundIds = Array.isArray(v.completedRoundIds)
       ? [...new Set(v.completedRoundIds.filter(id => typeof id === "string" && /^[A-Za-z0-9_-]{1,80}$/.test(id)))].slice(-MAX_COMPLETED_ROUND_IDS) : [];
     return result;
@@ -108,6 +118,8 @@
       currentCategoryIds: [...new Set(v.currentCategoryIds)], roundQuestions: v.roundQuestions,
       currentIndex: answers.length, answers, score, streak, bestStreak, mode, lives,
       lifelineUsed: v.lifelineUsed === true, eliminatedOptions: eliminated, settings: { ...settings(v.settings), mode },
+      // A Daily Challenge round carries its date; it plays as a standard round.
+      daily: mode === "standard" && date(v.daily) ? v.daily : null,
     };
   }
 
@@ -132,5 +144,5 @@
     });
   }
 
-  return { COUNT_OPTIONS, SURVIVAL_LIVES, MAX_ROUND_QUESTIONS, MAX_COMPLETED_ROUND_IDS, settings, prefs, stats, round, report, queue, categoryId, questionId };
+  return { COUNT_OPTIONS, SURVIVAL_LIVES, MAX_ROUND_QUESTIONS, MAX_COMPLETED_ROUND_IDS, settings, prefs, stats, round, report, queue, categoryId, questionId, date };
 });

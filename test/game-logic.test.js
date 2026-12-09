@@ -222,3 +222,65 @@ test("todayBucket returns the stored bucket only for the same date", () => {
   assert.equal(L.todayBucket(stats, "2026-09-18"), stats.today);
   assert.deepEqual(L.todayBucket(stats, "2026-09-19"), { date: "2026-09-19", gamesPlayed: 0, totalQuestions: 0, totalCorrect: 0 });
 });
+
+// ---- Daily Challenge ----
+function dailyFixture(extra = 0) {
+  const cats = [];
+  for (let c = 0; c < 8; c++) {
+    const id = `cat${c}`;
+    const questions = [];
+    for (let i = 0; i < 60 + extra; i++) {
+      questions.push({ id: `${id}-${String(i).padStart(3, "0")}`, category: id, difficulty: ["easy", "medium", "hard"][i % 3], question: `Q${i}?`, options: ["A", "B", "C", "D"], answer: "A" });
+    }
+    cats.push({ id, questionCount: questions.length, questions });
+  }
+  return cats;
+}
+
+test("daily round is deterministic per date, 10 questions from 5 categories, easy to hard", () => {
+  const cats = dailyFixture();
+  const pick = (date) => L.dailyRound(L.dailyCategories(cats, date), date);
+  const a = pick("2026-12-09"), b = pick("2026-12-09"), c = pick("2026-12-10");
+  assert.equal(a.length, 10);
+  assert.deepEqual(a.map((q) => q.id), b.map((q) => q.id));
+  assert.deepEqual(a.map((q) => q.shuffledOptions), b.map((q) => q.shuffledOptions));
+  assert.notDeepEqual(a.map((q) => q.id), c.map((q) => q.id));
+  assert.equal(new Set(a.map((q) => q.category)).size, 5);
+  const order = { easy: 0, medium: 1, hard: 2 };
+  for (let i = 1; i < a.length; i++) assert.ok(order[a[i - 1].difficulty] <= order[a[i].difficulty]);
+  for (const q of a) assert.deepEqual([...q.shuffledOptions].sort(), ["A", "B", "C", "D"]);
+});
+
+test("daily round barely changes when the corpus grows (ranked, not shuffled)", () => {
+  const date = "2026-12-20";
+  const before = L.dailyRound(L.dailyCategories(dailyFixture(), date), date).map((q) => q.id);
+  const grown = dailyFixture(3); // ~5% more questions in every category, like a batch merge
+  const after = L.dailyRound(L.dailyCategories(grown, date), date).map((q) => q.id);
+  const kept = before.filter((id) => after.includes(id)).length;
+  assert.ok(kept >= 8, `only ${kept}/10 survived a corpus change`); // a seeded reshuffle keeps ~0
+  // Adding questions can only displace a pick, never reorder survivors' categories.
+  assert.deepEqual(L.dailyCategories(grown, date).map((c) => c.id), L.dailyCategories(dailyFixture(), date).map((c) => c.id));
+});
+
+test("daily streak: consecutive days extend, a gap restarts, a replayed date changes nothing", () => {
+  const right = [{ wasCorrect: true }, { wasCorrect: false }, { wasCorrect: true }];
+  let d = L.applyDailyResult(L.defaultDaily(), "2026-12-31", right);
+  assert.deepEqual(d, { lastDate: "2026-12-31", streak: 1, bestStreak: 1, played: 1, lastScore: 2, lastTotal: 3, lastResults: "101" });
+  d = L.applyDailyResult(d, "2027-01-01", right); // across a year boundary
+  assert.equal(d.streak, 2);
+  assert.equal(L.applyDailyResult(d, "2027-01-01", []), d);
+  assert.equal(L.applyDailyResult(d, "2026-12-30", []), d);
+  assert.equal(L.currentDailyStreak(d, "2027-01-02"), 2);
+  assert.equal(L.currentDailyStreak(d, "2027-01-03"), 0);
+  d = L.applyDailyResult(d, "2027-01-03", right);
+  assert.equal(d.streak, 1);
+  assert.equal(d.bestStreak, 2);
+  assert.equal(d.played, 3);
+  assert.equal(L.shiftDate("2028-03-01", -1), "2028-02-29");
+});
+
+test("daily share text is a spoiler-free grid", () => {
+  assert.equal(L.dailyNumber("2026-12-09"), 1);
+  assert.equal(L.dailyShareText("2026-12-11", "1101111110", 3), "Offline Trivia Daily #3 · 8/10\n🟩🟩🟥🟩🟩\n🟩🟩🟩🟩🟥\n🔥 3-day streak");
+  assert.ok(!L.dailyShareText("2026-12-11", "1", 1).includes("streak"));
+});

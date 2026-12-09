@@ -376,6 +376,116 @@ html, body {
   display: none;
 }
 
+/* Daily Challenge card: an animated gradient border around a dark panel. */
+.daily-card {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 14px;
+  padding: 14px 14px 14px 16px;
+  border-radius: 18px;
+  border: 2px solid transparent;
+  background:
+    linear-gradient(160deg, var(--surface-raised), var(--surface)) padding-box,
+    linear-gradient(120deg, var(--accent-2), var(--accent), var(--accent-3), var(--accent-2)) border-box;
+  background-size: 100% 100%, 300% 300%;
+  animation: daily-border 6s linear infinite;
+  box-shadow: 0 8px 24px rgba(var(--accent-rgb), 0.18);
+}
+
+.daily-card.hidden {
+  display: none;
+}
+
+.daily-card.played {
+  animation: none;
+  background:
+    linear-gradient(160deg, var(--surface-raised), var(--surface)) padding-box,
+    linear-gradient(120deg, var(--correct), var(--accent-2)) border-box;
+  box-shadow: none;
+}
+
+@keyframes daily-border {
+  from { background-position: 0 0, 0% 50%; }
+  to { background-position: 0 0, 300% 50%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .daily-card { animation: none; }
+}
+
+.daily-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.daily-title {
+  margin: 0;
+  font-weight: 800;
+  font-size: 1.02rem;
+}
+
+.daily-meta {
+  margin: 3px 0 0;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.daily-grid {
+  margin: 4px 0 0;
+  font-size: 1rem;
+  letter-spacing: 0.08em;
+  line-height: 1.25;
+  white-space: pre-line;
+}
+
+.daily-grid.hidden {
+  display: none;
+}
+
+.daily-grid-large {
+  font-size: 1.5rem;
+  text-align: center;
+  margin: 6px 0 10px;
+}
+
+.daily-btn {
+  flex: none;
+  border: none;
+  border-radius: 14px;
+  padding: 12px 18px;
+  font-size: 0.95rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--on-accent);
+  background: linear-gradient(135deg, var(--accent-2), var(--accent));
+  box-shadow: 0 4px 0 #9c1b7d;
+  cursor: pointer;
+  transition: transform 0.08s ease, box-shadow 0.08s ease;
+}
+
+.daily-btn:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 #9c1b7d;
+}
+
+.daily-btn:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.daily-card.played .daily-btn {
+  background: linear-gradient(135deg, var(--correct), var(--accent-2));
+  box-shadow: 0 4px 0 #0b6b47;
+}
+
+.daily-results {
+  border-color: var(--correct);
+}
+
 .selection-bar {
   position: sticky;
   bottom: calc(12px + env(safe-area-inset-bottom));

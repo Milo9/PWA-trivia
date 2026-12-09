@@ -49,6 +49,14 @@
         <h1><span class="logo-icon" aria-hidden="true">🎮</span>Offline Trivia</h1>
         <p class="subtitle">Pick one or more categories to start a round</p>
       </header>
+      <div id="daily-card" class="daily-card hidden">
+        <div class="daily-info">
+          <p id="daily-title" class="daily-title"></p>
+          <p id="daily-grid" class="daily-grid hidden" aria-hidden="true"></p>
+          <p id="daily-meta" class="daily-meta"></p>
+        </div>
+        <button id="daily-btn" class="daily-btn" type="button"></button>
+      </div>
       <button id="quick-play-btn" class="primary-btn quick-play-btn hidden" type="button"></button>
       <div id="category-list" class="category-list"></div>
       <p id="categories-status" class="status-text"></p>
@@ -134,6 +142,7 @@
         <button id="play-again-btn" class="primary-btn">Play Again</button>
         <button id="choose-category-btn" class="secondary-btn">Choose Category</button>
       </div>
+      <div id="results-daily" class="stats-card daily-results hidden"></div>
       <div id="results-stats" class="stats-card"></div>
       <div id="results-category-breakdown" class="stats-card hidden"></div>
       <div id="results-review" class="results-review"></div>

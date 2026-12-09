@@ -151,6 +151,7 @@
       lastGame: null, // { score, total, pct, mode }
       today: { date: today, gamesPlayed: 0, totalQuestions: 0, totalCorrect: 0 },
       byCategory: {}, // { [categoryId]: { totalQuestions, totalCorrect } }
+      daily: defaultDaily(),
     };
   }
 
@@ -200,7 +201,135 @@
     return next;
   }
 
+  // ---- Daily Challenge -------------------------------------------------
+  // Everyone gets the same 10 questions on a given date, with no server: the
+  // set is derived from the date alone. Picks are made by *rank* (lowest
+  // hash(date|id) wins), not by a seeded shuffle, so a ship that adds or cuts
+  // questions changes at most a slot or two instead of reshuffling the whole
+  // day. Phones on slightly different builds still mostly agree.
+  const DAILY_CATEGORY_COUNT = 5;
+  const DAILY_PER_CATEGORY = 2;
+  const DAILY_EPOCH = "2026-12-09"; // Daily #1
+  const DIFFICULTY_ORDER = { easy: 0, medium: 1, hard: 2 };
+
+  // FNV-1a, 32-bit.
+  function hashString(str) {
+    let h = 0x811c9dc5;
+    for (let i = 0; i < str.length; i++) {
+      h ^= str.charCodeAt(i);
+      h = Math.imul(h, 0x01000193);
+    }
+    return h >>> 0;
+  }
+
+  // mulberry32: a tiny seeded PRNG returning floats in [0, 1).
+  function seededRng(seed) {
+    let a = seed >>> 0;
+    return function () {
+      a = (a + 0x6d2b79f5) >>> 0;
+      let t = a;
+      t = Math.imul(t ^ (t >>> 15), t | 1);
+      t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+
+  function rankBy(items, date, keyOf) {
+    return items
+      .map((item) => ({ item, rank: hashString(`${date}|${keyOf(item)}`) }))
+      .sort((a, b) => a.rank - b.rank || (keyOf(a.item) < keyOf(b.item) ? -1 : 1))
+      .map((r) => r.item);
+  }
+
+  function dayNumber(date) {
+    const [y, m, d] = date.split("-").map(Number);
+    return Math.round(Date.UTC(y, m - 1, d) / 86400000);
+  }
+
+  function shiftDate(date, days) {
+    const t = new Date((dayNumber(date) + days) * 86400000);
+    return `${t.getUTCFullYear()}-${String(t.getUTCMonth() + 1).padStart(2, "0")}-${String(t.getUTCDate()).padStart(2, "0")}`;
+  }
+
+  function dailyNumber(date) {
+    return dayNumber(date) - dayNumber(DAILY_EPOCH) + 1;
+  }
+
+  // Which categories today's challenge draws from. Takes categories that only
+  // need { id } plus a nonzero question count, so the caller can decide what
+  // to load before any question file is fetched.
+  function dailyCategories(categories, date) {
+    return rankBy(categories, date, (c) => c.id).slice(0, DAILY_CATEGORY_COUNT);
+  }
+
+  // Today's round, from the (loaded) categories dailyCategories() chose.
+  // Played easy → hard so the day builds; option order is seeded per question
+  // so everyone sees the same A/B/C/D.
+  function dailyRound(categories, date) {
+    const picked = [];
+    for (const cat of categories) {
+      picked.push(...rankBy(cat.questions, date, (q) => q.id).slice(0, DAILY_PER_CATEGORY));
+    }
+    return picked
+      .map((q) => ({ q, rank: hashString(`${date}|order|${q.id}`) }))
+      .sort((a, b) => (DIFFICULTY_ORDER[a.q.difficulty] ?? 1) - (DIFFICULTY_ORDER[b.q.difficulty] ?? 1) || a.rank - b.rank)
+      .map(({ q }) => ({ ...q, shuffledOptions: shuffle(q.options, seededRng(hashString(`${date}|options|${q.id}`))) }));
+  }
+
+  function defaultDaily() {
+    return { lastDate: null, streak: 0, bestStreak: 0, played: 0, lastScore: 0, lastTotal: 0, lastResults: "" };
+  }
+
+  // Records one finished daily. Playing the day after the last one extends
+  // the streak; any gap restarts it at 1; a date already recorded (or older
+  // than the last one, e.g. a clock change) changes nothing.
+  function applyDailyResult(daily, date, answers) {
+    const prev = daily || defaultDaily();
+    if (prev.lastDate && prev.lastDate >= date) return prev;
+    const streak = prev.lastDate === shiftDate(date, -1) ? prev.streak + 1 : 1;
+    const score = answers.filter((a) => a.wasCorrect).length;
+    return {
+      lastDate: date,
+      streak,
+      bestStreak: Math.max(prev.bestStreak, streak),
+      played: prev.played + 1,
+      lastScore: score,
+      lastTotal: answers.length,
+      lastResults: answers.map((a) => (a.wasCorrect ? "1" : "0")).join(""),
+    };
+  }
+
+  // The streak as it stands today: still alive if the last daily was today
+  // or yesterday, otherwise broken (0).
+  function currentDailyStreak(daily, today) {
+    if (!daily || !daily.lastDate) return 0;
+    return daily.lastDate === today || daily.lastDate === shiftDate(today, -1) ? daily.streak : 0;
+  }
+
+  // Wordle-style spoiler-free result. `results` is a "1"/"0" string.
+  function dailyShareText(date, results, streak) {
+    const score = [...results].filter((r) => r === "1").length;
+    const squares = [...results].map((r) => (r === "1" ? "🟩" : "🟥"));
+    const rows = [];
+    for (let i = 0; i < squares.length; i += 5) rows.push(squares.slice(i, i + 5).join(""));
+    const lines = [`Offline Trivia Daily #${dailyNumber(date)} · ${score}/${results.length}`, ...rows];
+    if (streak > 1) lines.push(`🔥 ${streak}-day streak`);
+    return lines.join("\n");
+  }
+
   return {
+    DAILY_CATEGORY_COUNT,
+    DAILY_PER_CATEGORY,
+    hashString,
+    seededRng,
+    shiftDate,
+    dailyNumber,
+    dailyCategories,
+    dailyRound,
+    defaultDaily,
+    applyDailyResult,
+    currentDailyStreak,
+    dailyShareText,
     SURVIVAL_LIVES,
     SURVIVAL_POOL_CAP,
     shuffle,

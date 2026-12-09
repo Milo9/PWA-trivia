@@ -195,6 +195,13 @@ const {
   defaultStats,
   todayBucket,
   applyGameResult,
+  dateKey,
+  dailyNumber,
+  dailyCategories,
+  dailyRound,
+  applyDailyResult,
+  currentDailyStreak,
+  dailyShareText,
 } = GameLogic;
 
 // Pure outbox rules for thumbs-down question reports live in
@@ -313,6 +320,7 @@ const state = {
   eliminatedOptions: [], // the 50/50's removed options on the current, unanswered question
   mode: "standard", // "standard" | "survival" — mirrors settings.mode for the active round
   lives: 0, // survival mode only
+  daily: null, // "YYYY-MM-DD" while the active round is that day's Daily Challenge
 };
 
 const el = {
@@ -333,6 +341,11 @@ const el = {
   selectAllBtn: document.getElementById("select-all-btn"),
   playSelectedBtn: document.getElementById("play-selected-btn"),
   quickPlayBtn: document.getElementById("quick-play-btn"),
+  dailyCard: document.getElementById("daily-card"),
+  dailyTitle: document.getElementById("daily-title"),
+  dailyMeta: document.getElementById("daily-meta"),
+  dailyGrid: document.getElementById("daily-grid"),
+  dailyBtn: document.getElementById("daily-btn"),
   soundToggleBtn: document.getElementById("sound-toggle-btn"),
   autoAdvanceToggleBtn: document.getElementById("auto-advance-toggle-btn"),
   themeToggleBtn: document.getElementById("theme-toggle-btn"),
@@ -367,6 +380,7 @@ const el = {
   resultsStars: document.getElementById("results-stars"),
   resultsSubtitle: document.getElementById("results-subtitle"),
   resultsStats: document.getElementById("results-stats"),
+  resultsDaily: document.getElementById("results-daily"),
   resultsCategoryBreakdown: document.getElementById("results-category-breakdown"),
   resultsReview: document.getElementById("results-review"),
   playAgainBtn: document.getElementById("play-again-btn"),
@@ -438,6 +452,7 @@ function showScreen(name, { fromHistory = false } = {}) {
     renderStatsSummary();
     renderCategoryCounts();
     renderQuickPlay();
+    renderDailyCard();
     renderFeedbackPending();
   }
   if (name === "settings") el.screenSettings.classList.remove("hidden");
@@ -1197,6 +1212,7 @@ async function loadCategories() {
     renderCategoryList();
     renderCategoryCounts();
     renderQuickPlay();
+    renderDailyCard();
     await tryResumeActiveRound();
   } catch (e) {
     el.categoriesStatus.textContent = "Couldn't load categories. Try reopening the app.";
@@ -1449,6 +1465,7 @@ function saveActiveRound() {
     currentCategoryIds: state.currentCategories.map(c => c.id), roundQuestions: state.roundQuestions,
     currentIndex: state.currentIndex, score: state.score, streak: state.streak, bestStreak: state.bestStreak,
     answers: state.answers, lifelineUsed: state.lifelineUsed, eliminatedOptions: state.eliminatedOptions, mode: state.mode, lives: state.lives, settings: state.roundSettings,
+    daily: state.daily,
   };
   const ok = writeStored(roundStorageKey(state.roundId), snapshot);
   if (ok) { state.roundRevision = snapshot.revision; state.roundPersisted = true; }
@@ -1636,6 +1653,7 @@ async function tryResumeActiveRound() {
   state.mode = savedMode;
   state.lives = savedLives;
   state.roundSettings = saved.settings; // StorageLogic.round always fills settings
+  state.daily = saved.daily;
   state.eliminatedOptions = saved.eliminatedOptions;
   state.currentIndex = currentIndex;
   // The save was there when the prompt opened, so another tab finished or
@@ -1663,11 +1681,13 @@ function loadStats() {
 function saveStats(stats) { return writeStored(STATS_KEY, { ...stats, v: 1 }); }
 
 async function recordGameResult(score, total, answers, bestStreak, mode) {
-  const roundId = state.roundId;
+  const roundId = state.roundId, daily = state.daily;
   return withStorageLock("stats", () => {
     const prior = loadStats();
     if (prior.completedRoundIds.includes(roundId)) return { prior, updated: prior };
     const updated = applyGameResult(prior, { score, total, answers, bestStreak, mode });
+    // Same transaction as completedRoundIds, so a daily can't count twice.
+    if (daily) updated.daily = applyDailyResult(prior.daily, daily, answers);
     // Capped: only rounds whose save might still linger need remembering, and
     // loadActiveRound deletes any such save it finds.
     updated.completedRoundIds = [...prior.completedRoundIds, roundId].slice(-StorageLogic.MAX_COMPLETED_ROUND_IDS);
@@ -1727,8 +1747,9 @@ el.resetStatsBtn.addEventListener("click", async () => {
   if (!confirmed) return;
   await withStorageLock("stats", () => {
     // Keep completion identities so an already-open results tab cannot re-add a reset game.
-    const completedRoundIds = loadStats().completedRoundIds;
-    saveStats({ ...defaultStats(), completedRoundIds });
+    // The Daily Challenge streak is kept too: it's a record of days, not of scores.
+    const { completedRoundIds, daily } = loadStats();
+    saveStats({ ...defaultStats(), completedRoundIds, daily });
   });
   renderStatsSummary();
   renderCategoryCounts();
@@ -1759,6 +1780,7 @@ async function startRound(categories, settings) {
     state.currentCategories = categories;
     state.roundSettings = { ...settings };
     state.mode = settings.mode;
+    state.daily = null;
     saveLastRoundConfig(categories, state.roundSettings);
 
     // Balanced draw across categories with per-category, per-difficulty
@@ -1793,6 +1815,115 @@ async function startRound(categories, settings) {
     showScreen("quiz");
     renderQuestion();
   });
+}
+
+// ---- Daily Challenge ---------------------------------------------------
+// The same 10 questions for everyone on a given day, derived from the date
+// alone (GameLogic.dailyRound), so it works fully offline. One attempt per
+// day; the streak lives in stats.daily, recorded with the game result.
+
+async function startDailyRound() {
+  const today = dateKey();
+  if (loadStats().daily.lastDate === today) return renderDailyCard();
+  const categories = dailyCategories(playableCategories(), today);
+  if (!categories.length) return;
+  await withLoaded(el.dailyBtn, categories, async () => {
+    const questions = dailyRound(categories, today);
+    if (!questions.length) return;
+    const roundId = newReportId();
+    await withStorageLock(`round:${roundId}`, () => {
+      state.roundId = roundId;
+      state.roundRevision = 0;
+      state.roundPersisted = false;
+      state.roundConflict = false;
+      state.resultsRecorded = false;
+      state.resultsInFlight = false;
+      state.resultsSaveFailed = false;
+      // Only the categories the questions came from: StorageLogic.round
+      // rejects a save whose questions aren't in currentCategoryIds.
+      state.currentCategories = categories.filter((c) => questions.some((q) => q.category === c.id));
+      state.roundSettings = { count: 10, difficulty: "any", mode: "standard" };
+      state.mode = "standard";
+      state.daily = today;
+      state.roundQuestions = questions;
+      state.currentIndex = 0;
+      state.score = 0;
+      state.streak = 0;
+      state.bestStreak = 0;
+      state.answers = [];
+      state.lifelineUsed = false;
+      state.eliminatedOptions = [];
+      state.lives = 0;
+      saveActiveRound();
+      showScreen("quiz");
+      renderQuestion();
+    });
+  });
+}
+
+// Two rows of five, like the share text (.daily-grid keeps the line break).
+function dailyGridText(results) {
+  const squares = [...results].map((r) => (r === "1" ? "🟩" : "🟥"));
+  const rows = [];
+  for (let i = 0; i < squares.length; i += 5) rows.push(squares.slice(i, i + 5).join(""));
+  return rows.join("\n");
+}
+
+function timeUntilTomorrow(now = new Date()) {
+  const midnight = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
+  const mins = Math.max(1, Math.ceil((midnight - now) / 60000));
+  const h = Math.floor(mins / 60), m = mins % 60;
+  return h ? `${h}h ${m}m` : `${m}m`;
+}
+
+function renderDailyCard() {
+  if (!state.categories.length || !playableCategories().length) {
+    el.dailyCard.classList.add("hidden");
+    return;
+  }
+  const today = dateKey();
+  const daily = loadStats().daily;
+  const streak = currentDailyStreak(daily, today);
+  const played = daily.lastDate === today;
+  el.dailyCard.classList.remove("hidden");
+  el.dailyCard.classList.toggle("played", played);
+  if (played) {
+    el.dailyTitle.textContent = `Daily #${dailyNumber(today)}: ${daily.lastScore}/${daily.lastTotal}`;
+    el.dailyGrid.textContent = dailyGridText(daily.lastResults);
+    el.dailyGrid.classList.remove("hidden");
+    el.dailyMeta.textContent = `🔥 ${streak}-day streak · next in ${timeUntilTomorrow()}`;
+    el.dailyBtn.textContent = "Share";
+    el.dailyBtn.onclick = () => shareDaily(el.dailyBtn, dailyShareText(today, daily.lastResults, streak));
+  } else {
+    el.dailyTitle.textContent = `📅 Daily Challenge #${dailyNumber(today)}`;
+    el.dailyGrid.classList.add("hidden");
+    el.dailyMeta.textContent = streak > 0
+      ? `🔥 ${streak}-day streak. Play today to keep it!`
+      : "10 questions, the same for everyone today";
+    el.dailyBtn.textContent = "Play";
+    el.dailyBtn.onclick = startDailyRound;
+  }
+}
+
+function flashButtonLabel(button, label) {
+  const original = button.textContent;
+  button.textContent = label;
+  setTimeout(() => { if (button.textContent === label) button.textContent = original; }, 1600);
+}
+
+// Phones get the native share sheet; desktops copy to the clipboard.
+async function shareDaily(button, text) {
+  const touch = window.matchMedia && window.matchMedia("(pointer: coarse)").matches;
+  if (navigator.share && touch) {
+    try { await navigator.share({ text }); return; }
+    catch (e) { if (e && e.name === "AbortError") return; }
+  }
+  try {
+    await navigator.clipboard.writeText(text);
+    flashButtonLabel(button, "Copied!");
+  } catch (e) {
+    flashButtonLabel(button, "Couldn't copy");
+  }
 }
 
 function prefersReducedMotion() {
@@ -1885,7 +2016,8 @@ function renderQuestion() {
   renderQuizStatus();
   el.nextBtn.classList.add("layout-hidden");
   updateStreakBadge(false);
-  el.lifelineBtn.classList.toggle("layout-hidden", state.lifelineUsed);
+  // No 50:50 in the Daily Challenge: everyone's score is compared.
+  el.lifelineBtn.classList.toggle("layout-hidden", state.lifelineUsed || !!state.daily);
 
   // Re-trigger the entrance animation on a fresh question (remove/reflow/add,
   // same trick flashMilestone uses) — a plain class add wouldn't restart the
@@ -2364,6 +2496,7 @@ async function showResults() {
     renderResultsStats(state.score, total, priorStats, updatedStats, isNewBest, isNewStreakRecord);
   }
   renderResultsCategoryBreakdown(state.answers);
+  renderResultsDaily(updatedStats.daily);
 
   if (isPerfect || isNewBest || isNewStreakRecord) confettiBurst();
 
@@ -2424,6 +2557,28 @@ async function showResults() {
   }
 
   showScreen("results");
+}
+
+// The Daily Challenge's share card on the results screen, and the Play Again
+// button turned into Share (a daily can't be replayed).
+function renderResultsDaily(daily) {
+  if (!state.daily) {
+    el.resultsDaily.classList.add("hidden");
+    el.playAgainBtn.textContent = "Play Again";
+    return;
+  }
+  const results = state.answers.map((a) => (a.wasCorrect ? "1" : "0")).join("");
+  const streak = Math.max(1, currentDailyStreak(daily, state.daily));
+  const extended = streak > 1;
+  el.resultsDaily.innerHTML = `
+    <p class="settings-label">Daily Challenge #${dailyNumber(state.daily)}</p>
+    <p class="daily-grid daily-grid-large" aria-hidden="true">${dailyGridText(results)}</p>
+    <div class="stats-row"><span>Daily streak</span><span class="stats-value">🔥 ${streak} ${streak === 1 ? "day" : "days"}</span></div>
+    <div class="stats-row"><span>Best daily streak</span><span class="stats-value">${Math.max(streak, daily.bestStreak)}</span></div>
+    ${extended ? `<p class="stats-delta up">Streak extended! Come back tomorrow.</p>` : `<p class="stats-delta">A new challenge unlocks in ${timeUntilTomorrow()}.</p>`}
+  `;
+  el.resultsDaily.classList.remove("hidden");
+  el.playAgainBtn.textContent = "Share Result";
 }
 
 function renderResultsStats(score, total, prior, updated, isNewBest, isNewStreakRecord) {
@@ -2500,6 +2655,12 @@ function renderSurvivalResultsStats(score, updated, isNewBest, isNewStreakRecord
 }
 
 el.playAgainBtn.addEventListener("click", () => {
+  if (state.daily) {
+    const results = state.answers.map((a) => (a.wasCorrect ? "1" : "0")).join("");
+    const streak = Math.max(1, currentDailyStreak(loadStats().daily, state.daily));
+    shareDaily(el.playAgainBtn, dailyShareText(state.daily, results, streak));
+    return;
+  }
   const settings = state.roundSettings || state.settings;
   withLoaded(el.playAgainBtn, state.currentCategories, () => startRound(state.currentCategories, settings));
 });
@@ -2544,7 +2705,10 @@ async function initializeApp() {
 initializeApp();
 window.addEventListener("online", flushFeedback);
 document.addEventListener("visibilitychange", () => {
-  if (document.visibilityState === "visible") flushFeedback();
+  if (document.visibilityState !== "visible") return;
+  flushFeedback();
+  // The app may have been left open across midnight.
+  if (currentScreen === "categories") renderDailyCard();
 });
 
 // A new build installs in the background and then *waits* (sw.js no longer

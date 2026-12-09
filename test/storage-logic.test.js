@@ -85,3 +85,15 @@ test("completed-round ids are capped to the most recent ones", () => {
   assert.equal(kept[kept.length - 1], ids[ids.length - 1]);
   assert.equal(kept[0], ids[20]);
 });
+
+test("daily streak and daily rounds survive validation; older stats read as never played", () => {
+  const old = S.stats({ gamesPlayed: 3, totalQuestions: 30, totalCorrect: 20 }, L.defaultStats());
+  assert.deepEqual(old.daily, L.defaultDaily());
+  const daily = { lastDate: "2026-12-09", streak: 4, bestStreak: 6, played: 9, lastScore: 99, lastTotal: 99, lastResults: "1101" };
+  assert.deepEqual(S.stats({ daily }, L.defaultStats()).daily, { ...daily, lastScore: 3, lastTotal: 4 });
+  assert.equal(S.stats({ daily: { ...daily, lastDate: "<x>" } }, L.defaultStats()).daily.lastDate, null);
+  const value = { ...saved(), mode: "standard", lives: 0, daily: "2026-12-09" };
+  assert.equal(S.round(value).daily, "2026-12-09");
+  assert.equal(S.round({ ...value, daily: "tomorrow" }).daily, null);
+  assert.equal(S.round({ ...value, daily: undefined }).daily, null);
+});

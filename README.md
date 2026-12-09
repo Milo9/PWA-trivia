@@ -22,6 +22,17 @@ required.
   them (per-question repeat-avoidance and stats still track each
   question's own category, so mixing categories in a round doesn't lose
   that).
+- **Daily Challenge** (top of the home screen): the same 10 questions for
+  everyone each day, with no server. `GameLogic.dailyRound` derives them
+  from the date: it ranks categories and then questions by
+  `hash(date|id)`, takes the lowest 5 categories × 2 questions, plays
+  them easy → hard, and seeds the option order. Picking by rank rather
+  than a seeded shuffle means a batch merge changes at most a slot or
+  two, so phones on slightly different builds still mostly agree. You get
+  one attempt per day and no 50:50. The streak lives in `stats.daily`,
+  recorded in the same transaction as the game, and survives Reset
+  Stats. Results share as a spoiler-free 🟩🟥 grid. Daily #1 was
+  2026-12-09.
 
 ## Project layout
 
