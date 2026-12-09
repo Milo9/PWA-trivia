@@ -1464,6 +1464,36 @@ function clearActiveRound(roundId = state.roundId) {
 const ROUND_KEY_PREFIX = "offline-trivia:round:";
 const SAVED_ROUND_NOTICE = "A saved round couldn't be restored. Other progress is still available; the original save has been kept.";
 
+// Round saves that couldn't be restored. They're kept for recovery, but the
+// notice would otherwise repeat on every launch, so the player can discard them.
+const badRoundKeys = new Set();
+
+function flagBadRoundSave(key) {
+  badRoundKeys.add(key);
+  storageNotice(SAVED_ROUND_NOTICE);
+  document.getElementById("discard-bad-saves-btn").classList.remove("hidden");
+}
+
+document.getElementById("discard-bad-saves-btn").onclick = async () => {
+  const confirmed = await showConfirmSheet({
+    title: "Discard the unreadable round?",
+    message: "It can't be resumed. This removes it from this device.",
+    confirmText: "Discard",
+    cancelText: "Keep",
+    danger: true,
+  });
+  if (!confirmed) return;
+  for (const key of badRoundKeys) {
+    // The legacy key isn't a shared (locked) key; round saves are.
+    if (key === ACTIVE_ROUND_KEY) { try { localStorage.removeItem(key); } catch (e) { continue; } }
+    else if (await withStorageLock(key.slice("offline-trivia:".length), () => { removeStored(key); return true; }) !== true) continue;
+    badRoundKeys.delete(key);
+  }
+  if (badRoundKeys.size) return;
+  document.getElementById("discard-bad-saves-btn").classList.add("hidden");
+  document.getElementById("storage-status").classList.add("hidden");
+};
+
 function loadActiveRound() {
   const candidates = [];
   try {
@@ -1471,7 +1501,7 @@ function loadActiveRound() {
     for (const key of Object.keys(localStorage)) {
       if (!key.startsWith(ROUND_KEY_PREFIX)) continue;
       const saved = StorageLogic.round(readStored(key));
-      if (!saved) { storageNotice(SAVED_ROUND_NOTICE); continue; }
+      if (!saved) { flagBadRoundSave(key); continue; }
       // The key carries the round's identity even if the save itself lost it.
       if (!saved.roundId) saved.roundId = key.slice(ROUND_KEY_PREFIX.length);
       if (completed.includes(saved.roundId)) {
@@ -1507,7 +1537,7 @@ async function migrateLegacyStorage() {
     try { raw = JSON.parse(legacyRound); } catch (e) { /* stays null */ }
     const saved = StorageLogic.round(raw);
     if (!saved) {
-      storageNotice(SAVED_ROUND_NOTICE); // the key is left untouched for recovery
+      flagBadRoundSave(ACTIVE_ROUND_KEY); // the key is left untouched for recovery
     } else {
       // Same identity older builds derived, so a legacy round that was
       // already counted is still recognised as completed.
@@ -1608,7 +1638,12 @@ async function tryResumeActiveRound() {
   state.roundSettings = saved.settings; // StorageLogic.round always fills settings
   state.eliminatedOptions = saved.eliminatedOptions;
   state.currentIndex = currentIndex;
-  if (!state.roundPersisted) saveActiveRound();
+  // The save was there when the prompt opened, so another tab finished or
+  // quit this round meanwhile. Re-saving it would bring a quit round back.
+  if (!state.roundPersisted) {
+    storageNotice("That round was finished or quit in another tab.");
+    return;
+  }
 
   if (finished) {
     el.progressFill.style.width = "100%";
@@ -1916,12 +1951,24 @@ function markOptionResult(btn, symbol) {
   btn.appendChild(icon);
 }
 
+// The answer is recorded inside the round's storage transaction, but only
+// revealed (sound, colors, Next, auto-advance) once that transaction has
+// committed. If the commit fails, the answer is rolled back in memory and in
+// the localStorage mirror, so the question stays answerable here and the next
+// launch (which restores from IndexedDB) agrees with what the screen showed.
 async function selectAnswer(selected) {
   const index = state.currentIndex, roundId = state.roundId;
+  // Unlock audio while still inside the tap (iOS needs a user gesture).
+  if (prefs.sound) { try { getAudioCtx(); } catch (e) { /* no audio */ } }
+  let before = null;
   const operation = withStorageLock(`round:${roundId}`, () => {
-    if (currentScreen !== "quiz" || state.roundId !== roundId || state.currentIndex !== index || state.answers.length !== index || !roundIsCurrent()) return;
+    if (currentScreen !== "quiz" || state.roundId !== roundId || state.currentIndex !== index || state.answers.length !== index || !roundIsCurrent()) return null;
     const q = state.roundQuestions[state.currentIndex];
-    if (!q || !q.options.includes(selected)) return;
+    if (!q || !q.options.includes(selected)) return null;
+    before = {
+      raw: readRawStored(roundStorageKey(roundId)), score: state.score, streak: state.streak, bestStreak: state.bestStreak,
+      lives: state.lives, eliminatedOptions: state.eliminatedOptions, revision: state.roundRevision, persisted: state.roundPersisted,
+    };
     const wasCorrect = selected === q.answer;
     if (wasCorrect) {
       state.score++;
@@ -1931,11 +1978,6 @@ async function selectAnswer(selected) {
       state.streak = 0;
       if (state.mode === "survival") state.lives--;
     }
-    try { playAnswerSound(wasCorrect, state.streak); } catch (e) { /* Audio must never interrupt a saved answer. */ }
-    vibrate(wasCorrect ? 40 : [30, 60, 30]);
-    updateStreakBadge(true);
-    renderQuizStatus();
-
     state.answers.push({
       id: q.id,
       question: q.question,
@@ -1945,49 +1987,75 @@ async function selectAnswer(selected) {
       wasCorrect,
       category: q.category,
     });
-
     state.eliminatedOptions = [];
-    withStorageLock("seen", () => {
-      const seen = loadSeenIds(q.category);
-      seen.add(q.id);
-      saveSeenIds(q.category, seen);
-    });
     saveActiveRound();
-
-    el.lifelineBtn.classList.add("layout-hidden");
-
-    for (const btn of el.optionsList.children) {
-      btn.disabled = true;
-      if (btn.dataset.option === q.answer) {
-        btn.classList.add("correct");
-        markOptionResult(btn, "✓");
-      } else if (btn.dataset.option === selected) {
-        btn.classList.add("incorrect");
-        markOptionResult(btn, "✗");
-      }
-    }
-
-    const roundWillBeOver = state.mode === "survival" && state.lives <= 0
-      ? true
-      : state.currentIndex + 1 >= state.roundQuestions.length;
-    el.nextBtn.classList.remove("layout-hidden");
-    el.nextBtn.textContent = roundWillBeOver ? "See Results" : "Next";
-
-    announce(
-      wasCorrect
-        ? `Correct. Score ${state.score}.`
-        : `Wrong. The answer was ${q.answer}.${state.mode === "survival" ? ` ${state.lives} ${state.lives === 1 ? "life" : "lives"} left.` : ""}`
-    );
-
-    // Auto-advance only past correct answers, so a miss still waits for a
-    // manual tap — the point is to read the correct answer, not rush past it.
-    if (wasCorrect && prefs.autoAdvance) {
-      autoAdvanceTimer = setTimeout(advanceToNext, 1200);
-    }
+    return { q, wasCorrect };
+  }).then((answer) => {
+    if (answer) revealAnswer(answer.q, selected, answer.wasCorrect);
+    else if (before && state.roundId === roundId && state.answers.length === index + 1) rollBackAnswer(roundId, before);
   });
   state.answerPending = operation;
   try { return await operation; }
   finally { if (state.answerPending === operation) state.answerPending = null; }
+}
+
+function rollBackAnswer(roundId, before) {
+  state.answers.pop();
+  Object.assign(state, {
+    score: before.score, streak: before.streak, bestStreak: before.bestStreak, lives: before.lives,
+    eliminatedOptions: before.eliminatedOptions, roundRevision: before.revision, roundPersisted: before.persisted,
+  });
+  // Re-sync the mirror with IndexedDB, which rolled back. A direct write on
+  // purpose: the storage lock is what just failed.
+  try {
+    if (before.raw === null) localStorage.removeItem(roundStorageKey(roundId));
+    else localStorage.setItem(roundStorageKey(roundId), before.raw);
+  } catch (e) { /* the next launch restores the mirror from IndexedDB anyway */ }
+  renderQuizStatus();
+  updateStreakBadge(false);
+}
+
+function revealAnswer(q, selected, wasCorrect) {
+  try { playAnswerSound(wasCorrect, state.streak); } catch (e) { /* Audio must never interrupt a saved answer. */ }
+  vibrate(wasCorrect ? 40 : [30, 60, 30]);
+  updateStreakBadge(true);
+  renderQuizStatus();
+  withStorageLock("seen", () => {
+    const seen = loadSeenIds(q.category);
+    seen.add(q.id);
+    saveSeenIds(q.category, seen);
+  });
+
+  el.lifelineBtn.classList.add("layout-hidden");
+
+  for (const btn of el.optionsList.children) {
+    btn.disabled = true;
+    if (btn.dataset.option === q.answer) {
+      btn.classList.add("correct");
+      markOptionResult(btn, "✓");
+    } else if (btn.dataset.option === selected) {
+      btn.classList.add("incorrect");
+      markOptionResult(btn, "✗");
+    }
+  }
+
+  const roundWillBeOver = state.mode === "survival" && state.lives <= 0
+    ? true
+    : state.currentIndex + 1 >= state.roundQuestions.length;
+  el.nextBtn.classList.remove("layout-hidden");
+  el.nextBtn.textContent = roundWillBeOver ? "See Results" : "Next";
+
+  announce(
+    wasCorrect
+      ? `Correct. Score ${state.score}.`
+      : `Wrong. The answer was ${q.answer}.${state.mode === "survival" ? ` ${state.lives} ${state.lives === 1 ? "life" : "lives"} left.` : ""}`
+  );
+
+  // Auto-advance only past correct answers, so a miss still waits for a
+  // manual tap — the point is to read the correct answer, not rush past it.
+  if (wasCorrect && prefs.autoAdvance) {
+    autoAdvanceTimer = setTimeout(advanceToNext, 1200);
+  }
 }
 
 let autoAdvanceTimer = null;
@@ -2448,8 +2516,15 @@ async function loadVersion() {
   }
 }
 
+// A reload on a non-root screen comes back on the depth-1 entry, with the
+// root entry still behind it. Step back onto that root instead of relabelling
+// this entry as a second root (which made Back from home need an extra press
+// to leave the app).
 try {
-  history.replaceState({ depth: 0, screen: "categories" }, "");
+  if (historyDepth() > 0) {
+    ignoreNextPop = true;
+    history.back();
+  } else history.replaceState({ depth: 0, screen: "categories" }, "");
 } catch (e) {
   // history API unavailable — Back just won't be intercepted
 }
@@ -2585,12 +2660,29 @@ if ("serviceWorker" in navigator) {
       updateFailed: event.data.status === "failed" && !!(offlineRegistration && offlineRegistration.active && event.source !== offlineRegistration.active),
     });
   });
+  // A page that loaded under a worker and then gets a new one without asking
+  // (another tab pressed "Update now") is still running the old app.js
+  // against the new cache: offer a reload. The first install's claim() also
+  // fires controllerchange, but that page had no controller to begin with.
+  const startedControlled = !!navigator.serviceWorker.controller;
   navigator.serviceWorker.addEventListener("controllerchange", () => {
     if (reloading) return;
     if (el.updateReloadBtn.disabled) {
       reloading = true;
       window.location.reload();
-    } else queryOfflineStatus(navigator.serviceWorker.controller);
+      return;
+    }
+    queryOfflineStatus(navigator.serviceWorker.controller);
+    if (!startedControlled) return;
+    el.updateToast.querySelector(".update-toast-text").textContent = "Updated in another tab. Reload to use the new version.";
+    el.updateToast.classList.remove("hidden");
+    el.updateReloadBtn.textContent = "Reload";
+    el.updateReloadBtn.onclick = () => {
+      reloading = true;
+      el.updateReloadBtn.disabled = true;
+      window.location.reload();
+    };
+    el.updateDismissBtn.onclick = () => el.updateToast.classList.add("hidden");
   });
 }
 if (document.readyState === "complete") setupOffline();
