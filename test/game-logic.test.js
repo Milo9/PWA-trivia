@@ -284,3 +284,11 @@ test("daily share text is a spoiler-free grid", () => {
   assert.equal(L.dailyShareText("2026-12-11", "1101111110", 3), "Offline Trivia Daily #3 · 8/10\n🟩🟩🟥🟩🟩\n🟩🟩🟩🟩🟥\n🔥 3-day streak");
   assert.ok(!L.dailyShareText("2026-12-11", "1", 1).includes("streak"));
 });
+
+test("a daily quit part-way records the unanswered questions as misses", () => {
+  const d = L.applyDailyResult(L.defaultDaily(), "2026-12-09", [{ wasCorrect: true }, { wasCorrect: true }], 10);
+  assert.equal(d.lastResults, "1100000000");
+  assert.equal(d.lastScore, 2);
+  assert.equal(d.lastTotal, 10);
+  assert.equal(d.streak, 1);
+});

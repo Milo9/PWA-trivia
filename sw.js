@@ -1,7 +1,7 @@
 // Stamped by scripts/stamp-version.js — do not edit by hand.
 // Changes automatically whenever app shell or question data changes,
 // which forces old cached data to be replaced next time we're online.
-const CACHE_VERSION = "v1-7132fa46";
+const CACHE_VERSION = "v1-5bad54e1";
 
 // Per-file content hashes for everything CACHE_VERSION covers. Lets
 // precache() tell which files actually changed and copy the rest forward
@@ -11,11 +11,11 @@ const FILE_HASHES = {
   "index.html": "38ed4c5a200c302e",
   "styles.css": "d3d7cc0bc93d0dd8",
   "storage-logic.js": "7bbcaddf6006238a",
-  "game-logic.js": "7468d068726aaec4",
+  "game-logic.js": "7fce3651221c020f",
   "feedback-queue.js": "f200f51a66707d8d",
-  "app.js": "93d24d7117777851",
+  "app.js": "076d0e100e54c267",
   "manifest.webmanifest": "0095442db9e18c94",
-  "version.json": "077f19b64859b3d8",
+  "version.json": "55516e97d5795e1a",
   "data/categories.json": "41ee5f197940886b",
   "data/questions/animals-nature.json": "214f6f42fd1b4bad",
   "data/questions/arts-literature.json": "dd8a0ad49b898c03",

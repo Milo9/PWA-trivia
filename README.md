@@ -29,7 +29,9 @@ required.
   them easy → hard, and seeds the option order. Picking by rank rather
   than a seeded shuffle means a batch merge changes at most a slot or
   two, so phones on slightly different builds still mostly agree. You get
-  one attempt per day and no 50:50. The streak lives in `stats.daily`,
+  one attempt per day and no 50:50. Quitting after the first answer (✕,
+  Back, or Discard at the resume prompt) uses up the day, and the
+  unanswered questions count as misses. The streak lives in `stats.daily`,
   recorded in the same transaction as the game, and survives Reset
   Stats. Results share as a spoiler-free 🟩🟥 grid. Daily #1 was
   2026-12-09.

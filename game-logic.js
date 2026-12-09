@@ -282,10 +282,13 @@
 
   // Records one finished daily. Playing the day after the last one extends
   // the streak; any gap restarts it at 1; a date already recorded (or older
-  // than the last one, e.g. a clock change) changes nothing.
-  function applyDailyResult(daily, date, answers) {
+  // than the last one, e.g. a clock change) changes nothing. A daily quit
+  // part-way is recorded with `total` > answers.length: the unanswered
+  // questions count as misses, so quitting can't buy a second attempt.
+  function applyDailyResult(daily, date, answers, total = answers.length) {
     const prev = daily || defaultDaily();
     if (prev.lastDate && prev.lastDate >= date) return prev;
+    answers = answers.concat(Array.from({ length: Math.max(0, total - answers.length) }, () => ({ wasCorrect: false })));
     const streak = prev.lastDate === shiftDate(date, -1) ? prev.streak + 1 : 1;
     const score = answers.filter((a) => a.wasCorrect).length;
     return {

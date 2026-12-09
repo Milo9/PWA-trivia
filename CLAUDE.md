@@ -101,6 +101,10 @@ story. Don't turn this file into a batch changelog; that's `git log`.
   and don't push history anywhere else.
 - **Render question/category text with `textContent` only.** `validate` rejects
   tag-shaped markup.
+- **Daily Challenge rules live in `game-logic.js`.** Changing the hash,
+  ranking, `DAILY_*` counts or `DAILY_EPOCH` changes every player's daily and
+  its numbering. A daily is a standard round carrying `daily: <date>`, never
+  a settings mode. Every exit path must record it (quit = forfeit).
 - A new category also needs entries in `CATEGORY_ICONS` and `CATEGORY_COLORS`
   (top of `app.js`).
 

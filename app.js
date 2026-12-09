@@ -497,7 +497,7 @@ window.addEventListener("popstate", async () => {
     history.pushState({ depth: 1, screen: "quiz" }, "");
     const confirmed = await confirmQuit();
     if (!confirmed) return;
-    abandonRound();
+    await abandonRound();
     showScreen("categories");
     return;
   }
@@ -1622,10 +1622,10 @@ async function tryResumeActiveRound() {
 
   const { answeredCount, finished: promptFinished } = reconcileResume(saved);
   const confirmed = await showConfirmSheet({
-    title: promptFinished ? "See your last round?" : "Resume your round?",
+    title: promptFinished ? "See your last round?" : saved.daily ? "Resume your Daily Challenge?" : "Resume your round?",
     message: promptFinished
       ? "Your last round's results are ready."
-      : `Question ${answeredCount + 1} of ${saved.roundQuestions.length}.`,
+      : `Question ${answeredCount + 1} of ${saved.roundQuestions.length}.${saved.daily && answeredCount ? " Discarding counts the rest as misses." : ""}`,
     confirmText: promptFinished ? "See Results" : "Resume",
     cancelText: "Discard",
   });
@@ -1640,6 +1640,10 @@ async function tryResumeActiveRound() {
   state.resultsSaveFailed = false;
   if (!confirmed) {
     await withStorageLock(`round:${state.roundId}`, clearActiveRound);
+    if (saved.daily) {
+      await forfeitDaily(saved.daily, saved.answers, saved.roundQuestions.length);
+      renderDailyCard();
+    }
     return;
   }
 
@@ -2269,19 +2273,36 @@ document.addEventListener("keydown", (e) => {
 async function confirmQuit() {
   if (state.answerPending) await state.answerPending;
   clearAutoAdvanceTimer();
+  const forfeits = !!state.daily && state.answers.length > 0;
   return showConfirmSheet({
-    title: "Quit this round?",
-    message: "Your progress will be lost.",
+    title: forfeits ? "Quit today's Daily Challenge?" : "Quit this round?",
+    message: forfeits
+      ? "You only get one try a day. Unanswered questions will count as misses."
+      : "Your progress will be lost.",
     confirmText: "Quit",
     cancelText: "Keep Playing",
     danger: true,
   });
 }
 
-function abandonRound() {
+// Quitting a Daily Challenge after answering anything uses up the day:
+// otherwise a quit (having seen answers revealed) would buy a clean retry.
+// Unanswered questions count as misses. Quitting before the first answer
+// is free.
+async function forfeitDaily(date, answers, total) {
+  if (!date || !answers.length) return;
+  await withStorageLock("stats", () => {
+    const stats = loadStats();
+    saveStats({ ...stats, daily: applyDailyResult(stats.daily, date, answers, total) });
+  });
+}
+
+async function abandonRound() {
   clearAutoAdvanceTimer();
   const roundId = state.roundId;
   withStorageLock(`round:${roundId}`, () => clearActiveRound(roundId));
+  if (state.daily) await forfeitDaily(state.daily, state.answers, state.roundQuestions.length);
+  state.daily = null;
   state.roundQuestions = [];
   state.currentIndex = 0;
   state.score = 0;
@@ -2304,7 +2325,7 @@ el.quitBtn.addEventListener("click", async () => {
   }
   const confirmed = await confirmQuit();
   if (!confirmed) return;
-  abandonRound();
+  await abandonRound();
   showScreen("categories");
 });
 
