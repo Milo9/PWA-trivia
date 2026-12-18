@@ -6,7 +6,7 @@
 // it as a distractor) but hasn't had its own question yet.
 //
 // Read-only, zero dependencies. Only reports on categories that have a
-// topics.json entry — see README/CLAUDE.md for the caveat that these counts
+// topics.json entry — see docs/adding-questions.md for the caveat that these counts
 // are a signal to spot-check with a real grep, not a verdict on their own.
 //
 // Usage: node scripts/find-gaps.js [category-id]

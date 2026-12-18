@@ -4,3 +4,7 @@ dev-screenshots/
 
 # Never commit credentials (feedback-pull keeps its key in ~/.offline-trivia/)
 *service-account*.json
+
+# Claude Code local state; only the path rules are committed
+.claude/*
+!.claude/rules/

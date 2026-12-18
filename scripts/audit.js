@@ -41,7 +41,7 @@ const BACKLOG_FILE = path.join(AUDIT_DIR, "backlog.json");
 const DEFAULT_CHUNK_SIZE = 50;
 // Front-load the riskiest content within each category's chunk sequence:
 // hard-difficulty questions rest on more specific/obscure claims than easy
-// ones (see CLAUDE.md "Factual-error patterns worth verifying"), so a pass
+// ones (see .claude/rules/questions.md "Factual-error patterns worth verifying"), so a pass
 // that gets interrupted partway through still covered the highest-risk
 // material first.
 const DIFFICULTY_RANK = { hard: 0, medium: 1, easy: 2 };
@@ -52,7 +52,7 @@ const MAX_ANSWER_MATCHES_SHOWN = 5;
 // Answer-leak-via-option-length: the rule (answerLengthLeak) lives in
 // validate.js, shared with check-draft.js, so all three tools agree.
 
-// CLAUDE.md "Malformed options carrying leaked drafting reasoning, not a
+// .claude/rules/questions.md "Malformed options carrying leaked drafting reasoning, not a
 // hedge": the drafting agent's own self-correction ends up verbatim in an
 // option string ("Diminished fifth is same but answer is Augmented fourth").
 // Distinct from check-draft.js's HEDGE_PATTERNS (meta-commentary read as an
@@ -62,9 +62,9 @@ const MAX_ANSWER_MATCHES_SHOWN = 5;
 // not a verdict) since a false positive costs review tokens.
 const LEAKED_REASONING_PATTERN = /\bbut\b|\btrick\b:|\bis same\b|\?/i;
 
-// CLAUDE.md "Stale record-holder / superlative claims": pin "the only X" /
+// .claude/rules/questions.md "Stale record-holder / superlative claims": pin "the only X" /
 // "the current largest X" to a time period so it doesn't silently become
-// false later. Word list matches the corpus-grep CLAUDE.md already suggests
+// false later. Word list matches the corpus-grep .claude/rules/questions.md already suggests
 // for a manual spot-check (`as of|currently|current|tied with|record|most
 // recent|latest|newest`) plus "only", called out by name in that same
 // section — deliberately narrower than a generic superlative list (no bare
@@ -107,7 +107,7 @@ function saveProgress(progress) {
 
 // id -> note. Holds things a chunk review found that can't be resolved on
 // the spot (a duplicate whose sibling hasn't been reviewed yet, a fix that
-// still needs applying) — previously only recorded as CLAUDE.md prose,
+// still needs applying) — previously only recorded as .claude/rules/questions.md prose,
 // which depends on a future session re-reading it at the right moment.
 // `next` prints an id's note inline whenever that id appears in a chunk;
 // `backlog` lists every entry regardless of chunk status, since an id whose
@@ -209,7 +209,7 @@ function buildManifest(pass, chunkSize, reviewedIds = new Set()) {
 // status — pending, in-progress, or done) and were never part of a `done`
 // chunk in an archived pass either. This happens when a question is added
 // to data/ after that category's pass manifest was frozen at init/new-pass
-// time — see CLAUDE.md "Structural gaps in the audit passes". No `next`
+// time — see .claude/rules/questions.md "Structural gaps in the audit passes". No `next`
 // call will ever surface these on its own.
 function computeOrphans(progress) {
   const categories = loadCategories();
@@ -464,7 +464,7 @@ function printAnswerMatches(q, indexes) {
   }
 }
 
-// CLAUDE.md "Answer-leak via option-length/format, not text": the correct
+// .claude/rules/questions.md "Answer-leak via option-length/format, not text": the correct
 // option reads as a full sentence while the distractors are short
 // names/phrases, so the answer is identifiable from formatting alone. Prints
 // a lead, not a verdict — a long correct answer next to short-but-plausible
@@ -660,7 +660,7 @@ function cmdNote(id, note, flags) {
 
 // The id a backlog note is filed under is always the ALREADY-REVIEWED
 // survivor — that's inherent to when a note gets written (mid-review of
-// that question, per CLAUDE.md "park a note with `node scripts/audit.js
+// that question, per .claude/rules/questions.md "park a note with `node scripts/audit.js
 // note <id> ..."), so its own chunk is done by construction and reporting
 // that fact back is a no-op. What's actually useful is whether the
 // *unreviewed sibling(s)* the note text talks about are reachable yet —

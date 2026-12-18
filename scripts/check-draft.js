@@ -54,7 +54,7 @@
 //
 // The draft file must be a CommonJS module exporting an array of objects
 // shaped like { difficulty, question, options, answer } — no id yet, that
-// gets assigned at merge time (see README "Adding a new batch"). A
+// gets assigned at merge time (see docs/adding-questions.md). A
 // "category" field is optional here: external-agent drafts from one of
 // templates/*.md include it (each prompt is already category-specific, so
 // the agent just stamps a fixed value); this script doesn't read or

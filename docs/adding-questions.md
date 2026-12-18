@@ -1,0 +1,158 @@
+# Adding a new batch of questions
+
+(Moved from README.md. The rules that go with it are in `.claude/rules/questions.md`.)
+
+
+This is meant to be cheap to repeat, since generating question batches costs
+tokens and re-auditing shouldn't:
+
+1. Ask Claude to draft a batch for a category (existing or new). Point it at
+   README.md's schema for context if starting a fresh session. Draft into a
+   scratch JS file (CommonJS, `module.exports = [...]`) of objects shaped
+   like the schema below but **without** `id` — that gets assigned when the
+   batch is merged into `data/`. See "Sourcing facts for a heavily-populated
+   category" below before drafting `friends` or `big-bang-theory` —
+   memory-only drafting is exhausted for both. Alternatively, draft with an
+   AI agent that has no context of this repo (e.g. one with web search but
+   no filesystem access) using one of the per-category prompts in
+   [templates/](../templates/README.md) — each prompt is already
+   category-specific and has the agent stamp a `category` field on every
+   entry, so you don't need to state which category the file is for when
+   handing its output back to Claude — just hand it over.
+2. Check the draft *before* merging it into `data/`:
+   ```
+   npm run check-draft -- <path-to-draft.js>
+   ```
+   This scores every drafted question against the entire existing corpus
+   (not just a keyword grep) using the same fuzzy-match function
+   `validate.js` uses, and rejects known hedge/meta-answer patterns (e.g.
+   an option that says "this isn't a real plot point" instead of giving a
+   real answer). It also reports, as advisory notes (not blocking — see
+   below): the answer text leaking verbatim into the question, options that
+   read as a full sentence rather than a short answer, and a drafted
+   question sharing its correct answer with an existing (or another
+   drafted) question at low text overlap — the same fact tested with
+   different wording (e.g. "What weapon is Robin Hood skilled with?" →
+   "Bow and arrow" vs. "What is Robin Hood's signature skill?" → "Archery")
+   often has *low* text overlap, so it slips past the word-overlap
+   duplicate check above; matching on the answer instead catches it (only
+   when that answer isn't already common across several existing
+   questions, since a widely-reused answer like a country or a person's
+   name is a coincidence, not a duplicate signal). Fix anything it flags as
+   a schema problem or a likely duplicate (score ≥ 0.85) before moving on;
+   near-duplicate warnings (0.70–0.85) and the advisory notes are judgment
+   calls like the ones from `validate`.
+
+   The answer-match advisory above deliberately suppresses two kinds of
+   noise (an answer already common across 3+ existing questions, or a
+   reworded match scoring below 0.55 text overlap) — which means it can
+   also silently miss a real duplicate once either condition is hit. For
+   a batch that leans on well-known/iconic subjects (where many different
+   questions converge on the same famous answer), run
+   `npm run check-draft -- <path-to-draft.js> --full-answer-audit` too —
+   it prints every draft answer's *complete* corpus match list with no
+   threshold, for you to eyeball directly. See `.claude/rules/questions.md`'s "Duplicate
+   detection: what the tools catch and what they miss" for why this
+   exists: a batch of generic "who directed/played/composed X for a
+   famous film" questions once scored almost entirely below the default
+   check's threshold despite ~41% being real duplicates.
+3. Merge the draft into `data/questions/<category>.json`, assigning each
+   entry a sequential `id` starting one past the current highest number in
+   that category, and setting `category` to match. For a category that was
+   split out of `general` on 2026-08-01 (see `.claude/rules/questions.md`), the file may
+   contain older entries still numbered `general-NNNN` from before the
+   split — start new ids at `<category>-001` (or one past the highest
+   existing `<category>-NNNN`), not the old `general-` numbering.
+4. Run the full audit script — no API calls, so re-running it is free:
+   ```
+   npm run validate
+   ```
+   This checks schema correctness, flags exact duplicates as **errors**, and
+   flags near-duplicate question text (fuzzy word-overlap match, within *and*
+   across categories) as **warnings** for a human/AI judgment call. It also
+   flags pairs of questions in the same category that share a correct
+   answer used by only one other question (not a widely-reused one) but
+   have low question-text overlap — the whole-corpus version of the
+   same-fact-different-wording check `check-draft.js` runs on a single
+   batch.
+   Only warnings missing from `audit/validate-baseline.json` are printed
+   (`--all` prints every one). Once each new warning has been read and the
+   real problems fixed, `node scripts/validate.js --update-baseline` records
+   the rest as reviewed.
+5. Fix anything flagged. Warnings aren't automatically wrong — e.g. two
+   genuinely different questions can share enough wording to get flagged;
+   use judgment (or ask Claude to look at the specific pair) rather than
+   re-running a full AI review over the whole set.
+6. Before deploying, refresh the offline cache version so phones actually
+   pick up the new content next time they're online (this also re-stamps
+   the per-category question counts the home screen renders from — the
+   app doesn't download any question file until a round needs it, so a
+   stale count here shows a stale number on the card):
+   ```
+   npm run stamp
+   ```
+7. Commit and push. `npm run ship -- "commit message"` bundles steps 4, 6,
+   and the git add/commit/push into one command — it still won't write the
+   commit message for you, since that requires actually knowing what
+   changed, but it guarantees validate-then-stamp always runs first and
+   collapses the rest into one call. For a multi-line message, write it to
+   a file outside the repo and pass `npm run ship -- --file <path>` instead
+   of the inline form — see CLAUDE.md's "Always ship after making changes"
+   for why (a Windows `npm run` / cmd.exe quirk truncates inline multi-line
+   arguments at the first newline). The build number only goes up when a
+   file phones download changed (app shell, `sw.js`, icons, question data),
+   so a docs- or tooling-only ship doesn't show an "update ready" banner.
+   If any file changes while the tests and validate run (another session,
+   an editor save), ship stops before committing; rerun it once that work
+   is done.
+
+## Finding what to draft next
+
+`npm run analyze` reports difficulty balance, correct-answer position bias,
+and (for categories with a `data/topics.json` entry) which tracked subjects
+are thinnest. `npm run find-gaps` complements it: it reports tracked
+subjects that show up as a *wrong* answer somewhere but have never been the
+correct answer to any question — a subject already in the corpus's orbit
+that hasn't had its own question yet, which tends to be a cheaper source of
+genuinely fresh angles than guessing.
+
+Both are keyword/alias-based against `data/topics.json`, so treat "thin" or
+"zero-coverage" labels as a lead to spot-check, not a verdict — a topic can
+look under-covered purely because its aliases don't match how existing
+questions happen to phrase it. Grep the actual corpus for the topic before
+assuming it's open. `find-gaps.js` in particular can only surface subjects
+someone already curated into `topics.json` — for `friends`/`big-bang-theory`
+that list is just the main cast, who obviously already have plenty of
+correct-answer questions, so it will usually report nothing there.
+
+The 12 categories split out of `general` on 2026-08-01 (history, geography,
+science-technology, etc.) don't have `topics.json` entries yet, so
+`analyze.js`/`find-gaps.js` will just report "no topic list configured" for
+each — the category-level question counts (`npm run analyze`'s header line,
+or `data/categories.json`) are the current signal for which of the 12 is
+thinnest overall. Adding a finer-grained subject list per category, the way
+`friends`/`big-bang-theory` track individual characters, would sharpen this
+further but hasn't been done.
+
+## Sourcing facts for a heavily-populated category
+
+Once a category has a few hundred questions, drafting purely from a model's
+own training-data memory stops working well: most well-known facts are
+already asked, so new drafts either duplicate something existing or rest on
+facts the model isn't actually sure of. `friends` (690 questions) and
+`big-bang-theory` (611 questions) are already past that point — see
+`docs/lessons-learned.md` for the specifics of what a memory-only pass yielded there.
+
+For those categories (and any other category that gets similarly deep),
+fetch source material with `WebFetch`/`WebSearch` instead of drafting from
+memory — e.g. against the Friends and Big Bang Theory wikis on Fandom.
+Highest-yield page types, in order:
+
+1. Per-episode guest-cast credit lists and minor-character list pages.
+2. Character pages' "Trivia" and "Appearances" sections.
+3. Episode summary/plot pages — lowest marginal yield, since these are
+   what's already been mined into the existing questions.
+
+This fixes accuracy (facts come from a source instead of a guess), not
+duplication — still run `check-draft.js` against the full corpus for every
+candidate fact regardless of where it came from.
