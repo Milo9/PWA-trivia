@@ -3,7 +3,8 @@
 // validate the data, bump the visible build number (only when a file the
 // phone downloads changed — see shouldBumpBuild), stamp the offline cache
 // version (and the per-category question counts), stage everything, commit,
-// push. Does NOT write the commit message for you —
+// push. Refuses to stamp or commit if the tree changed while the tests and
+// validate ran (see treeFingerprint). Does NOT write the commit message for you —
 // that still requires actually understanding the diff, which isn't worth
 // scripting away.
 //
@@ -22,6 +23,7 @@
 
 const { execFileSync } = require("child_process");
 const fs = require("fs");
+const os = require("os");
 const path = require("path");
 const { HASHED_FILES } = require("./stamp-version.js");
 
@@ -61,6 +63,25 @@ function run(cmd, args) {
 
 function git(args) {
   return execFileSync("git", args, { cwd: ROOT }).toString().trimEnd();
+}
+
+// The exact tree `git add -A` would commit, built in a throwaway copy of the
+// index so the real one is untouched. Taken before the tests and again after
+// validate: a file saved in between (another session, the user's editor) was
+// never tested and must not ride along. Ship's own writes (bumpVersion, stamp)
+// come after the second fingerprint, so they don't trip it.
+function treeFingerprint(cwd = ROOT) {
+  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), "ship-index-"));
+  const tmpIndex = path.join(tmpDir, "index");
+  const realIndex = path.resolve(cwd, execFileSync("git", ["rev-parse", "--git-path", "index"], { cwd }).toString().trim());
+  if (fs.existsSync(realIndex)) fs.copyFileSync(realIndex, tmpIndex);
+  const env = { ...process.env, GIT_INDEX_FILE: tmpIndex };
+  try {
+    execFileSync("git", ["add", "-A"], { cwd, env, stdio: "ignore" });
+    return execFileSync("git", ["write-tree"], { cwd, env }).toString().trim();
+  } finally {
+    fs.rmSync(tmpDir, { recursive: true, force: true });
+  }
 }
 
 function bumpVersion() {
@@ -121,6 +142,8 @@ function main() {
     process.exit(0);
   }
 
+  const treeAtStart = treeFingerprint();
+
   try {
     run("node", ["--test"]);
   } catch (e) {
@@ -132,6 +155,11 @@ function main() {
     run("node", ["scripts/validate.js"]);
   } catch (e) {
     console.error("\nValidation failed — fix the errors above before shipping.");
+    process.exit(1);
+  }
+
+  if (treeFingerprint() !== treeAtStart) {
+    console.error("\nFiles changed while the tests and validation ran, so the tree isn't the one that was checked. Nothing was stamped, staged or committed; rerun ship once the other work is finished.");
     process.exit(1);
   }
 
@@ -154,4 +182,4 @@ function main() {
 }
 
 if (require.main === module) main();
-module.exports = { isServedPath, changedPaths, shouldBumpBuild };
+module.exports = { isServedPath, changedPaths, shouldBumpBuild, treeFingerprint };

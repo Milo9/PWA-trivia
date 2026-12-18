@@ -16,3 +16,33 @@ test("ship bumps the build only when a file phones download changed", () => {
   assert.equal(shouldBumpBuild(status(" M version.json", " M app.js")), false);
   assert.deepEqual(changedPaths('R  a.js -> "b c.js"\n M d.js'), ["a.js", "b c.js", "d.js"]);
 });
+
+test("ship's tree fingerprint changes on any edit git add -A would commit, and leaves the real index alone", () => {
+  const fs = require("fs");
+  const os = require("os");
+  const path = require("path");
+  const { execFileSync } = require("child_process");
+  const { treeFingerprint } = require("../scripts/ship.js");
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "ship-fp-"));
+  try {
+    const git = (...a) => execFileSync("git", a, { cwd: dir }).toString().trimEnd();
+    git("init", "-q");
+    git("config", "core.autocrlf", "false");
+    fs.writeFileSync(path.join(dir, ".gitignore"), "ignored.txt\n");
+    fs.writeFileSync(path.join(dir, "a.txt"), "one\n");
+    git("add", "-A");
+    git("-c", "user.name=t", "-c", "user.email=t@t", "commit", "-qm", "init");
+    const clean = treeFingerprint(dir);
+    assert.equal(treeFingerprint(dir), clean);
+    fs.writeFileSync(path.join(dir, "ignored.txt"), "x");
+    assert.equal(treeFingerprint(dir), clean, "ignored files don't count");
+    fs.writeFileSync(path.join(dir, "a.txt"), "two\n");
+    const edited = treeFingerprint(dir);
+    assert.notEqual(edited, clean);
+    fs.writeFileSync(path.join(dir, "new.txt"), "untracked\n");
+    assert.notEqual(treeFingerprint(dir), edited, "untracked files count");
+    assert.equal(git("status", "--porcelain"), " M a.txt\n?? new.txt", "real index untouched");
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+});

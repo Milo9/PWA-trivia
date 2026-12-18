@@ -66,7 +66,8 @@ scripts/find-gaps.js             — topics used only as a wrong answer, never c
 scripts/audit.js                 — chunked accuracy-audit progress tracker
 scripts/stamp-version.js         — updates the offline cache version and
                                     the per-category counts in categories.json
-scripts/ship.js                  — test, validate, bump, stamp, commit, push
+scripts/ship.js                  — test, validate, bump, stamp, commit, push;
+                                    refuses if files changed mid-check
 scripts/serve.js                 — local dev server
 scripts/visual-check.js          — Playwright walkthrough with screenshots
 scripts/reliability-check.js     — Playwright failure/recovery/multi-tab checks
@@ -222,6 +223,9 @@ tokens and re-auditing shouldn't:
    arguments at the first newline). The build number only goes up when a
    file phones download changed (app shell, `sw.js`, icons, question data),
    so a docs- or tooling-only ship doesn't show an "update ready" banner.
+   If any file changes while the tests and validate run (another session,
+   an editor save), ship stops before committing; rerun it once that work
+   is done.
 
 ### Finding what to draft next
 
