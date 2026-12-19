@@ -38,11 +38,11 @@
     "name": "Geography",
     "file": "questions/geography.json",
     "dupeGroup": "general",
-    "questionCount": 1448,
+    "questionCount": 1444,
     "difficultyCounts": {
       "easy": 290,
       "medium": 878,
-      "hard": 280
+      "hard": 276
     }
   },
   {
@@ -74,11 +74,11 @@
     "name": "Space & Astronomy",
     "file": "questions/space-astronomy.json",
     "dupeGroup": "general",
-    "questionCount": 1130,
+    "questionCount": 1128,
     "difficultyCounts": {
       "easy": 253,
       "medium": 616,
-      "hard": 261
+      "hard": 259
     }
   },
   {
@@ -134,11 +134,11 @@
     "name": "Food & Drink",
     "file": "questions/food-drink.json",
     "dupeGroup": "general",
-    "questionCount": 1444,
+    "questionCount": 1442,
     "difficultyCounts": {
       "easy": 405,
       "medium": 765,
-      "hard": 274
+      "hard": 272
     }
   },
   {
@@ -181,11 +181,11 @@
     "id": "business-brands",
     "name": "Business & Brands",
     "file": "questions/business-brands.json",
-    "questionCount": 1897,
+    "questionCount": 1896,
     "difficultyCounts": {
       "easy": 438,
       "medium": 1191,
-      "hard": 268
+      "hard": 267
     }
   },
   {

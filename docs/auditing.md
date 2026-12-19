@@ -116,7 +116,8 @@ node scripts/second-opinion.js run --ids=<fixed ids>               # re-check wh
 ```
 
 Look up every lead you aren't certain of; never fix from the lead alone.
-Send only question text, never player feedback. Hit rate on 2026-12-19, 1,500 hard
-questions: 39 of 135 leads were real. Leads where the model picked our answer
-but named a second correct option were the best (13 of 17); notes the worst
-(3 of 38). `status` has the running counts.
+Send only question text, never player feedback. All hard questions
+outside the two sitcoms were checked on 2026-12-19: 362 leads, 112 real.
+Leads where the model picked our answer but named a second correct option
+were the best (42 of 51); notes the worst (13 of 105). After rewording a stem,
+grep for the new wording: the rewrite can duplicate an existing question.
