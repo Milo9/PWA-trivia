@@ -281,7 +281,7 @@ test("daily streak: consecutive days extend, a gap restarts, a replayed date cha
 
 test("daily share text is a spoiler-free grid", () => {
   assert.equal(L.dailyNumber("2026-12-09"), 1);
-  assert.equal(L.dailyShareText("2026-12-11", "1101111110", 3), "Offline Trivia Daily #3 · 8/10\n🟩🟩🟥🟩🟩\n🟩🟩🟩🟩🟥\n🔥 3-day streak");
+  assert.equal(L.dailyShareText("2026-12-11", "1101111110", 3), "Offline Trivia Daily #3 · 8/10\n🟦🟦🟧🟦🟦\n🟦🟦🟦🟦🟧\n🔥 3-day streak");
   assert.ok(!L.dailyShareText("2026-12-11", "1", 1).includes("streak"));
 });
 

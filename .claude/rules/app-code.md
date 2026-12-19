@@ -61,5 +61,8 @@ player feedback.
   ranking, `DAILY_*` counts or `DAILY_EPOCH` changes every player's daily and
   its numbering. A daily is a standard round carrying `daily: <date>`, never
   a settings mode. Every exit path must record it (quit = forfeit).
+- **Right/wrong is blue/orange plus a ✓/✗, never green/red,** so
+  colorblind players can tell them apart. Use `--correct`/`--incorrect`, and never
+  colour alone.
 - A new category also needs entries in `CATEGORY_ICONS` and `CATEGORY_COLORS`
   (top of `app.js`).

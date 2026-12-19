@@ -135,6 +135,12 @@ function loadJson(filePath, label) {
   }
 }
 
+// The app shuffles options, so one that refers to the others by position or
+// as a group ("All of the above") can land anywhere, including first.
+function isPositionalOption(text) {
+  return /^(all|none|both|any|either|neither) of (the above|these|those|them)\b|\bof the above\b/i.test(String(text).trim());
+}
+
 function validateQuestion(q, categoryId, file, seenIds) {
   const where = `${file} (${q && q.id ? q.id : "<no id>"})`;
 
@@ -176,6 +182,10 @@ function validateQuestion(q, categoryId, file, seenIds) {
     if (typeof text === "string" && TAG_LIKE_PATTERN.test(text)) {
       err(`${where}: contains HTML-like markup: ${JSON.stringify(text)}`);
     }
+  }
+
+  for (const option of Array.isArray(q.options) ? q.options : []) {
+    if (isPositionalOption(option)) err(`${where}: option ${JSON.stringify(option)} refers to the other options, but options are shuffled — reword the question`);
   }
 
   if (!Array.isArray(q.options)) {
@@ -441,6 +451,7 @@ module.exports = {
   NEAR_DUPLICATE_THRESHOLD,
   normalizeAnswer,
   answerLengthLeak,
+  isPositionalOption,
   splitWarnings,
   MAX_ANSWER_GROUP_SIZE,
   MIN_ANSWER_DUPLICATE_LENGTH,

@@ -201,6 +201,7 @@ const {
   dailyRound,
   applyDailyResult,
   currentDailyStreak,
+  dailyGridText,
   dailyShareText,
 } = GameLogic;
 
@@ -1865,14 +1866,6 @@ async function startDailyRound() {
   });
 }
 
-// Two rows of five, like the share text (.daily-grid keeps the line break).
-function dailyGridText(results) {
-  const squares = [...results].map((r) => (r === "1" ? "🟩" : "🟥"));
-  const rows = [];
-  for (let i = 0; i < squares.length; i += 5) rows.push(squares.slice(i, i + 5).join(""));
-  return rows.join("\n");
-}
-
 function timeUntilTomorrow(now = new Date()) {
   const midnight = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
   const mins = Math.max(1, Math.ceil((midnight - now) / 60000));
@@ -1967,11 +1960,13 @@ function updateStreakBadge(animate) {
 // fixed round length to show a fraction of).
 function renderQuizStatus() {
   el.scoreChip.textContent = `🎯 ${state.score}`;
+  el.scoreChip.setAttribute("aria-label", `Score: ${state.score}`);
   if (state.mode === "survival") {
     el.progressTrack.classList.add("hidden");
     el.questionCounter.classList.add("hidden");
     el.livesDisplay.classList.remove("hidden");
-    el.livesDisplay.textContent = "❤️".repeat(Math.max(state.lives, 0)) + "🖤".repeat(Math.max(SURVIVAL_LIVES - state.lives, 0));
+    el.livesDisplay.textContent = "❤️".repeat(Math.max(state.lives, 0)) + "🤍".repeat(Math.max(SURVIVAL_LIVES - state.lives, 0));
+    el.livesDisplay.setAttribute("aria-label", `Lives left: ${Math.max(state.lives, 0)} of ${SURVIVAL_LIVES}`);
   } else {
     el.progressTrack.classList.remove("hidden");
     el.questionCounter.classList.remove("hidden");
@@ -2366,7 +2361,8 @@ function animateCountUp(value, onUpdate, duration = 700) {
   }
   const start = performance.now();
   function frame(now) {
-    const t = Math.min((now - start) / duration, 1);
+    // The frame's timestamp can be earlier than `start`, hence the lower bound.
+    const t = Math.max(0, Math.min((now - start) / duration, 1));
     onUpdate(Math.round(value * easeOutCubic(t)));
     if (t < 1) requestAnimationFrame(frame);
   }

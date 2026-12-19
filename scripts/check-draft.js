@@ -69,6 +69,7 @@ const {
   normalizeAnswer,
   normalize,
   answerLengthLeak,
+  isPositionalOption,
   MAX_ANSWER_GROUP_SIZE,
   MIN_ANSWER_DUPLICATE_LENGTH,
   SAME_ANSWER_MIN_OVERLAP,
@@ -179,6 +180,9 @@ function checkHedges(q, i) {
   const problems = [];
   const where = `draft[${i}]`;
   const texts = [q.question || "", ...(Array.isArray(q.options) ? q.options : [])];
+  for (const option of Array.isArray(q.options) ? q.options : []) {
+    if (isPositionalOption(option)) problems.push(`${where}: option refers to the other options, but options are shuffled: "${option}"`);
+  }
   for (const text of texts) {
     if (text.includes("...")) {
       problems.push(`${where}: contains "..." — likely a self-correcting/hedged phrasing: "${text}"`);

@@ -8,8 +8,9 @@
   --accent-rgb: 255, 46, 196;
   --accent-2: #22e3ff;
   --accent-3: #ffd60a;
-  --correct: #2dffa0;
-  --incorrect: #ff3860;
+  /* Blue/orange, not green/red, so colorblind players can tell them apart. */
+  --correct: #4da3ff;
+  --incorrect: #ffa033;
   --border: #3a2a5c;
   --shadow-deep: #05030c;
   /* Fixed dark text used on top of solid/gradient accent fills (buttons,
@@ -46,8 +47,8 @@
     --accent-rgb: 194, 5, 143;
     --accent-2: #007b9e;
     --accent-3: #9c6b00;
-    --correct: #0b7a4d;
-    --incorrect: #d81c46;
+    --correct: #1257c4;
+    --incorrect: #a34700;
     --border: #ddd4ef;
     --shadow-deep: #cabfe0;
     --on-accent: #ffffff;
@@ -73,8 +74,8 @@
   --accent-rgb: 194, 5, 143;
   --accent-2: #007b9e;
   --accent-3: #9c6b00;
-  --correct: #0b7a4d;
-  --incorrect: #d81c46;
+  --correct: #1257c4;
+  --incorrect: #a34700;
   --border: #ddd4ef;
   --shadow-deep: #cabfe0;
   --on-accent: #ffffff;
@@ -479,7 +480,7 @@ html, body {
 
 .daily-card.played .daily-btn {
   background: linear-gradient(135deg, var(--correct), var(--accent-2));
-  box-shadow: 0 4px 0 #0b6b47;
+  box-shadow: 0 4px 0 #1c4fa0;
 }
 
 .daily-results {
@@ -898,7 +899,7 @@ html, body {
 .option-btn.correct {
   border-color: var(--correct);
   background: color-mix(in srgb, var(--correct) 20%, var(--surface));
-  box-shadow: 0 3px 0 var(--shadow-deep), 0 0 16px rgba(45, 255, 160, 0.35);
+  box-shadow: 0 3px 0 var(--shadow-deep), 0 0 16px color-mix(in srgb, var(--correct) 35%, transparent);
   animation: option-pop 0.25s ease;
 }
 

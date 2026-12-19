@@ -42,3 +42,10 @@ test("splitWarnings separates new warnings from the reviewed baseline", () => {
   const result = splitWarnings(["a", "b", "c"], new Set(["b", "c", "gone"]));
   assert.deepEqual(result, { fresh: ["a"], reviewed: 2, resolved: 1 });
 });
+
+const { isPositionalOption } = require("../scripts/validate.js");
+
+test("isPositionalOption catches options that break when shuffled", () => {
+  for (const bad of ["All of the above", "None of the above", "Both of these", "none of them"]) assert.ok(isPositionalOption(bad), bad);
+  for (const ok of ["Both parents", "Neither", "She largely ignores both of them", "All of Me", "No country"]) assert.ok(!isPositionalOption(ok), ok);
+});

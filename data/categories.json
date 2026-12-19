@@ -62,11 +62,11 @@
     "name": "Animals & Nature",
     "file": "questions/animals-nature.json",
     "dupeGroup": "general",
-    "questionCount": 1472,
+    "questionCount": 1471,
     "difficultyCounts": {
       "easy": 290,
       "medium": 842,
-      "hard": 340
+      "hard": 339
     }
   },
   {
@@ -134,11 +134,11 @@
     "name": "Food & Drink",
     "file": "questions/food-drink.json",
     "dupeGroup": "general",
-    "questionCount": 1446,
+    "questionCount": 1445,
     "difficultyCounts": {
       "easy": 405,
       "medium": 765,
-      "hard": 276
+      "hard": 275
     }
   },
   {
@@ -193,11 +193,11 @@
     "name": "Civics, Law & Economics",
     "file": "questions/civics-law-economics.json",
     "dupeGroup": "general",
-    "questionCount": 1259,
+    "questionCount": 1258,
     "difficultyCounts": {
       "easy": 299,
-      "medium": 647,
-      "hard": 313
+      "medium": 645,
+      "hard": 314
     }
   },
   {

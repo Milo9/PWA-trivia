@@ -309,13 +309,18 @@
     return daily.lastDate === today || daily.lastDate === shiftDate(today, -1) ? daily.streak : 0;
   }
 
+  // Two rows of five. Blue/orange, not green/red, so colorblind players can tell them apart.
+  function dailyGridText(results) {
+    const squares = [...results].map((r) => (r === "1" ? "🟦" : "🟧"));
+    const rows = [];
+    for (let i = 0; i < squares.length; i += 5) rows.push(squares.slice(i, i + 5).join(""));
+    return rows.join("\n");
+  }
+
   // Wordle-style spoiler-free result. `results` is a "1"/"0" string.
   function dailyShareText(date, results, streak) {
     const score = [...results].filter((r) => r === "1").length;
-    const squares = [...results].map((r) => (r === "1" ? "🟩" : "🟥"));
-    const rows = [];
-    for (let i = 0; i < squares.length; i += 5) rows.push(squares.slice(i, i + 5).join(""));
-    const lines = [`Offline Trivia Daily #${dailyNumber(date)} · ${score}/${results.length}`, ...rows];
+    const lines = [`Offline Trivia Daily #${dailyNumber(date)} · ${score}/${results.length}`, dailyGridText(results)];
     if (streak > 1) lines.push(`🔥 ${streak}-day streak`);
     return lines.join("\n");
   }
@@ -332,6 +337,7 @@
     defaultDaily,
     applyDailyResult,
     currentDailyStreak,
+    dailyGridText,
     dailyShareText,
     SURVIVAL_LIVES,
     SURVIVAL_POOL_CAP,
