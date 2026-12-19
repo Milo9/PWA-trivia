@@ -38,10 +38,10 @@
     "name": "Geography",
     "file": "questions/geography.json",
     "dupeGroup": "general",
-    "questionCount": 1439,
+    "questionCount": 1438,
     "difficultyCounts": {
       "easy": 289,
-      "medium": 875,
+      "medium": 874,
       "hard": 275
     }
   },
@@ -170,10 +170,10 @@
     "name": "General Knowledge",
     "file": "questions/general.json",
     "dupeGroup": "general",
-    "questionCount": 1886,
+    "questionCount": 1885,
     "difficultyCounts": {
       "easy": 618,
-      "medium": 942,
+      "medium": 941,
       "hard": 326
     }
   },
@@ -181,10 +181,10 @@
     "id": "business-brands",
     "name": "Business & Brands",
     "file": "questions/business-brands.json",
-    "questionCount": 1892,
+    "questionCount": 1891,
     "difficultyCounts": {
       "easy": 437,
-      "medium": 1189,
+      "medium": 1188,
       "hard": 266
     }
   },

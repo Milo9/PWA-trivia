@@ -121,8 +121,9 @@ dates, model and verdicts. A question edited after its check counts as
 unchecked again.
 
 Look up every lead you aren't certain of; never fix from the lead alone.
-Send only question text, never player feedback. All hard questions
-outside the two sitcoms were checked on 2026-12-19: 362 leads, 112 real.
+Send only question text, never player feedback. On 2026-12-19
+all hard questions outside the two sitcoms were checked (362 leads, 112 real),
+then 4,500 medium ones (253 leads, 77 real; `status` shows what is left).
 Leads where the model picked our answer but named a second correct option
-were the best (42 of 51); notes the worst (13 of 105). After rewording a stem,
+were the best (77 of 89); notes the worst (26 of 190). After rewording a stem,
 grep for the new wording: the rewrite can duplicate an existing question.
