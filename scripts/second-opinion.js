@@ -1,0 +1,196 @@
+#!/usr/bin/env node
+// Asks another model to answer our questions WITHOUT seeing the stored answer,
+// and records disagreements as leads. A lead is something to verify, never an
+// automatic fix: the other model is often the one that's wrong, whatever
+// confidence it claims. It can't see duplicates or answer leaks. Only question
+// text and options are sent.
+//
+//   node scripts/second-opinion.js run [--difficulty=hard] [--category=<id>] [--ids=a,b] [--limit=500]
+//   node scripts/second-opinion.js leads [--notes]            # list open leads
+//   node scripts/second-opinion.js resolve <real|false> <id> [<id> ...]
+//   node scripts/second-opinion.js status
+//
+// In the 2026-12-19 trial, sitcom questions and "note" leads were nearly all
+// false alarms, so `run` skips the sitcoms unless named with --category/--ids
+// and `leads` hides notes unless asked.
+//
+// Progress is in audit/second-opinion.json. A question is asked again only if
+// its text, options or answer changed, so an interrupted run just continues.
+
+const fs = require("fs");
+const os = require("os");
+const path = require("path");
+const crypto = require("crypto");
+const { spawn } = require("child_process");
+
+const ROOT = path.join(__dirname, "..");
+const STATE_FILE = path.join(ROOT, "audit", "second-opinion.json");
+const MODEL = "gpt-6-luna";
+const BATCH = 50, PARALLEL = 3, TIMEOUT_MS = 180_000;
+const SKIPPED_CATEGORIES = ["friends", "big-bang-theory"];
+const LETTERS = ["A", "B", "C", "D"];
+
+const sha = (text) => crypto.createHash("sha256").update(text).digest("hex");
+const contentHash = (q) => sha(JSON.stringify([q.question, [...q.options].sort(), q.answer])).slice(0, 12);
+
+// Stored answers lean toward option A in places, so show the options in an
+// order that's fixed per question but unrelated to the stored one.
+const shownOptions = (q) => [...q.options].sort((a, b) => (sha(q.id + a) < sha(q.id + b) ? -1 : 1));
+
+function buildPrompt(questions) {
+  return [
+    "Answer these trivia questions from knowledge. For each, give the best option letter, any OTHER option that is also genuinely correct (usually none), and your confidence.",
+    "Note: leave empty unless the question itself is faulty or outdated, then under 15 words. Do not run commands or read files. Return every question.",
+    ...questions.map((q, i) => `${i + 1}. ${q.question} ${shownOptions(q).map((o, j) => `${LETTERS[j]}) ${o}`).join(" ")}`),
+  ].join("\n");
+}
+
+// null = agrees with no reservations; undefined = the model skipped it.
+function compare(q, result) {
+  if (!result || !LETTERS.includes(result.best)) return undefined;
+  const shown = shownOptions(q);
+  const picked = shown[LETTERS.indexOf(result.best)];
+  const also = [...new Set(result.also_defensible)].map((l) => shown[LETTERS.indexOf(l)]).filter((o) => o && o !== picked && o !== q.answer);
+  const kind = picked !== q.answer ? "mismatch" : also.length ? "also-correct" : result.note.trim() ? "note" : null;
+  return kind && { id: q.id, kind, picked, also, confidence: result.confidence, note: result.note.trim() };
+}
+
+const SCHEMA = {
+  type: "object", additionalProperties: false, required: ["results"],
+  properties: { results: { type: "array", items: {
+    type: "object", additionalProperties: false, required: ["n", "best", "also_defensible", "confidence", "note"],
+    properties: {
+      n: { type: "integer" }, best: { type: "string", enum: LETTERS },
+      also_defensible: { type: "array", items: { type: "string", enum: LETTERS } },
+      confidence: { type: "string", enum: ["high", "medium", "low"] }, note: { type: "string" },
+    },
+  } } },
+};
+
+// By default Codex can read any file on the PC (read-only only stops writing),
+// and adds local paths, skills and previously approved commands to the prompt.
+// These switches turn that off. After a Codex update, check them again with
+// `codex debug prompt-input <the --disable and -c flags> HELLO`.
+const LOCKDOWN = [
+  "--ignore-user-config --ignore-rules --ephemeral -s read-only -c approval_policy=never",
+  ...["shell_tool", "unified_exec", "view_image", "apps", "plugins", "multi_agent"].map((f) => `--disable ${f}`),
+  ...["include_permissions_instructions", "include_environment_context", "include_apps_instructions", "skills.include_instructions", "skills.bundled.enabled"].map((k) => `-c ${k}=false`),
+].join(" ");
+
+// The only provider-specific part: prompt in, array of results out.
+function askModel(prompt) {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "second-opinion-"));
+  fs.writeFileSync(path.join(dir, "schema.json"), JSON.stringify(SCHEMA));
+  // shell: codex is a .cmd on Windows. Every argument is a fixed string.
+  const command = `codex exec -m ${MODEL} -c model_reasoning_effort=medium ${LOCKDOWN} --skip-git-repo-check --json --output-schema schema.json -o out.json -`;
+  return new Promise((resolve, reject) => {
+    const child = spawn(command, { cwd: dir, shell: true });
+    let log = "";
+    child.stdout.on("data", (d) => { log += d; });
+    child.stderr.on("data", (d) => { log += d; });
+    const timer = setTimeout(() => {
+      if (process.platform === "win32") spawn("taskkill", ["/pid", String(child.pid), "/t", "/f"]);
+      else child.kill();
+    }, TIMEOUT_MS);
+    child.on("error", reject);
+    child.on("close", (code) => {
+      clearTimeout(timer);
+      try {
+        if (code !== 0) throw new Error(`codex exited ${code}: ${log.slice(-600)}`);
+        resolve(JSON.parse(fs.readFileSync(path.join(dir, "out.json"), "utf8")).results);
+      } catch (e) { reject(e); }
+      finally { try { fs.rmSync(dir, { recursive: true, force: true }); } catch (e) { /* temp folder */ } }
+    });
+    child.stdin.on("error", () => {});
+    child.stdin.end(prompt);
+  });
+}
+
+function loadQuestions() {
+  return JSON.parse(fs.readFileSync(path.join(ROOT, "data", "categories.json"), "utf8")).flatMap((c) =>
+    JSON.parse(fs.readFileSync(path.join(ROOT, "data", c.file), "utf8")).map((q) => ({ ...q, category: c.id })));
+}
+
+const loadState = () => (fs.existsSync(STATE_FILE) ? JSON.parse(fs.readFileSync(STATE_FILE, "utf8")) : { checked: {}, leads: {}, resolved: [] });
+const saveState = (state) => fs.writeFileSync(STATE_FILE, JSON.stringify(state, null, 1) + "\n");
+
+async function run(opts) {
+  const state = loadState();
+  // Hash order is a stable random sample, so a partial run isn't skewed to one category.
+  const todo = loadQuestions()
+    .filter((q) => (opts.ids ? opts.ids.includes(q.id) : opts.category || !SKIPPED_CATEGORIES.includes(q.category)))
+    .filter((q) => (!opts.difficulty || q.difficulty === opts.difficulty) && (!opts.category || q.category === opts.category))
+    .filter((q) => state.checked[q.id] !== contentHash(q))
+    .sort((a, b) => (sha(a.id) < sha(b.id) ? -1 : 1))
+    .slice(0, opts.limit);
+  const batches = [];
+  for (let i = 0; i < todo.length; i += BATCH) batches.push(todo.slice(i, i + BATCH));
+  console.log(`${todo.length} question(s) in ${batches.length} call(s)`);
+  let failed = null, done = 0;
+  async function worker() {
+    while (batches.length && !failed) {
+      const batch = batches.shift();
+      let results;
+      try { results = await askModel(buildPrompt(batch)); }
+      catch (e) { failed = e; return; } // probably out of allowance: stop, keep progress
+      const byNumber = new Map(results.map((r) => [r.n, r]));
+      let leads = 0, skipped = 0;
+      batch.forEach((q, i) => {
+        const lead = compare(q, byNumber.get(i + 1));
+        if (lead === undefined) { skipped++; return; }
+        state.checked[q.id] = contentHash(q);
+        delete state.leads[q.id];
+        if (lead) { state.leads[q.id] = lead; leads++; }
+      });
+      saveState(state);
+      done += batch.length - skipped;
+      console.log(`  ${done} checked; this call: ${leads} lead(s)${skipped ? `, ${skipped} skipped` : ""}`);
+    }
+  }
+  await Promise.all(Array.from({ length: PARALLEL }, worker));
+  if (failed) { console.error(`Stopped, progress saved: ${failed.message}`); process.exitCode = 1; }
+}
+
+function printLeads(showNotes) {
+  const state = loadState(), byId = new Map(loadQuestions().map((q) => [q.id, q]));
+  for (const lead of Object.values(state.leads).filter((l) => showNotes || l.kind !== "note").sort((a, b) => (a.kind + a.id < b.kind + b.id ? -1 : 1))) {
+    const q = byId.get(lead.id);
+    if (!q) { console.log(`${lead.kind} ${lead.id}: question no longer exists`); continue; }
+    console.log(`${lead.kind} ${lead.id} [${q.category}] ${q.question}\n   ${q.options.map((o) => (o === q.answer ? `*${o}` : o)).join(" | ")}\n   model: ${lead.picked}${lead.also.length ? ` (also: ${lead.also.join("; ")})` : ""} [${lead.confidence}] ${lead.note}`);
+  }
+}
+
+function resolveLeads(verdict, ids) {
+  if (!["real", "false"].includes(verdict) || !ids.length) throw new Error("usage: resolve <real|false> <id> [<id> ...]");
+  const state = loadState();
+  for (const id of ids) {
+    if (!state.leads[id]) throw new Error(`no lead for ${id}`);
+    state.resolved.push({ ...state.leads[id], verdict });
+    delete state.leads[id];
+  }
+  saveState(state);
+}
+
+function printStatus() {
+  const state = loadState(), leads = [...Object.values(state.leads), ...state.resolved];
+  const count = (f) => leads.filter(f).length;
+  console.log(`${Object.keys(state.checked).length} checked, ${leads.length} lead(s): ${count((l) => l.verdict === "real")} real, ${count((l) => l.verdict === "false")} false, ${count((l) => !l.verdict)} open`);
+  for (const kind of ["mismatch", "also-correct", "note"]) console.log(`  ${kind}: ${count((l) => l.kind === kind)} (${count((l) => l.kind === kind && l.verdict === "real")} real)`);
+}
+
+async function main() {
+  const [command, ...rest] = process.argv.slice(2);
+  const flag = (name) => (rest.find((a) => a.startsWith(`--${name}=`)) || "").split("=")[1];
+  if (command === "run") {
+    const limit = Number(flag("limit") || 500);
+    if (!Number.isInteger(limit) || limit < 1) throw new Error("--limit must be a positive whole number");
+    await run({ difficulty: flag("difficulty"), category: flag("category"), ids: flag("ids") && flag("ids").split(","), limit });
+  } else if (command === "leads") printLeads(rest.includes("--notes"));
+  else if (command === "resolve") resolveLeads(rest[0], rest.slice(1));
+  else if (command === "status") printStatus();
+  else throw new Error("usage: second-opinion.js run|leads|resolve|status (see the top of this file)");
+}
+
+if (require.main === module) main().catch((e) => { console.error(e.message); process.exit(1); });
+
+module.exports = { buildPrompt, compare, shownOptions, contentHash };

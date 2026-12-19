@@ -100,3 +100,22 @@ chunk already marked `done` will never be handed out by `next` again,
 chunk status — the only way to see notes attached to already-`done` or
 orphaned ids, which need acting on directly rather than waiting for a
 future `next` call that will never come.
+
+## Free second opinion (Codex)
+
+`scripts/second-opinion.js` has Codex answer questions without seeing the
+stored answer and records disagreements as leads in
+`audit/second-opinion.json`. It finds wrong answers and second correct options,
+not duplicates or answer leaks, so it adds to an audit pass.
+
+```
+node scripts/second-opinion.js run --difficulty=hard --limit=500   # resumes where it stopped
+node scripts/second-opinion.js leads                               # --notes shows the weak ones too
+node scripts/second-opinion.js resolve <real|false> <id> ...       # after checking; before fixing
+node scripts/second-opinion.js run --ids=<fixed ids>               # re-check what was edited
+```
+
+Look up every lead you aren't certain of; never fix from the lead alone.
+Send only question text, never player feedback. Trial on 2026-12-19, 500 hard
+questions: 50 leads, 14 real. Without notes and sitcom questions (now the
+default) it would have been 23 leads, 11 real.
