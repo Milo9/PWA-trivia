@@ -38,10 +38,10 @@
     "name": "Geography",
     "file": "questions/geography.json",
     "dupeGroup": "general",
-    "questionCount": 1435,
+    "questionCount": 1434,
     "difficultyCounts": {
       "easy": 289,
-      "medium": 871,
+      "medium": 870,
       "hard": 275
     }
   },
@@ -50,10 +50,10 @@
     "name": "Science & Technology",
     "file": "questions/science-technology.json",
     "dupeGroup": "general",
-    "questionCount": 1578,
+    "questionCount": 1577,
     "difficultyCounts": {
       "easy": 360,
-      "medium": 786,
+      "medium": 785,
       "hard": 432
     }
   },
@@ -98,9 +98,9 @@
     "name": "Film & TV",
     "file": "questions/film-tv.json",
     "dupeGroup": "general",
-    "questionCount": 1493,
+    "questionCount": 1492,
     "difficultyCounts": {
-      "easy": 547,
+      "easy": 546,
       "medium": 679,
       "hard": 267
     }
@@ -134,10 +134,10 @@
     "name": "Food & Drink",
     "file": "questions/food-drink.json",
     "dupeGroup": "general",
-    "questionCount": 1441,
+    "questionCount": 1440,
     "difficultyCounts": {
       "easy": 405,
-      "medium": 764,
+      "medium": 763,
       "hard": 272
     }
   },
