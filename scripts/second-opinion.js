@@ -8,7 +8,8 @@
 //   node scripts/second-opinion.js run [--difficulty=hard] [--category=<id>] [--ids=a,b] [--limit=500]
 //   node scripts/second-opinion.js leads [--notes]            # list open leads
 //   node scripts/second-opinion.js resolve <real|false> <id> [<id> ...]
-//   node scripts/second-opinion.js status
+//   node scripts/second-opinion.js status                     # coverage of the current questions
+//   node scripts/second-opinion.js history <id>               # every recorded check of one question
 //
 // In the 2026-12-19 trial, sitcom questions and "note" leads were nearly all
 // false alarms, so `run` skips the sitcoms unless named with --category/--ids
@@ -111,6 +112,12 @@ function loadQuestions() {
     JSON.parse(fs.readFileSync(path.join(ROOT, "data", c.file), "utf8")).map((q) => ({ ...q, category: c.id })));
 }
 
+const today = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; };
+// checked[id] is "<content hash> <date> <model>". A hash that no longer
+// matches means the question was edited after that check.
+const parseCheck = (entry) => { const [hash, date, model] = entry.split(" "); return { hash, date, model }; };
+const checkedAsIs = (state, q) => !!state.checked[q.id] && parseCheck(state.checked[q.id]).hash === contentHash(q);
+
 const loadState = () => (fs.existsSync(STATE_FILE) ? JSON.parse(fs.readFileSync(STATE_FILE, "utf8")) : { checked: {}, leads: {}, resolved: [] });
 const saveState = (state) => fs.writeFileSync(STATE_FILE, JSON.stringify(state, null, 1) + "\n");
 
@@ -120,7 +127,7 @@ async function run(opts) {
   const todo = loadQuestions()
     .filter((q) => (opts.ids ? opts.ids.includes(q.id) : opts.category || !SKIPPED_CATEGORIES.includes(q.category)))
     .filter((q) => (!opts.difficulty || q.difficulty === opts.difficulty) && (!opts.category || q.category === opts.category))
-    .filter((q) => state.checked[q.id] !== contentHash(q))
+    .filter((q) => !checkedAsIs(state, q))
     .sort((a, b) => (sha(a.id) < sha(b.id) ? -1 : 1))
     .slice(0, opts.limit);
   const batches = [];
@@ -138,7 +145,7 @@ async function run(opts) {
       batch.forEach((q, i) => {
         const lead = compare(q, byNumber.get(i + 1));
         if (lead === undefined) { skipped++; return; }
-        state.checked[q.id] = contentHash(q);
+        state.checked[q.id] = `${contentHash(q)} ${today()} ${MODEL}`;
         delete state.leads[q.id];
         if (lead) { state.leads[q.id] = lead; leads++; }
       });
@@ -165,7 +172,7 @@ function resolveLeads(verdict, ids) {
   const state = loadState();
   for (const id of ids) {
     if (!state.leads[id]) throw new Error(`no lead for ${id}`);
-    state.resolved.push({ ...state.leads[id], verdict });
+    state.resolved.push({ ...state.leads[id], verdict, date: today() });
     delete state.leads[id];
   }
   saveState(state);
@@ -178,6 +185,34 @@ function printStatus() {
   for (const kind of ["mismatch", "also-correct", "note"]) console.log(`  ${kind}: ${count((l) => l.kind === kind)} (${count((l) => l.kind === kind && l.verdict === "real")} real)`);
 }
 
+function printCoverage() {
+  const state = loadState(), questions = loadQuestions();
+  console.log("Current questions, by difficulty:");
+  for (const difficulty of ["easy", "medium", "hard"]) {
+    const qs = questions.filter((q) => q.difficulty === difficulty);
+    const now = qs.filter((q) => checkedAsIs(state, q)).length, seen = qs.filter((q) => state.checked[q.id]).length;
+    console.log(`  ${difficulty}: ${now} of ${qs.length} checked as they stand, ${seen - now} edited since, ${qs.length - seen} never`);
+  }
+}
+
+function printHistory(id) {
+  if (!id) throw new Error("usage: history <id>");
+  const state = loadState(), q = loadQuestions().find((x) => x.id === id);
+  console.log(q ? `${id}: ${q.question} -> ${q.answer}` : `${id}: not in the current questions`);
+  const history = path.join(ROOT, "audit", "history");
+  for (const file of [...fs.readdirSync(history).sort().map((f) => path.join(history, f)), path.join(ROOT, "audit", "progress.json")]) {
+    const pass = JSON.parse(fs.readFileSync(file, "utf8"));
+    for (const c of Object.values(pass.chunks)) if (c.status === "done" && c.ids.includes(id)) console.log(`  audit pass ${pass.pass}, ${String(c.completedAt || "").slice(0, 10)}: reviewed in chunk ${c.chunkId}`);
+  }
+  if (state.checked[id]) {
+    const c = parseCheck(state.checked[id]);
+    console.log(`  blind check, ${c.date}, ${c.model}${q && !checkedAsIs(state, q) ? " (question edited since)" : ""}`);
+  } else console.log("  blind check: never");
+  for (const l of [...state.resolved, ...Object.values(state.leads)].filter((x) => x.id === id)) {
+    console.log(`    flagged (${l.kind}): model picked "${l.picked}"${l.also.length ? `, also accepted "${l.also.join('", "')}"` : ""}; ${l.verdict ? `judged ${l.verdict === "real" ? "a real problem" : "a false alarm"} ${l.date}` : "open"}`);
+  }
+}
+
 async function main() {
   const [command, ...rest] = process.argv.slice(2);
   const flag = (name) => (rest.find((a) => a.startsWith(`--${name}=`)) || "").split("=")[1];
@@ -187,8 +222,9 @@ async function main() {
     await run({ difficulty: flag("difficulty"), category: flag("category"), ids: flag("ids") && flag("ids").split(","), limit });
   } else if (command === "leads") printLeads(rest.includes("--notes"));
   else if (command === "resolve") resolveLeads(rest[0], rest.slice(1));
-  else if (command === "status") printStatus();
-  else throw new Error("usage: second-opinion.js run|leads|resolve|status (see the top of this file)");
+  else if (command === "status") { printStatus(); printCoverage(); }
+  else if (command === "history") printHistory(rest[0]);
+  else throw new Error("usage: second-opinion.js run|leads|resolve|status|history (see the top of this file)");
 }
 
 if (require.main === module) main().catch((e) => { console.error(e.message); process.exit(1); });

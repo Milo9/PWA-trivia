@@ -115,6 +115,11 @@ node scripts/second-opinion.js resolve <real|false> <id> ...       # after check
 node scripts/second-opinion.js run --ids=<fixed ids>               # re-check what was edited
 ```
 
+`status` shows how many current questions have been checked as they stand, and
+`history <id>` shows every audit pass and blind check of one question, with
+dates, model and verdicts. A question edited after its check counts as
+unchecked again.
+
 Look up every lead you aren't certain of; never fix from the lead alone.
 Send only question text, never player feedback. All hard questions
 outside the two sitcoms were checked on 2026-12-19: 362 leads, 112 real.
