@@ -987,6 +987,11 @@ html, body {
   transition: transform 0.08s ease, box-shadow 0.08s ease;
 }
 
+/* Clears the Start button's 6px solid shadow, which Back would otherwise cover. */
+#settings-back-btn {
+  margin-top: 16px;
+}
+
 .secondary-btn:active {
   transform: translateY(3px);
   box-shadow: 0 1px 0 var(--shadow-deep);

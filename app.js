@@ -2500,9 +2500,9 @@ async function showResults() {
   const isNewStreakRecord = updatedStats.bestStreak > priorStats.bestStreak;
   const isPerfect = !isSurvival && total > 0 && state.score === total;
 
-  el.resultsScore.textContent = isSurvival ? "0" : `0/${total}`;
+  el.resultsScore.textContent = isSurvival ? "0 correct" : `0/${total}`;
   animateCountUp(state.score, (v) => {
-    el.resultsScore.textContent = isSurvival ? `${v}` : `${v}/${total}`;
+    el.resultsScore.textContent = isSurvival ? `${v} correct` : `${v}/${total}`;
   });
 
   if (isSurvival) {
@@ -2616,10 +2616,10 @@ function renderResultsStats(score, total, prior, updated, isNewBest, isNewStreak
     const diff = pct - priorAvgPct;
     const cls = diff > 0 ? "up" : diff < 0 ? "down" : "";
     const diffText = diff === 0
-      ? "Right at your average."
+      ? "Right at your previous average."
       : diff > 0
-        ? `${diff} pts above your average.`
-        : `${Math.abs(diff)} pts below your average.`;
+        ? `${diff} pts above your previous average.`
+        : `${Math.abs(diff)} pts below your previous average.`;
     deltaHtml = `<p class="stats-delta ${cls}">${diffText}</p>`;
   }
   if (isNewBest) {
@@ -2631,7 +2631,7 @@ function renderResultsStats(score, total, prior, updated, isNewBest, isNewStreak
 
   el.resultsStats.innerHTML = `
     <div class="stats-row"><span>This game</span><span class="stats-value">${pct}%</span></div>
-    <div class="stats-row"><span>Your average</span><span class="stats-value">${priorAvgPct === null ? "—" : priorAvgPct + "%"}</span></div>
+    ${priorAvgPct === null ? "" : `<div class="stats-row"><span>Previous average</span><span class="stats-value">${priorAvgPct}%</span></div>`}
     <div class="stats-row"><span>Longest streak</span><span class="stats-value">🔥 ${state.bestStreak}</span></div>
     <div class="stats-row"><span>Games played</span><span class="stats-value">${updated.gamesPlayed} ${gameWord}</span></div>
     ${deltaHtml}
