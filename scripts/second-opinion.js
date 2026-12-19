@@ -27,7 +27,7 @@ const { spawn } = require("child_process");
 const ROOT = path.join(__dirname, "..");
 const STATE_FILE = path.join(ROOT, "audit", "second-opinion.json");
 const MODEL = "gpt-6-luna";
-const BATCH = 50, PARALLEL = 8, TIMEOUT_MS = 180_000;
+const BATCH = 50, PARALLEL = 1, TIMEOUT_MS = 180_000;
 const SKIPPED_CATEGORIES = ["friends", "big-bang-theory"];
 const LETTERS = ["A", "B", "C", "D"];
 

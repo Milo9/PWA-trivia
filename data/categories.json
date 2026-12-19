@@ -74,10 +74,10 @@
     "name": "Space & Astronomy",
     "file": "questions/space-astronomy.json",
     "dupeGroup": "general",
-    "questionCount": 1128,
+    "questionCount": 1127,
     "difficultyCounts": {
       "easy": 253,
-      "medium": 616,
+      "medium": 615,
       "hard": 259
     }
   },
@@ -170,10 +170,10 @@
     "name": "General Knowledge",
     "file": "questions/general.json",
     "dupeGroup": "general",
-    "questionCount": 1888,
+    "questionCount": 1886,
     "difficultyCounts": {
       "easy": 618,
-      "medium": 944,
+      "medium": 942,
       "hard": 326
     }
   },
@@ -181,11 +181,11 @@
     "id": "business-brands",
     "name": "Business & Brands",
     "file": "questions/business-brands.json",
-    "questionCount": 1895,
+    "questionCount": 1892,
     "difficultyCounts": {
-      "easy": 438,
-      "medium": 1190,
-      "hard": 267
+      "easy": 437,
+      "medium": 1189,
+      "hard": 266
     }
   },
   {
@@ -193,10 +193,10 @@
     "name": "Civics, Law & Economics",
     "file": "questions/civics-law-economics.json",
     "dupeGroup": "general",
-    "questionCount": 1258,
+    "questionCount": 1256,
     "difficultyCounts": {
       "easy": 299,
-      "medium": 645,
+      "medium": 643,
       "hard": 314
     }
   },
@@ -216,10 +216,10 @@
     "id": "tv-catchphrases",
     "name": "TV Show Catchphrases",
     "file": "questions/tv-catchphrases.json",
-    "questionCount": 770,
+    "questionCount": 769,
     "difficultyCounts": {
       "easy": 162,
-      "medium": 550,
+      "medium": 549,
       "hard": 58
     }
   }

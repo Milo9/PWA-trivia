@@ -1,7 +1,7 @@
 // Stamped by scripts/stamp-version.js — do not edit by hand.
 // Changes automatically whenever app shell or question data changes,
 // which forces old cached data to be replaced next time we're online.
-const CACHE_VERSION = "v1-8e134834";
+const CACHE_VERSION = "v1-1e9f3ce0";
 
 // Per-file content hashes for everything CACHE_VERSION covers. Lets
 // precache() tell which files actually changed and copy the rest forward
@@ -15,26 +15,26 @@ const FILE_HASHES = {
   "feedback-queue.js": "f200f51a66707d8d",
   "app.js": "230b3824537d0865",
   "manifest.webmanifest": "0095442db9e18c94",
-  "version.json": "f74e508b875ea881",
-  "data/categories.json": "6abf01dc3fcceb1d",
+  "version.json": "a2126e076617547a",
+  "data/categories.json": "06db1f3e8cfbce87",
   "data/questions/animals-nature.json": "6c14b04aff3759c9",
   "data/questions/arts-literature.json": "e78c59a8c31e5915",
   "data/questions/big-bang-theory.json": "4bf0e2961c3b2932",
-  "data/questions/business-brands.json": "411c85666881fdbd",
+  "data/questions/business-brands.json": "34937bdbc3144053",
   "data/questions/catchphrases.json": "8a85e961e69b32c9",
-  "data/questions/civics-law-economics.json": "53761688a4c3a06c",
-  "data/questions/film-tv.json": "6fecf615d8bbcb01",
+  "data/questions/civics-law-economics.json": "ee09414272693fc4",
+  "data/questions/film-tv.json": "f2c176515cf5e43d",
   "data/questions/food-drink.json": "6993d06c55207370",
   "data/questions/friends.json": "ddd9bcc2913bd9ce",
-  "data/questions/general.json": "95d10a49a59c92a0",
-  "data/questions/geography.json": "f07d7034d50ec190",
+  "data/questions/general.json": "39cdea617923c2a2",
+  "data/questions/geography.json": "0c9b356894c43e5f",
   "data/questions/history.json": "12298ee1754b566e",
   "data/questions/music.json": "a776317ea2cc418e",
   "data/questions/mythology-religion.json": "20a495de8770cd07",
-  "data/questions/science-technology.json": "d25c5eed2be5b0ef",
-  "data/questions/space-astronomy.json": "655ebb8bbc0830da",
+  "data/questions/science-technology.json": "e951e15b08933447",
+  "data/questions/space-astronomy.json": "b8296a7a5f88a46a",
   "data/questions/sports.json": "21a94af78592a6b9",
-  "data/questions/tv-catchphrases.json": "6756706adcdbf0fe",
+  "data/questions/tv-catchphrases.json": "c2613f7d1c4c6367",
   "data/questions/world-cultures.json": "9550e84f126263e3"
 };
 
