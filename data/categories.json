@@ -26,11 +26,11 @@
     "name": "History",
     "file": "questions/history.json",
     "dupeGroup": "general",
-    "questionCount": 1185,
+    "questionCount": 1184,
     "difficultyCounts": {
       "easy": 265,
       "medium": 609,
-      "hard": 311
+      "hard": 310
     }
   },
   {
@@ -38,11 +38,11 @@
     "name": "Geography",
     "file": "questions/geography.json",
     "dupeGroup": "general",
-    "questionCount": 1451,
+    "questionCount": 1448,
     "difficultyCounts": {
       "easy": 290,
-      "medium": 879,
-      "hard": 282
+      "medium": 878,
+      "hard": 280
     }
   },
   {
@@ -53,8 +53,8 @@
     "questionCount": 1578,
     "difficultyCounts": {
       "easy": 360,
-      "medium": 785,
-      "hard": 433
+      "medium": 786,
+      "hard": 432
     }
   },
   {
@@ -74,11 +74,11 @@
     "name": "Space & Astronomy",
     "file": "questions/space-astronomy.json",
     "dupeGroup": "general",
-    "questionCount": 1133,
+    "questionCount": 1130,
     "difficultyCounts": {
       "easy": 253,
-      "medium": 618,
-      "hard": 262
+      "medium": 616,
+      "hard": 261
     }
   },
   {
@@ -134,11 +134,11 @@
     "name": "Food & Drink",
     "file": "questions/food-drink.json",
     "dupeGroup": "general",
-    "questionCount": 1445,
+    "questionCount": 1444,
     "difficultyCounts": {
       "easy": 405,
       "medium": 765,
-      "hard": 275
+      "hard": 274
     }
   },
   {
@@ -170,11 +170,11 @@
     "name": "General Knowledge",
     "file": "questions/general.json",
     "dupeGroup": "general",
-    "questionCount": 1891,
+    "questionCount": 1888,
     "difficultyCounts": {
-      "easy": 619,
-      "medium": 943,
-      "hard": 329
+      "easy": 618,
+      "medium": 944,
+      "hard": 326
     }
   },
   {
@@ -205,11 +205,11 @@
     "name": "Catchphrases",
     "file": "questions/catchphrases.json",
     "dupeGroup": "general",
-    "questionCount": 926,
+    "questionCount": 925,
     "difficultyCounts": {
       "easy": 159,
       "medium": 702,
-      "hard": 65
+      "hard": 64
     }
   },
   {
