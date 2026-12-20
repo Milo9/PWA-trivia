@@ -1,7 +1,7 @@
 // Stamped by scripts/stamp-version.js — do not edit by hand.
 // Changes automatically whenever app shell or question data changes,
 // which forces old cached data to be replaced next time we're online.
-const CACHE_VERSION = "v1-8a309e59";
+const CACHE_VERSION = "v1-e218a31c";
 
 // Per-file content hashes for everything CACHE_VERSION covers. Lets
 // precache() tell which files actually changed and copy the rest forward
@@ -15,8 +15,8 @@ const FILE_HASHES = {
   "feedback-queue.js": "0f9dff1864cd05b6",
   "app.js": "ee6527935ab18e04",
   "manifest.webmanifest": "0095442db9e18c94",
-  "version.json": "b2e55a587eae6c6e",
-  "data/categories.json": "ed4bd7d841effa67",
+  "version.json": "ed123c4517dfc62c",
+  "data/categories.json": "9ca45e7507c0c0de",
   "data/questions/animals-nature.json": "057c6073b77ae6e8",
   "data/questions/arts-literature.json": "ea23bffa1972b40c",
   "data/questions/big-bang-theory.json": "313bd138eedc6c12",
@@ -29,7 +29,7 @@ const FILE_HASHES = {
   "data/questions/general.json": "bcfbc07d0fdb3d4a",
   "data/questions/geography.json": "6112355d5aef0316",
   "data/questions/history.json": "a39766897988b217",
-  "data/questions/music.json": "5eca3802d58defbe",
+  "data/questions/music.json": "19376ee05020c142",
   "data/questions/mythology-religion.json": "25f5a9a3ace1ee72",
   "data/questions/science-technology.json": "4250df7d78154236",
   "data/questions/space-astronomy.json": "ddfc426925d713f3",
