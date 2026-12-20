@@ -23,7 +23,7 @@ Add a row whenever something is tried, above all when it fails. Details are in
 | Calibrating difficulty on one person's answers | Only shows that hard is harder than easy | Sanity check only, never for cut-offs |
 | Stricter length and wording rules in `validate` | Would add about 890 warnings | Keep them as leads in `audit.js quality` |
 | Another model reading against a checklist (`quality-read.js`) | First pilot: 6 of 18 flags real, mostly "this is easy" complaints | Only with the second look below |
-| A second look at every flag | Threw out 10 of 16 real broken questions | Second look at giveaway flags only: then 4 of 4 flags real in 300 fresh questions |
+| A second look at every flag | Threw out 10 of 16 real broken questions | Second look at giveaway flags only: then 9 of 13 flags real over 600 questions |
 | Asking the model to spot answers that are too long | Caught 7 of 30; the free length rule caught 30 of 30 | Leave length to the rule |
 | Ignoring "as of 2026" when comparing questions | Showed 10 repeated questions that the date had hidden | Keep, in `validate.js` |
 

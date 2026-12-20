@@ -2012,9 +2012,11 @@ most 15% of the repaired versions, and have half the pilot's flags be real.
    and only 6 were real. The exam had looked fine, so the exam alone isn't enough.
 3. A second look at every flag: false alarms almost gone, but broken questions
    caught fell from 16 to 6 of 18.
-4. Second look at giveaway flags only: 30 of 50, 7 of 79, and 4 of 4 flags real
-   on 300 fresh questions. Four flags is a small sample: recheck the share that's
-   real after the first 1,000 of the full read.
+4. Second look at giveaway flags only: 30 of 50, 7 of 79, and 9 of 13 flags
+   real over 600 questions: 5 of 9 on the 300 used for tuning, 4 of 4 on 300
+   fresh ones. The second look costs 9 catches on the exam (39 to 30) to remove 7
+   false alarms (11 to 4). These are small samples: recheck the share that's real
+   after the first 1,000 of the full read.
 
 **Dates that hid repeats.** "As of 2026" had been added to about 200 questions about
 rivers, straits, game rules and the like. Removing it showed some of them were
