@@ -14,10 +14,10 @@
     "id": "big-bang-theory",
     "name": "The Big Bang Theory",
     "file": "questions/big-bang-theory.json",
-    "questionCount": 938,
+    "questionCount": 937,
     "difficultyCounts": {
       "easy": 123,
-      "medium": 556,
+      "medium": 555,
       "hard": 259
     }
   },
@@ -74,10 +74,10 @@
     "name": "Space & Astronomy",
     "file": "questions/space-astronomy.json",
     "dupeGroup": "general",
-    "questionCount": 1115,
+    "questionCount": 1114,
     "difficultyCounts": {
       "easy": 250,
-      "medium": 606,
+      "medium": 605,
       "hard": 259
     }
   },
@@ -110,11 +110,11 @@
     "name": "Music",
     "file": "questions/music.json",
     "dupeGroup": "general",
-    "questionCount": 1068,
+    "questionCount": 1067,
     "difficultyCounts": {
       "easy": 351,
       "medium": 532,
-      "hard": 185
+      "hard": 184
     }
   },
   {
