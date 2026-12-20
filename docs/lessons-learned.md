@@ -1954,3 +1954,11 @@ query before using either as a multiple-choice answer.
 - Don't hand-edit `version.json` — `ship`/`stamp-version.js` owns it.
 - Don't hand-edit the `questionCount`/`difficultyCounts` fields in
   `data/categories.json` — `stamp-version.js` owns those too.
+
+## Codex drafting trial, general (2026-12-19)
+
+One batch of 50 from `templates/general.md`, one call, no web searches made:
+40 duplicated existing questions, 0 were factually wrong, and 10 were new but
+formulaic (NATO J and nine Morse letters). Several facts were also asked two to
+four times within the batch. The template still called most of these angles
+"still open", so the trial measured a stale template as well as the model.

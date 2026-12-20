@@ -128,6 +128,8 @@ For drafting, merging, auditing and fixing questions. The procedures are in
   in place. Past ~30–40 entries, prune one-offs or restructure into labeled
   sections (as science-technology and animals-nature did). Don't front-load
   prompts with the corpus.
+- **Never write that an angle is "still open" in a template.** It goes stale and
+  drafters aim straight at it.
 
 ## Duplicate patterns the automated checks miss
 
