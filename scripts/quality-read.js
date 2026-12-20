@@ -14,7 +14,7 @@
 // run, confirm and exam take --provider=gemini [--model=<id>] [--batch=150] to
 // use the free Gemini key through the local free-agent runner instead
 // of Codex. Out of allowance: it stops with progress saved; run it again after
-// the reset. An answer that is cut off or blocked: the batch is split in half,
+// the reset. An answer that is cut off, blocked or not back in time: the batch is split in half,
 // and below 20 questions it is left unread for a later run.
 //
 // Long answers are left to quality-leads.js: on the exam it caught 30 of 30 of
@@ -148,12 +148,14 @@ async function run({ limit, category, ids }) {
     let results, model;
     try { results = await readBatch(batch, { onModel: (m) => { model = m; } }); }
     catch (e) {
-      if (e.kind === "bad_answer" && batch.length >= SMALLEST_SPLIT * 2) {
+      // Cut off, blocked, or too slow to answer in time: a smaller batch may go through.
+      const tooBig = e.kind === "bad_answer" || (e.kind === "unavailable" && /no answer within/.test(e.message));
+      if (tooBig && batch.length >= SMALLEST_SPLIT * 2) {
         console.error(`  ${e.message}: splitting ${batch.length} in half`);
         batches.unshift(batch.slice(0, batch.length / 2), batch.slice(batch.length / 2));
         continue;
       }
-      if (e.kind === "bad_answer") { console.error(`  ${e.message}: ${batch.length} left unread`); skipped += batch.length; continue; }
+      if (tooBig) { console.error(`  ${e.message}: ${batch.length} left unread`); skipped += batch.length; continue; }
       console.error(`Stopped, progress saved: ${e.message}`); process.exitCode = 1; break;
     }
     batch.forEach((q, j) => {

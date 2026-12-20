@@ -201,11 +201,12 @@ Giveaway flags get a second look at the end of a `run`.
 goes through the local free-agent runner, kept outside this repo (its path is in
 `~/.offline-trivia/free-agent.txt`, its CONTRACT.md beside it; `free_agent.py usage` counts today's calls) with 150 questions a call, and records the model
 that answered. At the daily limit it stops with progress saved. A cut-off answer splits the
-batch in half. Run `exam` with a model before trusting its flags. On 2026-12-20 `gemini-helium`
+batch in half, and so does one not back within the timeout. Run `exam` with a model before trusting its flags. On 2026-12-20 `gemini-helium`
 passed (table below; about 6 calls of its 20 a day). `gemma-4-31b-it` (14,400 a day; the script
 leaves out `--thinking` for Gemma) scored 25 and 1: only 11 of 32 giveaways, but 14 of 18
 broken (Helium 9). Flash 3.6 was the same kind: 13 giveaways, 15 broken. `gemini-4-hydrogen` returned 503
-"high demand" in the morning and passed later. `gemini-3.8-flash` never finished: no answer within
+"high demand" in the morning and passed later, but in a real `run` 150 a call never came back within
+170 s: use `--batch=80` (a batch that times out is split in half by itself). Its first 320: 5 flags, all real. `gemini-3.8-flash` never finished: no answer within
 170 s, even at 50 questions a batch (16 of its 20 calls spent). Skip it, or try `--thinking minimal`.
 First real Helium run, 2026-12-20: 1,800 read in 15 calls, 20 flagged, 14 left after the second
 look, all real (0.8% of those read; Codex found 2%). Half were "as of" pins, the rest giveaways and
