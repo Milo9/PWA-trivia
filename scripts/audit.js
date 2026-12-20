@@ -48,7 +48,7 @@ const DEFAULT_CHUNK_SIZE = 50;
 // ones (see .claude/rules/questions.md "Factual-error patterns worth verifying"), so a pass
 // that gets interrupted partway through still covered the highest-risk
 // material first.
-const DIFFICULTY_RANK = { hard: 0, medium: 1, easy: 2 };
+const DIFFICULTY_RANK = { expert: 0, hard: 1, tricky: 2, medium: 3, easy: 4 };
 // Cap on how many same-answer corpus hits to print per question — protects
 // against a handful of genuinely generic answers (colors, round numbers)
 // flooding a chunk's output if the length floor alone doesn't filter them.

@@ -60,6 +60,7 @@
 // the agent just stamps a fixed value); this script doesn't read or
 // validate it either way.
 
+const { DIFFICULTIES } = require("../game-logic.js");
 const fs = require("fs");
 const path = require("path");
 const {
@@ -150,8 +151,8 @@ function checkSchema(q, i) {
   if (!q.question || typeof q.question !== "string" || !q.question.trim()) {
     problems.push(`${where}: missing/empty question`);
   }
-  if (!["easy", "medium", "hard"].includes(q.difficulty)) {
-    problems.push(`${where}: difficulty "${q.difficulty}" not in easy/medium/hard`);
+  if (!DIFFICULTIES.includes(q.difficulty)) {
+    problems.push(`${where}: difficulty "${q.difficulty}" not in ${DIFFICULTIES.join("/")}`);
   }
   if (!Array.isArray(q.options) || q.options.length !== 4) {
     problems.push(`${where}: expected 4 options, found ${Array.isArray(q.options) ? q.options.length : "none"}`);

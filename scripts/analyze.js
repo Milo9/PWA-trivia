@@ -15,7 +15,7 @@ const DATA_DIR = path.join(ROOT, "data");
 const CATEGORIES_FILE = path.join(DATA_DIR, "categories.json");
 const TOPICS_FILE = path.join(DATA_DIR, "topics.json");
 
-const DIFFICULTIES = ["easy", "medium", "hard"];
+const { DIFFICULTIES } = require("../game-logic.js");
 const THIN_TOPIC_COUNT = 3; // topics at or below this count get called out
 const POSITION_BIAS_THRESHOLD = 0.35; // flag a slot if it holds the answer more than this often
 
@@ -48,7 +48,7 @@ function nextId(questions, categoryId) {
 }
 
 function analyzeDifficulty(questions) {
-  const counts = { easy: 0, medium: 0, hard: 0 };
+  const counts = Object.fromEntries(DIFFICULTIES.map((d) => [d, 0]));
   for (const q of questions) {
     if (counts[q.difficulty] !== undefined) counts[q.difficulty]++;
   }

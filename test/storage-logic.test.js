@@ -70,6 +70,8 @@ test("valid queued feedback recovers invalid retry metadata", () => {
 
 test("storage limits stay in sync with the game rules they validate", () => {
   assert.equal(S.SURVIVAL_LIVES, L.SURVIVAL_LIVES);
+  assert.deepEqual(S.DIFFICULTIES, L.DIFFICULTIES);
+  for (const d of ["any", ...L.DIFFICULTIES]) assert.equal(S.settings({ difficulty: d }).difficulty, d);
   assert.equal(S.MAX_ROUND_QUESTIONS, L.SURVIVAL_POOL_CAP);
   assert.ok(Math.max(...S.COUNT_OPTIONS) <= S.MAX_ROUND_QUESTIONS);
   const many = n => Array.from({ length: n }, (_, i) => ({ ...question, id: `history-${String(i + 1).padStart(3, "0")}` }));

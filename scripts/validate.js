@@ -17,7 +17,7 @@ const CATEGORIES_FILE = path.join(DATA_DIR, "categories.json");
 const BASELINE_FILE = path.join(ROOT, "audit", "validate-baseline.json");
 
 const REQUIRED_OPTION_COUNT = 4;
-const DIFFICULTIES = new Set(["easy", "medium", "hard"]);
+const DIFFICULTIES = new Set(require("../game-logic.js").DIFFICULTIES);
 const ID_PATTERN = /^[a-z0-9-]+-\d{3,}$/;
 const TAG_LIKE_PATTERN = /<[a-zA-Z/!]/;
 const NEAR_DUPLICATE_THRESHOLD = 0.7;

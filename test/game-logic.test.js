@@ -246,7 +246,7 @@ test("daily round is deterministic per date, 10 questions from 5 categories, eas
   assert.deepEqual(a.map((q) => q.shuffledOptions), b.map((q) => q.shuffledOptions));
   assert.notDeepEqual(a.map((q) => q.id), c.map((q) => q.id));
   assert.equal(new Set(a.map((q) => q.category)).size, 5);
-  const order = { easy: 0, medium: 1, hard: 2 };
+  const order = { easy: 0, medium: 1, tricky: 2, hard: 3 };
   for (let i = 1; i < a.length; i++) assert.ok(order[a[i - 1].difficulty] <= order[a[i].difficulty]);
   for (const q of a) assert.deepEqual([...q.shuffledOptions].sort(), ["A", "B", "C", "D"]);
 });
@@ -316,4 +316,17 @@ test("buildRound still fills a round when hard questions are all that's left or 
   const { questions, resetCategoryIds } = L.buildRound([cat], { mode: "standard", count: 10, difficulty: "any" }, seen, seededRng(1));
   assert.equal(questions.length, 10);
   assert.deepEqual(resetCategoryIds, [], "new hard questions are used before any repeat");
+});
+
+test("Expert questions come up only when Expert is picked", () => {
+  const cats = ["a", "b", "c", "d", "e"].map((id) => makeCategory(id, 60, (i) => L.DIFFICULTIES[i % 5]));
+  const levels = (difficulty, mode = "standard") => new Set(L.buildRound(cats, { mode, count: 40, difficulty }, {}, seededRng(3)).questions.map((q) => q.difficulty));
+  for (const mode of ["standard", "survival"]) assert.ok(!levels("any", mode).has("expert"));
+  assert.deepEqual([...levels("expert")], ["expert"]);
+  for (let d = 1; d <= 28; d++) {
+    const daily = L.dailyRound(cats, `2027-02-${String(d).padStart(2, "0")}`);
+    assert.ok(daily.every((q) => q.difficulty !== "expert"));
+    const ranks = daily.map((q) => L.DIFFICULTIES.indexOf(q.difficulty));
+    assert.deepEqual(ranks, [...ranks].sort((a, b) => a - b), "easiest first");
+  }
 });

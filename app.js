@@ -232,7 +232,9 @@ const DIFFICULTY_OPTIONS = [
   { id: "any", label: "Any" },
   { id: "easy", label: "Easy" },
   { id: "medium", label: "Medium" },
+  { id: "tricky", label: "Tricky" },
   { id: "hard", label: "Hard" },
+  { id: "expert", label: "Expert" },
 ];
 const MODE_OPTIONS = [
   { id: "standard", label: "Standard" },
@@ -639,8 +641,10 @@ function quickPlayLabel(categories, settings) {
 // categories.json, falling back to the loaded questions when present.
 function categoryCountAt(cat, difficulty) {
   if (cat.questions) return filterByDifficulty(cat.questions, difficulty).length;
-  if (difficulty === "any") return cat.questionCount || 0;
-  return (cat.difficultyCounts && cat.difficultyCounts[difficulty]) || 0;
+  const counts = cat.difficultyCounts || {};
+  // Same rule as filterByDifficulty: "any" leaves Expert out.
+  if (difficulty === "any") return (cat.questionCount || 0) - (counts.expert || 0);
+  return counts[difficulty] || 0;
 }
 
 // Renders (or hides) the Quick Play button based on whether the last-started
@@ -1497,7 +1501,9 @@ function renderSettingsControls() {
     } else if (actualCount < state.settings.count) {
       el.settingsAvailability.textContent = `Only ${pool.length} questions available at this difficulty — round will use all ${pool.length}.`;
     } else {
-      el.settingsAvailability.textContent = `${pool.length} questions available at this difficulty.`;
+      el.settingsAvailability.textContent = state.settings.difficulty === "any"
+        ? `${pool.length} questions available. Expert ones only come up if you pick Expert.`
+        : `${pool.length} questions available at this difficulty.`;
     }
   }
   el.startRoundBtn.disabled = pool.length === 0;

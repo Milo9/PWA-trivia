@@ -125,7 +125,8 @@ Each entry in a `data/questions/*.json` file looks like:
   available in code. Don't reformat the files by hand; stamping owns the
   layout, and one-question-per-line is what keeps `git diff` readable.
 - `answer` must be an exact string match to one (and only one) of `options`.
-- `difficulty`: `easy` | `medium` | `hard`.
+- `difficulty`: `easy` | `medium` | `tricky` | `hard` | `expert`. A new question
+  starts with the author's guess; `stamp` replaces it once the question is graded.
 - Exactly 4 options, all non-empty and unique.
 
 ## Adding a new batch of questions

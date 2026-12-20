@@ -10,6 +10,9 @@
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.GameLogic = api;
 })(typeof self !== "undefined" ? self : this, function () {
+  // Easiest first. Expert questions are ones almost nobody knows, so they only
+  // come up when a player picks Expert: never in "any" rounds or the daily.
+  const DIFFICULTIES = ["easy", "medium", "tricky", "hard", "expert"];
   const SURVIVAL_LIVES = 3;
   // Capped well below "the whole selected pool" — the active round is
   // serialized to localStorage on every answer, and an uncapped select-all
@@ -29,7 +32,7 @@
   }
 
   function filterByDifficulty(questions, difficulty) {
-    return difficulty === "any" ? questions : questions.filter((q) => q.difficulty === difficulty);
+    return questions.filter((q) => (difficulty === "any" ? q.difficulty !== "expert" : q.difficulty === difficulty));
   }
 
   function requestedCountFor(settings, poolSize) {
@@ -240,7 +243,6 @@
   const DAILY_CATEGORY_COUNT = 5;
   const DAILY_PER_CATEGORY = 2;
   const DAILY_EPOCH = "2026-12-09"; // Daily #1
-  const DIFFICULTY_ORDER = { easy: 0, medium: 1, hard: 2 };
 
   // FNV-1a, 32-bit.
   function hashString(str) {
@@ -298,11 +300,11 @@
   function dailyRound(categories, date) {
     const picked = [];
     for (const cat of categories) {
-      picked.push(...rankBy(cat.questions, date, (q) => q.id).slice(0, DAILY_PER_CATEGORY));
+      picked.push(...rankBy(filterByDifficulty(cat.questions, "any"), date, (q) => q.id).slice(0, DAILY_PER_CATEGORY));
     }
     return picked
       .map((q) => ({ q, rank: hashString(`${date}|order|${q.id}`) }))
-      .sort((a, b) => (DIFFICULTY_ORDER[a.q.difficulty] ?? 1) - (DIFFICULTY_ORDER[b.q.difficulty] ?? 1) || a.rank - b.rank)
+      .sort((a, b) => DIFFICULTIES.indexOf(a.q.difficulty) - DIFFICULTIES.indexOf(b.q.difficulty) || a.rank - b.rank)
       .map(({ q }) => ({ ...q, shuffledOptions: shuffle(q.options, seededRng(hashString(`${date}|options|${q.id}`))) }));
   }
 
@@ -374,6 +376,7 @@
     MAX_HARD_SHARE,
     pacedOrder,
     shuffle,
+    DIFFICULTIES,
     filterByDifficulty,
     requestedCountFor,
     buildRound,

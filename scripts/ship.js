@@ -123,6 +123,9 @@ function main() {
     process.exit(1);
   }
 
+  // First, so new grades and 🤷 marks reach the question files before ship looks
+  // at what changed.
+  run("node", ["scripts/stamp-version.js"]);
   const pendingChanges = git(["status", "--porcelain", "--untracked-files=all"]);
   if (!pendingChanges.trim()) {
     // A previous ship may have committed and then failed to push.
@@ -159,7 +162,7 @@ function main() {
   }
 
   if (treeFingerprint() !== treeAtStart) {
-    console.error("\nFiles changed while the tests and validation ran, so the tree isn't the one that was checked. Nothing was stamped, staged or committed; rerun ship once the other work is finished.");
+    console.error("\nFiles changed while the tests and validation ran, so the tree isn't the one that was checked. Nothing was staged or committed; rerun ship once the other work is finished.");
     process.exit(1);
   }
 

@@ -22,6 +22,7 @@ const fs = require("fs");
 const os = require("os");
 const path = require("path");
 const crypto = require("crypto");
+const { DIFFICULTIES } = require("../game-logic.js");
 const { spawn, execFileSync } = require("child_process");
 
 const ROOT = path.join(__dirname, "..");
@@ -216,7 +217,7 @@ function printStatus() {
 function printCoverage() {
   const state = loadState(), questions = loadQuestions();
   console.log("Current questions, by difficulty:");
-  for (const difficulty of ["easy", "medium", "hard"]) {
+  for (const difficulty of DIFFICULTIES) {
     const qs = questions.filter((q) => q.difficulty === difficulty);
     const now = qs.filter((q) => checkedAsIs(state, q)).length, seen = qs.filter((q) => state.checked[q.id]).length;
     console.log(`  ${difficulty}: ${now} of ${qs.length} checked as they stand, ${seen - now} edited since, ${qs.length - seen} never`);

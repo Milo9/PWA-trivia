@@ -1406,7 +1406,9 @@ html, body {
 
 .difficulty-easy { color: var(--correct); }
 .difficulty-medium { color: var(--accent-3); }
+.difficulty-tricky { color: var(--accent-2); }
 .difficulty-hard { color: var(--incorrect); }
+.difficulty-expert { color: var(--text); border-style: double; border-width: 3px; padding: 1.5px 7px; }
 
 .report-btn {
   /* 44x44 tap target; the glyph itself stays small and low-emphasis. */

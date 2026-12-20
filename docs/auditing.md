@@ -193,8 +193,10 @@ on a few hundred fresh questions as well. If the checklist changes, raise
 players would know each question. `run` resumes where it stopped, `status` shows
 the spread, `list --level=5` shows the expert ones. Grades are in
 `audit/difficulty.json`; an edited question needs grading again. Don't ship while a
-`run` is going: ship refuses when any file changes during its checks. The app doesn't
-use them yet. A player's 🤷 in the app overrides the grade with level 5
+`run` is going: ship refuses when any file changes during its checks. `stamp`
+(and `ship`) copies grades into the question files as easy, medium, tricky, hard
+or expert, so don't edit labels by hand. Expert questions stay out of "Any" rounds
+and the Daily Challenge. A player's 🤷 in the app overrides the grade with level 5
 (`audit/no-idea.json`, filled by `npm run feedback-pull`). Two runs agree exactly about 60% of the time and within one level
 about 97%, so treat neighbouring levels as a blur and don't argue over one step.
 

@@ -25,6 +25,8 @@
 // when a round needs them. This runs *before* hashing, so the stamped
 // counts are part of what the cache version covers.
 //
+// Also copies each question's grade into its difficulty label (see labelFor).
+//
 // Note: icons and "./" are part of the cached app shell but aren't in
 // HASHED_FILES, so they have no manifest entry — the service worker
 // always re-fetches those rather than guessing.
@@ -34,6 +36,8 @@
 const fs = require("fs");
 const path = require("path");
 const crypto = require("crypto");
+const { DIFFICULTIES } = require("../game-logic.js");
+const { gradeOf, loadState, loadNoIdea } = require("./grade-difficulty.js");
 
 const ROOT = path.join(__dirname, "..");
 const SW_FILE = path.join(ROOT, "sw.js");
@@ -71,6 +75,12 @@ function formatQuestionFile(questions) {
   return "[\n" + lines.join(",\n") + "\n]\n";
 }
 
+// The difficulty label the app shows comes from the grade in
+// audit/difficulty.json, or Expert for a player's 🤷. A question not graded as it
+// stands keeps the label it has. So don't edit labels by hand.
+const grades = loadState(), noIdea = loadNoIdea();
+const labelFor = (q) => DIFFICULTIES[gradeOf(grades, q, noIdea) - 1] || q.difficulty;
+
 // Rewrites each question file in canonical format and categories.json with
 // a questionCount and difficultyCounts per category. Returns the number of
 // files changed.
@@ -82,12 +92,13 @@ function stampCategoryCounts() {
     const filePath = path.join(ROOT, "data", cat.file);
     const fileRaw = fs.readFileSync(filePath, "utf8");
     const questions = JSON.parse(fileRaw);
+    for (const q of questions) q.difficulty = labelFor(q);
     const formatted = formatQuestionFile(questions);
     if (formatted !== fileRaw) {
       fs.writeFileSync(filePath, formatted);
       changed += 1;
     }
-    const difficultyCounts = { easy: 0, medium: 0, hard: 0 };
+    const difficultyCounts = Object.fromEntries(DIFFICULTIES.map((d) => [d, 0]));
     for (const q of questions) {
       if (q.difficulty in difficultyCounts) difficultyCounts[q.difficulty] += 1;
     }

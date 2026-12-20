@@ -13,10 +13,11 @@
   const options = (v) => Array.isArray(v) && v.length === 4 && v.every(s => text(s, 300)) && new Set(v).size === 4;
   // The round-length choices; app.js renders its count picker from this.
   const COUNT_OPTIONS = [10, 20, 30, 40];
-  // Mirrors of GameLogic.SURVIVAL_LIVES / SURVIVAL_POOL_CAP (this file loads
+  // Mirrors of GameLogic.SURVIVAL_LIVES / SURVIVAL_POOL_CAP / DIFFICULTIES (this file loads
   // first and stays standalone); test/storage-logic.test.js keeps them equal.
   const SURVIVAL_LIVES = 3;
   const MAX_ROUND_QUESTIONS = 150;
+  const DIFFICULTIES = ["easy", "medium", "tricky", "hard", "expert"];
   // Completed-round ids are kept only to stop a lingering save (or a stale
   // tab) counting a game twice; the most recent ones are all that matter.
   const MAX_COMPLETED_ROUND_IDS = 500;
@@ -25,7 +26,7 @@
     const v = object(value) ? value : {};
     return {
       count: COUNT_OPTIONS.includes(v.count) ? v.count : defaults.count,
-      difficulty: ["any", "easy", "medium", "hard"].includes(v.difficulty) ? v.difficulty : defaults.difficulty,
+      difficulty: v.difficulty === "any" || DIFFICULTIES.includes(v.difficulty) ? v.difficulty : defaults.difficulty,
       mode: ["standard", "survival"].includes(v.mode) ? v.mode : defaults.mode,
     };
   }
@@ -83,7 +84,7 @@
     for (const q of v.roundQuestions) {
       if (!object(q) || !questionId(q.id) || ids.has(q.id) || !v.currentCategoryIds.includes(q.category)
         || !text(q.question, 600) || !options(q.options) || !q.options.includes(q.answer)
-        || !["easy", "medium", "hard"].includes(q.difficulty)
+        || !DIFFICULTIES.includes(q.difficulty)
         || !options(q.shuffledOptions) || !q.shuffledOptions.every(o => q.options.includes(o))) return null;
       ids.add(q.id);
     }
@@ -144,5 +145,5 @@
     });
   }
 
-  return { COUNT_OPTIONS, SURVIVAL_LIVES, MAX_ROUND_QUESTIONS, MAX_COMPLETED_ROUND_IDS, settings, prefs, stats, round, report, queue, categoryId, questionId, date };
+  return { COUNT_OPTIONS, SURVIVAL_LIVES, DIFFICULTIES, MAX_ROUND_QUESTIONS, MAX_COMPLETED_ROUND_IDS, settings, prefs, stats, round, report, queue, categoryId, questionId, date };
 });

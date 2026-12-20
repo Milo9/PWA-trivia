@@ -5,9 +5,11 @@
     "file": "questions/friends.json",
     "questionCount": 928,
     "difficultyCounts": {
-      "easy": 165,
-      "medium": 550,
-      "hard": 213
+      "easy": 111,
+      "medium": 229,
+      "tricky": 286,
+      "hard": 216,
+      "expert": 86
     }
   },
   {
@@ -16,9 +18,11 @@
     "file": "questions/big-bang-theory.json",
     "questionCount": 937,
     "difficultyCounts": {
-      "easy": 123,
-      "medium": 555,
-      "hard": 259
+      "easy": 42,
+      "medium": 183,
+      "tricky": 225,
+      "hard": 254,
+      "expert": 233
     }
   },
   {
@@ -28,9 +32,11 @@
     "dupeGroup": "general",
     "questionCount": 1184,
     "difficultyCounts": {
-      "easy": 265,
-      "medium": 609,
-      "hard": 310
+      "easy": 196,
+      "medium": 280,
+      "tricky": 280,
+      "hard": 238,
+      "expert": 190
     }
   },
   {
@@ -40,9 +46,11 @@
     "dupeGroup": "general",
     "questionCount": 1418,
     "difficultyCounts": {
-      "easy": 288,
-      "medium": 857,
-      "hard": 273
+      "easy": 320,
+      "medium": 417,
+      "tricky": 342,
+      "hard": 246,
+      "expert": 93
     }
   },
   {
@@ -52,9 +60,11 @@
     "dupeGroup": "general",
     "questionCount": 1574,
     "difficultyCounts": {
-      "easy": 360,
-      "medium": 783,
-      "hard": 431
+      "easy": 338,
+      "medium": 500,
+      "tricky": 406,
+      "hard": 239,
+      "expert": 91
     }
   },
   {
@@ -64,9 +74,11 @@
     "dupeGroup": "general",
     "questionCount": 1467,
     "difficultyCounts": {
-      "easy": 290,
-      "medium": 839,
-      "hard": 338
+      "easy": 119,
+      "medium": 233,
+      "tricky": 356,
+      "hard": 470,
+      "expert": 289
     }
   },
   {
@@ -76,9 +88,11 @@
     "dupeGroup": "general",
     "questionCount": 1049,
     "difficultyCounts": {
-      "easy": 249,
-      "medium": 543,
-      "hard": 257
+      "easy": 121,
+      "medium": 221,
+      "tricky": 278,
+      "hard": 251,
+      "expert": 178
     }
   },
   {
@@ -88,9 +102,11 @@
     "dupeGroup": "general",
     "questionCount": 1617,
     "difficultyCounts": {
-      "easy": 309,
-      "medium": 887,
-      "hard": 421
+      "easy": 238,
+      "medium": 363,
+      "tricky": 385,
+      "hard": 358,
+      "expert": 273
     }
   },
   {
@@ -100,9 +116,11 @@
     "dupeGroup": "general",
     "questionCount": 1490,
     "difficultyCounts": {
-      "easy": 545,
-      "medium": 678,
-      "hard": 267
+      "easy": 583,
+      "medium": 491,
+      "tricky": 238,
+      "hard": 139,
+      "expert": 39
     }
   },
   {
@@ -112,9 +130,11 @@
     "dupeGroup": "general",
     "questionCount": 1067,
     "difficultyCounts": {
-      "easy": 351,
-      "medium": 532,
-      "hard": 184
+      "easy": 230,
+      "medium": 301,
+      "tricky": 234,
+      "hard": 191,
+      "expert": 111
     }
   },
   {
@@ -124,9 +144,11 @@
     "dupeGroup": "general",
     "questionCount": 572,
     "difficultyCounts": {
-      "easy": 201,
-      "medium": 315,
-      "hard": 56
+      "easy": 301,
+      "medium": 188,
+      "tricky": 69,
+      "hard": 13,
+      "expert": 1
     }
   },
   {
@@ -136,9 +158,11 @@
     "dupeGroup": "general",
     "questionCount": 1438,
     "difficultyCounts": {
-      "easy": 404,
-      "medium": 762,
-      "hard": 272
+      "easy": 214,
+      "medium": 357,
+      "tricky": 339,
+      "hard": 333,
+      "expert": 195
     }
   },
   {
@@ -148,9 +172,11 @@
     "dupeGroup": "general",
     "questionCount": 710,
     "difficultyCounts": {
-      "easy": 190,
-      "medium": 385,
-      "hard": 135
+      "easy": 161,
+      "medium": 150,
+      "tricky": 135,
+      "hard": 143,
+      "expert": 121
     }
   },
   {
@@ -160,9 +186,11 @@
     "dupeGroup": "general",
     "questionCount": 1505,
     "difficultyCounts": {
-      "easy": 397,
-      "medium": 854,
-      "hard": 254
+      "easy": 131,
+      "medium": 220,
+      "tricky": 319,
+      "hard": 491,
+      "expert": 344
     }
   },
   {
@@ -172,9 +200,11 @@
     "dupeGroup": "general",
     "questionCount": 1870,
     "difficultyCounts": {
-      "easy": 613,
-      "medium": 932,
-      "hard": 325
+      "easy": 513,
+      "medium": 399,
+      "tricky": 350,
+      "hard": 371,
+      "expert": 237
     }
   },
   {
@@ -183,9 +213,11 @@
     "file": "questions/business-brands.json",
     "questionCount": 1886,
     "difficultyCounts": {
-      "easy": 437,
-      "medium": 1183,
-      "hard": 266
+      "easy": 176,
+      "medium": 272,
+      "tricky": 376,
+      "hard": 531,
+      "expert": 531
     }
   },
   {
@@ -195,9 +227,11 @@
     "dupeGroup": "general",
     "questionCount": 1256,
     "difficultyCounts": {
-      "easy": 299,
-      "medium": 643,
-      "hard": 314
+      "easy": 43,
+      "medium": 178,
+      "tricky": 301,
+      "hard": 395,
+      "expert": 339
     }
   },
   {
@@ -207,9 +241,11 @@
     "dupeGroup": "general",
     "questionCount": 925,
     "difficultyCounts": {
-      "easy": 159,
-      "medium": 702,
-      "hard": 64
+      "easy": 332,
+      "medium": 363,
+      "tricky": 169,
+      "hard": 50,
+      "expert": 11
     }
   },
   {
@@ -218,9 +254,11 @@
     "file": "questions/tv-catchphrases.json",
     "questionCount": 768,
     "difficultyCounts": {
-      "easy": 162,
-      "medium": 548,
-      "hard": 58
+      "easy": 180,
+      "medium": 301,
+      "tricky": 166,
+      "hard": 94,
+      "expert": 27
     }
   }
 ]

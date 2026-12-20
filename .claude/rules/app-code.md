@@ -58,6 +58,10 @@ player feedback.
   and don't push history anywhere else.
 - **Render question/category text with `textContent` only.** `validate` rejects
   tag-shaped markup.
+- **Five difficulty levels** (`DIFFICULTIES` in `game-logic.js`, mirrored in
+  `storage-logic.js`). Keep the ids easy, medium and hard: saved settings and
+  rounds use them. Expert never appears in "any" rounds or the daily. Labels come
+  from `audit/difficulty.json` through `stamp`; never edit them by hand.
 - **Daily Challenge rules live in `game-logic.js`.** Changing the hash,
   ranking, `DAILY_*` counts or `DAILY_EPOCH` changes every player's daily and
   its numbering. A daily is a standard round carrying `daily: <date>`, never

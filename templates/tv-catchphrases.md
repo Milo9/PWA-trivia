@@ -29,7 +29,7 @@ OUTPUT FORMAT: A single JavaScript file, CommonJS style, like this:
 
 module.exports = [
   {
-    "difficulty": "easy" | "medium" | "hard",
+    "difficulty": "easy" | "medium" | "tricky" | "hard" | "expert",
     "category": "tv-catchphrases",
     "question": "Which TV show is \"...\" from?",
     "options": ["Correct show", "Wrong show 1", "Wrong show 2", "Wrong show 3"],

@@ -57,7 +57,7 @@ OUTPUT FORMAT: A single JavaScript file, CommonJS style, like this:
 
 module.exports = [
   {
-    "difficulty": "easy" | "medium" | "hard",
+    "difficulty": "easy" | "medium" | "tricky" | "hard" | "expert",
     "category": "animals-nature",
     "question": "What is...?",
     "options": ["Correct answer", "Wrong option 1", "Wrong option 2", "Wrong option 3"],
