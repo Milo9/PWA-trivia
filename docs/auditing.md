@@ -26,7 +26,7 @@ Add a row whenever something is tried, above all when it fails. Details are in
 | A second look at every flag | Threw out 10 of 16 real broken questions | Second look at giveaway flags only: then 9 of 13 flags real over 600 questions |
 | Asking the model to spot answers that are too long | Caught 7 of 30; the free length rule caught 30 of 30 | Leave length to the rule |
 | Ignoring "as of 2026" when comparing questions | Showed 10 repeated questions that the date had hidden | Keep, in `validate.js` |
-| Comparing every pair of questions with the same answer (`repeats.js`) | About 1,900 pairs to read; 540 questions proposed as repeats, which `validate` had missed because it skips answers shared by more than two questions | Keep; run it after every batch |
+| Comparing every pair of questions with the same answer (`repeats.js`) | About 1,900 pairs to read; 540 repeats cut, which `validate` had missed because it skips answers shared by more than two questions | Keep; run it after every batch |
 | Fixing by hand every question that gives away another's answer | Over 1,200 possible pairs, and new batches add more | Don't; `buildRound` now keeps such pairs out of the same round |
 
 `validate.js` and `check-draft.js` only catch schema problems and
