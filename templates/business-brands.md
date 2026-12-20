@@ -33,7 +33,7 @@ Rules for each entry:
 - "question" must not leak the answer in the question text itself (e.g. don't ask "What is the name of the McDonald's fast-food chain?" if the answer is "McDonald's" — the brand name itself often can't be avoided as context, but make sure the actual fact being tested isn't given away).
 - Options should be short answer phrases, not full sentences.
 - Do NOT use hedge or meta answers as options (e.g. "This isn't publicly known," "None of the above," "It's unclear") — every option should be a real, specific, plausible-sounding answer.
-- Avoid the most well-known/obvious trivia chestnuts for this topic if possible — I likely already have those. Favor specific, lesser-known facts over headline facts.
+- Avoid the most well-known/obvious trivia chestnuts for this topic if possible — I likely already have those. Find a fresh angle on things people have heard of, NOT a more obscure fact: someone who enjoys this topic should know the answer or be able to reason it out. No bare figures (exact years, sizes, distances, counts) unless the number itself is famous, and no more than 2 questions on the same sentence pattern.
 - Distractor (wrong) options should be plausible, not absurd, and should not themselves be true statements about the same fact being tested (a wrong answer that's secretly also correct elsewhere is a common trivia bug) — a good pattern here is using real competitor brands, real sibling car/product models, or other real people from the same industry as distractors.
 
 AVOID THESE ANGLES (facts already asked, in some cases more than once — don't draft a question that tests the same underlying fact even if worded differently):

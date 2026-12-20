@@ -176,7 +176,7 @@ Rules for each entry:
 - "question" must not leak the answer in the question text itself (e.g. don't ask "What is the term for a government led by a small, powerful group, known as an oligarchy?" if the answer is "Oligarchy").
 - Options should be short answer phrases, not full sentences.
 - Do NOT use hedge or meta answers as options (e.g. "This isn't defined," "None of the above," "It's unclear") — every option should be a real, specific, plausible-sounding answer.
-- Avoid the most well-known/obvious trivia chestnuts for this topic if possible — I likely already have those. Favor specific, lesser-known facts over headline facts.
+- Avoid the most well-known/obvious trivia chestnuts for this topic if possible — I likely already have those. Find a fresh angle on things people have heard of, NOT a more obscure fact: someone who enjoys this topic should know the answer or be able to reason it out. No bare figures (exact years, sizes, distances, counts) unless the number itself is famous, and no more than 2 questions on the same sentence pattern.
 - Distractor (wrong) options should be plausible, not absurd, and should not themselves be true statements about the same fact being tested (a wrong answer that's secretly also correct elsewhere is a common trivia bug) — a good pattern here is using real related terms/systems/organizations as distractors (e.g. other forms of government, other economic indicators, other international bodies).
 - Don't draft a question about a specific historical event, person, or date tied to a founding/war/treaty — that belongs in the History category, not here. Don't draft a question about a specific company, product, or brand's economics — that belongs in Business & Brands.
 
