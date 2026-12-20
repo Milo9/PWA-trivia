@@ -57,6 +57,9 @@ Don't turn any of them into a batch changelog; that's `git log`.
 - **Run `git status` before shipping.** `git add -A` sweeps every stray file into
   the commit, so move or delete strays first.
 - If `validate` fails, fix the errors; never bypass it.
+- **The repo is public:** no local paths (`C:\...`), other projects' or agents'
+  names, or keys in anything committed. Put a local tool's path in a file under
+  `~/.offline-trivia/` and read it from there.
 
 ## Verifying app changes
 
