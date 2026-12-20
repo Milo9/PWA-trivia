@@ -98,10 +98,10 @@
     "name": "Film & TV",
     "file": "questions/film-tv.json",
     "dupeGroup": "general",
-    "questionCount": 1492,
+    "questionCount": 1490,
     "difficultyCounts": {
-      "easy": 546,
-      "medium": 679,
+      "easy": 545,
+      "medium": 678,
       "hard": 267
     }
   },
@@ -158,10 +158,10 @@
     "name": "World Cultures & Languages",
     "file": "questions/world-cultures.json",
     "dupeGroup": "general",
-    "questionCount": 1507,
+    "questionCount": 1506,
     "difficultyCounts": {
       "easy": 398,
-      "medium": 855,
+      "medium": 854,
       "hard": 254
     }
   },
@@ -170,10 +170,10 @@
     "name": "General Knowledge",
     "file": "questions/general.json",
     "dupeGroup": "general",
-    "questionCount": 1879,
+    "questionCount": 1877,
     "difficultyCounts": {
       "easy": 618,
-      "medium": 935,
+      "medium": 933,
       "hard": 326
     }
   },
@@ -216,10 +216,10 @@
     "id": "tv-catchphrases",
     "name": "TV Show Catchphrases",
     "file": "questions/tv-catchphrases.json",
-    "questionCount": 769,
+    "questionCount": 768,
     "difficultyCounts": {
       "easy": 162,
-      "medium": 549,
+      "medium": 548,
       "hard": 58
     }
   }
