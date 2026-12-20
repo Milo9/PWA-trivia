@@ -204,8 +204,9 @@ that answered. At the daily limit it stops with progress saved. A cut-off answer
 batch in half. Run `exam` with a model before trusting its flags. On 2026-12-20 `gemini-helium`
 passed (table below; about 6 calls of its 20 a day). `gemma-4-31b-it` (14,400 a day; the script
 leaves out `--thinking` for Gemma) scored 25 and 1: only 11 of 32 giveaways, but 14 of 18
-broken (Helium 9). Flash 3.6 was the same kind: 13 giveaways, 15 broken. `gemini-4-hydrogen` only
-returned 503 "high demand" that day, and `gemini-3.8-flash` timed out twice (8 calls counted).
+broken (Helium 9). Flash 3.6 was the same kind: 13 giveaways, 15 broken. `gemini-4-hydrogen` returned 503
+"high demand" in the morning and passed later. `gemini-3.8-flash` never finished: no answer within
+170 s, even at 50 questions a batch (16 of its 20 calls spent). Skip it, or try `--thinking minimal`.
 First real Helium run, 2026-12-20: 1,800 read in 15 calls, 20 flagged, 14 left after the second
 look, all real (0.8% of those read; Codex found 2%). Half were "as of" pins, the rest giveaways and
 one repeated option.
@@ -232,6 +233,7 @@ alone. Scores on 2026-12-19, leaving out length flaws:
 | Same, `gemma-4-31b-it`, 2026-12-20 | 25 | 1 |
 | Same, `gemini-3.5-flash-lite` (500 a day), 2026-12-20 | 33 | 5 |
 | Same, `gemini-3.6-flash`, 2026-12-20 | 28 | 1 |
+| Same, `gemini-4-hydrogen`, 2026-12-20 | 31 | 0 |
 
 Scores move by 2 or 3 between runs. Don't keep tuning on the exam: judge a change
 on a few hundred fresh questions as well. If the checklist changes, raise
