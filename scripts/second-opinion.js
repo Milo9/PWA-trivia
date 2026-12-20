@@ -5,7 +5,7 @@
 // confidence it claims. It can't see duplicates or answer leaks. Only question
 // text and options are sent.
 //
-//   node scripts/second-opinion.js run [--difficulty=hard] [--category=<id>] [--ids=a,b] [--limit=500]
+//   node scripts/second-opinion.js run [--difficulty=hard] [--category=<id>] [--ids=a,b | --since=<commit>] [--limit=500]
 //   node scripts/second-opinion.js leads [--notes]            # list open leads
 //   node scripts/second-opinion.js resolve <real|false> <id> [<id> ...]
 //   node scripts/second-opinion.js status                     # coverage of the current questions
@@ -130,6 +130,16 @@ function hashesAt(ref) {
   return new Map(show("data/categories.json").flatMap((c) => show(`data/${c.file}`).map((q) => [q.id, contentHash(q)])));
 }
 
+// Questions that are new or worded differently from `before` (id -> hash).
+const changedQuestions = (questions, before) => questions.filter((q) => before.get(q.id) !== contentHash(q));
+
+// The ids a runner was asked for: --ids=a,b, or --since=<commit> for whatever
+// changed since then. Undefined means no particular ones.
+function idsFrom(flag) {
+  if (flag("ids")) return flag("ids").split(",");
+  if (flag("since")) return changedQuestions(loadQuestions(), hashesAt(flag("since"))).map((q) => q.id);
+}
+
 // Another company's model may only see what is already public, so the runners
 // leave out every question that isn't pushed exactly as it stands.
 function onlyPublic(questions, pushed = hashesAt("origin/main")) {
@@ -237,7 +247,7 @@ async function main() {
   if (command === "run") {
     const limit = Number(flag("limit") || 500);
     if (!Number.isInteger(limit) || limit < 1) throw new Error("--limit must be a positive whole number");
-    await run({ difficulty: flag("difficulty"), category: flag("category"), ids: flag("ids") && flag("ids").split(","), limit });
+    await run({ difficulty: flag("difficulty"), category: flag("category"), ids: idsFrom(flag), limit });
   } else if (command === "leads") printLeads(rest.includes("--notes"));
   else if (command === "resolve") resolveLeads(rest[0], rest.slice(1));
   else if (command === "status") { printStatus(); printCoverage(); }
@@ -247,4 +257,4 @@ async function main() {
 
 if (require.main === module) main().catch((e) => { console.error(e.message); process.exit(1); });
 
-module.exports = { MODEL, askModel, loadState, checkedAsIs, loadQuestions, hashesAt, onlyPublic, sha, today, buildPrompt, compare, shownOptions, contentHash };
+module.exports = { MODEL, askModel, loadState, checkedAsIs, loadQuestions, hashesAt, onlyPublic, changedQuestions, idsFrom, sha, today, buildPrompt, compare, shownOptions, contentHash };

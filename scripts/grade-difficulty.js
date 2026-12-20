@@ -11,11 +11,11 @@
 //
 // Grades are in audit/difficulty.json, as "<content hash> <level> <date>
 // <model> v<rubric version>". A question is graded again only if it was edited, so an interrupted
-// run just continues; `--ids=a,b` grades only those. See docs/auditing.md for how the grades were checked.
+// run just continues; `--ids=a,b` grades only those, `--since=<commit>` only what changed since. See docs/auditing.md for how the grades were checked.
 
 const fs = require("fs");
 const path = require("path");
-const { MODEL, askModel, loadQuestions, onlyPublic, sha, today, shownOptions, contentHash } = require("./second-opinion.js");
+const { MODEL, askModel, loadQuestions, onlyPublic, idsFrom, sha, today, shownOptions, contentHash } = require("./second-opinion.js");
 
 const STATE_FILE = path.join(__dirname, "..", "audit", "difficulty.json");
 // 100 per call at low effort graded as well as 50 at medium, for 40% fewer tokens.
@@ -147,7 +147,7 @@ async function main() {
   const flag = (name) => (rest.find((a) => a.startsWith(`--${name}=`)) || "").split("=")[1];
   const limit = Number(flag("limit") || (command === "run" ? 1000 : 50));
   if (!Number.isInteger(limit) || limit < 1) throw new Error("--limit must be a positive whole number");
-  if (command === "run") await run(limit, flag("ids") && flag("ids").split(","));
+  if (command === "run") await run(limit, idsFrom(flag));
   else if (command === "no-idea") {
     const ids = rest.filter((a) => !a.startsWith("--"));
     const known = new Set(loadQuestions().map((q) => q.id)), unknown = ids.filter((id) => !known.has(id));

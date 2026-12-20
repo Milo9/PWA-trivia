@@ -4,7 +4,7 @@ const R = require("../scripts/quality-read.js");
 const H = require("../scripts/health.js");
 const G = require("../scripts/grade-difficulty.js");
 const { openLeads } = require("../scripts/quality-leads.js");
-const { contentHash, onlyPublic } = require("../scripts/second-opinion.js");
+const { contentHash, onlyPublic, changedQuestions } = require("../scripts/second-opinion.js");
 
 const make = (n) => ({ id: `general-${String(n).padStart(3, "0")}`, category: "general", question: `Question ${n}?`, options: ["Paris", "Lyon", "Nice", "Lille"], answer: "Paris" });
 
@@ -60,7 +60,7 @@ test("rechecks: due a year after the last look, and again at once if edited", ()
 test("changedQuestions finds new and edited ones only", () => {
   const a = make(1), b = make(2), c = make(3);
   const committed = new Map([[a.id, contentHash(a)], [b.id, "old"]]);
-  assert.deepEqual(H.changedQuestions([a, b, c], committed).map((q) => q.id), [b.id, c.id]);
+  assert.deepEqual(changedQuestions([a, b, c], committed).map((q) => q.id), [b.id, c.id]);
 });
 
 test("a new or edited question isn't sent to the model until it's pushed", () => {

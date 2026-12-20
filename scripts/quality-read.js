@@ -5,7 +5,7 @@
 // lead to read, never an automatic fix. Only send questions that are already
 // public, i.e. pushed.
 //
-//   node scripts/quality-read.js run [--limit=500] [--category=<id>] [--ids=a,b]
+//   node scripts/quality-read.js run [--limit=500] [--category=<id>] [--ids=a,b | --since=<commit>]
 //   node scripts/quality-read.js confirm        # second look at new flags; run does this at the end
 //   node scripts/quality-read.js leads [--flaw=<type>] [--limit=50]
 //   node scripts/quality-read.js resolve <real|false> <id> [<id> ...]   # before fixing
@@ -20,7 +20,7 @@
 
 const fs = require("fs");
 const path = require("path");
-const { MODEL, askModel, loadQuestions, onlyPublic, sha, today, shownOptions, contentHash } = require("./second-opinion.js");
+const { MODEL, askModel, loadQuestions, onlyPublic, idsFrom, sha, today, shownOptions, contentHash } = require("./second-opinion.js");
 const { qualityLeads } = require("./quality-leads.js");
 
 const AUDIT_DIR = path.join(__dirname, "..", "audit");
@@ -225,7 +225,7 @@ async function main() {
   const flag = (name) => (rest.find((a) => a.startsWith(`--${name}=`)) || "").split("=")[1];
   const limit = Number(flag("limit") || (command === "run" ? 500 : 50));
   if (!Number.isInteger(limit) || limit < 1) throw new Error("--limit must be a positive whole number");
-  if (command === "run") await run({ limit, category: flag("category"), ids: flag("ids") && flag("ids").split(",") });
+  if (command === "run") await run({ limit, category: flag("category"), ids: idsFrom(flag) });
   else if (command === "confirm") await confirm();
   else if (command === "leads") printLeads({ flaw: flag("flaw"), limit });
   else if (command === "resolve") resolveLeads(rest[0], rest.slice(1));

@@ -12,6 +12,7 @@
 
 const fs = require("fs");
 const path = require("path");
+const { execFileSync } = require("child_process");
 const facts = require("./second-opinion.js");
 const grades = require("./grade-difficulty.js");
 const reads = require("./quality-read.js");
@@ -50,18 +51,14 @@ function dueBy(questions, by) {
   return questions.filter(isTimeSensitive).map((q) => ({ q, due: recheckDue(q, recheck, factState) })).filter(({ due }) => !due || due <= by);
 }
 
-// Questions whose text differs from the last commit, or that are new.
-function changedQuestions(questions, committed) {
-  return questions.filter((q) => committed.get(q.id) !== facts.contentHash(q));
-}
-
 function printChanged() {
-  const changed = changedQuestions(facts.loadQuestions(), facts.hashesAt("HEAD"));
+  const changed = facts.changedQuestions(facts.loadQuestions(), facts.hashesAt("HEAD"));
   if (!changed.length) return;
   const open = loadChecks().map((c) => ({ ...c, ids: changed.filter((q) => !c.current(q)).map((q) => q.id) })).filter((c) => c.ids.length);
   if (!open.length) return;
   console.log(`\nNote: ${changed.length} new or edited question(s) still need checks. After this push (the checks only take public text):`);
-  for (const c of open) console.log(`  ${c.name}: node scripts/${c.command} run ${c.ids.length <= 40 ? `--ids=${c.ids.join(",")}` : `  # ${c.ids.length} questions`}`);
+  const before = execFileSync("git", ["rev-parse", "--short", "HEAD"], { cwd: ROOT }).toString().trim();
+  for (const c of open) console.log(`  ${c.name} (${c.ids.length}): node scripts/${c.command} run --since=${before} --limit=${Math.max(500, c.ids.length)}`);
 }
 
 function report() {
@@ -111,4 +108,4 @@ if (require.main === module) {
   try { main(); } catch (e) { console.error(e.message); process.exit(1); }
 }
 
-module.exports = { isTimeSensitive, recheckDue, changedQuestions, RECHECK_DAYS };
+module.exports = { isTimeSensitive, recheckDue, RECHECK_DAYS };
