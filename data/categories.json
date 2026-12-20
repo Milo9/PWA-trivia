@@ -3,12 +3,12 @@
     "id": "friends",
     "name": "Friends",
     "file": "questions/friends.json",
-    "questionCount": 916,
+    "questionCount": 913,
     "difficultyCounts": {
       "easy": 109,
-      "medium": 229,
-      "tricky": 289,
-      "hard": 205,
+      "medium": 228,
+      "tricky": 288,
+      "hard": 204,
       "expert": 84
     }
   },
@@ -16,9 +16,9 @@
     "id": "big-bang-theory",
     "name": "The Big Bang Theory",
     "file": "questions/big-bang-theory.json",
-    "questionCount": 922,
+    "questionCount": 921,
     "difficultyCounts": {
-      "easy": 41,
+      "easy": 40,
       "medium": 188,
       "tricky": 216,
       "hard": 258,
@@ -156,13 +156,13 @@
     "name": "Food & Drink",
     "file": "questions/food-drink.json",
     "dupeGroup": "general",
-    "questionCount": 1433,
+    "questionCount": 1432,
     "difficultyCounts": {
       "easy": 216,
       "medium": 357,
       "tricky": 339,
       "hard": 332,
-      "expert": 189
+      "expert": 188
     }
   },
   {
@@ -170,12 +170,12 @@
     "name": "Mythology & Religion",
     "file": "questions/mythology-religion.json",
     "dupeGroup": "general",
-    "questionCount": 710,
+    "questionCount": 709,
     "difficultyCounts": {
       "easy": 160,
       "medium": 152,
       "tricky": 137,
-      "hard": 140,
+      "hard": 139,
       "expert": 121
     }
   },
@@ -184,9 +184,9 @@
     "name": "World Cultures & Languages",
     "file": "questions/world-cultures.json",
     "dupeGroup": "general",
-    "questionCount": 1492,
+    "questionCount": 1491,
     "difficultyCounts": {
-      "easy": 129,
+      "easy": 128,
       "medium": 228,
       "tricky": 342,
       "hard": 469,
@@ -225,11 +225,11 @@
     "name": "Civics, Law & Economics",
     "file": "questions/civics-law-economics.json",
     "dupeGroup": "general",
-    "questionCount": 1253,
+    "questionCount": 1252,
     "difficultyCounts": {
       "easy": 45,
       "medium": 176,
-      "tricky": 307,
+      "tricky": 306,
       "hard": 387,
       "expert": 338
     }
