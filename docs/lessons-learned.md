@@ -1955,6 +1955,53 @@ query before using either as a multiple-choice answer.
 - Don't hand-edit the `questionCount`/`difficultyCounts` fields in
   `data/categories.json` — `stamp-version.js` owns those too.
 
+## Audit experiments (2026-12-19)
+
+**Taste test.** Of 40 questions picked as "nobody would know this", the owner
+cut 3: an episode title, an asteroid's orbital period and a doom-metal album.
+Exact years, brand history and archaic words all stayed. So the problem wasn't
+obscurity itself but template runs: 65 orbital periods, diameters and similar
+figures of small bodies were then cut. The look-alike episode-title (42) and
+niche-album (17) questions were kept for the expert level.
+
+**Where the obscure questions came from.** 17 of 19 templates told authors to
+"favor specific, lesser-known facts". Sports had always forbidden that, and was
+among the easiest categories when graded. All now ask for a fresh angle on
+things people have heard of.
+
+**Chains of unknowns.** "Any" rounds ignored difficulty: two or more hard
+questions in a row in 24% of mixed rounds, up to 44% in one category. More
+levels alone wouldn't fix that, so `buildRound` now paces and caps hard ones.
+
+**Grading, first try (304 questions, two runs).** The schema asked for `know` (a
+percentage) and `grade`. Some batches put the grade in `know`, and two came back
+all "1". It looked like the model disagreed with itself (146 of 304 the same)
+until the results were split by batch: without the two bad batches, 203 of 208 were
+within one level. Look per batch before blaming the model.
+
+**Grading, second try (grade only).** Within one level of the earlier runs for
+96% of questions. The old labels barely matched: of 174 "medium", 21/48/49/46/10
+landed on levels 1 to 5. Cost for 200 questions, with agreement against the
+second try:
+
+| Effort, batch | Same | Within one | Input tokens |
+|---|---|---|---|
+| medium, 50 | 127 | 197 | 46,403 |
+| low, 50 | 133 | 196 | 46,403 |
+| low, 100 | 130 | 198 | 27,393 |
+
+Each call carries about 8,000 tokens of overhead, so batch size matters more
+than effort. Larger batches than 100 are untested.
+
+**Checking grades against a person.** The first test (40 questions, all levels)
+was useless: it took two lists, so "know" and "could guess" blurred, and one
+missing answer shifted the rest. The second used only levels 1 and 5, one letter
+each (know, could narrow it down, no idea), in groups of five. Level 1: 8 known,
+1, 1. Level 5: 0 known, 4, 6. That shows the ends of the scale are in the right
+order and nothing about where the lines fall, because one keen player isn't the
+average one. Real answers from many players would be the proper measure; the app
+doesn't collect any.
+
 ## Codex drafting trial, general (2026-12-19)
 
 One batch of 50 from `templates/general.md`, one call, no web searches made:

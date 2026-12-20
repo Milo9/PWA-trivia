@@ -78,12 +78,13 @@ const LOCKDOWN = [
   ...["include_permissions_instructions", "include_environment_context", "include_apps_instructions", "skills.include_instructions", "skills.bundled.enabled"].map((k) => `-c ${k}=false`),
 ].join(" ");
 
-// The only provider-specific part: prompt in, array of results out.
-function askModel(prompt) {
+// The only provider-specific part: prompt in, array of results out. Also used
+// by grade-difficulty.js, which passes its own schema and reasoning effort.
+function askModel(prompt, { schema = SCHEMA, effort = "medium", onUsage = () => {} } = {}) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "second-opinion-"));
-  fs.writeFileSync(path.join(dir, "schema.json"), JSON.stringify(SCHEMA));
+  fs.writeFileSync(path.join(dir, "schema.json"), JSON.stringify(schema));
   // shell: codex is a .cmd on Windows. Every argument is a fixed string.
-  const command = `codex exec -m ${MODEL} -c model_reasoning_effort=medium ${LOCKDOWN} --skip-git-repo-check --json --output-schema schema.json -o out.json -`;
+  const command = `codex exec -m ${MODEL} -c model_reasoning_effort=${effort} ${LOCKDOWN} --skip-git-repo-check --json --output-schema schema.json -o out.json -`;
   return new Promise((resolve, reject) => {
     const child = spawn(command, { cwd: dir, shell: true });
     let log = "";
@@ -97,6 +98,8 @@ function askModel(prompt) {
     child.on("close", (code) => {
       clearTimeout(timer);
       try {
+        const usage = [...log.matchAll(/"usage":(\{[^{}]*\})/g)].pop();
+        if (usage) onUsage(JSON.parse(usage[1]));
         if (code !== 0) throw new Error(`codex exited ${code}: ${log.slice(-600)}`);
         resolve(JSON.parse(fs.readFileSync(path.join(dir, "out.json"), "utf8")).results);
       } catch (e) { reject(e); }
@@ -230,4 +233,4 @@ async function main() {
 
 if (require.main === module) main().catch((e) => { console.error(e.message); process.exit(1); });
 
-module.exports = { buildPrompt, compare, shownOptions, contentHash };
+module.exports = { MODEL, askModel, loadQuestions, sha, today, buildPrompt, compare, shownOptions, contentHash };

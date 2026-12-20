@@ -1,0 +1,118 @@
+#!/usr/bin/env node
+// Grades how many ordinary players would know each question, from 1 (easy) to
+// 5 (expert), by asking another model. Only question text and options are sent.
+//
+//   node scripts/grade-difficulty.js run [--limit=1000]
+//   node scripts/grade-difficulty.js status                 # spread by level and category
+//   node scripts/grade-difficulty.js list --level=5 [--category=<id>] [--limit=50]
+//
+// Grades are in audit/difficulty.json, as "<content hash> <level> <date>
+// <model>". A question is graded again only if it was edited, so an interrupted
+// run just continues. See docs/auditing.md for how the grades were checked.
+
+const fs = require("fs");
+const path = require("path");
+const { MODEL, askModel, loadQuestions, sha, today, shownOptions, contentHash } = require("./second-opinion.js");
+
+const STATE_FILE = path.join(__dirname, "..", "audit", "difficulty.json");
+// 100 per call at low effort graded as well as 50 at medium, for 40% fewer tokens.
+const BATCH = 100, EFFORT = "low";
+
+// Grade only: asking for a "how many would know" figure as well made the model
+// put the wrong one in each field and spoiled whole batches.
+const SCHEMA = {
+  type: "object", additionalProperties: false, required: ["results"],
+  properties: { results: { type: "array", items: {
+    type: "object", additionalProperties: false, required: ["n", "grade"],
+    properties: { n: { type: "integer" }, grade: { type: "integer", enum: [1, 2, 3, 4, 5] } },
+  } } },
+};
+
+const RUBRIC = `Grade how hard each multiple-choice trivia question is for PEOPLE, from 1 to 5. You know far more than a person does, so never grade by how easy it is for you. Picture 100 ordinary adults who enjoy casual trivia and picked this category (for a sitcom category: people who have watched the show once or twice, not superfans). They see four options. Estimate how many really KNOW it or can reason it out, not counting lucky guesses.
+1 Easy: 80 or more. "What is the capital of France?" "What colour is Milton's stapler in Office Space?" (obvious or iconic)
+2 Fair: 55 to 79. "Who painted The Night Watch?" "Which ocean is the Gulf of Guinea part of?"
+3 Tricky: 30 to 54. "Which treaty ended the Mexican-American War?" "What does DRS stand for in Formula 1?"
+4 Hard: 10 to 29. "Who wrote The Darkling Thrush?" "How many permanent teeth does an adult pig have?"
+5 Expert: under 10, only a specialist or superfan. "What is the orbital period of asteroid 433 Eros?" "Which 1995 My Dying Bride album features 'The Cry of Mankind'?"
+If the wording or options give the answer away, grade it lower. Exact years and figures are usually 4 or 5 unless famous. Use the whole scale. Do not run commands or read files. For each question return n (its number) and grade (1 to 5).`;
+
+const buildPrompt = (questions) => [RUBRIC, ...questions.map((q, i) => `${i + 1}. [${q.category}] ${q.question} (${shownOptions(q).join(" | ")})`)].join("\n");
+
+// Why a batch can't be trusted, or null. A random batch never comes back with
+// nearly every question on one level; a confused answer does.
+function batchProblem(results, size) {
+  const numbers = new Set(results.map((r) => r.n));
+  if (results.length !== size || numbers.size !== size || [...numbers].some((n) => n < 1 || n > size)) return `${results.length} answers for ${size} questions`;
+  const most = Math.max(...[1, 2, 3, 4, 5].map((g) => results.filter((r) => r.grade === g).length));
+  return size >= 20 && most > size * 0.7 ? `${most} of ${size} on one level` : null;
+}
+
+async function gradeBatch(questions, { effort = EFFORT, onUsage } = {}) {
+  let problem;
+  for (let attempt = 0; attempt < 2; attempt++) {
+    const results = await askModel(buildPrompt(questions), { schema: SCHEMA, effort, onUsage });
+    problem = batchProblem(results, questions.length);
+    if (!problem) return new Map(results.map((r) => [questions[r.n - 1].id, r.grade]));
+  }
+  throw new Error(`bad batch twice: ${problem}`);
+}
+
+const loadState = () => (fs.existsSync(STATE_FILE) ? JSON.parse(fs.readFileSync(STATE_FILE, "utf8")) : {});
+// The grade of a question as it stands, or null if never graded or edited since.
+function gradeOf(state, q) {
+  const [hash, level] = (state[q.id] || "").split(" ");
+  return hash === contentHash(q) ? Number(level) : null;
+}
+
+async function run(limit) {
+  const state = loadState();
+  // Hash order mixes the categories, so batches and partial runs are a fair sample.
+  const open = loadQuestions().filter((q) => !gradeOf(state, q)).sort((a, b) => (sha(a.id) < sha(b.id) ? -1 : 1));
+  const todo = open.slice(0, limit);
+  let done = 0;
+  for (let i = 0; i < todo.length; i += BATCH) {
+    const batch = todo.slice(i, i + BATCH);
+    let grades;
+    try { grades = await gradeBatch(batch); }
+    catch (e) { console.error(`Stopped, progress saved: ${e.message}`); process.exitCode = 1; break; }
+    for (const q of batch) state[q.id] = `${contentHash(q)} ${grades.get(q.id)} ${today()} ${MODEL}`;
+    fs.writeFileSync(STATE_FILE, JSON.stringify(state, null, 1) + "\n");
+    done += batch.length;
+    if (done % 500 === 0) console.log(`  ${done} graded`);
+  }
+  console.log(`${done} graded, ${open.length - done} still to go`);
+}
+
+function printStatus() {
+  const state = loadState(), rows = {}, total = [0, 0, 0, 0, 0, 0];
+  for (const q of loadQuestions()) {
+    const row = (rows[q.category] ??= [0, 0, 0, 0, 0, 0]), g = gradeOf(state, q) ?? 0;
+    row[g]++; total[g]++;
+  }
+  const line = (name, r) => console.log(name.padEnd(22), r.slice(1).map((n) => String(n).padStart(6)).join(""), String(r[0]).padStart(9));
+  console.log("".padEnd(22), [1, 2, 3, 4, 5].map((l) => `L${l}`.padStart(6)).join(""), "ungraded".padStart(9));
+  for (const [name, r] of Object.entries(rows)) line(name, r);
+  line("all", total);
+}
+
+function printList({ level, category, limit }) {
+  const state = loadState();
+  for (const q of loadQuestions().filter((x) => gradeOf(state, x) === level && (!category || x.category === category)).slice(0, limit)) {
+    console.log(`${q.id} [${q.difficulty}] ${q.question} -> ${q.answer}`);
+  }
+}
+
+async function main() {
+  const [command, ...rest] = process.argv.slice(2);
+  const flag = (name) => (rest.find((a) => a.startsWith(`--${name}=`)) || "").split("=")[1];
+  const limit = Number(flag("limit") || (command === "run" ? 1000 : 50));
+  if (!Number.isInteger(limit) || limit < 1) throw new Error("--limit must be a positive whole number");
+  if (command === "run") await run(limit);
+  else if (command === "status") printStatus();
+  else if (command === "list") printList({ level: Number(flag("level")), category: flag("category"), limit });
+  else throw new Error("usage: grade-difficulty.js run|status|list (see the top of this file)");
+}
+
+if (require.main === module) main().catch((e) => { console.error(e.message); process.exit(1); });
+
+module.exports = { buildPrompt, batchProblem, gradeBatch, gradeOf };

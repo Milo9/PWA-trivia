@@ -3,6 +3,23 @@
 (Moved from README.md. The rules that go with it are in `.claude/rules/questions.md`.)
 
 
+## Tried already (read this before changing the process)
+
+Add a row whenever something is tried, above all when it fails. Details are in
+`docs/lessons-learned.md`, "Audit experiments".
+
+| Tried | Result | Verdict |
+|---|---|---|
+| Reading every question in chunks (`audit.js`) | Still missed about 1 wrong question in 54 | Keep, but not enough alone |
+| Another model answering blind (`second-opinion.js`) | 442 real flaws in 23,865 questions; 1 lead in 4 was real | Keep; run it on new and edited questions |
+| Fixing from a lead without checking it | Most leads are the model's own mistake | Never |
+| Another model drafting questions | 40 of 50 were repeats | Not worth it unless the template is current |
+| Cutting what looks too obscure to us | The owner kept 37 of 40 we expected to lose | Don't cut for obscurity alone |
+| Trusting the easy/medium/hard labels | "Medium" covers all five graded levels | Unreliable; regrade |
+| Grading with a "how many would know" number plus a level | Model mixed up the two; whole batches spoiled | Ask for the level only, and reject lopsided batches |
+| Calibrating difficulty on one person's answers | Only shows that hard is harder than easy | Sanity check only, never for cut-offs |
+| Stricter length and wording rules in `validate` | Would add about 890 warnings | Keep them as leads in `audit.js quality` |
+
 `validate.js` and `check-draft.js` only catch schema problems and
 duplication — nothing checks whether an already-shipped question is
 actually *correct* (hallucinated fact, wrong distractor, answer that
@@ -120,6 +137,15 @@ something that never changes), `wording` (cut short or missing an article).
 Prefer fixing the options or the stem over cutting. A run isn't bad in itself
 (capitals are fine); it's bad when nobody would know the answers, like the
 orbital periods of minor moons. Show the user a new kind of run before cutting it.
+
+## Difficulty grading (1 easy to 5 expert)
+
+`scripts/grade-difficulty.js` has Codex judge how many of 100 ordinary casual
+players would know each question. `run` resumes where it stopped, `status` shows
+the spread, `list --level=5` shows the expert ones. Grades are in
+`audit/difficulty.json`; an edited question needs grading again. The app doesn't
+use them yet. Two runs agree exactly about 60% of the time and within one level
+about 97%, so treat neighbouring levels as a blur and don't argue over one step.
 
 ## Free second opinion (Codex)
 

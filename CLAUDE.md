@@ -8,7 +8,7 @@ Read the one doc for your topic before its first step:
 | App code: `*.js` at the root, `index.html`, `styles.css`, `sw.js`, `firebase/`, `test/` | `.claude/rules/app-code.md` |
 | Question data: drafting, merging, auditing, fixing a reported question, templates | `.claude/rules/questions.md` |
 | Adding a batch (draft format, merge steps, finding what to draft) | `docs/adding-questions.md` |
-| An audit pass (`audit.js`, chunks, passes, orphans) | `docs/auditing.md` |
+| An audit pass (`audit.js`, chunks, passes, orphans), or improving the audit process (log what you try there) | `docs/auditing.md` |
 | Player feedback (outbox, Firebase setup, reviewing reports) | `docs/feedback.md` |
 | Overview, layout, question schema, a new category, local testing, deploy | `README.md` |
 | Why a rule exists | `docs/lessons-learned.md` (grep it; it isn't loaded) |
