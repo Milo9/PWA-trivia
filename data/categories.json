@@ -62,10 +62,10 @@
     "name": "Animals & Nature",
     "file": "questions/animals-nature.json",
     "dupeGroup": "general",
-    "questionCount": 1470,
+    "questionCount": 1469,
     "difficultyCounts": {
       "easy": 290,
-      "medium": 841,
+      "medium": 840,
       "hard": 339
     }
   },
@@ -158,10 +158,10 @@
     "name": "World Cultures & Languages",
     "file": "questions/world-cultures.json",
     "dupeGroup": "general",
-    "questionCount": 1509,
+    "questionCount": 1507,
     "difficultyCounts": {
       "easy": 398,
-      "medium": 857,
+      "medium": 855,
       "hard": 254
     }
   },
@@ -181,10 +181,10 @@
     "id": "business-brands",
     "name": "Business & Brands",
     "file": "questions/business-brands.json",
-    "questionCount": 1887,
+    "questionCount": 1886,
     "difficultyCounts": {
       "easy": 437,
-      "medium": 1184,
+      "medium": 1183,
       "hard": 266
     }
   },
