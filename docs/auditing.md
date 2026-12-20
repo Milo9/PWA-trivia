@@ -207,7 +207,9 @@ leaves out `--thinking` for Gemma) scored 25 and 1: only 11 of 32 giveaways, but
 broken (Helium 9). Flash 3.6 was the same kind: 13 giveaways, 15 broken. `gemini-4-hydrogen` returned 503
 "high demand" in the morning and passed later, but in a real `run` 150 a call never came back within
 170 s: use `--batch=80` (a batch that times out is split in half by itself). Its first 320: 5 flags, all real. `gemini-3.8-flash` never finished: no answer within
-170 s, even at 50 questions a batch (16 of its 20 calls spent). Skip it, or try `--thinking minimal`.
+170 s at 150 or 50 a batch, then passed at 80 (timeouts look like Google's load, not size).
+**Batch size changes the score:** Flash 3.6 caught 28 at 150 a batch and 43 at 80. Exam a model
+at the batch size the run will use; the other rows above were at 150 (Hydrogen's about 80).
 First real Helium run, 2026-12-20: 1,800 read in 15 calls, 20 flagged, 14 left after the second
 look, all real (0.8% of those read; Codex found 2%). Half were "as of" pins, the rest giveaways and
 one repeated option.
@@ -235,6 +237,8 @@ alone. Scores on 2026-12-19, leaving out length flaws:
 | Same, `gemini-3.5-flash-lite` (500 a day), 2026-12-20 | 33 | 5 |
 | Same, `gemini-3.6-flash`, 2026-12-20 | 28 | 1 |
 | Same, `gemini-4-hydrogen`, 2026-12-20 | 31 | 0 |
+| Same, `gemini-3.8-flash`, 80 a batch, 2026-12-20 | 40 | 4 |
+| Same, `gemini-3.6-flash`, 80 a batch, 2026-12-20 | 43 | 2 |
 
 Scores move by 2 or 3 between runs. Don't keep tuning on the exam: judge a change
 on a few hundred fresh questions as well. If the checklist changes, raise
