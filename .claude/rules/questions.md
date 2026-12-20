@@ -238,6 +238,9 @@ use judgment for the obviously fine.
   early. `friends-411`–`538` had double the fabrication rate, so budget extra
   WebSearch there. The 12 categories split from `general` have no `topics.json`
   entries.
+- **Badly made questions** (`audit.js quality`, see `docs/auditing.md`): fix the
+  options or stem first, cut second, and mark the fine ones `quality-ok`. Being
+  obscure isn't a reason to cut on its own.
 - Duplicate pairs needing explicit tracking live only in `audit/backlog.json`.
 - **Orphan chunks of generic layers** (music basics, world-cultures dress and
   holidays, mythology-religion easy/medium, food-drink brand identity)

@@ -70,6 +70,7 @@ draft, just applied to content already in `data/`. `next` also prints:
   chars` when the correct option reads as a full sentence next to much
   shorter distractors — see `.claude/rules/questions.md`'s "Answer-leak via option-
   length/format" for why that alone can give the answer away.
+- the quality leads below, and how many questions share this one's template.
 - `! BACKLOG: …` when the id has a parked note from `audit.js note` — see
   below.
 
@@ -100,6 +101,25 @@ chunk already marked `done` will never be handed out by `next` again,
 chunk status — the only way to see notes attached to already-`done` or
 orphaned ids, which need acting on directly rather than waiting for a
 future `next` call that will never come.
+
+## Quality sweep (badly made, not wrong)
+
+`scripts/quality-leads.js` finds questions that can be answered without knowing
+anything, or that read badly. It's free, and its hits are leads to read.
+
+```
+node scripts/audit.js quality                               # counts of open leads
+node scripts/audit.js quality --type=stem --limit=50        # list one type
+node scripts/audit.js quality --type=runs                   # templates used 8+ times in a category
+node scripts/audit.js quality-ok <id> ...                   # read and fine: stop flagging it
+```
+
+Types: `length` (the answer is much longer than the other options), `stem` (a
+word only the answer has is in the question), `asof` ("as of 2026" on
+something that never changes), `wording` (cut short or missing an article).
+Prefer fixing the options or the stem over cutting. A run isn't bad in itself
+(capitals are fine); it's bad when nobody would know the answers, like the
+orbital periods of minor moons. Show the user a new kind of run before cutting it.
 
 ## Free second opinion (Codex)
 

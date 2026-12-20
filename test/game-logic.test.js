@@ -292,3 +292,28 @@ test("a daily quit part-way records the unanswered questions as misses", () => {
   assert.equal(d.lastTotal, 10);
   assert.equal(d.streak, 1);
 });
+
+const hardRuns = (questions) => questions.filter((q, i) => i > 0 && q.difficulty === "hard" && questions[i - 1].difficulty === "hard").length;
+const countHard = (questions) => questions.filter((q) => q.difficulty === "hard").length;
+
+test("buildRound 'any': hard questions are capped and never back to back", () => {
+  // Half the category is hard, far more than the real bank.
+  const cat = makeCategory("c", 600, (i) => (i % 2 ? "hard" : "medium"));
+  for (const settings of [{ mode: "standard", count: 10 }, { mode: "standard", count: 20 }, { mode: "survival", count: 10 }]) {
+    for (let seed = 1; seed <= 200; seed++) {
+      const { questions } = L.buildRound([cat], { ...settings, difficulty: "any" }, {}, seededRng(seed));
+      assert.ok(countHard(questions) <= Math.ceil(questions.length * L.MAX_HARD_SHARE));
+      assert.equal(hardRuns(questions), 0);
+      assert.equal(new Set(questions.map((q) => q.id)).size, questions.length);
+    }
+  }
+});
+
+test("buildRound still fills a round when hard questions are all that's left or asked for", () => {
+  const cat = makeCategory("c", 40, (i) => (i < 30 ? "hard" : "easy"));
+  assert.equal(countHard(L.buildRound([cat], { mode: "standard", count: 10, difficulty: "hard" }, {}, seededRng(1)).questions), 10);
+  const seen = { c: new Set(cat.questions.filter((q) => q.difficulty === "easy").map((q) => q.id)) };
+  const { questions, resetCategoryIds } = L.buildRound([cat], { mode: "standard", count: 10, difficulty: "any" }, seen, seededRng(1));
+  assert.equal(questions.length, 10);
+  assert.deepEqual(resetCategoryIds, [], "new hard questions are used before any repeat");
+});

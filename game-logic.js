@@ -16,6 +16,8 @@
   // survival round (thousands of questions) would blow past localStorage's
   // ~5MB quota on iOS Safari and silently break resume.
   const SURVIVAL_POOL_CAP = 150;
+  // In an "any difficulty" round, at most this share of the questions are hard.
+  const MAX_HARD_SHARE = 0.3;
 
   function shuffle(array, rng = Math.random) {
     const copy = array.slice();
@@ -34,6 +36,25 @@
     return settings.mode === "survival"
       ? Math.min(SURVIVAL_POOL_CAP, poolSize)
       : Math.min(settings.count, poolSize);
+  }
+
+  const isHard = (q) => q.difficulty === "hard";
+
+  // Random play order in which no two hard questions are adjacent: each goes
+  // into its own random gap between the others. A plain shuffle put 2+ in a row
+  // in up to 44% of single-category rounds, and a chain of unknowns is no fun.
+  // With more hard questions than gaps (a "Hard" round), it's a plain shuffle.
+  function pacedOrder(questions, rng = Math.random) {
+    const hard = shuffle(questions.filter(isHard), rng);
+    const rest = shuffle(questions.filter((q) => !isHard(q)), rng);
+    if (hard.length > rest.length + 1) return shuffle(questions, rng);
+    const gaps = new Set(shuffle(Array.from({ length: rest.length + 1 }, (_, i) => i), rng).slice(0, hard.length));
+    const ordered = [];
+    for (let i = 0; i <= rest.length; i++) {
+      if (gaps.has(i)) ordered.push(hard.pop());
+      if (i < rest.length) ordered.push(rest[i]);
+    }
+    return ordered;
   }
 
   // Builds a round's question list from the selected categories.
@@ -74,6 +95,7 @@
     const picked = [];
     const pickedIds = new Set();
     const resetCategoryIds = [];
+    let hardLeft = settings.difficulty === "any" ? Math.ceil(requested * MAX_HARD_SHARE) : Infinity;
 
     while (picked.length < requested) {
       let progressed = false;
@@ -88,7 +110,15 @@
           pool.unseen = shuffle(pool.filtered.filter((q) => !pickedIds.has(q.id)), rng);
         }
         if (pool.unseen.length === 0) continue;
-        const q = pool.unseen.pop();
+        // Once the round has its share of hard questions, skip past them. If
+        // only hard ones are unseen, a new hard question beats a repeat.
+        let at = pool.unseen.length - 1;
+        if (hardLeft <= 0) {
+          while (at >= 0 && isHard(pool.unseen[at])) at--;
+          if (at < 0) at = pool.unseen.length - 1;
+        }
+        const [q] = pool.unseen.splice(at, 1);
+        if (isHard(q)) hardLeft--;
         picked.push(q);
         pickedIds.add(q.id);
         progressed = true;
@@ -98,7 +128,7 @@
 
     // Round-robin picks come out as a fixed A, B, C, A, B, C cycle; shuffle the
     // play order so the balance holds without the pattern.
-    const questions = shuffle(picked, rng).map((q) => ({ ...q, shuffledOptions: shuffle(q.options, rng) }));
+    const questions = pacedOrder(picked, rng).map((q) => ({ ...q, shuffledOptions: shuffle(q.options, rng) }));
     return { questions, seenByCat: nextSeen, resetCategoryIds };
   }
 
@@ -341,6 +371,8 @@
     dailyShareText,
     SURVIVAL_LIVES,
     SURVIVAL_POOL_CAP,
+    MAX_HARD_SHARE,
+    pacedOrder,
     shuffle,
     filterByDifficulty,
     requestedCountFor,
