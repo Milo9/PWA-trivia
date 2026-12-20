@@ -81,7 +81,58 @@ const LOCKDOWN = [
 
 // The only provider-specific part: prompt in, array of results out. Also used
 // by grade-difficulty.js, which passes its own schema and reasoning effort.
-function askModel(prompt, { schema = SCHEMA, effort = "medium", onUsage = () => {} } = {}) {
+// onModel gets the model that actually answered, to record with the results.
+// A thrown error's .kind is the free-agent runner's ("quota", "bad_answer"...).
+let provider = { name: "codex", model: MODEL };
+function useProvider(name, model) {
+  if (name === "codex") provider = { name, model: model || MODEL };
+  else if (name === "gemini") provider = { name, model: model || GEMINI_MODEL };
+  else throw new Error(`unknown provider ${name}: codex or gemini`);
+}
+const askModel = (prompt, opts = {}) => (provider.name === "codex" ? askCodex(prompt, opts) : askFreeAgent(prompt, opts));
+
+// The free-agent runner, a local tool kept outside this repo (its CONTRACT.md
+// sits beside it). Its path is in FREE_AGENT_SCRIPT or ~/.offline-trivia/free-agent.txt.
+// It sends the prompt alone, with no tools or files. Free tiers may train on
+// it, so only public questions go out, as everywhere here.
+function freeAgentScript() {
+  if (process.env.FREE_AGENT_SCRIPT) return process.env.FREE_AGENT_SCRIPT;
+  const file = path.join(os.homedir(), ".offline-trivia", "free-agent.txt");
+  if (!fs.existsSync(file)) throw new Error(`no free-agent runner: put its path in ${file}`);
+  return fs.readFileSync(file, "utf8").trim();
+}
+const GEMINI_MODEL = "gemini-4-hydrogen";
+function askFreeAgent(prompt, { schema = SCHEMA, effort = "medium", onUsage = () => {}, onModel = () => {} } = {}) {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "free-agent-"));
+  fs.writeFileSync(path.join(dir, "schema.json"), JSON.stringify(schema));
+  const args = [freeAgentScript(), "ask", "--provider", provider.name, "--model", provider.model, "--schema", path.join(dir, "schema.json"),
+    "--thinking", effort, "--timeout", String(TIMEOUT_MS / 1000 - 10)];
+  return new Promise((resolve, reject) => {
+    const child = spawn(process.env.FREE_AGENT_PYTHON || "python", args, { env: { ...process.env, PYTHONIOENCODING: "utf-8" } });
+    let out = "", err = "";
+    child.stdout.on("data", (d) => { out += d; });
+    child.stderr.on("data", (d) => { err += d; });
+    const timer = setTimeout(() => child.kill(), TIMEOUT_MS);
+    child.on("error", reject);
+    child.on("close", (code) => {
+      clearTimeout(timer);
+      fs.rmSync(dir, { recursive: true, force: true });
+      let answer;
+      try { answer = JSON.parse(out.trim().split("\n").pop()); }
+      catch (e) { return reject(new Error(`free-agent exited ${code} with no answer: ${err.slice(-300)}`)); }
+      if (!answer.ok) return reject(Object.assign(new Error(`free-agent ${answer.error}: ${answer.message}${answer.resets_at ? `; resets ${answer.resets_at}` : ""}`), { kind: answer.error }));
+      if (answer.usage) onUsage(answer.usage);
+      onModel(String(answer.model || provider.model).replace(/\s+/g, "-"));
+      const results = answer.json && answer.json.results;
+      if (!Array.isArray(results)) return reject(Object.assign(new Error("free-agent answer has no results list"), { kind: "bad_answer" }));
+      resolve(results);
+    });
+    child.stdin.on("error", () => {});
+    child.stdin.end(prompt, "utf8");
+  });
+}
+
+function askCodex(prompt, { schema = SCHEMA, effort = "medium", onUsage = () => {}, onModel = () => {} } = {}) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "second-opinion-"));
   fs.writeFileSync(path.join(dir, "schema.json"), JSON.stringify(schema));
   // shell: codex is a .cmd on Windows. Every argument is a fixed string.
@@ -102,6 +153,7 @@ function askModel(prompt, { schema = SCHEMA, effort = "medium", onUsage = () => 
         const usage = [...log.matchAll(/"usage":(\{[^{}]*\})/g)].pop();
         if (usage) onUsage(JSON.parse(usage[1]));
         if (code !== 0) throw new Error(`codex exited ${code}: ${log.slice(-600)}`);
+        onModel(MODEL);
         resolve(JSON.parse(fs.readFileSync(path.join(dir, "out.json"), "utf8")).results);
       } catch (e) { reject(e); }
       finally { try { fs.rmSync(dir, { recursive: true, force: true }); } catch (e) { /* temp folder */ } }
@@ -258,4 +310,4 @@ async function main() {
 
 if (require.main === module) main().catch((e) => { console.error(e.message); process.exit(1); });
 
-module.exports = { MODEL, askModel, loadState, checkedAsIs, loadQuestions, hashesAt, onlyPublic, changedQuestions, idsFrom, sha, today, buildPrompt, compare, shownOptions, contentHash };
+module.exports = { MODEL, askModel, useProvider, loadState, checkedAsIs, loadQuestions, hashesAt, onlyPublic, changedQuestions, idsFrom, sha, today, buildPrompt, compare, shownOptions, contentHash };

@@ -11,6 +11,12 @@
 //   node scripts/quality-read.js resolve <real|false> <id> [<id> ...]   # before fixing
 //   node scripts/quality-read.js exam           # score the checklist and the word rules
 //
+// run, confirm and exam take --provider=gemini [--model=<id>] [--batch=150] to
+// use the free Gemini key through the local free-agent runner instead
+// of Codex. Out of allowance: it stops with progress saved; run it again after
+// the reset. An answer that is cut off or blocked: the batch is split in half,
+// and below 20 questions it is left unread for a later run.
+//
 // Long answers are left to quality-leads.js: on the exam it caught 30 of 30 of
 // those and the model only 7, while the model was better at broken questions.
 //
@@ -20,14 +26,15 @@
 
 const fs = require("fs");
 const path = require("path");
-const { MODEL, askModel, loadQuestions, onlyPublic, idsFrom, sha, today, shownOptions, contentHash } = require("./second-opinion.js");
+const { askModel, useProvider, loadQuestions, onlyPublic, idsFrom, sha, today, shownOptions, contentHash } = require("./second-opinion.js");
 const { qualityLeads } = require("./quality-leads.js");
 
 const AUDIT_DIR = path.join(__dirname, "..", "audit");
 const STATE_FILE = path.join(AUDIT_DIR, "quality-read.json");
 const EXAM_FILE = path.join(AUDIT_DIR, "exam.json");
 const CHECKLIST_VERSION = 1;
-const BATCH = 100, CONFIRM_BATCH = 40, EFFORT = "low";
+let BATCH = 100;
+const CONFIRM_BATCH = 40, EFFORT = "low", SMALLEST_SPLIT = 20;
 const FLAWS = ["none", "giveaway", "unclear", "options", "ages", "offensive"];
 
 const CHECKLIST = `Read these multiple-choice trivia questions as a strict editor. The correct answer is marked with *. For each, name its most serious flaw, or "none". Most questions are fine: flag only what you would really send back.
@@ -82,12 +89,12 @@ function batchProblem(results, size, canaryNumber) {
 }
 
 // Map of position in `questions` -> { flaw, note }.
-async function readBatch(questions, { onUsage, ask = askModel } = {}) {
+async function readBatch(questions, { onUsage, onModel, ask = askModel } = {}) {
   const at = parseInt(sha(questions.map((q) => q.id).join()).slice(0, 6), 16) % (questions.length + 1);
   const shown = [...questions.slice(0, at), CANARY, ...questions.slice(at)];
   let problem;
   for (let attempt = 0; attempt < 2; attempt++) {
-    const results = await ask(buildPrompt(shown), { schema: SCHEMA, effort: EFFORT, onUsage });
+    const results = await ask(buildPrompt(shown), { schema: SCHEMA, effort: EFFORT, onUsage, onModel });
     problem = batchProblem(results, shown.length, at + 1);
     if (!problem) return results.filter((r) => r.n !== at + 1).sort((a, b) => a.n - b.n).map((r, i) => (r.flaw === "ages" && /\bas of\b/i.test(questions[i].question) ? { flaw: "none", note: "" } : { flaw: r.flaw, note: r.note.trim() }));
   }
@@ -133,23 +140,34 @@ async function run({ limit, category, ids }) {
     .filter((q) => (!ids || ids.includes(q.id)) && (!category || q.category === category) && !readAsIs(state, q))
     .sort((a, b) => (sha(a.id) < sha(b.id) ? -1 : 1));
   const todo = open.slice(0, limit);
-  let done = 0, flagged = 0;
-  for (let i = 0; i < todo.length; i += BATCH) {
-    const batch = todo.slice(i, i + BATCH);
-    let results;
-    try { results = await readBatch(batch); }
-    catch (e) { console.error(`Stopped, progress saved: ${e.message}`); process.exitCode = 1; break; }
+  let done = 0, flagged = 0, skipped = 0;
+  const batches = [];
+  for (let i = 0; i < todo.length; i += BATCH) batches.push(todo.slice(i, i + BATCH));
+  while (batches.length) {
+    const batch = batches.shift();
+    let results, model;
+    try { results = await readBatch(batch, { onModel: (m) => { model = m; } }); }
+    catch (e) {
+      if (e.kind === "bad_answer" && batch.length >= SMALLEST_SPLIT * 2) {
+        console.error(`  ${e.message}: splitting ${batch.length} in half`);
+        batches.unshift(batch.slice(0, batch.length / 2), batch.slice(batch.length / 2));
+        continue;
+      }
+      if (e.kind === "bad_answer") { console.error(`  ${e.message}: ${batch.length} left unread`); skipped += batch.length; continue; }
+      console.error(`Stopped, progress saved: ${e.message}`); process.exitCode = 1; break;
+    }
     batch.forEach((q, j) => {
-      state.checked[q.id] = `${contentHash(q)} v${CHECKLIST_VERSION} ${today()} ${MODEL}`;
+      state.checked[q.id] = `${contentHash(q)} v${CHECKLIST_VERSION} ${today()} ${model}`;
       delete state.leads[q.id];
       if (results[j].flaw !== "none") { state.leads[q.id] = results[j]; flagged++; }
     });
     saveState(state);
+    const before = done;
     done += batch.length;
-    if (done % 500 === 0) console.log(`  ${done} read, ${flagged} flagged`);
+    if (Math.floor(done / 500) > Math.floor(before / 500)) console.log(`  ${done} read, ${flagged} flagged`);
   }
-  console.log(`${done} read, ${flagged} flagged, ${open.length - done} still to go`);
-  await confirm();
+  console.log(`${done} read, ${flagged} flagged, ${skipped ? `${skipped} skipped, ` : ""}${open.length - done} still to go`);
+  if (process.exitCode !== 1) await confirm();
 }
 
 function printLeads({ flaw, limit }) {
@@ -223,6 +241,9 @@ async function exam() {
 async function main() {
   const [command, ...rest] = process.argv.slice(2);
   const flag = (name) => (rest.find((a) => a.startsWith(`--${name}=`)) || "").split("=")[1];
+  if (flag("provider")) { useProvider(flag("provider"), flag("model")); if (flag("provider") === "gemini") BATCH = 150; }
+  if (flag("batch")) BATCH = Number(flag("batch"));
+  if (!Number.isInteger(BATCH) || BATCH < SMALLEST_SPLIT) throw new Error(`--batch must be a whole number, at least ${SMALLEST_SPLIT}`);
   const limit = Number(flag("limit") || (command === "run" ? 500 : 50));
   if (!Number.isInteger(limit) || limit < 1) throw new Error("--limit must be a positive whole number");
   if (command === "run") await run({ limit, category: flag("category"), ids: idsFrom(flag) });

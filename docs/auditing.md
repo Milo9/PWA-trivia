@@ -197,6 +197,14 @@ node scripts/quality-read.js exam                # score the checklist
 Every batch hides one broken question, and a batch that misses it is rejected.
 Giveaway flags get a second look at the end of a `run`.
 
+**Gemini instead of Codex:** add `--provider=gemini` (to `run`, `confirm` or `exam`). It
+goes through the local free-agent runner, kept outside this repo (its path is in
+`~/.offline-trivia/free-agent.txt`, its CONTRACT.md beside it; `free_agent.py usage` counts today's calls) with 150 questions a call, and records the model
+that answered. At the daily limit it stops with progress saved. A cut-off answer splits the
+batch in half. Run `exam` with it before trusting its flags (not done yet as of 2026-12-20).
+Tested offline with a fake server: `FREE_AGENT_HOME` and `FREE_AGENT_GEMINI_URL` point the
+runner at a scratch folder and a local server.
+
 The first 7,000 of the ~21,000 never-read questions were read on 2026-12-20, in random
 order: 228 flags left after the second look, 140 real (2% of those read), for about 1.5% of
 the monthly Codex allowance per 1,000. Mostly a distractor that repeats or overlaps the
