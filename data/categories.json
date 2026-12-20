@@ -19,10 +19,10 @@
     "questionCount": 930,
     "difficultyCounts": {
       "easy": 41,
-      "medium": 188,
-      "tricky": 221,
-      "hard": 259,
-      "expert": 221
+      "medium": 189,
+      "tricky": 220,
+      "hard": 260,
+      "expert": 220
     }
   },
   {
@@ -77,8 +77,8 @@
       "easy": 123,
       "medium": 240,
       "tricky": 355,
-      "hard": 467,
-      "expert": 277
+      "hard": 468,
+      "expert": 276
     }
   },
   {
@@ -90,8 +90,8 @@
     "difficultyCounts": {
       "easy": 122,
       "medium": 218,
-      "tricky": 283,
-      "hard": 250,
+      "tricky": 284,
+      "hard": 249,
       "expert": 175
     }
   },
@@ -188,9 +188,9 @@
     "difficultyCounts": {
       "easy": 127,
       "medium": 229,
-      "tricky": 342,
-      "hard": 475,
-      "expert": 327
+      "tricky": 345,
+      "hard": 474,
+      "expert": 325
     }
   },
   {
@@ -213,9 +213,9 @@
     "file": "questions/business-brands.json",
     "questionCount": 1875,
     "difficultyCounts": {
-      "easy": 178,
+      "easy": 179,
       "medium": 265,
-      "tricky": 391,
+      "tricky": 390,
       "hard": 528,
       "expert": 513
     }
