@@ -46,7 +46,10 @@ question can have both a 🤷 and a 👎.
 `npm run feedback-pull` records new marks in `audit/no-idea.json`, which puts
 the question at level 5 (see "Difficulty grading" in `docs/auditing.md`) for
 good, even if it's edited or regraded. Anyone can write to the database, so
-read the list it prints and delete an id from the file if a mark is silly.
+read the list it prints. The owner wants every mark kept at Expert, even on easy
+questions, until they review the list: `node scripts/grade-difficulty.js no-idea`
+shows it beside the model's grades, and `no-idea --remove <id>` drops one for
+good (deleting it from the file doesn't: the next pull adds it back).
 Never cut a question because of a 🤷: cuts are asked for with 👎 and a note.
 
 ## One-time setup (needs a person, not an agent)

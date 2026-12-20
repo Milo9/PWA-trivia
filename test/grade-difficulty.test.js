@@ -1,7 +1,7 @@
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("fs"), os = require("os"), path = require("path");
-const { buildPrompt, batchProblem, gradeOf, markNoIdea } = require("../scripts/grade-difficulty.js");
+const { buildPrompt, batchProblem, gradeOf, markNoIdea, removeNoIdea } = require("../scripts/grade-difficulty.js");
 const { contentHash } = require("../scripts/second-opinion.js");
 
 const q = { id: "general-001", category: "general", question: "Capital of France?", options: ["Paris", "Lyon", "Nice", "Lille"], answer: "Paris" };
@@ -35,5 +35,10 @@ test("a player's no-idea mark means level 5, even after an edit, and isn't added
     assert.equal(gradeOf(state, q), 1);
     assert.equal(gradeOf(state, q, marks), 5);
     assert.equal(gradeOf(state, { ...q, question: "Edited?" }, marks), 5);
+    // A removed mark goes back to the model's grade, and the next pull can't re-add it.
+    removeNoIdea([q.id], file);
+    assert.equal(gradeOf(state, q, JSON.parse(fs.readFileSync(file, "utf8"))), 1);
+    assert.deepEqual(markNoIdea([q.id], file), []);
+    assert.throws(() => removeNoIdea([q.id], file), /not marked/);
   } finally { fs.rmSync(dir, { recursive: true, force: true }); }
 });

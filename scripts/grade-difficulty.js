@@ -4,6 +4,8 @@
 //
 //   node scripts/grade-difficulty.js run [--limit=1000]
 //   node scripts/grade-difficulty.js no-idea <id> [<id> ...]  # a player had no idea: level 5
+//   node scripts/grade-difficulty.js no-idea                   # review the marks, with the model's own grades
+//   node scripts/grade-difficulty.js no-idea --remove <id> ... # back to the model's grade, and stays removed
 //   node scripts/grade-difficulty.js status                 # spread by level and category
 //   node scripts/grade-difficulty.js list --level=5 [--category=<id>] [--limit=50]
 //
@@ -17,7 +19,8 @@ const { MODEL, askModel, loadQuestions, sha, today, shownOptions, contentHash } 
 
 const STATE_FILE = path.join(__dirname, "..", "audit", "difficulty.json");
 // 100 per call at low effort graded as well as 50 at medium, for 40% fewer tokens.
-// id -> date. A player's 🤷 always means level 5, whatever the model says and
+// id -> date, or "removed <date>" (kept, or the next feedback-pull would add
+// the mark again from the database). A player's 🤷 always means level 5, whatever the model says and
 // however the question is edited later. `npm run feedback-pull` adds these.
 const NO_IDEA_FILE = path.join(__dirname, "..", "audit", "no-idea.json");
 const BATCH = 100, EFFORT = "low";
@@ -64,11 +67,12 @@ async function gradeBatch(questions, { effort = EFFORT, onUsage } = {}) {
 const loadState = () => (fs.existsSync(STATE_FILE) ? JSON.parse(fs.readFileSync(STATE_FILE, "utf8")) : {});
 // The grade of a question as it stands, or null if never graded or edited since.
 function gradeOf(state, q, noIdea = {}) {
-  if (noIdea[q.id]) return 5;
+  if (isMarked(noIdea, q.id)) return 5;
   const [hash, level] = (state[q.id] || "").split(" ");
   return hash === contentHash(q) ? Number(level) : null;
 }
 
+const isMarked = (marks, id) => !!marks[id] && !marks[id].startsWith("removed");
 const loadNoIdea = () => (fs.existsSync(NO_IDEA_FILE) ? JSON.parse(fs.readFileSync(NO_IDEA_FILE, "utf8")) : {});
 // Returns the ids that weren't marked before.
 function markNoIdea(ids, file = NO_IDEA_FILE) {
@@ -77,6 +81,23 @@ function markNoIdea(ids, file = NO_IDEA_FILE) {
   for (const id of added) marks[id] = today();
   if (added.length) fs.writeFileSync(file, JSON.stringify(marks, null, 1) + "\n");
   return added;
+}
+
+function removeNoIdea(ids, file = NO_IDEA_FILE) {
+  const marks = JSON.parse(fs.readFileSync(file, "utf8")), missing = ids.filter((id) => !isMarked(marks, id));
+  if (missing.length) throw new Error(`not marked: ${missing.join(", ")}`);
+  for (const id of ids) marks[id] = `removed ${today()}`;
+  fs.writeFileSync(file, JSON.stringify(marks, null, 1) + "\n");
+}
+
+function printNoIdea() {
+  const state = loadState(), marks = loadNoIdea(), byId = new Map(loadQuestions().map((q) => [q.id, q]));
+  const ids = Object.keys(marks).filter((id) => isMarked(marks, id));
+  for (const id of ids) {
+    const q = byId.get(id);
+    console.log(q ? `${id} (marked ${marks[id]}, model's grade ${gradeOf(state, q) ?? "none yet"}) ${q.question} -> ${q.answer}` : `${id}: question no longer exists`);
+  }
+  console.log(`${ids.length} marked`);
 }
 
 async function run(limit) {
@@ -108,7 +129,7 @@ function printStatus() {
   console.log("".padEnd(22), [1, 2, 3, 4, 5].map((l) => `L${l}`.padStart(6)).join(""), "ungraded".padStart(9));
   for (const [name, r] of Object.entries(rows)) line(name, r);
   line("all", total);
-  console.log(`${Object.keys(noIdea).length} marked "no idea" by a player`);
+  console.log(`${Object.keys(noIdea).filter((id) => isMarked(noIdea, id)).length} marked "no idea" by a player`);
 }
 
 function printList({ level, category, limit }) {
@@ -125,9 +146,15 @@ async function main() {
   if (!Number.isInteger(limit) || limit < 1) throw new Error("--limit must be a positive whole number");
   if (command === "run") await run(limit);
   else if (command === "no-idea") {
-    const known = new Set(loadQuestions().map((q) => q.id)), unknown = rest.filter((id) => !known.has(id));
-    if (!rest.length || unknown.length) throw new Error(rest.length ? `no such question: ${unknown.join(", ")}` : "usage: no-idea <id> [<id> ...]");
-    console.log(`${markNoIdea(rest).length} newly marked`);
+    const ids = rest.filter((a) => !a.startsWith("--"));
+    const known = new Set(loadQuestions().map((q) => q.id)), unknown = ids.filter((id) => !known.has(id));
+    if (unknown.length) throw new Error(`no such question: ${unknown.join(", ")}`);
+    if (rest.includes("--remove")) {
+      if (!ids.length) throw new Error("usage: no-idea --remove <id> [<id> ...]");
+      removeNoIdea(ids);
+      console.log(`${ids.length} removed`);
+    } else if (!ids.length) printNoIdea();
+    else console.log(`${markNoIdea(ids).length} newly marked`);
   } else if (command === "status") printStatus();
   else if (command === "list") printList({ level: Number(flag("level")), category: flag("category"), limit });
   else throw new Error("usage: grade-difficulty.js run|no-idea|status|list (see the top of this file)");
@@ -135,4 +162,4 @@ async function main() {
 
 if (require.main === module) main().catch((e) => { console.error(e.message); process.exit(1); });
 
-module.exports = { buildPrompt, batchProblem, gradeBatch, gradeOf, markNoIdea };
+module.exports = { buildPrompt, batchProblem, gradeBatch, gradeOf, markNoIdea, removeNoIdea };
