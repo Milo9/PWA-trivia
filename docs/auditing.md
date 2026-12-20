@@ -122,8 +122,20 @@ unchecked again.
 
 Look up every lead you aren't certain of; never fix from the lead alone.
 Send only question text, never player feedback. In December 2026
-all hard and medium questions outside the two sitcoms were checked: hard, 362
-leads, 112 real (1 in 39); medium, 700 leads, 199 real (1 in 61). Easy
-questions were not. Leads where the model picked our answer but named a second
-correct option were the best (123 of 155); notes the worst (64 of 328). After rewording a stem,
+every question was checked:
+
+| Group | Checked | Leads | Real |
+|---|---|---|---|
+| Hard | 4,318 | 362 | 112 (1 in 39) |
+| Medium | 12,180 | 700 | 199 (1 in 61) |
+| Easy | 5,530 | 199 | 73 (1 in 76) |
+| Friends, Big Bang Theory | 1,837 | 327 | 58 (1 in 32) |
+
+On the sitcoms the model is usually the one that's wrong, but they also had
+the most flaws, mainly scenes that never happened: check the premise against
+an episode source, not just the answer. Elsewhere, leads where the model
+picked our answer but named a second correct option were the best, and notes
+the worst. `run` stops at 500 questions unless given `--limit`.
+
+After rewording a stem,
 grep for the new wording: the rewrite can duplicate an existing question.

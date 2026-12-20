@@ -11,9 +11,9 @@
 //   node scripts/second-opinion.js status                     # coverage of the current questions
 //   node scripts/second-opinion.js history <id>               # every recorded check of one question
 //
-// In the 2026-12-19 trial, sitcom questions and "note" leads were nearly all
-// false alarms, so `run` skips the sitcoms unless named with --category/--ids
-// and `leads` hides notes unless asked.
+// On the sitcoms most leads are false alarms that need an episode source to
+// settle, so `run` skips them unless named with --category/--ids. Notes are
+// the weakest leads, so `leads` hides them unless asked.
 //
 // Progress is in audit/second-opinion.json. A question is asked again only if
 // its text, options or answer changed, so an interrupted run just continues.
@@ -124,12 +124,12 @@ const saveState = (state) => fs.writeFileSync(STATE_FILE, JSON.stringify(state, 
 async function run(opts) {
   const state = loadState();
   // Hash order is a stable random sample, so a partial run isn't skewed to one category.
-  const todo = loadQuestions()
+  const matching = loadQuestions()
     .filter((q) => (opts.ids ? opts.ids.includes(q.id) : opts.category || !SKIPPED_CATEGORIES.includes(q.category)))
     .filter((q) => (!opts.difficulty || q.difficulty === opts.difficulty) && (!opts.category || q.category === opts.category))
     .filter((q) => !checkedAsIs(state, q))
-    .sort((a, b) => (sha(a.id) < sha(b.id) ? -1 : 1))
-    .slice(0, opts.limit);
+    .sort((a, b) => (sha(a.id) < sha(b.id) ? -1 : 1));
+  const todo = matching.slice(0, opts.limit);
   const batches = [];
   for (let i = 0; i < todo.length; i += BATCH) batches.push(todo.slice(i, i + BATCH));
   console.log(`${todo.length} question(s) in ${batches.length} call(s)`);
@@ -156,6 +156,7 @@ async function run(opts) {
   }
   await Promise.all(Array.from({ length: PARALLEL }, worker));
   if (failed) { console.error(`Stopped, progress saved: ${failed.message}`); process.exitCode = 1; }
+  if (done < matching.length) console.log(`${matching.length - done} matching question(s) still unchecked: run again to continue`);
 }
 
 function printLeads(showNotes) {

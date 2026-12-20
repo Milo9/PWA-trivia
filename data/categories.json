@@ -3,22 +3,22 @@
     "id": "friends",
     "name": "Friends",
     "file": "questions/friends.json",
-    "questionCount": 941,
+    "questionCount": 928,
     "difficultyCounts": {
       "easy": 165,
-      "medium": 559,
-      "hard": 217
+      "medium": 550,
+      "hard": 213
     }
   },
   {
     "id": "big-bang-theory",
     "name": "The Big Bang Theory",
     "file": "questions/big-bang-theory.json",
-    "questionCount": 943,
+    "questionCount": 938,
     "difficultyCounts": {
       "easy": 123,
-      "medium": 560,
-      "hard": 260
+      "medium": 556,
+      "hard": 259
     }
   },
   {
