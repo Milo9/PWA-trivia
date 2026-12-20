@@ -97,9 +97,13 @@ const STOPWORDS = new Set([
   "and", "or", "his", "her", "their", "its", "this", "that",
 ]);
 
+// A date like "as of 2026" is left out: it made the same question, asked with
+// and without it, look different enough to pass the near-duplicate check.
+const AS_OF_DATE = /\bas of (early |late |mid-?)?\d{4}\b/gi;
+
 function wordSet(text) {
   return new Set(
-    normalize(text)
+    normalize(text.replace(AS_OF_DATE, " "))
       .split(" ")
       .filter((w) => w && !STOPWORDS.has(w))
   );

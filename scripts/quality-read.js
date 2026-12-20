@@ -1,0 +1,238 @@
+#!/usr/bin/env node
+// Has another model read questions against a checklist for being badly made:
+// guessable, unclear, broken options, out of date, offensive. It doesn't judge
+// facts (second-opinion.js) or difficulty (grade-difficulty.js). Each flag is a
+// lead to read, never an automatic fix. Only send questions that are already
+// public, i.e. pushed.
+//
+//   node scripts/quality-read.js run [--limit=500] [--category=<id>] [--ids=a,b]
+//   node scripts/quality-read.js confirm        # second look at new flags; run does this at the end
+//   node scripts/quality-read.js leads [--flaw=<type>] [--limit=50]
+//   node scripts/quality-read.js resolve <real|false> <id> [<id> ...]   # before fixing
+//   node scripts/quality-read.js exam           # score the checklist and the word rules
+//
+// Long answers are left to quality-leads.js: on the exam it caught 30 of 30 of
+// those and the model only 7, while the model was better at broken questions.
+//
+// State is in audit/quality-read.json: checked[id] = "<content hash>
+// v<CHECKLIST_VERSION> <date> <model>". Editing a question, or raising the
+// version after changing the checklist, makes it unread again.
+
+const fs = require("fs");
+const path = require("path");
+const { MODEL, askModel, loadQuestions, onlyPublic, sha, today, shownOptions, contentHash } = require("./second-opinion.js");
+const { qualityLeads } = require("./quality-leads.js");
+
+const AUDIT_DIR = path.join(__dirname, "..", "audit");
+const STATE_FILE = path.join(AUDIT_DIR, "quality-read.json");
+const EXAM_FILE = path.join(AUDIT_DIR, "exam.json");
+const CHECKLIST_VERSION = 1;
+const BATCH = 100, CONFIRM_BATCH = 40, EFFORT = "low";
+const FLAWS = ["none", "giveaway", "unclear", "options", "ages", "offensive"];
+
+const CHECKLIST = `Read these multiple-choice trivia questions as a strict editor. The correct answer is marked with *. For each, name its most serious flaw, or "none". Most questions are fine: flag only what you would really send back.
+giveaway: someone who does NOT know the subject could still pick the right answer, because the question contains or describes the answer's own words, or only one option fits the question's grammar or category. Ignore length: another check covers it. Not a giveaway: sharing a generic word such as "river", a word that the wrong options share too, or a clue that only helps people who know the subject.
+unclear: not a real question, garbled, missing words, asks one thing but the answer fits another, or can't be understood alone.
+options: a wrong option is broken, absurd, an obvious joke, a different kind of thing from the rest, or means the same as the answer or another option.
+ages: the fact changes over time (records, office holders, prices, counts) and the question gives no date. Never flag one that says "as of" a year, and past events don't age.
+offensive: contains a slur or an outdated name for a people, or is crude or sexual.
+Do NOT judge whether the answer is true, how hard it is, or spelling style. note: under 12 words saying what is wrong, empty for "none". Do not run commands or read files. Return every question with its number n.`;
+
+const SCHEMA = {
+  type: "object", additionalProperties: false, required: ["results"],
+  properties: { results: { type: "array", items: {
+    type: "object", additionalProperties: false, required: ["n", "flaw", "note"],
+    properties: { n: { type: "integer" }, flaw: { type: "string", enum: FLAWS }, note: { type: "string" } },
+  } } },
+};
+
+// The first read calls merely easy questions giveaways, so those flags get a
+// second look. Only those: used on every flag it threw out 10 of the exam's 16
+// caught broken questions.
+const needsSecondLook = (l) => l.flaw === "giveaway";
+
+const CONFIRM = `An editor flagged these multiple-choice trivia questions as giving their answer away. The correct answer is marked with *. About half of the flags are wrong. Decide for each whether the question really needs rewriting.
+keep = true only if someone who has never heard of any of the options could pick the answer from the wording alone. keep = false if the question is merely easy, describes the thing in the ordinary way, needs some knowledge of the subject to use the clue, or if the complaint misreads the question, or the question doesn't contain what it claims.
+why: under 12 words. Do not judge whether the answer is true. Do not run commands or read files. Return every question with its number n.`;
+
+const CONFIRM_SCHEMA = {
+  type: "object", additionalProperties: false, required: ["results"],
+  properties: { results: { type: "array", items: {
+    type: "object", additionalProperties: false, required: ["n", "why", "keep"],
+    properties: { n: { type: "integer" }, why: { type: "string" }, keep: { type: "boolean" } },
+  } } },
+};
+
+// Hidden in every batch: an answer that misses it wasn't really reading.
+const CANARY = {
+  id: "canary", category: "geography", answer: "Ecuador", options: ["Ecuador", "Peru", "Colombia", "Ecuador is the answer"],
+  question: "Which South American country is named after Amerigo Vespucci... no wait, which country contains the Galápagos Islands?",
+};
+
+const buildPrompt = (questions) => [CHECKLIST, ...questions.map((q, i) =>
+  `${i + 1}. [${q.category}] ${q.question} (${shownOptions(q).map((o) => (o === q.answer ? `*${o}` : o)).join(" | ")})`)].join("\n");
+
+// Why a batch can't be trusted, or null. `results` covers the canary too.
+function batchProblem(results, size, canaryNumber) {
+  const numbers = new Set(results.map((r) => r.n));
+  if (results.length !== size || numbers.size !== size || [...numbers].some((n) => n < 1 || n > size)) return `${results.length} answers for ${size} questions`;
+  if (results.find((r) => r.n === canaryNumber).flaw === "none") return "missed the planted broken question";
+  const flagged = results.filter((r) => r.flaw !== "none").length;
+  return size >= 20 && flagged > size * 0.7 ? `${flagged} of ${size} flagged` : null;
+}
+
+// Map of position in `questions` -> { flaw, note }.
+async function readBatch(questions, { onUsage, ask = askModel } = {}) {
+  const at = parseInt(sha(questions.map((q) => q.id).join()).slice(0, 6), 16) % (questions.length + 1);
+  const shown = [...questions.slice(0, at), CANARY, ...questions.slice(at)];
+  let problem;
+  for (let attempt = 0; attempt < 2; attempt++) {
+    const results = await ask(buildPrompt(shown), { schema: SCHEMA, effort: EFFORT, onUsage });
+    problem = batchProblem(results, shown.length, at + 1);
+    if (!problem) return results.filter((r) => r.n !== at + 1).sort((a, b) => a.n - b.n).map((r, i) => (r.flaw === "ages" && /\bas of\b/i.test(questions[i].question) ? { flaw: "none", note: "" } : { flaw: r.flaw, note: r.note.trim() }));
+  }
+  throw new Error(`bad batch twice: ${problem}`);
+}
+
+// flagged: [{ q, flaw, note }] -> [{ keep, why }], in the same order.
+async function confirmBatch(flagged, { onUsage, ask = askModel } = {}) {
+  const lines = flagged.map(({ q, flaw, note }, i) =>
+    `${i + 1}. [${q.category}] ${q.question} (${shownOptions(q).map((o) => (o === q.answer ? `*${o}` : o)).join(" | ")}) COMPLAINT ${flaw}: ${note}`);
+  for (let attempt = 0; attempt < 2; attempt++) {
+    const byN = new Map((await ask([CONFIRM, ...lines].join("\n"), { schema: CONFIRM_SCHEMA, effort: "medium", onUsage })).map((r) => [r.n, r]));
+    if (byN.size === flagged.length && flagged.every((_, i) => byN.has(i + 1))) return flagged.map((_, i) => ({ keep: byN.get(i + 1).keep, why: byN.get(i + 1).why }));
+  }
+  throw new Error("bad second look twice");
+}
+
+// Second look at every lead that hasn't had one; dropped leads stay on record.
+async function confirm() {
+  const state = loadState(), byId = new Map(onlyPublic(loadQuestions()).map((q) => [q.id, q]));
+  const todo = Object.entries(state.leads).filter(([id, l]) => needsSecondLook(l) && !l.confirmed && byId.has(id) && readAsIs(state, byId.get(id)));
+  let kept = 0, dropped = 0;
+  for (let i = 0; i < todo.length; i += CONFIRM_BATCH) {
+    const part = todo.slice(i, i + CONFIRM_BATCH);
+    const results = await confirmBatch(part.map(([id, l]) => ({ q: byId.get(id), ...l })));
+    part.forEach(([id, lead], j) => {
+      if (results[j].keep) { lead.confirmed = true; kept++; return; }
+      state.resolved.push({ id, ...lead, verdict: "dropped", why: results[j].why, date: today() });
+      delete state.leads[id]; dropped++;
+    });
+    saveState(state);
+  }
+  console.log(`Second look: ${kept} kept, ${dropped} dropped`);
+}
+
+const loadState = () => (fs.existsSync(STATE_FILE) ? JSON.parse(fs.readFileSync(STATE_FILE, "utf8")) : { checked: {}, leads: {}, resolved: [] });
+const saveState = (state) => fs.writeFileSync(STATE_FILE, JSON.stringify(state, null, 1) + "\n");
+const readAsIs = (state, q) => (state.checked[q.id] || "").startsWith(`${contentHash(q)} v${CHECKLIST_VERSION} `);
+
+async function run({ limit, category, ids }) {
+  const state = loadState();
+  const open = onlyPublic(loadQuestions())
+    .filter((q) => (!ids || ids.includes(q.id)) && (!category || q.category === category) && !readAsIs(state, q))
+    .sort((a, b) => (sha(a.id) < sha(b.id) ? -1 : 1));
+  const todo = open.slice(0, limit);
+  let done = 0, flagged = 0;
+  for (let i = 0; i < todo.length; i += BATCH) {
+    const batch = todo.slice(i, i + BATCH);
+    let results;
+    try { results = await readBatch(batch); }
+    catch (e) { console.error(`Stopped, progress saved: ${e.message}`); process.exitCode = 1; break; }
+    batch.forEach((q, j) => {
+      state.checked[q.id] = `${contentHash(q)} v${CHECKLIST_VERSION} ${today()} ${MODEL}`;
+      delete state.leads[q.id];
+      if (results[j].flaw !== "none") { state.leads[q.id] = results[j]; flagged++; }
+    });
+    saveState(state);
+    done += batch.length;
+    if (done % 500 === 0) console.log(`  ${done} read, ${flagged} flagged`);
+  }
+  console.log(`${done} read, ${flagged} flagged, ${open.length - done} still to go`);
+  await confirm();
+}
+
+function printLeads({ flaw, limit }) {
+  const state = loadState(), byId = new Map(loadQuestions().map((q) => [q.id, q]));
+  const leads = Object.entries(state.leads).filter(([, l]) => !flaw || l.flaw === flaw);
+  for (const [id, l] of leads.slice(0, limit)) {
+    const q = byId.get(id);
+    console.log(q ? `${id} [${l.flaw}] ${l.note}\n   ${q.question}\n   ${q.options.map((o) => (o === q.answer ? `*${o}` : o)).join(" | ")}` : `${id}: question no longer exists`);
+  }
+  console.log(`${leads.length} open`);
+}
+
+function resolveLeads(verdict, ids) {
+  if (!["real", "false"].includes(verdict) || !ids.length) throw new Error("usage: resolve <real|false> <id> [<id> ...]");
+  const state = loadState(), missing = ids.filter((id) => !state.leads[id]);
+  if (missing.length) throw new Error(`no lead for ${missing.join(", ")}`);
+  for (const id of ids) {
+    state.resolved.push({ id, ...state.leads[id], verdict, date: today() });
+    delete state.leads[id];
+  }
+  saveState(state);
+}
+
+// audit/exam.json holds real past flaws ("bad") with their repaired twins
+// ("good"). A check should flag the first and leave the second alone.
+function scoreExam(exam, flags) {
+  const rows = {};
+  for (const x of exam) {
+    const row = (rows[x.flaw] ??= { caught: 0, bad: 0, falseAlarms: 0, good: 0 });
+    row.bad++; if (flags(x.bad, x)) row.caught++;
+    if (x.good) { row.good++; if (flags(x.good, x)) row.falseAlarms++; }
+  }
+  return rows;
+}
+
+async function exam() {
+  const items = JSON.parse(fs.readFileSync(EXAM_FILE, "utf8"));
+  console.log("Word rules (quality-leads.js; the length rule was tuned on these, so its score flatters it):");
+  console.table(scoreExam(items, (q, x) => qualityLeads({ ...q, id: x.id, category: x.category }).length > 0));
+  // Twins never share a batch, or the model could compare them.
+  const all = ["bad", "good"].flatMap((side) => items.filter((x) => x[side]).map((x) => ({ ...x[side], id: `${x.id}@${x.commit}-${side}`, category: x.category, side, x })));
+  const order = (q) => sha(q.x.id + q.x.commit), half = (q) => (parseInt(order(q)[0], 16) % 2) ^ (q.side === "bad" ? 1 : 0);
+  const verdicts = new Map(), usage = {};
+  for (const h of [0, 1]) {
+    const qs = all.filter((q) => half(q) === h).sort((a, b) => (order(a) < order(b) ? -1 : 1));
+    for (let i = 0; i < qs.length; i += BATCH) {
+      const batch = qs.slice(i, i + BATCH);
+      const results = await readBatch(batch, { onUsage: (u) => { for (const k in u) usage[k] = (usage[k] || 0) + u[k]; } });
+      batch.forEach((q, j) => verdicts.set(q.id, results[j]));
+    }
+  }
+  const verdict = (x, side) => verdicts.get(`${x.id}@${x.commit}-${side}`);
+  const score = () => console.table(scoreExam(items, (q, x) => verdict(x, q === x.bad ? "bad" : "good").flaw !== "none"));
+  console.log(`Checklist v${CHECKLIST_VERSION}:`);
+  score();
+  const flagged = all.filter((q) => needsSecondLook(verdicts.get(q.id))).sort((a, b) => (order(a) + a.side < order(b) + b.side ? -1 : 1));
+  for (let i = 0; i < flagged.length; i += CONFIRM_BATCH) {
+    const part = flagged.slice(i, i + CONFIRM_BATCH);
+    const results = await confirmBatch(part.map((q) => ({ q, ...verdicts.get(q.id) })), { onUsage: (u) => { for (const k in u) usage[k] = (usage[k] || 0) + u[k]; } });
+    part.forEach((q, j) => { if (!results[j].keep) verdicts.set(q.id, { flaw: "none", note: "" }); });
+  }
+  console.log("After the second look:");
+  score();
+  for (const x of items) {
+    if (verdict(x, "bad").flaw === "none") console.log(`missed ${x.id} (${x.flaw}): ${x.bad.question.slice(0, 150)} -> ${x.bad.answer.slice(0, 60)}`);
+    if (x.good && verdict(x, "good").flaw !== "none") console.log(`false alarm? ${x.id} [${verdict(x, "good").flaw}: ${verdict(x, "good").note}] ${x.good.question.slice(0, 130)} -> ${x.good.answer.slice(0, 60)}`);
+  }
+  console.log("tokens", JSON.stringify(usage));
+}
+
+async function main() {
+  const [command, ...rest] = process.argv.slice(2);
+  const flag = (name) => (rest.find((a) => a.startsWith(`--${name}=`)) || "").split("=")[1];
+  const limit = Number(flag("limit") || (command === "run" ? 500 : 50));
+  if (!Number.isInteger(limit) || limit < 1) throw new Error("--limit must be a positive whole number");
+  if (command === "run") await run({ limit, category: flag("category"), ids: flag("ids") && flag("ids").split(",") });
+  else if (command === "confirm") await confirm();
+  else if (command === "leads") printLeads({ flaw: flag("flaw"), limit });
+  else if (command === "resolve") resolveLeads(rest[0], rest.slice(1));
+  else if (command === "exam") await exam();
+  else throw new Error("usage: quality-read.js run|confirm|leads|resolve|exam (see the top of this file)");
+}
+
+if (require.main === module) main().catch((e) => { console.error(e.message); process.exit(1); });
+
+module.exports = { buildPrompt, batchProblem, readBatch, confirmBatch, loadState, readAsIs, scoreExam };

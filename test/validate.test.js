@@ -49,3 +49,9 @@ test("isPositionalOption catches options that break when shuffled", () => {
   for (const bad of ["All of the above", "None of the above", "Both of these", "none of them"]) assert.ok(isPositionalOption(bad), bad);
   for (const ok of ["Both parents", "Neither", "She largely ignores both of them", "All of Me", "No country"]) assert.ok(!isPositionalOption(ok), ok);
 });
+
+test("an \"as of 2026\" can't hide a repeated question", () => {
+  const { wordSet, jaccard } = require("../scripts/validate.js");
+  assert.equal(jaccard(wordSet("What is the capital of the Maldives?"), wordSet("As of 2026, what is the capital of the Maldives?")), 1);
+  assert.ok(jaccard(wordSet("Who won in 1998?"), wordSet("Who won in 2002?")) < 1, "other years still count");
+});

@@ -163,6 +163,15 @@ function main() {
     process.exit(1);
   }
 
+  // Compared with HEAD, so it has to run before the commit; printed at the end.
+  // Only a reminder: a problem here must never stop a ship.
+  let missingChecks = "";
+  try {
+    missingChecks = execFileSync("node", ["scripts/health.js", "changed"], { cwd: ROOT }).toString().trimEnd();
+  } catch (e) {
+    missingChecks = `\n(Couldn't list questions that need checks: ${e.message.split("\n")[0]})`;
+  }
+
   if (shouldBumpBuild(pendingChanges)) bumpVersion();
   else console.log("No app/data files changed (or the build was already bumped) — keeping the current build number.");
   run("node", ["scripts/stamp-version.js"]);
@@ -179,6 +188,7 @@ function main() {
 
   push();
   console.log("\nShipped.");
+  if (missingChecks) console.log(missingChecks);
 }
 
 if (require.main === module) main();

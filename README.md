@@ -64,6 +64,11 @@ scripts/check-draft.js           — pre-merge check for a not-yet-added batch
 scripts/analyze.js               — difficulty/answer-position/topic coverage report
 scripts/find-gaps.js             — topics used only as a wrong answer, never correct
 scripts/audit.js                 — chunked accuracy-audit progress tracker
+scripts/quality-leads.js         — free word rules for badly made questions
+scripts/second-opinion.js        — another model answers blind (fact check)
+scripts/grade-difficulty.js      — another model grades difficulty, 1 to 5
+scripts/quality-read.js          — another model reads against a checklist
+scripts/health.js                — one report on all checks (npm run health)
 scripts/stamp-version.js         — updates the offline cache version and
                                     the per-category counts in categories.json
 scripts/ship.js                  — test, validate, bump, stamp, commit, push;
@@ -84,6 +89,7 @@ questions_inbox/processed/       — merged draft files get moved here
                                     of what's already been processed
 audit/progress.json              — current accuracy-audit pass state
 audit/backlog.json               — parked duplicate leads (audit.js note/backlog)
+audit/exam.json                  — past flaws, for testing a check
 audit/history/                   — archived completed audit passes
 audit/app-audit-*.md             — app/tooling audit reports
 CLAUDE.md                        — concise rules for Claude sessions (auto-loaded)

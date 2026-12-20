@@ -239,7 +239,8 @@ use judgment for the obviously fine.
   WebSearch there. The 12 categories split from `general` have no `topics.json`
   entries.
 - **Badly made questions** (`audit.js quality`, see `docs/auditing.md`): fix the
-  options or stem first, cut second, and mark the fine ones `quality-ok`. Being
+  options or stem first, cut second, and mark the fine ones `quality-ok`. Add "as of" only to facts that
+  can change, never to rivers, rules or definitions. Being
   obscure isn't a reason to cut on its own.
 - Duplicate pairs needing explicit tracking live only in `audit/backlog.json`.
 - **Orphan chunks of generic layers** (music basics, world-cultures dress and

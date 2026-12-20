@@ -26,12 +26,12 @@
 //   node scripts/audit.js backlog
 //   node scripts/audit.js append-orphans [--chunk-size=50]
 //   node scripts/audit.js quality [--type=length|stem|asof|wording|runs] [--category=<id>] [--limit=50]
-//   node scripts/audit.js quality-ok <id> [<id> ...]   # read and fine: stop flagging
+//   node scripts/audit.js quality-ok [--type=stem] <id> [<id> ...]   # read and fine: stop flagging
 
 const fs = require("fs");
 const path = require("path");
 const { normalizeAnswer, MIN_ANSWER_DUPLICATE_LENGTH, answerLengthLeak } = require("./validate.js");
-const { qualityLeads, templateRuns } = require("./quality-leads.js");
+const { qualityLeads, openLeads, templateRuns } = require("./quality-leads.js");
 const { contentHash } = require("./second-opinion.js");
 
 const ROOT = path.join(__dirname, "..");
@@ -512,11 +512,10 @@ function printUnpinnedSuperlativeWarning(q) {
   console.log(`    ! possible unpinned superlative claim — check whether it needs an "as of"/year pin`);
 }
 
-// Quality leads already read and judged fine: id -> content hash, so editing
-// the question brings its leads back.
+// Quality leads already read and judged fine (see openLeads).
 const QUALITY_OK_FILE = path.join(AUDIT_DIR, "quality-ok.json");
 const loadQualityOk = () => (fs.existsSync(QUALITY_OK_FILE) ? JSON.parse(fs.readFileSync(QUALITY_OK_FILE, "utf8")) : {});
-const openQualityLeads = (q, ok) => (ok[q.id] === contentHash(q) ? [] : qualityLeads(q));
+const openQualityLeads = (q, ok) => openLeads(q, ok, contentHash(q));
 
 function loadAllQuestions() {
   return loadCategories().flatMap(loadCategoryQuestions);
@@ -545,7 +544,8 @@ function cmdQuality(flags) {
   }
 }
 
-function cmdQualityOk(ids) {
+// --type limits it to the kind of lead you judged; the question's others stay open.
+function cmdQualityOk(ids, type) {
   const byId = new Map(loadAllQuestions().map((q) => [q.id, q]));
   const unknown = ids.filter((id) => !byId.has(id));
   if (!ids.length || unknown.length) {
@@ -553,7 +553,13 @@ function cmdQualityOk(ids) {
     process.exit(1);
   }
   const ok = loadQualityOk();
-  for (const id of ids) ok[id] = contentHash(byId.get(id));
+  for (const id of ids) {
+    const q = byId.get(id), hash = contentHash(q), [oldHash, oldTypes = ""] = (ok[id] || "").split(" ");
+    const judged = qualityLeads(q).map((l) => l.type).filter((t) => !type || t === type);
+    if (!judged.length) { console.error(`${id} has no ${type || ""} lead`); process.exit(1); }
+    const kept = oldHash === hash ? oldTypes.split(",").filter(Boolean) : [];
+    ok[id] = `${hash} ${[...new Set([...kept, ...judged])].join(",")}`;
+  }
   fs.writeFileSync(QUALITY_OK_FILE, JSON.stringify(ok, null, 1) + "\n");
   console.log(`${ids.length} marked fine.`);
 }
@@ -904,7 +910,7 @@ function main() {
       cmdQuality(flags);
       break;
     case "quality-ok":
-      cmdQualityOk(positional);
+      cmdQualityOk(positional, flags.type);
       break;
     default:
       console.error(
@@ -919,7 +925,7 @@ function main() {
           "  node scripts/audit.js backlog\n" +
           "  node scripts/audit.js append-orphans [--chunk-size=50]\n" +
           "  node scripts/audit.js quality [--type=length|stem|asof|wording|runs] [--category=<id>] [--limit=50]\n" +
-          "  node scripts/audit.js quality-ok <id> [<id> ...]"
+          "  node scripts/audit.js quality-ok [--type=...] <id> [<id> ...]"
       );
       process.exit(command ? 1 : 0);
   }

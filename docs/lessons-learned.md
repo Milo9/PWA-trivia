@@ -2002,6 +2002,24 @@ order and nothing about where the lines fall, because one keen player isn't the
 average one. Real answers from many players would be the proper measure; the app
 doesn't collect any.
 
+**Checklist read.** The bar was set first: catch 60% of the exam's flaws, flag at
+most 15% of the repaired versions, and have half the pilot's flags be real.
+
+1. First checklist: caught 42 of 50 non-length flaws but flagged 15 of 79
+   repaired versions, some rightly (the old repairs were still weak).
+2. Told to ignore length and dated questions, with 100 per call instead of 50:
+   41 of 50 and 10 of 79, for 40% fewer tokens. On 300 questions it flagged 18,
+   and only 6 were real. The exam had looked fine, so the exam alone isn't enough.
+3. A second look at every flag: false alarms almost gone, but broken questions
+   caught fell from 16 to 6 of 18.
+4. Second look at giveaway flags only: 30 of 50, 7 of 79, and 4 of 4 flags real
+   on 300 fresh questions. Four flags is a small sample: recheck the share that's
+   real after the first 1,000 of the full read.
+
+**Dates that hid repeats.** "As of 2026" had been added to about 200 questions about
+rivers, straits, game rules and the like. Removing it showed some of them were
+asked twice, the date having made the wording look different to `validate`.
+
 ## Codex drafting trial, general (2026-12-19)
 
 One batch of 50 from `templates/general.md`, one call, no web searches made:

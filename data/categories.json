@@ -38,11 +38,11 @@
     "name": "Geography",
     "file": "questions/geography.json",
     "dupeGroup": "general",
-    "questionCount": 1434,
+    "questionCount": 1418,
     "difficultyCounts": {
-      "easy": 289,
-      "medium": 870,
-      "hard": 275
+      "easy": 288,
+      "medium": 857,
+      "hard": 273
     }
   },
   {
@@ -50,11 +50,11 @@
     "name": "Science & Technology",
     "file": "questions/science-technology.json",
     "dupeGroup": "general",
-    "questionCount": 1577,
+    "questionCount": 1574,
     "difficultyCounts": {
       "easy": 360,
-      "medium": 785,
-      "hard": 432
+      "medium": 783,
+      "hard": 431
     }
   },
   {
@@ -134,10 +134,10 @@
     "name": "Food & Drink",
     "file": "questions/food-drink.json",
     "dupeGroup": "general",
-    "questionCount": 1439,
+    "questionCount": 1438,
     "difficultyCounts": {
       "easy": 404,
-      "medium": 763,
+      "medium": 762,
       "hard": 272
     }
   },
@@ -170,11 +170,11 @@
     "name": "General Knowledge",
     "file": "questions/general.json",
     "dupeGroup": "general",
-    "questionCount": 1874,
+    "questionCount": 1870,
     "difficultyCounts": {
-      "easy": 615,
-      "medium": 933,
-      "hard": 326
+      "easy": 613,
+      "medium": 932,
+      "hard": 325
     }
   },
   {

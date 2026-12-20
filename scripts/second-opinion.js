@@ -22,7 +22,7 @@ const fs = require("fs");
 const os = require("os");
 const path = require("path");
 const crypto = require("crypto");
-const { spawn } = require("child_process");
+const { spawn, execFileSync } = require("child_process");
 
 const ROOT = path.join(__dirname, "..");
 const STATE_FILE = path.join(ROOT, "audit", "second-opinion.json");
@@ -124,10 +124,24 @@ const checkedAsIs = (state, q) => !!state.checked[q.id] && parseCheck(state.chec
 const loadState = () => (fs.existsSync(STATE_FILE) ? JSON.parse(fs.readFileSync(STATE_FILE, "utf8")) : { checked: {}, leads: {}, resolved: [] });
 const saveState = (state) => fs.writeFileSync(STATE_FILE, JSON.stringify(state, null, 1) + "\n");
 
+// Map of id -> content hash, as of a git ref.
+function hashesAt(ref) {
+  const show = (file) => JSON.parse(execFileSync("git", ["show", `${ref}:${file}`], { cwd: ROOT, maxBuffer: 1 << 28 }).toString());
+  return new Map(show("data/categories.json").flatMap((c) => show(`data/${c.file}`).map((q) => [q.id, contentHash(q)])));
+}
+
+// Another company's model may only see what is already public, so the runners
+// leave out every question that isn't pushed exactly as it stands.
+function onlyPublic(questions, pushed = hashesAt("origin/main")) {
+  const ok = questions.filter((q) => pushed.get(q.id) === contentHash(q));
+  if (ok.length < questions.length) console.log(`Left out ${questions.length - ok.length} question(s) not pushed yet`);
+  return ok;
+}
+
 async function run(opts) {
   const state = loadState();
   // Hash order is a stable random sample, so a partial run isn't skewed to one category.
-  const matching = loadQuestions()
+  const matching = onlyPublic(loadQuestions())
     .filter((q) => (opts.ids ? opts.ids.includes(q.id) : opts.category || !SKIPPED_CATEGORIES.includes(q.category)))
     .filter((q) => (!opts.difficulty || q.difficulty === opts.difficulty) && (!opts.category || q.category === opts.category))
     .filter((q) => !checkedAsIs(state, q))
@@ -233,4 +247,4 @@ async function main() {
 
 if (require.main === module) main().catch((e) => { console.error(e.message); process.exit(1); });
 
-module.exports = { MODEL, askModel, loadQuestions, sha, today, buildPrompt, compare, shownOptions, contentHash };
+module.exports = { MODEL, askModel, loadState, checkedAsIs, loadQuestions, hashesAt, onlyPublic, sha, today, buildPrompt, compare, shownOptions, contentHash };

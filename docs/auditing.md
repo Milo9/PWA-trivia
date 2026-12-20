@@ -3,6 +3,9 @@
 (Moved from README.md. The rules that go with it are in `.claude/rules/questions.md`.)
 
 
+**Start here:** `npm run health` shows what has been checked, what is open and
+what is due, in one screen.
+
 ## Tried already (read this before changing the process)
 
 Add a row whenever something is tried, above all when it fails. Details are in
@@ -19,6 +22,10 @@ Add a row whenever something is tried, above all when it fails. Details are in
 | Grading with a "how many would know" number plus a level | Model mixed up the two; whole batches spoiled | Ask for the level only, and reject lopsided batches |
 | Calibrating difficulty on one person's answers | Only shows that hard is harder than easy | Sanity check only, never for cut-offs |
 | Stricter length and wording rules in `validate` | Would add about 890 warnings | Keep them as leads in `audit.js quality` |
+| Another model reading against a checklist (`quality-read.js`) | First pilot: 6 of 18 flags real, mostly "this is easy" complaints | Only with the second look below |
+| A second look at every flag | Threw out 10 of 16 real broken questions | Second look at giveaway flags only: then 4 of 4 flags real in 300 fresh questions |
+| Asking the model to spot answers that are too long | Caught 7 of 30; the free length rule caught 30 of 30 | Leave length to the rule |
+| Ignoring "as of 2026" when comparing questions | Showed 10 repeated questions that the date had hidden | Keep, in `validate.js` |
 
 `validate.js` and `check-draft.js` only catch schema problems and
 duplication — nothing checks whether an already-shipped question is
@@ -134,9 +141,51 @@ node scripts/audit.js quality-ok <id> ...                   # read and fine: sto
 Types: `length` (the answer is much longer than the other options), `stem` (a
 word only the answer has is in the question), `asof` ("as of 2026" on
 something that never changes), `wording` (cut short or missing an article).
+`quality-ok --type=stem` marks only that kind of lead as fine; a new kind found
+later still shows. About 1 `stem` lead in 3 is real.
 Prefer fixing the options or the stem over cutting. A run isn't bad in itself
 (capitals are fine); it's bad when nobody would know the answers, like the
 orbital periods of minor moons. Show the user a new kind of run before cutting it.
+
+## Quality read (Codex with a checklist)
+
+`scripts/quality-read.js` has Codex read questions for being guessable, unclear,
+badly optioned, out of date or offensive. It doesn't judge facts or difficulty.
+
+```
+node scripts/quality-read.js run --limit=500     # resumes where it stopped
+node scripts/quality-read.js leads               # read these; fix, don't cut
+node scripts/quality-read.js resolve <real|false> <id> ...   # before fixing
+node scripts/quality-read.js exam                # score the checklist
+```
+
+Every batch hides one broken question, and a batch that misses it is rejected.
+Giveaway flags get a second look at the end of a `run`.
+
+**Changing a check? Run `exam` before and after.** `audit/exam.json` holds 80
+real past flaws with their repaired versions: catch the first, leave the second
+alone. Scores on 2026-12-19, leaving out length flaws:
+
+| Check | Flaws caught (of 50) | Repaired versions flagged (of 49) |
+|---|---|---|
+| Word rules (free) | 39 | 5 |
+| Checklist, first read | 39 | 11 |
+| Checklist with second look | 30 | 4 |
+
+Scores move by 2 or 3 between runs. Don't keep tuning on the exam: judge a change
+on a few hundred fresh questions as well. If the checklist changes, raise
+`CHECKLIST_VERSION`, which makes every question unread again.
+
+## Health, rechecks and the ship reminder
+
+- `npm run health` is the report. A new kind of check goes in `loadChecks()` in
+  `scripts/health.js`; the report and the ship reminder both pick it up.
+- `ship` lists new and edited questions that lack a check, with the commands to
+  run. It never blocks. Run them after the push: the Codex tools skip anything
+  that isn't on `origin/main` exactly as it stands, so only public text is sent.
+- Questions with "as of", "current" and the like come due a year after they were
+  last looked up: `node scripts/health.js recheck` lists them, and
+  `recheck-done <id> ...` records that one is still right.
 
 ## Difficulty grading (1 easy to 5 expert)
 

@@ -67,4 +67,13 @@ const CHECKS = {
 // [{ type, text }] for one question.
 const qualityLeads = (q) => Object.entries(CHECKS).map(([type, check]) => ({ type, text: check(q) })).filter((l) => l.text);
 
-module.exports = { qualityLeads, templateKey, templateRuns, lengthGiveaway, stemNamesAnswer, needlessAsOf, clumsyWording, TEMPLATE_RUN_MIN };
+// Leads nobody has judged yet. ok[id] is "<content hash> <type>,<type>": only
+// those types are silenced, so a check added later still speaks up. If you
+// change what a type means, rename it, and old judgments stop applying.
+function openLeads(q, ok, hash) {
+  const [okHash, types = ""] = (ok[q.id] || "").split(" ");
+  const judged = okHash === hash ? types.split(",") : [];
+  return qualityLeads(q).filter((l) => !judged.includes(l.type));
+}
+
+module.exports = { qualityLeads, openLeads, templateKey, templateRuns, lengthGiveaway, stemNamesAnswer, needlessAsOf, clumsyWording, TEMPLATE_RUN_MIN };

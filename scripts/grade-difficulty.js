@@ -10,12 +10,12 @@
 //   node scripts/grade-difficulty.js list --level=5 [--category=<id>] [--limit=50]
 //
 // Grades are in audit/difficulty.json, as "<content hash> <level> <date>
-// <model>". A question is graded again only if it was edited, so an interrupted
-// run just continues. See docs/auditing.md for how the grades were checked.
+// <model> v<rubric version>". A question is graded again only if it was edited, so an interrupted
+// run just continues; `--ids=a,b` grades only those. See docs/auditing.md for how the grades were checked.
 
 const fs = require("fs");
 const path = require("path");
-const { MODEL, askModel, loadQuestions, sha, today, shownOptions, contentHash } = require("./second-opinion.js");
+const { MODEL, askModel, loadQuestions, onlyPublic, sha, today, shownOptions, contentHash } = require("./second-opinion.js");
 
 const STATE_FILE = path.join(__dirname, "..", "audit", "difficulty.json");
 // 100 per call at low effort graded as well as 50 at medium, for 40% fewer tokens.
@@ -24,6 +24,9 @@ const STATE_FILE = path.join(__dirname, "..", "audit", "difficulty.json");
 // however the question is edited later. `npm run feedback-pull` adds these.
 const NO_IDEA_FILE = path.join(__dirname, "..", "audit", "no-idea.json");
 const BATCH = 100, EFFORT = "low";
+// Raise after changing RUBRIC: every question then needs a new grade. Grades
+// with no version were given by version 1.
+const RUBRIC_VERSION = 1;
 
 // Grade only: asking for a "how many would know" figure as well made the model
 // put the wrong one in each field and spoiled whole batches.
@@ -68,8 +71,8 @@ const loadState = () => (fs.existsSync(STATE_FILE) ? JSON.parse(fs.readFileSync(
 // The grade of a question as it stands, or null if never graded or edited since.
 function gradeOf(state, q, noIdea = {}) {
   if (isMarked(noIdea, q.id)) return 5;
-  const [hash, level] = (state[q.id] || "").split(" ");
-  return hash === contentHash(q) ? Number(level) : null;
+  const [hash, level, , , version = "v1"] = (state[q.id] || "").split(" ");
+  return hash === contentHash(q) && version === `v${RUBRIC_VERSION}` ? Number(level) : null;
 }
 
 const isMarked = (marks, id) => !!marks[id] && !marks[id].startsWith("removed");
@@ -100,10 +103,10 @@ function printNoIdea() {
   console.log(`${ids.length} marked`);
 }
 
-async function run(limit) {
+async function run(limit, ids) {
   const state = loadState();
   // Hash order mixes the categories, so batches and partial runs are a fair sample.
-  const open = loadQuestions().filter((q) => !gradeOf(state, q)).sort((a, b) => (sha(a.id) < sha(b.id) ? -1 : 1));
+  const open = onlyPublic(loadQuestions()).filter((q) => (!ids || ids.includes(q.id)) && !gradeOf(state, q)).sort((a, b) => (sha(a.id) < sha(b.id) ? -1 : 1));
   const todo = open.slice(0, limit);
   let done = 0;
   for (let i = 0; i < todo.length; i += BATCH) {
@@ -111,7 +114,7 @@ async function run(limit) {
     let grades;
     try { grades = await gradeBatch(batch); }
     catch (e) { console.error(`Stopped, progress saved: ${e.message}`); process.exitCode = 1; break; }
-    for (const q of batch) state[q.id] = `${contentHash(q)} ${grades.get(q.id)} ${today()} ${MODEL}`;
+    for (const q of batch) state[q.id] = `${contentHash(q)} ${grades.get(q.id)} ${today()} ${MODEL} v${RUBRIC_VERSION}`;
     fs.writeFileSync(STATE_FILE, JSON.stringify(state, null, 1) + "\n");
     done += batch.length;
     if (done % 500 === 0) console.log(`  ${done} graded`);
@@ -144,7 +147,7 @@ async function main() {
   const flag = (name) => (rest.find((a) => a.startsWith(`--${name}=`)) || "").split("=")[1];
   const limit = Number(flag("limit") || (command === "run" ? 1000 : 50));
   if (!Number.isInteger(limit) || limit < 1) throw new Error("--limit must be a positive whole number");
-  if (command === "run") await run(limit);
+  if (command === "run") await run(limit, flag("ids") && flag("ids").split(","));
   else if (command === "no-idea") {
     const ids = rest.filter((a) => !a.startsWith("--"));
     const known = new Set(loadQuestions().map((q) => q.id)), unknown = ids.filter((id) => !known.has(id));
@@ -162,4 +165,4 @@ async function main() {
 
 if (require.main === module) main().catch((e) => { console.error(e.message); process.exit(1); });
 
-module.exports = { buildPrompt, batchProblem, gradeBatch, gradeOf, markNoIdea, removeNoIdea };
+module.exports = { buildPrompt, batchProblem, gradeBatch, gradeOf, loadState, loadNoIdea, isMarked, markNoIdea, removeNoIdea };
