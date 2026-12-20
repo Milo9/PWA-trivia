@@ -60,6 +60,27 @@
     return ordered;
   }
 
+  const MIN_TOLD_LENGTH = 4; // shorter answers ("5", "Two") turn up in any question
+  const MAX_CLASH_SKIPS = 30; // keeps a 150-question survival draw fast
+
+  function plainWords(text) {
+    const plain = text.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+    return ` ${plain.replace(/[^\p{L}\p{N}]+/gu, " ").trim()} `;
+  }
+
+  function clashWords(q) {
+    const answer = plainWords(q.answer).replace(/^ (?:the|an?) /, " ");
+    return { question: plainWords(q.question), answer: answer.trim().length >= MIN_TOLD_LENGTH && /\p{L}/u.test(answer) ? answer : null };
+  }
+
+  // Two questions that shouldn't share a round: they have the same answer, or
+  // one prints the other's answer. Takes clashWords() results.
+  function clashes(a, b) {
+    if (a.answer && a.answer === b.answer) return true;
+    const tells = (x, y) => y.answer !== null && x.question.includes(y.answer);
+    return tells(a, b) || tells(b, a);
+  }
+
   // Builds a round's question list from the selected categories.
   //
   // Balanced across categories: questions are drawn round-robin, one per
@@ -97,6 +118,7 @@
     const requested = requestedCountFor(settings, poolSize);
     const picked = [];
     const pickedIds = new Set();
+    const pickedWords = [];
     const resetCategoryIds = [];
     let hardLeft = settings.difficulty === "any" ? Math.ceil(requested * MAX_HARD_SHARE) : Infinity;
 
@@ -115,12 +137,25 @@
         if (pool.unseen.length === 0) continue;
         // Once the round has its share of hard questions, skip past them. If
         // only hard ones are unseen, a new hard question beats a repeat.
-        let at = pool.unseen.length - 1;
-        if (hardLeft <= 0) {
-          while (at >= 0 && isHard(pool.unseen[at])) at--;
-          if (at < 0) at = pool.unseen.length - 1;
+        // Likewise for one that clashes with a question already in the round: it
+        // stays unseen for another round, unless nothing better is near.
+        let at = -1, words = null;
+        for (let i = pool.unseen.length - 1, skips = 0; i >= 0 && skips < MAX_CLASH_SKIPS; i--) {
+          if (hardLeft <= 0 && isHard(pool.unseen[i])) continue;
+          const candidate = clashWords(pool.unseen[i]);
+          if (at < 0) [at, words] = [i, candidate];
+          if (!pickedWords.some((w) => clashes(w, candidate))) {
+            [at, words] = [i, candidate];
+            break;
+          }
+          skips++;
+        }
+        if (at < 0) {
+          at = pool.unseen.length - 1;
+          words = clashWords(pool.unseen[at]);
         }
         const [q] = pool.unseen.splice(at, 1);
+        pickedWords.push(words);
         if (isHard(q)) hardLeft--;
         picked.push(q);
         pickedIds.add(q.id);

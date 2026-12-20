@@ -26,6 +26,8 @@ Add a row whenever something is tried, above all when it fails. Details are in
 | A second look at every flag | Threw out 10 of 16 real broken questions | Second look at giveaway flags only: then 9 of 13 flags real over 600 questions |
 | Asking the model to spot answers that are too long | Caught 7 of 30; the free length rule caught 30 of 30 | Leave length to the rule |
 | Ignoring "as of 2026" when comparing questions | Showed 10 repeated questions that the date had hidden | Keep, in `validate.js` |
+| Comparing every pair of questions with the same answer (`repeats.js`) | About 1,900 pairs to read; 540 questions proposed as repeats, which `validate` had missed because it skips answers shared by more than two questions | Keep; run it after every batch |
+| Fixing by hand every question that gives away another's answer | Over 1,200 possible pairs, and new batches add more | Don't; `buildRound` now keeps such pairs out of the same round |
 
 `validate.js` and `check-draft.js` only catch schema problems and
 duplication — nothing checks whether an already-shipped question is
@@ -155,6 +157,30 @@ answers that contradicted another question, so check the source, not just the tw
 Prefer fixing the options or the stem over cutting. A run isn't bad in itself
 (capitals are fine); it's bad when nobody would know the answers, like the
 orbital periods of minor moons. Show the user a new kind of run before cutting it.
+
+## Repeats (the same fact asked twice)
+
+```
+node scripts/repeats.js list            # same answer, however it's written
+node scripts/repeats.js clash           # alike, but the answers differ
+node scripts/repeats.js ok <id> <id>    # read, and different enough to keep both
+```
+
+Free and local. Read every pair: about half are fine (two facts about Venus,
+an Olympics or Morse code series). `ok` verdicts are in `audit/repeats-ok.json`
+and lapse when either question is edited.
+
+- First sweep, 2026-12-20: every pair at the default cut-offs was read. Below
+  0.45 about 1 pair in 4 was a repeat, against about 1 in 2 above it, so
+  going under 0.4 isn't worth the reading.
+- Keep the version with the cleaner wording and the correct fact. `clash` also
+  finds contradictions: two crocodile-tongue questions disagreed, for example.
+- Catchphrase pairs ("which character says X", "which show is X from") overlap
+  on purpose. Leave them.
+- Giveaways (one question printing another's answer) reached up to 39% of
+  single-category rounds. `clashes()` in `game-logic.js` handles them when the
+  round is drawn, so they need no editing. The Daily doesn't use it, since that
+  would change everyone's picks.
 
 ## Quality read (Codex with a checklist)
 

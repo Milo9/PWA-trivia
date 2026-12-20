@@ -106,6 +106,9 @@ tokens and re-auditing shouldn't:
    an editor save), ship stops before committing; rerun it once that work
    is done.
 
+   Then run `node scripts/repeats.js list` and `clash`, read the new pairs, and
+   mark the fine ones with `ok`. They catch repeats that `validate` skips.
+
 ## Finding what to draft next
 
 `npm run analyze` reports difficulty balance, correct-answer position bias,

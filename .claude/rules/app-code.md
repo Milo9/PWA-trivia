@@ -62,6 +62,9 @@ player feedback.
   `storage-logic.js`). Keep the ids easy, medium and hard: saved settings and
   rounds use them. Expert never appears in "any" rounds or the daily. Labels come
   from `audit/difficulty.json` through `stamp`; never edit them by hand.
+- **`buildRound` skips a question that clashes with one already in the round**
+  (same answer, or one prints the other's answer). It stays unseen for later and
+  is still used when nothing better is near, so no round comes up short.
 - **Daily Challenge rules live in `game-logic.js`.** Changing the hash,
   ranking, `DAILY_*` counts or `DAILY_EPOCH` changes every player's daily and
   its numbering. A daily is a standard round carrying `daily: <date>`, never

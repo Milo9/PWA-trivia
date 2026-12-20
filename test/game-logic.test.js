@@ -330,3 +330,24 @@ test("Expert questions come up only when Expert is picked", () => {
     assert.deepEqual(ranks, [...ranks].sort((a, b) => a - b), "easiest first");
   }
 });
+
+test("buildRound keeps a question out of a round that already gives its answer away", () => {
+  const ask = (n, question, answer) => ({ id: `c-00${n}`, category: "c", difficulty: "easy", question, answer, options: [answer, "x", "y", "z"] });
+  const told = ask(1, "Which country hosted the first World Cup?", "The Côte d'Ivoire");
+  const teller = ask(2, "Which river is the longest in Cote d’Ivoire?", "Bandama");
+  const twin = ask(3, "Which river crosses Lake Kossou?", "The Bandama");
+  const numbers = [ask(4, "How many sides has a square?", "4"), ask(5, "How many legs has a cow?", "4")];
+  const ids = (questions, count, seed, seen = {}) => {
+    const round = L.buildRound([{ id: "c", name: "c", questions }], { mode: "standard", count, difficulty: "any" }, seen, seededRng(seed));
+    return round.questions.map((q) => q.id).sort().join(" ");
+  };
+  for (let seed = 1; seed <= 60; seed++) {
+    const round = ids([told, teller, twin, ...numbers], 3, seed);
+    assert.ok(!round.includes("c-001 c-002") && !round.includes("c-002 c-003"), round);
+  }
+  // Short answers repeat freely, and a small pool is still played in full.
+  assert.equal(ids(numbers, 2, 1), "c-004 c-005");
+  assert.equal(ids([told, teller, twin], 3, 1), "c-001 c-002 c-003");
+  // A skipped question isn't used up, so it still comes before any repeat.
+  assert.equal(ids([told, teller, numbers[0]], 2, 1, { c: new Set(["c-004"]) }), "c-001 c-002");
+});

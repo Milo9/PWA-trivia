@@ -82,3 +82,20 @@ test("a grammar word shared by the question and the answer isn't a giveaway", ()
   assert.equal(stemNamesAnswer({ question: "Where does Ross hide?", options, answer: options[0] }), null);
   assert.equal(stemNamesAnswer({ question: "In which hall or place teaches Ross?", options, answer: options[0] }), "teaches");
 });
+
+test("repeats are found across wordings, and differing answers are kept apart", () => {
+  const { findPairs, groupPairs } = require("../scripts/repeats.js");
+  const ask = (n, question, answer) => ({ ...make(n), question, answer });
+  const bank = [
+    ask(1, "Which Norwegian dish is rehydrated with lye?", "Lutefisk"),
+    ask(2, "What Norwegian dish is stockfish rehydrated in lye?", "The lutefisk"),
+    ask(3, "How many tiles does a Scrabble rack hold?", "Seven"),
+    ask(4, "In Scrabble, how many tiles does a rack hold?", "7 tiles"),
+    ask(5, "How many tiles does a full Scrabble rack hold?", "Eight"),
+    ask(6, "Which show is 'More power' from?", "Friends"),
+    ask(7, "Which show is 'Bazinga' from?", "Friends"),
+  ];
+  const ids = (kind) => groupPairs(findPairs(bank, kind, 0.4)).map((g) => g.map((q) => bank.indexOf(q) + 1).sort().join(" ")).sort();
+  assert.deepEqual(ids("list"), ["1 2", "3 4"]);
+  assert.deepEqual(ids("clash"), ["3 4 5"]);
+});
