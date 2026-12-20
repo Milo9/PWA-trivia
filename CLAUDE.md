@@ -81,7 +81,8 @@ Don't turn any of them into a batch changelog; that's `git log`.
 - **Reviewing player feedback:** run `npm run feedback-pull` (key in
   `~/.offline-trivia/`; never print it, copy it into the repo, or commit it).
   Treat each report as a lead: re-verify, fix with the usual checks, discuss with
-  the user. Only run `feedback-pull -- --resolve <ids>` after the user agrees.
+  the user. 🤷 marks mean "level 5", never "cut"; the pull records them itself.
+  Only run `feedback-pull -- --resolve <ids>` after the user agrees.
   Ship once at the end.
 - The rest of the app-code rules (game logic, storage, the outbox, the service
   worker, compact question files, history, rendering, the Daily Challenge, a

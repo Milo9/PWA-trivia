@@ -378,6 +378,38 @@ async function main() {
     check(!back.confirmOpen, "the quit confirm did not open");
     check(back.depth === 1, "history is back on the depth-1 entry", back.depth);
 
+    // ---- 5b. no idea ---------------------------------------------------------
+    console.log("\n[5b] No idea: one tap, no sheet, separate from a report");
+    stub.requests.length = 0;
+    const before5b = await page.evaluate(() => ({ answers: state.answers.length, score: state.score, streak: state.streak }));
+    const id5b = await page.evaluate(() => state.roundQuestions[state.currentIndex].id);
+    await page.click("#no-idea-btn");
+    for (let i = 0; i < 30 && !stub.requests.length; i++) await page.waitForTimeout(100);
+    await page.waitForTimeout(300);
+    const mark = (stub.requests[0] || {}).body || {};
+    check(stub.requests.length === 1 && mark.comment === "#no-idea" && mark.questionId === id5b, "one PUT carrying the no-idea mark", stub.requests);
+    check(JSON.stringify(Object.keys(mark).sort()) === JSON.stringify(RULES_KEYS), "mark matches the published rules' key set", Object.keys(mark));
+    check(!(await sheetOpen(page)), "no sheet opened");
+    const after5b = await page.evaluate(() => ({ answers: state.answers.length, score: state.score, streak: state.streak }));
+    check(JSON.stringify(before5b) === JSON.stringify(after5b), "gameplay untouched", after5b);
+    check(
+      await page.evaluate(() => document.getElementById("no-idea-btn").disabled && !document.getElementById("report-btn").disabled),
+      "🤷 is marked; 👎 is still available"
+    );
+    const row5b = await page.evaluate(() => {
+      const r = (id) => document.getElementById(id).getBoundingClientRect();
+      const a = r("no-idea-btn"), b = r("report-btn"), left = document.querySelector(".question-meta-left").getBoundingClientRect();
+      return { overlap: Math.round(a.right - b.left), leftGap: Math.round(a.left - left.right), off: Math.round(b.right - innerWidth), width: Math.round(Math.min(a.width, b.width)) };
+    });
+    check(row5b.overlap <= 0 && row5b.leftGap >= 0 && row5b.off <= 0 && row5b.width >= 44, "buttons don't overlap anything and keep a 44px target", row5b);
+    await shot(page, "no-idea-marked");
+    await page.reload();
+    await page.waitForSelector("#confirm-sheet-overlay:not(.hidden)");
+    await page.click("#confirm-sheet-confirm"); // Resume
+    await page.waitForSelector("#options-list .option-btn");
+    check(await page.evaluate(() => document.getElementById("no-idea-btn").disabled), "the mark survives a reload");
+    await page.waitForTimeout(400);
+
     // ---- 6. results review -------------------------------------------------
     console.log("\n[6] Results review");
     await answer(page, 0);

@@ -22,6 +22,11 @@
   const BACKOFF_MAX_MS = 6 * 60 * 60 * 1000;
   const CONTEXTS = ["quiz-before-answer", "quiz-after-answer", "results"];
 
+  // A "no idea" mark (too hard, nothing wrong with it) is an ordinary report
+  // with this exact comment, so the published database rules don't change.
+  const NO_IDEA_COMMENT = "#no-idea";
+  const isNoIdea = (report) => !!report && report.comment === NO_IDEA_COMMENT;
+
   const B64URL = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_";
 
   // 16 random bytes -> 22 base64url chars, no padding. Hand-rolled (no btoa /
@@ -74,12 +79,13 @@
   }
 
   // Returns a new array; a report for a question that's already queued
-  // replaces that item in place (latest comment wins). A full queue rejects
+  // replaces that item in place (latest comment wins), except that a no-idea
+  // mark and a problem report are separate and both kept. A full queue rejects
   // new questions instead of silently deleting previously saved reports.
   function enqueue(queue, report) {
     const item = { report, attempts: 0, nextAttemptAt: 0, lastError: "" };
     const next = queue.slice();
-    const existing = next.findIndex((it) => it.report && it.report.questionId === report.questionId);
+    const existing = next.findIndex((it) => it.report && it.report.questionId === report.questionId && isNoIdea(it.report) === isNoIdea(report));
     if (existing !== -1) next[existing] = item;
     else {
       if (next.length >= MAX_QUEUE) throw new Error("Report queue is full");
@@ -162,6 +168,8 @@
     BACKOFF_BASE_MS,
     BACKOFF_MAX_MS,
     CONTEXTS,
+    NO_IDEA_COMMENT,
+    isNoIdea,
     makeId,
     normalizeComment,
     createReport,

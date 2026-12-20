@@ -255,3 +255,14 @@ test("rules file requires exactly the same key set as the wire body", () => {
   // Every required key also has its own validation rule.
   for (const key of RULES_REQUIRED_KEYS) assert.ok(rules[key], `rules missing validator for ${key}`);
 });
+
+test("a no-idea mark and a problem report on one question are both kept", () => {
+  const mark = report({ id: "1".repeat(22), comment: F.NO_IDEA_COMMENT });
+  assert.ok(F.isNoIdea(mark));
+  assert.ok(!F.isNoIdea(report()) && !F.isNoIdea(null));
+  const both = F.enqueue(F.enqueue([], mark), report({ id: "2".repeat(22), comment: "wrong answer" }));
+  assert.equal(both.length, 2);
+  assert.equal(F.enqueue(both, report({ id: "3".repeat(22), comment: F.NO_IDEA_COMMENT })).length, 2, "a second mark replaces the first");
+  const { problems, noIdea } = require("../scripts/feedback-report.js").splitNoIdea(both.map((i) => i.report));
+  assert.deepEqual([problems.length, noIdea.length], [1, 1]);
+});

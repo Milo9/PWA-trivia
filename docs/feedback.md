@@ -35,6 +35,19 @@ and the database URL are public) — reads are denied, writes must match the
 exact schema, and an existing report can only be rewritten by the device that
 wrote it.
 
+## 🤷 No idea
+
+One tap on 🤷 (quiz screen, before or after answering) marks a question as too
+hard. It says nothing is wrong with it. It's an ordinary report whose comment
+is exactly `#no-idea`, so it shares the outbox and needs no rules change, and a
+question can have both a 🤷 and a 👎.
+
+`npm run feedback-pull` records new marks in `audit/no-idea.json`, which puts
+the question at level 5 (see "Difficulty grading" in `docs/auditing.md`) for
+good, even if it's edited or regraded. Anyone can write to the database, so
+read the list it prints and delete an id from the file if a mark is silly.
+Never cut a question because of a 🤷: cuts are asked for with 👎 and a note.
+
 ## One-time setup (needs a person, not an agent)
 
 The feature works without this; reports just wait on the device.

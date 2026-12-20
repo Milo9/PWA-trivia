@@ -1,6 +1,7 @@
 const test = require("node:test");
 const assert = require("node:assert/strict");
-const { buildPrompt, batchProblem, gradeOf } = require("../scripts/grade-difficulty.js");
+const fs = require("fs"), os = require("os"), path = require("path");
+const { buildPrompt, batchProblem, gradeOf, markNoIdea } = require("../scripts/grade-difficulty.js");
 const { contentHash } = require("../scripts/second-opinion.js");
 
 const q = { id: "general-001", category: "general", question: "Capital of France?", options: ["Paris", "Lyon", "Nice", "Lille"], answer: "Paris" };
@@ -22,4 +23,17 @@ test("an edited question loses its grade, and the prompt doesn't mark the answer
   assert.equal(gradeOf({}, q), null);
   const listed = buildPrompt([q]).split("\n").pop();
   for (const o of q.options) assert.equal(listed.split(o).length, 2);
+});
+
+test("a player's no-idea mark means level 5, even after an edit, and isn't added twice", () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "no-idea-")), file = path.join(dir, "no-idea.json");
+  try {
+    assert.deepEqual(markNoIdea([q.id, q.id], file), [q.id]);
+    assert.deepEqual(markNoIdea([q.id], file), []);
+    const marks = JSON.parse(fs.readFileSync(file, "utf8"));
+    const state = { [q.id]: `${contentHash(q)} 1 2026-12-19 m` };
+    assert.equal(gradeOf(state, q), 1);
+    assert.equal(gradeOf(state, q, marks), 5);
+    assert.equal(gradeOf(state, { ...q, question: "Edited?" }, marks), 5);
+  } finally { fs.rmSync(dir, { recursive: true, force: true }); }
 });

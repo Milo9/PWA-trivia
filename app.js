@@ -34,7 +34,7 @@ let storageLockDb;
 let activeStorageTransaction = null;
 
 function sharedKey(name, key) {
-  if (name === "feedback") return ["offline-trivia:feedback-queue", "offline-trivia:feedback-reported", "offline-trivia:feedback-failed"].includes(key);
+  if (name === "feedback") return ["offline-trivia:feedback-queue", "offline-trivia:feedback-reported", "offline-trivia:feedback-no-idea", "offline-trivia:feedback-failed"].includes(key);
   if (name === "stats") return key === "offline-trivia:stats";
   if (name === "prefs") return key === "offline-trivia:prefs";
   if (name === "seen") return key.startsWith("offline-trivia:seen:");
@@ -212,6 +212,8 @@ const {
   BACKOFF_MAX_MS,
   makeId,
   createReport,
+  NO_IDEA_COMMENT,
+  isNoIdea,
   enqueue,
   dueItems,
   nextDueAt,
@@ -369,6 +371,7 @@ const el = {
   questionCounter: document.getElementById("question-counter"),
   questionCategory: document.getElementById("question-category"),
   questionDifficulty: document.getElementById("question-difficulty"),
+  noIdeaBtn: document.getElementById("no-idea-btn"),
   reportBtn: document.getElementById("report-btn"),
   questionText: document.getElementById("question-text"),
   optionsList: document.getElementById("options-list"),
@@ -797,6 +800,7 @@ function showConfirmSheet({ title, message, confirmText = "Confirm", cancelText 
 
 const FEEDBACK_QUEUE_KEY = "offline-trivia:feedback-queue";
 const FEEDBACK_REPORTED_KEY = "offline-trivia:feedback-reported";
+const FEEDBACK_NO_IDEA_KEY = "offline-trivia:feedback-no-idea"; // like the reported list, for 🤷 marks
 const FEEDBACK_DEVICE_KEY = "offline-trivia:feedback-device";
 const FEEDBACK_FAILED_KEY = "offline-trivia:feedback-failed"; // pre-2026-11 failed-report list; see migrateLegacyStorage
 const FEEDBACK_REPORTED_CAP = 5000;
@@ -831,17 +835,19 @@ function saveFeedbackQueue(queue) {
   return writeStored(FEEDBACK_QUEUE_KEY, queue);
 }
 
-function loadReportedIds() {
+// Questions this device already reported, or (noIdea) already marked 🤷.
+function loadReportedIds(noIdea = false) {
   return new Set([
-    ...loadJsonArray(FEEDBACK_REPORTED_KEY).filter(StorageLogic.questionId),
-    ...loadFeedbackQueue().map(item => item.report && item.report.questionId).filter(StorageLogic.questionId),
+    ...loadJsonArray(noIdea ? FEEDBACK_NO_IDEA_KEY : FEEDBACK_REPORTED_KEY).filter(StorageLogic.questionId),
+    ...loadFeedbackQueue().filter(item => isNoIdea(item.report) === noIdea).map(item => item.report && item.report.questionId).filter(StorageLogic.questionId),
   ]);
 }
 
-function addReportedId(questionId) {
-  const ids = loadJsonArray(FEEDBACK_REPORTED_KEY).filter(id => StorageLogic.questionId(id) && id !== questionId);
+function addReportedId(questionId, noIdea = false) {
+  const key = noIdea ? FEEDBACK_NO_IDEA_KEY : FEEDBACK_REPORTED_KEY;
+  const ids = loadJsonArray(key).filter(id => StorageLogic.questionId(id) && id !== questionId);
   ids.push(questionId);
-  return writeStored(FEEDBACK_REPORTED_KEY, ids.slice(-FEEDBACK_REPORTED_CAP));
+  return writeStored(key, ids.slice(-FEEDBACK_REPORTED_CAP));
 }
 
 function newReportId() {
@@ -896,12 +902,12 @@ async function submitFeedback({ question, selected, comment, context }) {
   } catch (e) { return { ok: false }; }
   const result = await withStorageLock("feedback", () => {
     const queue = loadFeedbackQueue();
-    if (loadReportedIds().has(question.id)) return { ok: true };
+    if (loadReportedIds(isNoIdea(report)).has(question.id)) return { ok: true };
     let next;
     try { next = enqueue(queue, report); }
     catch (e) { return { ok: false, message: "Your report queue is full. Upload or export existing reports before trying again." }; }
     if (!saveFeedbackQueue(next)) return { ok: false };
-    addReportedId(question.id);
+    addReportedId(question.id, isNoIdea(report));
     return { ok: true };
   });
   renderFeedbackPending();
@@ -1017,6 +1023,15 @@ function setReportButtonState(btn, reported) {
   btn.textContent = reported ? "👎 Reported" : "👎";
 }
 
+function setNoIdeaButtonState(marked) {
+  const btn = el.noIdeaBtn;
+  btn.classList.toggle("reported", marked);
+  btn.disabled = marked;
+  btn.setAttribute("aria-pressed", marked ? "true" : "false");
+  btn.setAttribute("aria-label", marked ? "Marked as very hard" : "No idea: mark this question as very hard");
+  btn.textContent = marked ? "🤷 Noted" : "🤷";
+}
+
 // Report sheet. Modeled on showConfirmSheet, but with its own keydown handler
 // (that one traps Tab between exactly two buttons) and top-anchored in CSS so
 // the iOS keyboard doesn't cover it. Resolves true if a report was saved.
@@ -1125,6 +1140,30 @@ el.reportBtn.addEventListener("click", async () => {
   if (!saved) return;
   setReportButtonState(el.reportBtn, true);
   // The button is disabled now, so focus can't go back to it.
+  if (!el.nextBtn.classList.contains("layout-hidden")) el.nextBtn.focus();
+  else el.questionText.focus();
+});
+
+// 🤷 is one tap with no sheet: it says "too hard", not "something's wrong".
+el.noIdeaBtn.addEventListener("click", async () => {
+  if (state.answerPending) await state.answerPending;
+  const index = state.currentIndex, roundId = state.roundId;
+  const q = state.roundQuestions[index];
+  if (!q) return;
+  const answered = state.answers.length > index;
+  const result = await submitFeedback({
+    question: q,
+    selected: answered ? state.answers[index].selected : null,
+    comment: NO_IDEA_COMMENT,
+    context: answered ? "quiz-after-answer" : "quiz-before-answer",
+  });
+  if (!result.ok) { storageNotice(result.message || "Couldn't save your mark on this device. Try again."); return; }
+  announce("Marked as very hard.");
+  // Auto-advance may have moved on while the mark was being saved.
+  if (currentScreen !== "quiz" || state.roundId !== roundId || state.currentIndex !== index) return;
+  const hadFocus = document.activeElement === el.noIdeaBtn || document.activeElement === document.body;
+  setNoIdeaButtonState(true);
+  if (!hadFocus) return;
   if (!el.nextBtn.classList.contains("layout-hidden")) el.nextBtn.focus();
   else el.questionText.focus();
 });
@@ -2012,6 +2051,7 @@ function renderQuestion() {
   el.screenQuiz.style.setProperty("--current-accent", categoryAccentVar(q.category));
   // The report button is reused across questions, so reset it every time.
   setReportButtonState(el.reportBtn, loadReportedIds().has(q.id));
+  setNoIdeaButtonState(loadReportedIds(true).has(q.id));
   renderQuizStatus();
   el.nextBtn.classList.add("layout-hidden");
   updateStreakBadge(false);
@@ -2874,11 +2914,14 @@ window.addEventListener("storage", event => {
     renderStatsSummary();
     renderCategoryCounts();
   }
-  if (event.key === FEEDBACK_QUEUE_KEY || event.key === FEEDBACK_REPORTED_KEY) {
+  if (event.key === FEEDBACK_QUEUE_KEY || event.key === FEEDBACK_REPORTED_KEY || event.key === FEEDBACK_NO_IDEA_KEY) {
     renderFeedbackPending();
     if (currentScreen === "quiz") {
       const q = state.roundQuestions[state.currentIndex];
-      if (q) setReportButtonState(el.reportBtn, loadReportedIds().has(q.id));
+      if (q) {
+        setReportButtonState(el.reportBtn, loadReportedIds().has(q.id));
+        setNoIdeaButtonState(loadReportedIds(true).has(q.id));
+      }
     }
   }
   if (event.key === PREFS_KEY) { Object.assign(prefs, loadPrefs()); applyTheme(); renderPrefsRow(); }

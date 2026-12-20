@@ -1427,6 +1427,12 @@ html, body {
   transition: opacity 0.15s ease;
 }
 
+/* Next to 👎, which carries the row's negative right margin. */
+#no-idea-btn {
+  margin-right: -8px;
+  margin-left: auto;
+}
+
 .report-btn:hover,
 .report-btn:focus-visible {
   opacity: 1;

@@ -3,6 +3,7 @@
 // 5 (expert), by asking another model. Only question text and options are sent.
 //
 //   node scripts/grade-difficulty.js run [--limit=1000]
+//   node scripts/grade-difficulty.js no-idea <id> [<id> ...]  # a player had no idea: level 5
 //   node scripts/grade-difficulty.js status                 # spread by level and category
 //   node scripts/grade-difficulty.js list --level=5 [--category=<id>] [--limit=50]
 //
@@ -16,6 +17,9 @@ const { MODEL, askModel, loadQuestions, sha, today, shownOptions, contentHash } 
 
 const STATE_FILE = path.join(__dirname, "..", "audit", "difficulty.json");
 // 100 per call at low effort graded as well as 50 at medium, for 40% fewer tokens.
+// id -> date. A player's 🤷 always means level 5, whatever the model says and
+// however the question is edited later. `npm run feedback-pull` adds these.
+const NO_IDEA_FILE = path.join(__dirname, "..", "audit", "no-idea.json");
 const BATCH = 100, EFFORT = "low";
 
 // Grade only: asking for a "how many would know" figure as well made the model
@@ -59,9 +63,20 @@ async function gradeBatch(questions, { effort = EFFORT, onUsage } = {}) {
 
 const loadState = () => (fs.existsSync(STATE_FILE) ? JSON.parse(fs.readFileSync(STATE_FILE, "utf8")) : {});
 // The grade of a question as it stands, or null if never graded or edited since.
-function gradeOf(state, q) {
+function gradeOf(state, q, noIdea = {}) {
+  if (noIdea[q.id]) return 5;
   const [hash, level] = (state[q.id] || "").split(" ");
   return hash === contentHash(q) ? Number(level) : null;
+}
+
+const loadNoIdea = () => (fs.existsSync(NO_IDEA_FILE) ? JSON.parse(fs.readFileSync(NO_IDEA_FILE, "utf8")) : {});
+// Returns the ids that weren't marked before.
+function markNoIdea(ids, file = NO_IDEA_FILE) {
+  const marks = fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, "utf8")) : {};
+  const added = [...new Set(ids)].filter((id) => !marks[id]);
+  for (const id of added) marks[id] = today();
+  if (added.length) fs.writeFileSync(file, JSON.stringify(marks, null, 1) + "\n");
+  return added;
 }
 
 async function run(limit) {
@@ -84,20 +99,21 @@ async function run(limit) {
 }
 
 function printStatus() {
-  const state = loadState(), rows = {}, total = [0, 0, 0, 0, 0, 0];
+  const state = loadState(), noIdea = loadNoIdea(), rows = {}, total = [0, 0, 0, 0, 0, 0];
   for (const q of loadQuestions()) {
-    const row = (rows[q.category] ??= [0, 0, 0, 0, 0, 0]), g = gradeOf(state, q) ?? 0;
+    const row = (rows[q.category] ??= [0, 0, 0, 0, 0, 0]), g = gradeOf(state, q, noIdea) ?? 0;
     row[g]++; total[g]++;
   }
   const line = (name, r) => console.log(name.padEnd(22), r.slice(1).map((n) => String(n).padStart(6)).join(""), String(r[0]).padStart(9));
   console.log("".padEnd(22), [1, 2, 3, 4, 5].map((l) => `L${l}`.padStart(6)).join(""), "ungraded".padStart(9));
   for (const [name, r] of Object.entries(rows)) line(name, r);
   line("all", total);
+  console.log(`${Object.keys(noIdea).length} marked "no idea" by a player`);
 }
 
 function printList({ level, category, limit }) {
-  const state = loadState();
-  for (const q of loadQuestions().filter((x) => gradeOf(state, x) === level && (!category || x.category === category)).slice(0, limit)) {
+  const state = loadState(), noIdea = loadNoIdea();
+  for (const q of loadQuestions().filter((x) => gradeOf(state, x, noIdea) === level && (!category || x.category === category)).slice(0, limit)) {
     console.log(`${q.id} [${q.difficulty}] ${q.question} -> ${q.answer}`);
   }
 }
@@ -108,11 +124,15 @@ async function main() {
   const limit = Number(flag("limit") || (command === "run" ? 1000 : 50));
   if (!Number.isInteger(limit) || limit < 1) throw new Error("--limit must be a positive whole number");
   if (command === "run") await run(limit);
-  else if (command === "status") printStatus();
+  else if (command === "no-idea") {
+    const known = new Set(loadQuestions().map((q) => q.id)), unknown = rest.filter((id) => !known.has(id));
+    if (!rest.length || unknown.length) throw new Error(rest.length ? `no such question: ${unknown.join(", ")}` : "usage: no-idea <id> [<id> ...]");
+    console.log(`${markNoIdea(rest).length} newly marked`);
+  } else if (command === "status") printStatus();
   else if (command === "list") printList({ level: Number(flag("level")), category: flag("category"), limit });
-  else throw new Error("usage: grade-difficulty.js run|status|list (see the top of this file)");
+  else throw new Error("usage: grade-difficulty.js run|no-idea|status|list (see the top of this file)");
 }
 
 if (require.main === module) main().catch((e) => { console.error(e.message); process.exit(1); });
 
-module.exports = { buildPrompt, batchProblem, gradeBatch, gradeOf };
+module.exports = { buildPrompt, batchProblem, gradeBatch, gradeOf, markNoIdea };

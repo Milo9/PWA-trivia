@@ -6,6 +6,8 @@
 //
 // Usage:
 //   npm run feedback-pull                         triage view, most-reported first
+//                                                 (also records 🤷 "no idea" marks
+//                                                 in audit/no-idea.json: level 5)
 //   npm run feedback-pull -- --json               the same, as JSON
 //   npm run feedback-pull -- --resolve <questionId> [<questionId> ...]
 //                                                  archive, then delete, every
@@ -26,7 +28,8 @@ const crypto = require("crypto");
 const fs = require("fs");
 const os = require("os");
 const path = require("path");
-const { loadCorpus, extractReports, group, printText } = require("./feedback-report.js");
+const { loadCorpus, extractReports, splitNoIdea, group, printText } = require("./feedback-report.js");
+const { markNoIdea } = require("./grade-difficulty.js");
 
 const ROOT = path.join(__dirname, "..");
 const HOME_DIR = path.join(os.homedir(), ".offline-trivia");
@@ -122,11 +125,19 @@ async function main() {
     return;
   }
 
-  const reports = extractReports(feedback);
-  const groups = group(reports, loadCorpus());
+  const { problems: reports, noIdea } = splitNoIdea(extractReports(feedback));
+  const corpus = loadCorpus();
+  const groups = group(reports, corpus);
   if (args.includes("--json")) console.log(JSON.stringify({ total: reports.length, questions: groups }, null, 2));
   else if (!reports.length) console.log("No feedback reports waiting.");
   else printText(groups, reports.length);
+  // Safe to repeat: ids already recorded are skipped. The database is public to
+  // write, so list what's new instead of applying it silently.
+  if (noIdea.length && !args.includes("--json")) {
+    const added = markNoIdea(noIdea.map((r) => r.questionId).filter((id) => corpus.has(id)));
+    console.log(`${noIdea.length} "no idea" mark(s), ${added.length} new and set to level 5:`);
+    for (const id of added) console.log(`  ${id}: ${corpus.get(id).question}`);
+  }
 }
 
 main().catch((e) => fail(e.message));

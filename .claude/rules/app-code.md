@@ -42,7 +42,8 @@ player feedback.
 - **Feedback outbox rules live in `feedback-queue.js`** (pure, tested). Delivery
   is an idempotent `PUT /feedback/<id>.json`; never switch to POST. 401/403/404
   retry forever, never drop. The rules file must match the payload's key set (a
-  unit test enforces this). `offline-trivia:feedback-*` keys survive Reset Stats.
+  unit test enforces this). 🤷 marks are reports with the comment `#no-idea`,
+  deduplicated separately from 👎. `offline-trivia:feedback-*` keys survive Reset Stats.
 - **Service worker (`sw.js`):** cache-first, no background revalidation (that
   re-downloaded the whole corpus on every launch). New builds wait for the
   "update ready" toast instead of calling `skipWaiting()`. Precache uses a stall

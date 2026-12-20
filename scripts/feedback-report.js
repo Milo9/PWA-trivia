@@ -12,6 +12,8 @@
 const fs = require("fs");
 const path = require("path");
 
+const { isNoIdea } = require("../feedback-queue.js");
+
 const ROOT = path.join(__dirname, "..");
 const DATA_DIR = path.join(ROOT, "data");
 
@@ -40,6 +42,9 @@ function extractReports(exported) {
   // about both the node and each report's `options`.
   return Object.values(node).filter((r) => r && typeof r === "object" && typeof r.questionId === "string");
 }
+
+// 🤷 marks say "too hard", not "wrong", so they're kept out of the triage list.
+const splitNoIdea = (reports) => ({ problems: reports.filter((r) => !isNoIdea(r)), noIdea: reports.filter(isNoIdea) });
 
 function isoDate(report) {
   const ms = typeof report.receivedAt === "number" ? report.receivedAt : report.clientCreatedAt;
@@ -115,13 +120,14 @@ function main() {
     console.error(`Couldn't read ${file}: ${e.message}`);
     process.exit(1);
   }
-  const reports = extractReports(exported);
+  const { problems: reports, noIdea } = splitNoIdea(extractReports(exported));
   const groups = group(reports, loadCorpus());
   if (asJson) console.log(JSON.stringify({ total: reports.length, questions: groups }, null, 2));
   else printText(groups, reports.length);
+  if (noIdea.length && !asJson) console.log(`No idea (too hard): ${[...new Set(noIdea.map((r) => r.questionId))].join(" ")}`);
 }
 
 // feedback-pull.js reuses the loading/grouping/printing; only run as a CLI when invoked directly.
 if (require.main === module) main();
 
-module.exports = { loadCorpus, extractReports, group, printText };
+module.exports = { loadCorpus, extractReports, splitNoIdea, group, printText };
