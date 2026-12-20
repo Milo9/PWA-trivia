@@ -171,6 +171,11 @@ node scripts/quality-read.js exam                # score the checklist
 Every batch hides one broken question, and a batch that misses it is rejected.
 Giveaway flags get a second look at the end of a `run`.
 
+First 1,000 of the ~21,000 never-read questions (2026-12-20, random order): 35
+flags left after the second look, 24 real (2.4% of those read), for about 2% of the
+monthly Codex allowance. Mostly a distractor that repeats or overlaps the answer, or a
+question that names its answer. `ages` flags were nearly all false.
+
 **Changing a check? Run `exam` before and after.** `audit/exam.json` holds 80
 real past flaws with their repaired versions: catch the first, leave the second
 alone. Scores on 2026-12-19, leaving out length flaws:
