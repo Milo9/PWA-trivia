@@ -75,3 +75,10 @@ test("the second look lines up its verdicts and insists on one per question", as
   assert.deepEqual((await R.confirmBatch(flagged, { ask: async () => all })).map((r) => r.keep), [false, true, true]);
   await assert.rejects(R.confirmBatch(flagged, { ask: async () => all.slice(1) }), /second look twice/);
 });
+
+test("a grammar word shared by the question and the answer isn't a giveaway", () => {
+  const { stemNamesAnswer } = require("../scripts/quality-leads.js");
+  const options = ["The hall where he teaches", "A park", "A cafe", "A museum"];
+  assert.equal(stemNamesAnswer({ question: "Where does Ross hide?", options, answer: options[0] }), null);
+  assert.equal(stemNamesAnswer({ question: "In which hall or place teaches Ross?", options, answer: options[0] }), "teaches");
+});

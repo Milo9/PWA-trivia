@@ -17,10 +17,12 @@ function lengthGiveaway(q) {
 }
 
 // A word of the answer is in the stem but in none of the wrong options.
+// Grammar words give nothing away.
+const GRAMMAR_WORDS = new Set("about after again against around because before being between could during every other their there these those through under until where which while whose without would".split(" "));
 function stemNamesAnswer(q) {
   const stem = new Set(words(q.question));
   const others = new Set(q.options.filter((o) => o !== q.answer).flatMap(words));
-  return words(q.answer).find((w) => w.length >= 5 && stem.has(w) && !others.has(w)) || null;
+  return words(q.answer).find((w) => w.length >= 5 && !GRAMMAR_WORDS.has(w) && stem.has(w) && !others.has(w)) || null;
 }
 
 // "As of 2026" on something that doesn't change, like a unit or a rule.

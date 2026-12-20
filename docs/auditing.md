@@ -142,7 +142,12 @@ Types: `length` (the answer is much longer than the other options), `stem` (a
 word only the answer has is in the question), `asof` ("as of 2026" on
 something that never changes), `wording` (cut short or missing an article).
 `quality-ok --type=stem` marks only that kind of lead as fine; a new kind found
-later still shows. About 1 `stem` lead in 3 is real.
+later still shows. `stem` ignores grammar words (where, after, their).
+All 1,061 open `stem` leads were read on 2026-12-20. Most were worth a rewrite:
+about 980 questions, by dropping the answer's word from the question (an inventor's name, a title,
+a place). Fine ones are mostly capitals ("Mexico City"). Rewriting exposes old
+repeats the wordy version hid, so afterwards compare each edited question with
+every other question that has the same answer; `validate` finds only a few.
 Prefer fixing the options or the stem over cutting. A run isn't bad in itself
 (capitals are fine); it's bad when nobody would know the answers, like the
 orbital periods of minor moons. Show the user a new kind of run before cutting it.
