@@ -205,6 +205,9 @@ batch in half. Run `exam` with a model before trusting its flags. On 2026-12-20 
 passed (table below; about 6 calls of its 20 a day). `gemma-4-31b-it` (14,400 a day; the script
 leaves out `--thinking` for Gemma) scored 25 and 1: only 11 of 32 giveaways, but 14 of 18
 broken (Helium 9). `gemini-4-hydrogen` only returned 503 "high demand" that day.
+First real Helium run, 2026-12-20: 1,800 read in 15 calls, 20 flagged, 14 left after the second
+look, all real (0.8% of those read; Codex found 2%). Half were "as of" pins, the rest giveaways and
+one repeated option.
 Tested offline with a fake server: `FREE_AGENT_HOME` and `FREE_AGENT_GEMINI_URL` point the
 runner at a scratch folder and a local server.
 
