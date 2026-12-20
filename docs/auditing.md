@@ -148,6 +148,10 @@ about 980 questions, by dropping the answer's word from the question (an invento
 a place). Fine ones are mostly capitals ("Mexico City"). Rewriting exposes old
 repeats the wordy version hid, so afterwards compare each edited question with
 every other question that has the same answer; `validate` finds only a few.
+All 805 open `length` leads were read on 2026-12-20 too: about 650 rewritten, 136
+marked fine (long names and titles). Trim the answer to its core first; only
+lengthen the other options when the long form is the point. Trimming also exposed
+answers that contradicted another question, so check the source, not just the twin.
 Prefer fixing the options or the stem over cutting. A run isn't bad in itself
 (capitals are fine); it's bad when nobody would know the answers, like the
 orbital periods of minor moons. Show the user a new kind of run before cutting it.
