@@ -106,7 +106,7 @@ function askFreeAgent(prompt, { schema = SCHEMA, effort = "medium", onUsage = ()
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "free-agent-"));
   fs.writeFileSync(path.join(dir, "schema.json"), JSON.stringify(schema));
   const args = [freeAgentScript(), "ask", "--provider", provider.name, "--model", provider.model, "--schema", path.join(dir, "schema.json"),
-    "--thinking", effort, "--timeout", String(TIMEOUT_MS / 1000 - 10)];
+    "--timeout", String(TIMEOUT_MS / 1000 - 10), ...(provider.model.startsWith("gemma") ? [] : ["--thinking", effort])]; // Gemma has no thinking setting
   return new Promise((resolve, reject) => {
     const child = spawn(process.env.FREE_AGENT_PYTHON || "python", args, { env: { ...process.env, PYTHONIOENCODING: "utf-8" } });
     let out = "", err = "";

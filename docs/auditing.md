@@ -201,7 +201,9 @@ Giveaway flags get a second look at the end of a `run`.
 goes through the local free-agent runner, kept outside this repo (its path is in
 `~/.offline-trivia/free-agent.txt`, its CONTRACT.md beside it; `free_agent.py usage` counts today's calls) with 150 questions a call, and records the model
 that answered. At the daily limit it stops with progress saved. A cut-off answer splits the
-batch in half. Run `exam` with it before trusting its flags (not done yet as of 2026-12-20).
+batch in half. Run `exam` with a model before trusting its flags. On 2026-12-20 `gemini-helium`
+passed (table below; about 6 calls of its 20 a day). `gemma-4-31b-it` (14,400 a day; the script
+leaves out `--thinking` for Gemma) and `gemini-4-hydrogen` only returned 503 "high demand" that day.
 Tested offline with a fake server: `FREE_AGENT_HOME` and `FREE_AGENT_GEMINI_URL` point the
 runner at a scratch folder and a local server.
 
@@ -221,6 +223,7 @@ alone. Scores on 2026-12-19, leaving out length flaws:
 | Word rules (free) | 39 | 5 |
 | Checklist, first read | 39 | 11 |
 | Checklist with second look | 30 | 4 |
+| Same, `gemini-helium`, 2026-12-20 | 35 | 1 |
 
 Scores move by 2 or 3 between runs. Don't keep tuning on the exam: judge a change
 on a few hundred fresh questions as well. If the checklist changes, raise
