@@ -37,8 +37,9 @@ wrote it.
 
 ## 🤷 No idea
 
-One tap on 🤷 (quiz screen, before or after answering) marks a question as too
-hard. It says nothing is wrong with it. It's an ordinary report whose comment
+Tapping 🤷 (quiz screen, before or after answering) asks "Sure?" on the button
+itself, and a second tap within four seconds marks the question as too hard;
+otherwise it resets. It says nothing is wrong with it. It's an ordinary report whose comment
 is exactly `#no-idea`, so it shares the outbox and needs no rules change, and a
 question can have both a 🤷 and a 👎.
 

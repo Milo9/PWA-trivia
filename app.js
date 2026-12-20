@@ -1023,8 +1023,18 @@ function setReportButtonState(btn, reported) {
   btn.textContent = reported ? "👎 Reported" : "👎";
 }
 
+// The first tap on 🤷 only arms it ("Sure?"); a second one within this time confirms.
+const NO_IDEA_CONFIRM_MS = 4000;
+// A tap this soon after the first is a double-tap, not an answer to "Sure?".
+const NO_IDEA_DOUBLE_TAP_MS = 350;
+let noIdeaArmedAt = 0; // 0 = not armed
+let noIdeaTimer = null;
+
 function setNoIdeaButtonState(marked) {
   const btn = el.noIdeaBtn;
+  clearTimeout(noIdeaTimer);
+  noIdeaArmedAt = 0;
+  btn.classList.remove("armed");
   btn.classList.toggle("reported", marked);
   btn.disabled = marked;
   btn.setAttribute("aria-pressed", marked ? "true" : "false");
@@ -1144,8 +1154,23 @@ el.reportBtn.addEventListener("click", async () => {
   else el.questionText.focus();
 });
 
-// 🤷 is one tap with no sheet: it says "too hard", not "something's wrong".
+function armNoIdeaButton() {
+  // Like 👎: otherwise auto-advance takes the question away before the second tap.
+  clearAutoAdvanceTimer();
+  noIdeaArmedAt = Date.now();
+  el.noIdeaBtn.classList.add("armed");
+  el.noIdeaBtn.textContent = "🤷 Sure?";
+  el.noIdeaBtn.setAttribute("aria-label", "Tap again to mark this question as very hard");
+  announce("Tap again to mark this question as very hard.");
+  noIdeaTimer = setTimeout(() => setNoIdeaButtonState(false), NO_IDEA_CONFIRM_MS);
+}
+
+// 🤷 is two taps on the button itself, no sheet: it says "too hard", not
+// "something's wrong", and can't be undone once uploaded.
 el.noIdeaBtn.addEventListener("click", async () => {
+  if (!noIdeaArmedAt) { armNoIdeaButton(); return; }
+  if (Date.now() - noIdeaArmedAt < NO_IDEA_DOUBLE_TAP_MS) return;
+  clearTimeout(noIdeaTimer); // no reset to 🤷 while the mark is being saved
   if (state.answerPending) await state.answerPending;
   const index = state.currentIndex, roundId = state.roundId;
   const q = state.roundQuestions[index];
@@ -1157,7 +1182,11 @@ el.noIdeaBtn.addEventListener("click", async () => {
     comment: NO_IDEA_COMMENT,
     context: answered ? "quiz-after-answer" : "quiz-before-answer",
   });
-  if (!result.ok) { storageNotice(result.message || "Couldn't save your mark on this device. Try again."); return; }
+  if (!result.ok) {
+    storageNotice(result.message || "Couldn't save your mark on this device. Try again.");
+    if (state.roundId === roundId && state.currentIndex === index) setNoIdeaButtonState(false);
+    return;
+  }
   announce("Marked as very hard.");
   // Auto-advance may have moved on while the mark was being saved.
   if (currentScreen !== "quiz" || state.roundId !== roundId || state.currentIndex !== index) return;

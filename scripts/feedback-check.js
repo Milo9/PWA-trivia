@@ -379,10 +379,19 @@ async function main() {
     check(back.depth === 1, "history is back on the depth-1 entry", back.depth);
 
     // ---- 5b. no idea ---------------------------------------------------------
-    console.log("\n[5b] No idea: one tap, no sheet, separate from a report");
+    console.log("\n[5b] No idea: two taps, no sheet, separate from a report");
     stub.requests.length = 0;
     const before5b = await page.evaluate(() => ({ answers: state.answers.length, score: state.score, streak: state.streak }));
     const id5b = await page.evaluate(() => state.roundQuestions[state.currentIndex].id);
+    const noIdeaText = () => page.evaluate(() => document.getElementById("no-idea-btn").textContent);
+    await page.dblclick("#no-idea-btn");
+    await page.waitForTimeout(300);
+    check((await noIdeaText()) === "🤷 Sure?" && !stub.requests.length && !(await readQueue(page)).length, "the first tap (even a double-tap) only asks", await noIdeaText());
+    await shot(page, "no-idea-sure");
+    await page.waitForFunction(() => document.getElementById("no-idea-btn").textContent === "🤷", null, { timeout: 5000 });
+    check(!stub.requests.length && !(await readQueue(page)).length, "left alone, it resets and saves nothing");
+    await page.click("#no-idea-btn");
+    await page.waitForTimeout(450);
     await page.click("#no-idea-btn");
     for (let i = 0; i < 30 && !stub.requests.length; i++) await page.waitForTimeout(100);
     await page.waitForTimeout(300);

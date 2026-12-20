@@ -1433,6 +1433,13 @@ html, body {
   margin-left: auto;
 }
 
+#no-idea-btn.armed {
+  opacity: 1;
+  color: var(--text);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
 .report-btn:hover,
 .report-btn:focus-visible {
   opacity: 1;
