@@ -3,21 +3,21 @@
     "id": "friends",
     "name": "Friends",
     "file": "questions/friends.json",
-    "questionCount": 961,
+    "questionCount": 958,
     "difficultyCounts": {
       "easy": 166,
-      "medium": 574,
-      "hard": 221
+      "medium": 572,
+      "hard": 220
     }
   },
   {
     "id": "big-bang-theory",
     "name": "The Big Bang Theory",
     "file": "questions/big-bang-theory.json",
-    "questionCount": 944,
+    "questionCount": 943,
     "difficultyCounts": {
       "easy": 123,
-      "medium": 561,
+      "medium": 560,
       "hard": 260
     }
   },
@@ -74,9 +74,9 @@
     "name": "Space & Astronomy",
     "file": "questions/space-astronomy.json",
     "dupeGroup": "general",
-    "questionCount": 1118,
+    "questionCount": 1115,
     "difficultyCounts": {
-      "easy": 253,
+      "easy": 250,
       "medium": 606,
       "hard": 259
     }
@@ -134,9 +134,9 @@
     "name": "Food & Drink",
     "file": "questions/food-drink.json",
     "dupeGroup": "general",
-    "questionCount": 1440,
+    "questionCount": 1439,
     "difficultyCounts": {
-      "easy": 405,
+      "easy": 404,
       "medium": 763,
       "hard": 272
     }
@@ -158,9 +158,9 @@
     "name": "World Cultures & Languages",
     "file": "questions/world-cultures.json",
     "dupeGroup": "general",
-    "questionCount": 1506,
+    "questionCount": 1505,
     "difficultyCounts": {
-      "easy": 398,
+      "easy": 397,
       "medium": 854,
       "hard": 254
     }
@@ -170,9 +170,9 @@
     "name": "General Knowledge",
     "file": "questions/general.json",
     "dupeGroup": "general",
-    "questionCount": 1877,
+    "questionCount": 1874,
     "difficultyCounts": {
-      "easy": 618,
+      "easy": 615,
       "medium": 933,
       "hard": 326
     }
