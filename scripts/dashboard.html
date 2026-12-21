@@ -94,7 +94,7 @@ function renderRun(run, s) {
     return head + (e ? `<div class="tiles"><div class="tile"><b>${e.caught}/${e.of}</b><span>flaws caught</span></div><div class="tile"><b>${e.falseAlarms}/${e.good}</b><span>false alarms</span></div></div>` : `<p class="muted">${live ? "The exam sends two batches of about 80, then a second look. Scores appear when it ends." : ""}</p>`);
   }
   const done = last ? last.done : 0, todo = st.todo || (last && last.todo) || 0;
-  const tok = batches.reduce((t, b) => { for (const k of ["input", "output", "thinking"]) t[k] += (b.tokens && b.tokens[k]) || 0; return t; }, { input: 0, output: 0, thinking: 0 });
+  const tok = batches.reduce((t, b) => { for (const k of ["input", "output", "thinking", "usd"]) t[k] += (b.tokens && b.tokens[k]) || 0; return t; }, { input: 0, output: 0, thinking: 0, usd: 0 });
   const elapsed = ((run.end ? new Date(run.end.ts) : new Date(s.now)) - new Date(st.ts)) / 60000;
   const flagged = last ? last.totalFlagged : 0, rate = done / Math.max(elapsed, 0.01);
   const left = todo - done, eta = live && rate > 0 ? Math.ceil(left / rate) : null;
@@ -111,6 +111,7 @@ function renderRun(run, s) {
     <div class="tile"><b>${n(tok.input)}</b><span>tokens in</span></div>
     <div class="tile"><b>${n(tok.output)}</b><span>tokens out</span></div>
     <div class="tile"><b>${n(tok.thinking)}</b><span>thinking tokens</span></div>
+    ${tok.usd ? `<div class="tile"><b>$${tok.usd.toFixed(3)}</b><span>spent this run</span></div>` : ""}
   </div>
   <div class="muted" style="margin-bottom:8px">Flags by kind: ${Object.entries(kinds).map(([k, v]) => `<span class="tag flag">${esc(k)} ${v}</span>`).join(" ") || "none yet"}</div>
   <table><tr><th>time</th><th>event</th><th class="num">questions</th><th class="num">secs</th><th class="num">flags</th><th class="num">tokens in / out / think</th></tr>
@@ -184,7 +185,8 @@ function renderHistory(runs, s) {
   return `<h2>Recent runs</h2><table><tr><th>started</th><th>what</th><th>model</th><th class="num">result</th><th>ended</th></tr>
   ${rows.map((r) => { const b = r.events.filter((e) => e.type === "batch").pop(), e = r.end, st = r.start || {};
     const exam = st.type === "exam_start" || (e && e.type === "exam_end");
-    const result = exam ? (e ? `${e.caught}/${e.of} caught · ${e.falseAlarms} false` : "–") : `${n(e ? e.done : b?.done || 0)} read · ${n(e ? e.flagged : b?.totalFlagged || 0)} flagged`;
+    const usd = exam ? e?.usd || 0 : (e?.tokens?.usd ?? r.events.filter((x) => x.type === "batch").reduce((a, x) => a + (x.tokens?.usd || 0), 0));
+    const result = (exam ? (e ? `${e.caught}/${e.of} caught · ${e.falseAlarms} false` : "–") : `${n(e ? e.done : b?.done || 0)} read · ${n(e ? e.flagged : b?.totalFlagged || 0)} flagged`) + (usd ? ` · $${usd.toFixed(3)}` : "");
     const ended = r.problem ? `<span class="tag flag">${esc(r.problem.type === "error" ? "failed" : r.problem.kind || "stopped")}</span> <span class="muted">${esc(r.problem.message || r.problem.reason)}</span>`
       : e ? '<span class="tag note">done</span>' : s.alive[r.pid] ? '<span class="tag note">running</span>' : '<span class="tag">ended without a summary</span>';
     return `<tr><td>${st.ts ? new Date(st.ts).toLocaleString([], { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" }) : "?"}</td><td>${exam ? "exam" : "read"}</td><td>${esc((st.model || e?.model || "?").replace(/:free$/, ""))}</td><td class="num">${result}</td><td>${ended}</td></tr>`; }).join("") || '<tr><td colspan="5" class="muted">None yet.</td></tr>'}</table>`;

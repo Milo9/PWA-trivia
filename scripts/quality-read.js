@@ -146,14 +146,14 @@ async function run({ limit, category, ids }) {
     .sort((a, b) => (sha(a.id) < sha(b.id) ? -1 : 1));
   const todo = open.slice(0, limit);
   let done = 0, flagged = 0, skipped = 0, calls = 0;
-  const batches = [], tokens = { input: 0, output: 0, thinking: 0 }, kinds = {}, started = Date.now();
+  const batches = [], tokens = { input: 0, output: 0, thinking: 0, usd: 0 }, kinds = {}, started = Date.now();
   for (let i = 0; i < todo.length; i += BATCH) batches.push(todo.slice(i, i + BATCH));
   console.log(`Reading ${todo.length} of ${open.length} unread, ${batches.length} batches of up to ${BATCH}`);
   logEvent("run_start", { tool: "quality-read", ...currentProvider(), todo: todo.length, open: open.length, batch: BATCH });
   while (batches.length) {
     const batch = batches.shift();
     let results, model;
-    const t0 = Date.now(), used = { input: 0, output: 0, thinking: 0 };
+    const t0 = Date.now(), used = { input: 0, output: 0, thinking: 0, usd: 0 }; // usd: paid providers only
     const onUsage = (u) => { calls++; for (const k in used) used[k] += u[k] || 0; };
     console.log(`  Asking ${who()}: ${batch.length} questions, ${done} of ${todo.length} done so far...`);
     try { results = await readBatch(batch, { onModel: (m) => { model = m; }, onUsage }); }
@@ -182,14 +182,14 @@ async function run({ limit, category, ids }) {
     const secs = (Date.now() - t0) / 1000, rate = done / ((Date.now() - started) / 1000), left = todo.length - done - skipped;
     const kindText = mine.length ? ` (${Object.entries(mine.reduce((m, x) => ({ ...m, [x.flaw]: (m[x.flaw] || 0) + 1 }), {})).map(([k, n]) => `${k} ${n}`).join(", ")})` : "";
     console.log(`  ${done}/${todo.length} | +${batch.length} in ${secs.toFixed(0)}s, ${mine.length} flagged${kindText} | ` +
-      `tokens in ${used.input} out ${used.output} think ${used.thinking} | ${flagged} flagged so far (${(100 * flagged / done).toFixed(1)}%) | ` +
+      `tokens in ${used.input} out ${used.output} think ${used.thinking}${tokens.usd ? ` | $${tokens.usd.toFixed(4)} so far` : ""} | ${flagged} flagged so far (${(100 * flagged / done).toFixed(1)}%) | ` +
       `${(rate * 60).toFixed(0)}/min, ~${Math.ceil(left / rate / 60)} min left | ${model}`);
     logEvent("batch", { done, todo: todo.length, size: batch.length, secs, tokens: used, model, totalFlagged: flagged, perMin: rate * 60,
       flags: batch.map((q, j) => ({ id: q.id, ...results[j] })).filter((x) => x.flaw !== "none") });
   }
   const mins = ((Date.now() - started) / 60000).toFixed(1);
   console.log(`${done} read, ${flagged} flagged, ${skipped ? `${skipped} skipped, ` : ""}${open.length - done} still to go`);
-  console.log(`  ${mins} min, ${calls} answers, tokens in ${tokens.input} out ${tokens.output} think ${tokens.thinking}` +
+  console.log(`  ${mins} min, ${calls} answers, tokens in ${tokens.input} out ${tokens.output} think ${tokens.thinking}${tokens.usd ? `, cost $${tokens.usd.toFixed(4)}` : ""}` +
     (flagged ? ` | ${Object.entries(kinds).map(([k, n]) => `${k} ${n}`).join(", ")}` : ""));
   logEvent("run_end", { done, flagged, skipped, left: open.length - done, mins: Number(mins), tokens, kinds, stopped: process.exitCode === 1 });
   if (process.exitCode !== 1) await confirm();
@@ -278,7 +278,7 @@ async function exam() {
   const rows = scoreExam(items, (q, x) => verdict(x, q === x.bad ? "bad" : "good").flaw !== "none");
   const judged = Object.entries(rows).filter(([flaw]) => flaw !== "giveaway-length"); // length is the word rules' job
   fs.appendFileSync(EXAM_VERDICTS, JSON.stringify({ run: examRun, final: Object.fromEntries([...verdicts].map(([k, v]) => [k, v.flaw])) }) + "\n");
-  logEvent("exam_end", { ...currentProvider(), rows, caught: judged.reduce((n, [, r]) => n + r.caught, 0), of: judged.reduce((n, [, r]) => n + r.bad, 0),
+  logEvent("exam_end", { ...currentProvider(), usd: usage.usd || 0, rows, caught: judged.reduce((n, [, r]) => n + r.caught, 0), of: judged.reduce((n, [, r]) => n + r.bad, 0),
     falseAlarms: judged.reduce((n, [, r]) => n + r.falseAlarms, 0), good: judged.reduce((n, [, r]) => n + r.good, 0) });
   for (const x of items) {
     if (verdict(x, "bad").flaw === "none") console.log(`missed ${x.id} (${x.flaw}): ${x.bad.question.slice(0, 150)} -> ${x.bad.answer.slice(0, 60)}`);
