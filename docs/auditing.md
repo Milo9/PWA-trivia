@@ -216,7 +216,8 @@ Flash 3.6, first 560 read: 24 flags with no second look (the day ran out first),
 also repeats. Noisier than Helium, as its 5-false-alarm exam row says. `gemini-3.8-flash` never finished: no answer within
 170 s twice, then passed (timeouts look like Google's load, not batch size).
 **One exam run is noisy:** Flash 3.6 caught 28, then 43, on the same prompts (the exam always
-sends two batches of about 80, whatever `--batch` says). Run a model twice before ranking it.
+sends two batches of about 80, whatever `--batch` says). Run a model twice before ranking it. Flash-Lite 3.5 swung
+from 33 to 11, so the Lite models aren't trusted for the read. `gemma-4-26b-a4b-it` timed out (170 s).
 First real Helium run, 2026-12-20: 1,800 read in 15 calls, 20 flagged, 14 left after the second
 look, all real (0.8% of those read; Codex found 2%). Half were "as of" pins, the rest giveaways and
 one repeated option.
@@ -249,6 +250,8 @@ alone. Scores on 2026-12-19, leaving out length flaws:
 | Same, `gemini-4-hydrogen`, 2026-12-20 | 31 | 0 |
 | Same, `gemini-3.8-flash`, 2026-12-20 | 40 | 4 |
 | Same, `gemini-3.6-flash`, second run, 2026-12-20 | 43 | 2 |
+| Same, `gemini-3.1-flash-lite`, 2026-12-20 | 24 | 3 |
+| Same, `gemini-3.5-flash-lite`, second run, 2026-12-20 | 11 | 3 |
 
 Scores move by 2 or 3 between runs. Don't keep tuning on the exam: judge a change
 on a few hundred fresh questions as well. If the checklist changes, raise
