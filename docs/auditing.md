@@ -350,7 +350,9 @@ Flash-Lite 3.1 graded the whole bank on 2026-12-20 (220 calls, 40 min): 53%
 the same as Luna, 95% within one level, no lean either way, 1,040 questions 2+
 apart. A third grade (Flash-Lite 3.5) on 600 of those sided with 3.1 in 219,
 with Luna in 75, and fell between in 306. Luna's Experts are the biggest group
-it pulls down (97 of 600 to level 3). Gemma 31B times out or answers 503;
+it pulls down (97 of 600 to level 3). `settle --second=<m> --third=<m>` sets each
+such question to the middle of its three grades (532 changed on 2026-12-21; the
+other 440 wait for a third grade). Gemma 31B times out or answers 503;
 Flash-Lite 2.5 is retired (HTTP 404).
 
 ## Free second opinion (Codex)

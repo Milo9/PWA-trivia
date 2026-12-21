@@ -174,6 +174,27 @@ function compare(model, { gap = 2, show = 40 } = {}) {
   for (const { q, a, b } of rows.slice(0, show)) console.log(`${a}->${b} ${q.id}: ${q.question} => ${q.answer}`);
 }
 
+// For questions the app's grade and a second grader put 2+ levels apart, and a
+// third grader has also graded: the app's grade becomes the middle of the three.
+// The entry keeps all three as "middle:<app>/<second>/<third>" in its model field.
+function settle(second, third) {
+  const main = JSON.parse(fs.readFileSync(MAIN_FILE, "utf8")), noIdea = loadNoIdea();
+  const [A, B] = [second, third].map((m) => JSON.parse(fs.readFileSync(path.join(RECHECK_DIR, `${m}.json`), "utf8")));
+  let changed = 0, same = 0, waiting = 0;
+  for (const q of loadQuestions()) {
+    if (isMarked(noIdea, q.id)) continue;
+    const l = gradeOf(main, q), a = gradeOf(A, q);
+    if (!l || !a || Math.abs(l - a) < 2) continue;
+    const b = gradeOf(B, q);
+    if (!b) { waiting++; continue; }
+    const mid = [l, a, b].sort((x, y) => x - y)[1];
+    main[q.id] = `${contentHash(q)} ${mid} ${today()} middle:${l}/${a}/${b} v${RUBRIC_VERSION}`;
+    if (mid === l) same++; else changed++;
+  }
+  fs.writeFileSync(MAIN_FILE, JSON.stringify(main, null, 1) + "\n");
+  console.log(`${changed} regraded, ${same} kept their grade, ${waiting} still need a third grade`);
+}
+
 async function main() {
   const [command, ...rest] = process.argv.slice(2);
   const flag = (name) => (rest.find((a) => a.startsWith(`--${name}=`)) || "").split("=")[1];
@@ -183,6 +204,7 @@ async function main() {
   if (flag("provider")) { useProvider(flag("provider"), flag("model"), { loose: rest.includes("--loose") }); BY = currentProvider().model; }
   if (rest.includes("--recheck")) { fs.mkdirSync(RECHECK_DIR, { recursive: true }); STATE_FILE = path.join(RECHECK_DIR, `${BY}.json`); }
   if (command === "run") { require("./run-log.js").teeConsole(); await run(limit, idsFrom(flag)); }
+  else if (command === "settle") settle(flag("second"), flag("third"));
   else if (command === "compare") compare(flag("model"), { gap: Number(flag("gap") || 2), show: limit });
   else if (command === "no-idea") {
     const ids = rest.filter((a) => !a.startsWith("--"));
