@@ -89,13 +89,16 @@ function useProvider(name, model, { loose = false } = {}) {
   else if (name === "gemini") provider = { name, model: model || GEMINI_MODEL, loose };
   // Free models only (ids ending in :free); the runner refuses any other before sending.
   else if (name === "openrouter") { if (!model) throw new Error("--model=<id>:free is required for openrouter"); provider = { name, model, loose }; }
-  // Claude through the Claude Code command line: uses the person's Claude plan, not a free tier.
+  // claude: the Claude API through the free-agent runner, paid from the plan's monthly API credit,
+  // capped by the runner ($2 a day, $50 a month). claude-cli: the Claude Code command line, which
+  // spends the plan's session allowance instead.
   else if (name === "claude") provider = { name, model: model || "claude-haiku-5-5" };
-  else throw new Error(`unknown provider ${name}: codex, gemini, openrouter or claude`);
+  else if (name === "claude-cli") provider = { name, model: model || "claude-haiku-5-5" };
+  else throw new Error(`unknown provider ${name}: codex, gemini, openrouter, claude or claude-cli`);
 }
 const currentProvider = () => ({ ...provider });
 const askModel = (prompt, opts = {}) =>
-  (provider.name === "codex" ? askCodex(prompt, opts) : provider.name === "claude" ? askClaude(prompt, opts) : askFreeAgent(prompt, opts));
+  (provider.name === "codex" ? askCodex(prompt, opts) : provider.name === "claude-cli" ? askClaude(prompt, opts) : askFreeAgent(prompt, opts));
 
 // `claude -p` with no tools, from an empty folder so no project's files or
 // instructions come along, and nothing saved as a session.

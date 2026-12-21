@@ -71,11 +71,11 @@ async function snapshot() {
   const all = readEvents(50000), outs = all.filter((e) => e.type === "out").slice(-400);
   const events = [...all.filter((e) => e.type !== "out"), ...outs].sort((a, b) => (a.ts < b.ts ? -1 : a.ts > b.ts ? 1 : 0));
   const pids = [...new Set(events.filter((e) => e.type === "run_start" || e.type === "exam_start").map((e) => e.pid))];
-  const [gemini, openrouter, codex] = await Promise.all([cached("gemini", 30000, () => usage("gemini")), cached("openrouter", 30000, () => usage("openrouter")),
-    cached("codex", 120000, codexUsage)]);
+  const [gemini, openrouter, claude, codex] = await Promise.all([cached("gemini", 30000, () => usage("gemini")), cached("openrouter", 30000, () => usage("openrouter")),
+    cached("claude", 30000, () => usage("claude")), cached("codex", 120000, codexUsage)]);
   let cov;
   try { cov = coverage(); } catch (e) { cov = { error: e.message }; }
-  return { now: new Date().toISOString(), log: LOG_FILE, events, alive: Object.fromEntries(pids.map((p) => [p, alive(p)])), usage: { gemini, openrouter, codex }, coverage: cov };
+  return { now: new Date().toISOString(), log: LOG_FILE, events, alive: Object.fromEntries(pids.map((p) => [p, alive(p)])), usage: { gemini, openrouter, claude, codex }, coverage: cov };
 }
 
 const server = http.createServer(async (req, res) => {

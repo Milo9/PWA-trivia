@@ -59,7 +59,7 @@
   <section id="coverage"></section>
   <section class="wide" id="exams"></section>
   <section id="flags"></section>
-  <section id="history"></section>
+  <section class="wide" id="history"></section>
 </main>
 <script>
 const $ = (id) => document.getElementById(id);
@@ -131,6 +131,8 @@ function renderUsage(u) {
   <table><tr><th>model</th><th class="num">used</th><th class="num">left</th><th style="width:35%"></th></tr>
   ${rows.map((r) => `<tr><td>${esc(r.m)}</td><td class="num">${n(r.used)}</td><td class="num">${r.limit ? `${n(r.left)} / ${n(r.limit)}` : "?"}</td><td>${r.limit ? bar(r.left / r.limit, r.left / r.limit < 0.2) : ""}</td></tr>`).join("")}
   ${u.codex && u.codex.usedPercent != null ? `<tr><td>Codex (${esc(u.codex.plan)} plan, monthly)</td><td class="num">${u.codex.usedPercent}%</td><td class="num">${100 - u.codex.usedPercent}% left</td><td>${bar((100 - u.codex.usedPercent) / 100, u.codex.usedPercent > 80)}</td></tr>` : ""}
+  ${u.claude && u.claude.spend ? `<tr><td>Claude API credit (paid), today</td><td class="num">$${u.claude.spend.usd_today.toFixed(2)}</td><td class="num">$${u.claude.spend.left_today.toFixed(2)} / $${u.claude.spend.cap_per_day}</td><td>${bar(u.claude.spend.left_today / u.claude.spend.cap_per_day, u.claude.spend.left_today / u.claude.spend.cap_per_day < 0.2)}</td></tr>
+  <tr><td>Claude API credit (paid), this month</td><td class="num">$${u.claude.spend.usd_month.toFixed(2)}</td><td class="num">$${(u.claude.spend.cap_per_month - u.claude.spend.usd_month).toFixed(2)} / $${u.claude.spend.cap_per_month}</td><td>${bar(1 - u.claude.spend.usd_month / u.claude.spend.cap_per_month, u.claude.spend.usd_month / u.claude.spend.cap_per_month > 0.8)}</td></tr>` : ""}
   ${acct ? `<tr><td>OpenRouter, all free models</td><td class="num">${n(acct.used)}</td><td class="num">${n(acct.left)} / ${n(acct.limit_per_day)}</td><td>${bar(acct.left / acct.limit_per_day, acct.left / acct.limit_per_day < 0.2)}</td></tr>` : ""}
   </table>
   <p class="muted">${g.resets_at ? `Gemini resets ${new Date(g.resets_at).toLocaleString()}` : esc(g.error || "")}${u.codex && u.codex.resetsAt ? ` · Codex resets ${new Date(u.codex.resetsAt).toLocaleString()}` : u.codex && u.codex.error ? " · Codex: " + esc(u.codex.error) : ""}${o.resets_at ? ` · OpenRouter resets ${new Date(o.resets_at).toLocaleString()}` : o.error ? " · OpenRouter: " + esc(o.error) : ""}. Counts are the runner's own; orange = under 20% left.</p>`;
@@ -175,11 +177,16 @@ function renderOutput(shown, events) {
   if (atBottom) box.scrollTop = box.scrollHeight;
 }
 
+// Every run, reads and exams, newest first, with how it ended: a failure must never be hidden.
 function renderHistory(runs, s) {
-  const rows = runs.filter((r) => r.start?.type === "run_start" || r.end?.type === "run_end").slice(-15).reverse();
-  return `<h2>Recent reads</h2><table><tr><th>started</th><th>model</th><th class="num">read</th><th class="num">flagged</th><th class="num">min</th><th>ended</th></tr>
-  ${rows.map((r) => { const b = r.events.filter((e) => e.type === "batch").pop(), e = r.end;
-    return `<tr><td>${r.start ? new Date(r.start.ts).toLocaleString([], { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" }) : "?"}</td><td>${esc(r.start?.model)}</td><td class="num">${n(e ? e.done : b?.done || 0)}</td><td class="num">${n(e ? e.flagged : b?.totalFlagged || 0)}</td><td class="num">${e ? e.mins : "–"}</td><td>${r.problem ? `<span class="tag flag">${esc(r.problem.kind || "stopped")}</span>` : e ? '<span class="tag note">done</span>' : s.alive[r.pid] ? '<span class="tag note">running</span>' : '<span class="tag">no summary</span>'}</td></tr>`; }).join("") || '<tr><td colspan="6" class="muted">None yet.</td></tr>'}</table>`;
+  const rows = runs.filter((r) => r.start || r.end).filter((r) => !r.end || !r.end.backfilled).slice(-20).reverse();
+  return `<h2>Recent runs</h2><table><tr><th>started</th><th>what</th><th>model</th><th class="num">result</th><th>ended</th></tr>
+  ${rows.map((r) => { const b = r.events.filter((e) => e.type === "batch").pop(), e = r.end, st = r.start || {};
+    const exam = st.type === "exam_start" || (e && e.type === "exam_end");
+    const result = exam ? (e ? `${e.caught}/${e.of} caught · ${e.falseAlarms} false` : "–") : `${n(e ? e.done : b?.done || 0)} read · ${n(e ? e.flagged : b?.totalFlagged || 0)} flagged`;
+    const ended = r.problem ? `<span class="tag flag">${esc(r.problem.type === "error" ? "failed" : r.problem.kind || "stopped")}</span> <span class="muted">${esc(r.problem.message || r.problem.reason)}</span>`
+      : e ? '<span class="tag note">done</span>' : s.alive[r.pid] ? '<span class="tag note">running</span>' : '<span class="tag">ended without a summary</span>';
+    return `<tr><td>${st.ts ? new Date(st.ts).toLocaleString([], { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" }) : "?"}</td><td>${exam ? "exam" : "read"}</td><td>${esc((st.model || e?.model || "?").replace(/:free$/, ""))}</td><td class="num">${result}</td><td>${ended}</td></tr>`; }).join("") || '<tr><td colspan="5" class="muted">None yet.</td></tr>'}</table>`;
 }
 
 async function tick() {
@@ -187,12 +194,14 @@ async function tick() {
     const s = await (await fetch("/api/state")).json();
     window.lastState = s;
     const runs = groupRuns(s.events);
-    const active = runs.filter((r) => r.start && !r.end && !r.problem && s.alive[r.pid]).pop();
+    const live = runs.filter((r) => r.start && !r.end && !r.problem && s.alive[r.pid]);
+    const active = live[live.length - 1];
     const shown = active || runs.filter((r) => r.start).pop();
     $("status").className = "status" + (active ? " live" : "");
-    $("status").textContent = active ? "LIVE" : "idle";
+    $("status").textContent = active ? (live.length > 1 ? `LIVE · ${live.length} runs` : "LIVE") : "idle";
     $("updated").textContent = "updated " + clock(s.now);
-    $("run").innerHTML = renderRun(shown, s);
+    // Every live run gets its own panel; when none is live, the last one.
+    $("run").innerHTML = (live.length ? live.slice().reverse() : [shown]).map((r) => `<div style="margin-bottom:14px">${renderRun(r, s)}</div>`).join('<hr style="border:0;border-top:1px solid var(--line)">');
     renderOutput(shown, s.events);
     $("usage").innerHTML = renderUsage(s.usage);
     $("coverage").innerHTML = renderCoverage(s.coverage);

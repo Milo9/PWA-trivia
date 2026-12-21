@@ -11,7 +11,7 @@
 //   node scripts/quality-read.js resolve <real|false> <id> [<id> ...]   # before fixing
 //   node scripts/quality-read.js exam           # score the checklist and the word rules
 //
-// run, confirm and exam take --provider=gemini|openrouter|claude [--model=<id>] [--loose] [--batch=150] to
+// run, confirm and exam take --provider=gemini|openrouter|claude|claude-cli [--model=<id>] [--loose] [--batch=150] to
 // use the free Gemini key through the local free-agent runner instead
 // of Codex. Out of allowance: it stops with progress saved; run it again after
 // the reset. An answer that is cut off, blocked or not back in time: the batch is split in half,
@@ -33,6 +33,9 @@ const { logEvent, teeConsole } = require("./run-log.js");
 const AUDIT_DIR = path.join(__dirname, "..", "audit");
 const STATE_FILE = path.join(AUDIT_DIR, "quality-read.json");
 const EXAM_FILE = path.join(AUDIT_DIR, "exam.json");
+// One line per exam run: every question's verdict, first read and final, for
+// scripts/exam-combos.js to score combinations of runs without new calls.
+const EXAM_VERDICTS = path.join(AUDIT_DIR, "exam-verdicts.jsonl");
 const CHECKLIST_VERSION = 1;
 let BATCH = 100;
 const CONFIRM_BATCH = 40, EFFORT = "low", SMALLEST_SPLIT = 20;
@@ -259,6 +262,10 @@ async function exam() {
   const score = () => printScores(scoreExam(items, (q, x) => verdict(x, q === x.bad ? "bad" : "good").flaw !== "none"));
   console.log(`${who()}, first read (checklist v${CHECKLIST_VERSION}):`);
   score();
+  // Saved before the second look, so a failure there doesn't lose the first read.
+  const firstRead = Object.fromEntries([...verdicts].map(([k, v]) => [k, v.flaw]));
+  const examRun = `${Date.now().toString(36)}-${process.pid}`;
+  fs.appendFileSync(EXAM_VERDICTS, JSON.stringify({ run: examRun, date: today(), ...currentProvider(), batch: BATCH, checklist: CHECKLIST_VERSION, firstRead }) + "\n");
   const flagged = all.filter((q) => needsSecondLook(verdicts.get(q.id))).sort((a, b) => (order(a) + a.side < order(b) + b.side ? -1 : 1));
   for (let i = 0; i < flagged.length; i += CONFIRM_BATCH) {
     const part = flagged.slice(i, i + CONFIRM_BATCH);
@@ -270,6 +277,7 @@ async function exam() {
   score();
   const rows = scoreExam(items, (q, x) => verdict(x, q === x.bad ? "bad" : "good").flaw !== "none");
   const judged = Object.entries(rows).filter(([flaw]) => flaw !== "giveaway-length"); // length is the word rules' job
+  fs.appendFileSync(EXAM_VERDICTS, JSON.stringify({ run: examRun, final: Object.fromEntries([...verdicts].map(([k, v]) => [k, v.flaw])) }) + "\n");
   logEvent("exam_end", { ...currentProvider(), rows, caught: judged.reduce((n, [, r]) => n + r.caught, 0), of: judged.reduce((n, [, r]) => n + r.bad, 0),
     falseAlarms: judged.reduce((n, [, r]) => n + r.falseAlarms, 0), good: judged.reduce((n, [, r]) => n + r.good, 0) });
   for (const x of items) {
@@ -282,7 +290,7 @@ async function exam() {
 async function main() {
   const [command, ...rest] = process.argv.slice(2);
   const flag = (name) => (rest.find((a) => a.startsWith(`--${name}=`)) || "").split("=")[1];
-  if (flag("provider")) { useProvider(flag("provider"), flag("model"), { loose: rest.includes("--loose") }); if (flag("provider") === "gemini") BATCH = 150; if (flag("provider") === "openrouter" || flag("provider") === "claude") BATCH = 80; }
+  if (flag("provider")) { useProvider(flag("provider"), flag("model"), { loose: rest.includes("--loose") }); if (flag("provider") === "gemini") BATCH = 150; if (["openrouter", "claude", "claude-cli"].includes(flag("provider"))) BATCH = 80; }
   if (flag("batch")) BATCH = Number(flag("batch"));
   if (!Number.isInteger(BATCH) || BATCH < SMALLEST_SPLIT) throw new Error(`--batch must be a whole number, at least ${SMALLEST_SPLIT}`);
   const limit = Number(flag("limit") || (command === "run" ? 500 : 50));

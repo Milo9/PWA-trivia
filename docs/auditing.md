@@ -197,6 +197,15 @@ node scripts/quality-read.js exam                # score the checklist
 Every batch hides one broken question, and a batch that misses it is rejected.
 Giveaway flags get a second look at the end of a `run`.
 
+**Combining cheap passes** (`node scripts/exam-combos.js`): every `exam` saves each question's
+verdict to `audit/exam-verdicts.jsonl` (first read as soon as it's done, final after the second look),
+and the script scores single runs, "any of" unions, "2+ of" votes, and "B:broken" (trust B only on broken
+flags) with no new calls. First findings, 2026-12-20, from two runs each of Flash-Lite 3.1 and 3.5:
+a cheap model's *own* second look is what wrecks its score (Flash-Lite 3.5: 25 and 34 caught on the first
+read, 6 and 34 after its second look), so leave the second look to a strong model. The union of all four
+first reads caught 39 of 50 with 13 false alarms (Helium alone: 35 and 1); Flash-Lite 3.1 #1 + 3.5 #2:
+35 and 6.
+
 **Watching a run:** `npm run dashboard`, then open http://localhost:8795. It shows the run in progress
 (per batch: flags, seconds, tokens, speed, time left), calls left per model, the exam scoreboard,
 coverage and the open flags. `quality-read.js` logs its events to `~/.offline-trivia/runs.jsonl`
@@ -221,9 +230,10 @@ from 33 to 11, so the Lite models aren't trusted for the read. `gemma-4-26b-a4b-
 First real Helium run, 2026-12-20: 1,800 read in 15 calls, 20 flagged, 14 left after the second
 look, all real (0.8% of those read; Codex found 2%). Half were "as of" pins, the rest giveaways and
 one repeated option.
-`--provider=claude [--model=claude-haiku-5-5]` calls Claude through the Claude Code command line
-(`claude -p`, no tools, from an empty folder, no saved session): it uses the person's Claude plan, not a
-free tier, about 75 s and 100K tokens (mostly thinking) per exam. `--provider=openrouter --model=<id>:free` uses OpenRouter's free models instead: 50 calls a day across
+`--provider=claude [--model=claude-haiku-5-5]` calls the Claude API through the free-agent runner, paid
+from the plan's monthly API credit (capped by the runner at $2 a day, $50 a month; health-api's voice
+parsing shares that credit). `--provider=claude-cli` calls Claude through the Claude Code command line
+(`claude -p`, no tools, from an empty folder, no saved session): it uses the plan's session allowance, about 75 s and 100K tokens (mostly thinking) per exam. `--provider=openrouter --model=<id>:free` uses OpenRouter's free models instead: 50 calls a day across
 all of them (UTC day), 80 questions a batch by default; "medium" effort is sent as "high", which
 GLM and Intellect need. First exam tries (2026-12-21 UTC): GLM 5.3 and Intellect 4 got "provider busy" (429 upstream), Nemotron 3.5
 timed out; OpenRouter counted only 1 of those calls against the 50. Second try: GLM and Intellect busy
@@ -258,7 +268,7 @@ alone. Scores on 2026-12-19, leaving out length flaws:
 | Same, `gemini-3.6-flash`, second run, 2026-12-20 | 43 | 2 |
 | Same, `gemini-3.1-flash-lite`, 2026-12-20 | 24 | 3 |
 | Same, `gemini-3.5-flash-lite`, second run, 2026-12-20 | 11 | 3 |
-| Same, `claude-haiku-5-5` (`--provider=claude`), 2026-12-20 | 42 | 6 |
+| Same, `claude-haiku-5-5` (`--provider=claude-cli`), 2026-12-20 | 42 | 6 |
 
 Scores move by 2 or 3 between runs. Don't keep tuning on the exam: judge a change
 on a few hundred fresh questions as well. If the checklist changes, raise
