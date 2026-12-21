@@ -89,10 +89,44 @@ function useProvider(name, model) {
   else if (name === "gemini") provider = { name, model: model || GEMINI_MODEL };
   // Free models only (ids ending in :free); the runner refuses any other before sending.
   else if (name === "openrouter") { if (!model) throw new Error("--model=<id>:free is required for openrouter"); provider = { name, model }; }
-  else throw new Error(`unknown provider ${name}: codex, gemini or openrouter`);
+  // Claude through the Claude Code command line: uses the person's Claude plan, not a free tier.
+  else if (name === "claude") provider = { name, model: model || "claude-haiku-5-5" };
+  else throw new Error(`unknown provider ${name}: codex, gemini, openrouter or claude`);
 }
 const currentProvider = () => ({ ...provider });
-const askModel = (prompt, opts = {}) => (provider.name === "codex" ? askCodex(prompt, opts) : askFreeAgent(prompt, opts));
+const askModel = (prompt, opts = {}) =>
+  (provider.name === "codex" ? askCodex(prompt, opts) : provider.name === "claude" ? askClaude(prompt, opts) : askFreeAgent(prompt, opts));
+
+// `claude -p` with no tools, from an empty folder so no project's files or
+// instructions come along, and nothing saved as a session.
+function askClaude(prompt, { schema = SCHEMA, effort = "medium", onUsage = () => {}, onModel = () => {} } = {}) {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "claude-ask-"));
+  const args = ["-p", "--model", provider.model, "--effort", effort, "--output-format", "json", "--tools", "", "--no-session-persistence",
+    "--json-schema", JSON.stringify(schema)];
+  return new Promise((resolve, reject) => {
+    const child = spawn("claude", args, { cwd: dir });
+    let out = "", err = "";
+    child.stdout.on("data", (d) => { out += d; });
+    child.stderr.on("data", (d) => { err += d; });
+    const timer = setTimeout(() => child.kill(), TIMEOUT_MS);
+    child.on("error", reject);
+    child.on("close", (code) => {
+      clearTimeout(timer);
+      fs.rmSync(dir, { recursive: true, force: true });
+      let answer;
+      try { answer = JSON.parse(out); } catch (e) { return reject(Object.assign(new Error(`claude exited ${code} with no answer: ${(err || out).slice(-300)}`), { kind: "unavailable" })); }
+      const u = answer.usage || {};
+      onUsage({ input: (u.input_tokens || 0) + (u.cache_creation_input_tokens || 0) + (u.cache_read_input_tokens || 0), output: u.output_tokens || 0, thinking: (u.output_tokens_details || {}).thinking_tokens || 0 });
+      if (answer.is_error) return reject(Object.assign(new Error(`claude: ${answer.subtype} ${answer.api_error_status || ""} ${String(answer.result).slice(0, 200)}`), { kind: answer.api_error_status === 429 ? "quota" : "unavailable" }));
+      onModel(Object.keys(answer.modelUsage || {})[0] || provider.model);
+      const results = answer.structured_output && answer.structured_output.results;
+      if (!Array.isArray(results)) return reject(Object.assign(new Error("claude answer has no results list"), { kind: "bad_answer" }));
+      resolve(results);
+    });
+    child.stdin.on("error", () => {});
+    child.stdin.end(prompt, "utf8");
+  });
+}
 
 // The free-agent runner, a local tool kept outside this repo (its CONTRACT.md
 // sits beside it). Its path is in FREE_AGENT_SCRIPT or ~/.offline-trivia/free-agent.txt.

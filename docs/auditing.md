@@ -221,7 +221,9 @@ from 33 to 11, so the Lite models aren't trusted for the read. `gemma-4-26b-a4b-
 First real Helium run, 2026-12-20: 1,800 read in 15 calls, 20 flagged, 14 left after the second
 look, all real (0.8% of those read; Codex found 2%). Half were "as of" pins, the rest giveaways and
 one repeated option.
-`--provider=openrouter --model=<id>:free` uses OpenRouter's free models instead: 50 calls a day across
+`--provider=claude [--model=claude-haiku-5-5]` calls Claude through the Claude Code command line
+(`claude -p`, no tools, from an empty folder, no saved session): it uses the person's Claude plan, not a
+free tier, about 75 s and 100K tokens (mostly thinking) per exam. `--provider=openrouter --model=<id>:free` uses OpenRouter's free models instead: 50 calls a day across
 all of them (UTC day), 80 questions a batch by default; "medium" effort is sent as "high", which
 GLM and Intellect need. First exam tries (2026-12-21 UTC): GLM 5.3 and Intellect 4 got "provider busy" (429 upstream), Nemotron 3.5
 timed out; OpenRouter counted only 1 of those calls against the 50. Tested offline with a fake server: `FREE_AGENT_HOME` and `FREE_AGENT_GEMINI_URL` point the
@@ -252,6 +254,7 @@ alone. Scores on 2026-12-19, leaving out length flaws:
 | Same, `gemini-3.6-flash`, second run, 2026-12-20 | 43 | 2 |
 | Same, `gemini-3.1-flash-lite`, 2026-12-20 | 24 | 3 |
 | Same, `gemini-3.5-flash-lite`, second run, 2026-12-20 | 11 | 3 |
+| Same, `claude-haiku-5-5` (`--provider=claude`), 2026-12-20 | 42 | 6 |
 
 Scores move by 2 or 3 between runs. Don't keep tuning on the exam: judge a change
 on a few hundred fresh questions as well. If the checklist changes, raise
