@@ -269,6 +269,7 @@ alone. Scores on 2026-12-19, leaving out length flaws:
 | Same, `gemini-3.1-flash-lite`, 2026-12-20 | 24 | 3 |
 | Same, `gemini-3.5-flash-lite`, second run, 2026-12-20 | 11 | 3 |
 | Same, `claude-haiku-5-5` (`--provider=claude-cli`), 2026-12-20 | 42 | 6 |
+| Same, `claude-haiku-5-5` (`--provider=claude`, the API), 2026-12-20, $0.01 | 35 | 1 |
 
 Scores move by 2 or 3 between runs. Don't keep tuning on the exam: judge a change
 on a few hundred fresh questions as well. If the checklist changes, raise
