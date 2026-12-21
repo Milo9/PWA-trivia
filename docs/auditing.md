@@ -208,7 +208,9 @@ first reads caught 39 of 50 with 13 false alarms (Helium alone: 35 and 1); Flash
 
 **Watching a run:** `npm run dashboard`, then open http://localhost:8795. It shows the run in progress
 (per batch: flags, seconds, tokens, speed, time left), calls left per model, the exam scoreboard,
-coverage and the open flags. `quality-read.js` logs its events to `~/.offline-trivia/runs.jsonl`
+coverage and the open flags. `npm run dashboard-watch` checks the page and the log every 20 s and prints
+one line per problem (page errors, NaN/undefined on the page, failed or stopped runs, a run quiet for 4 min),
+for Claude Code's Monitor tool to watch. `quality-read.js` logs its events to `~/.offline-trivia/runs.jsonl`
 (`scripts/run-log.js`); exam scores before 2026-12-21 were added to it from these notes.
 
 **Gemini instead of Codex:** add `--provider=gemini` (to `run`, `confirm` or `exam`). It
