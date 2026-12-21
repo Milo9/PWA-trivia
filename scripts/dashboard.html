@@ -126,9 +126,10 @@ function renderUsage(u) {
   return `<h2>Calls left today</h2>
   <table><tr><th>model</th><th class="num">used</th><th class="num">left</th><th style="width:35%"></th></tr>
   ${rows.map((r) => `<tr><td>${esc(r.m)}</td><td class="num">${n(r.used)}</td><td class="num">${r.limit ? `${n(r.left)} / ${n(r.limit)}` : "?"}</td><td>${r.limit ? bar(r.left / r.limit, r.left / r.limit < 0.2) : ""}</td></tr>`).join("")}
+  ${u.codex && u.codex.usedPercent != null ? `<tr><td>Codex (${esc(u.codex.plan)} plan, monthly)</td><td class="num">${u.codex.usedPercent}%</td><td class="num">${100 - u.codex.usedPercent}% left</td><td>${bar((100 - u.codex.usedPercent) / 100, u.codex.usedPercent > 80)}</td></tr>` : ""}
   ${acct ? `<tr><td>OpenRouter, all free models</td><td class="num">${n(acct.used)}</td><td class="num">${n(acct.left)} / ${n(acct.limit_per_day)}</td><td>${bar(acct.left / acct.limit_per_day, acct.left / acct.limit_per_day < 0.2)}</td></tr>` : ""}
   </table>
-  <p class="muted">${g.resets_at ? `Gemini resets ${new Date(g.resets_at).toLocaleString()}` : esc(g.error || "")}${o.resets_at ? ` · OpenRouter resets ${new Date(o.resets_at).toLocaleString()}` : o.error ? " · OpenRouter: " + esc(o.error) : ""}. Counts are the runner's own; orange = under 20% left.</p>`;
+  <p class="muted">${g.resets_at ? `Gemini resets ${new Date(g.resets_at).toLocaleString()}` : esc(g.error || "")}${u.codex && u.codex.resetsAt ? ` · Codex resets ${new Date(u.codex.resetsAt).toLocaleString()}` : u.codex && u.codex.error ? " · Codex: " + esc(u.codex.error) : ""}${o.resets_at ? ` · OpenRouter resets ${new Date(o.resets_at).toLocaleString()}` : o.error ? " · OpenRouter: " + esc(o.error) : ""}. Counts are the runner's own; orange = under 20% left.</p>`;
 }
 
 function renderCoverage(c) {

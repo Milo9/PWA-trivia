@@ -7,6 +7,7 @@
 const http = require("http");
 const fs = require("fs");
 const path = require("path");
+const os = require("os");
 const { execFile } = require("child_process");
 const { readEvents, LOG_FILE } = require("./run-log.js");
 const { loadQuestions, freeAgentScript } = require("./second-opinion.js");
@@ -36,6 +37,17 @@ const usage = (provider) => new Promise((resolve) => {
   });
 });
 
+// Codex's monthly allowance, from a local reader script whose path is in
+// ~/.offline-trivia/codex-allowance.txt (it prints the rate-limit JSON, then a "now" line).
+const codexUsage = () => new Promise((resolve) => {
+  const file = path.join(os.homedir(), ".offline-trivia", "codex-allowance.txt");
+  if (!fs.existsSync(file)) return resolve({ error: `no Codex reader: put its path in ${file}` });
+  execFile(process.env.FREE_AGENT_PYTHON || "python", [fs.readFileSync(file, "utf8").trim()], { timeout: 40000 }, (err, out) => {
+    try { const j = JSON.parse(out.slice(0, out.lastIndexOf("}") + 1)); resolve({ usedPercent: j.primary.usedPercent, resetsAt: j.primary.resetsAt * 1000, plan: j.planType }); }
+    catch (e) { resolve({ error: err ? err.message : "unreadable answer" }); }
+  });
+});
+
 function coverage() {
   const stamp = fs.statSync(STATE_FILE).mtimeMs;
   if (cache.cov && cache.cov.stamp === stamp) return cache.cov.value;
@@ -57,10 +69,11 @@ const alive = (pid) => { try { process.kill(pid, 0); return true; } catch (e) { 
 async function snapshot() {
   const events = readEvents(4000);
   const pids = [...new Set(events.filter((e) => e.type === "run_start" || e.type === "exam_start").map((e) => e.pid))];
-  const [gemini, openrouter] = await Promise.all([cached("gemini", 30000, () => usage("gemini")), cached("openrouter", 30000, () => usage("openrouter"))]);
+  const [gemini, openrouter, codex] = await Promise.all([cached("gemini", 30000, () => usage("gemini")), cached("openrouter", 30000, () => usage("openrouter")),
+    cached("codex", 120000, codexUsage)]);
   let cov;
   try { cov = coverage(); } catch (e) { cov = { error: e.message }; }
-  return { now: new Date().toISOString(), log: LOG_FILE, events, alive: Object.fromEntries(pids.map((p) => [p, alive(p)])), usage: { gemini, openrouter }, coverage: cov };
+  return { now: new Date().toISOString(), log: LOG_FILE, events, alive: Object.fromEntries(pids.map((p) => [p, alive(p)])), usage: { gemini, openrouter, codex }, coverage: cov };
 }
 
 const server = http.createServer(async (req, res) => {
