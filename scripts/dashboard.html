@@ -144,7 +144,7 @@ function renderRun(run, s) {
     <div class="muted">started ${st.ts ? `${clock(st.ts)} (${ago(st.ts, s.now)})` : "?"} · ${state}</div></div>`;
   if (isJudge(run)) {
     const e = run.end;
-    return head + `<div class="tiles"><div class="tile"><b>${n(st.todo)}</b><span>flags to judge</span></div>${e ? `<div class="tile"><b>${e.real}</b><span>called real</span></div><div class="tile"><b>${e.doubted}</b><span>doubted</span></div><div class="tile"><b>$${(e.usd || 0).toFixed(3)}</b><span>cost</span></div>` : ""}</div>`;
+    return head + `<div class="tiles"><div class="tile"><b>${n(st.todo)}</b><span>${e ? "flags judged in this run" : "flags to judge"}</span></div>${e ? `<div class="tile"><b>${e.real}</b><span>called real</span></div><div class="tile"><b>${e.doubted}</b><span>doubted</span></div><div class="tile"><b>$${(e.usd || 0).toFixed(3)}</b><span>cost</span></div>` : ""}</div>`;
   }
   if (exam) {
     const e = run.end;

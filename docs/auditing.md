@@ -210,6 +210,9 @@ rewording, two created by it) and 5 were fine as they were: the classic trick qu
 Singapore, Monaco, Panama), a correct keyed answer the judge misread (Frozone does say "Where is my super
 suit?"), and a dinkus/asterism pair the judge itself called different. So "real" is a strong lead, not a
 verdict. Rewording made 9 new repeat pairs: run `repeats.js list` and `clash` after every fix pass.
+Of the 120 it doubted, 85 were fine but 35 still had a smaller real problem (a grammar slip, an
+option that contradicted the stem, a wrong premise such as friends-766), so read the doubted ones
+too; "doubted" isn't "fine". 4 more were cut as repeats once reworded.
 
 **Combining cheap passes** (`node scripts/exam-combos.js`): every `exam` saves each question's
 verdict to `audit/exam-verdicts.jsonl` (first read as soon as it's done, final after the second look),

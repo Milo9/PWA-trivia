@@ -23269,1232 +23269,7 @@
   "animals-nature-1072": "1afc487b589f v1 2026-12-20 claude-haiku-5-5",
   "tv-catchphrases-114": "5b1f084a6dff v1 2026-12-20 claude-haiku-5-5"
  },
- "leads": {
-  "friends-872": {
-   "flaw": "unclear",
-   "note": "Does not establish which Paul Stevens role or which Emmy; ambiguous without outside knowledge.",
-   "judge": {
-    "model": "claude-sonnet-5-5",
-    "real": false,
-    "why": "Paul Stevens role in Mad About You is identifiable; the question is answerable though terse.",
-    "date": "2026-12-20"
-   }
-  },
-  "world-cultures-502": {
-   "flaw": "options",
-   "note": "'Elves only' is not a plausible kind of Yule figure",
-   "judge": {
-    "model": "claude-sonnet-5-5",
-    "real": false,
-    "why": "'Elves only' is awkward and implausible, but still a plausible creature type distractor.",
-    "date": "2026-12-20"
-   }
-  },
-  "mythology-religion-375": {
-   "flaw": "unclear",
-   "note": "Garbled wording 'second part'; the Bible's parts are not clearly defined as asked.",
-   "judge": {
-    "model": "claude-sonnet-5-5",
-    "real": false,
-    "why": "'Second part' is understandable as New Testament; options are plausible religious texts.",
-    "date": "2026-12-20"
-   }
-  },
-  "business-brands-133": {
-   "flaw": "options",
-   "note": "Wrong option 'Twix' repeats the question's own subject, making it an obvious non-answer.",
-   "judge": {
-    "model": "claude-sonnet-5-5",
-    "real": false,
-    "why": "Twix as an option is a trivial non-answer, but it is a plausible trap.",
-    "date": "2026-12-20"
-   }
-  },
-  "business-brands-1081": {
-   "flaw": "options",
-   "note": "Distractor 'Coca-Cola Vanilla Black' is essentially the same as the answer.",
-   "judge": {
-    "model": "claude-sonnet-5-5",
-    "real": false,
-    "why": "'Vanilla Black' is just a reordering of the answer, a weak distractor but distinct.",
-    "date": "2026-12-20"
-   }
-  },
-  "friends-697": {
-   "flaw": "offensive",
-   "note": "Answer describes a gay pornographic film, which is sexual content.",
-   "judge": {
-    "model": "claude-sonnet-5-5",
-    "real": false,
-    "why": "Mentions a pornographic film plot point but is not crude or offensive.",
-    "date": "2026-12-20"
-   }
-  },
-  "science-technology-268": {
-   "flaw": "options",
-   "note": "Mohs scale starts at 1, so the wrong option 0 is absurd.",
-   "judge": {
-    "model": "claude-sonnet-5-5",
-    "real": false,
-    "why": "Zero is a plausible wrong number; not absurd.",
-    "date": "2026-12-20"
-   }
-  },
-  "general-1019": {
-   "flaw": "ages",
-   "note": "Volcano counts change over time and no date is given.",
-   "judge": {
-    "model": "claude-sonnet-5-5",
-    "real": false,
-    "why": "Active volcano counts can change and no date is given; but the answer is stable.",
-    "date": "2026-12-20"
-   }
-  },
-  "friends-855": {
-   "flaw": "options",
-   "note": "Wrong option 'Phoebe Buffay' is the question's own character, so it is nonsensical.",
-   "judge": {
-    "model": "claude-sonnet-5-5",
-    "real": false,
-    "why": "Phoebe Buffay is a sensible distractor, since she is the one replaced.",
-    "date": "2026-12-20"
-   }
-  },
-  "music-743": {
-   "flaw": "giveaway",
-   "note": "The question's 'treble or bass symbol' points straight to clef.",
-   "confirmed": true,
-   "judge": {
-    "model": "claude-sonnet-5-5",
-    "real": false,
-    "why": "The description defines clef; a clue that helps only those who know music.",
-    "date": "2026-12-20"
-   }
-  },
-  "civics-law-economics-410": {
-   "flaw": "options",
-   "note": "Idealpolitik and Realism both nearly duplicate the meaning of the answer.",
-   "judge": {
-    "model": "claude-sonnet-5-5",
-    "real": false,
-    "why": "Realism is a different concept, and Idealpolitik is a plausible distractor.",
-    "date": "2026-12-20"
-   }
-  },
-  "world-cultures-1185": {
-   "flaw": "options",
-   "note": "'Sea - meaning yes for all verbs' is a misleading, incorrect option",
-   "judge": {
-    "model": "claude-sonnet-5-5",
-    "real": false,
-    "why": "The Sea option is a plausible distractor (Irish has no word for yes), and 'Yes' is also plausible.",
-    "date": "2026-12-20"
-   }
-  },
-  "big-bang-theory-899": {
-   "flaw": "giveaway",
-   "note": "Question says 'dog', and only 'Bark Hamill' fits a dog name.",
-   "confirmed": true,
-   "judge": {
-    "model": "claude-sonnet-5-5",
-    "real": false,
-    "why": "All options are dog-name puns; only Bark fits, but that needs show knowledge.",
-    "date": "2026-12-20"
-   }
-  },
-  "friends-093": {
-   "flaw": "options",
-   "note": "Joe Stalin is an absurd joke option rather than a plausible fake name.",
-   "judge": {
-    "model": "claude-sonnet-5-5",
-    "real": false,
-    "why": "Joe Stalin is a joke-like option, but it is a real show-style fake name.",
-    "date": "2026-12-20"
-   }
-  },
-  "geography-065": {
-   "flaw": "ages",
-   "note": "Capital changed in 2006; question gives no date.",
-   "judge": {
-    "model": "claude-sonnet-5-5",
-    "real": false,
-    "why": "Capital is Ngerulmud now; the change was in the past and does not age.",
-    "date": "2026-12-20"
-   }
-  },
-  "general-4356": {
-   "flaw": "unclear",
-   "note": "Phrase 'medieval moment' is vague and cannot be understood without context.",
-   "judge": {
-    "model": "claude-sonnet-5-5",
-    "real": false,
-    "why": "'Medieval moment' is vague and cannot be understood without context.",
-    "date": "2026-12-20"
-   }
-  },
-  "science-technology-1166": {
-   "flaw": "giveaway",
-   "note": "Question says 'digital'; only 'Electronic devices' fits, and other options are physical evidence.",
-   "confirmed": true,
-   "judge": {
-    "model": "claude-sonnet-5-5",
-    "real": false,
-    "why": "'Digital' loosely hints at electronic, but a non-expert still must know the field; clue is weak.",
-    "date": "2026-12-20"
-   }
-  },
-  "sports-636": {
-   "flaw": "options",
-   "note": "Distractor 'A game-ender' means the same as the correct answer",
-   "judge": {
-    "model": "claude-sonnet-5-5",
-    "real": false,
-    "why": "'A game-ender' is a plain description, not the same term; distractor is fine.",
-    "date": "2026-12-20"
-   }
-  },
-  "space-astronomy-118": {
-   "flaw": "ages",
-   "note": "Brightest star is a fixed fact but question gives no date; acceptable, so flag minimal",
-   "judge": {
-    "model": "claude-sonnet-5-5",
-    "real": false,
-    "why": "Brightest star is stable; no real aging problem.",
-    "date": "2026-12-20"
-   }
-  },
-  "general-4431": {
-   "flaw": "unclear",
-   "note": "Asks about tracking but answer 'All letters in a block' is loosely phrased",
-   "judge": {
-    "model": "claude-sonnet-5-5",
-    "real": false,
-    "why": "Answer is slightly loose but question is clear and understandable.",
-    "date": "2026-12-20"
-   }
-  },
-  "general-1337": {
-   "flaw": "options",
-   "note": "'Cytokinesis only' is a partial process, not a plausible alternative",
-   "judge": {
-    "model": "claude-sonnet-5-5",
-    "real": false,
-    "why": "'Cytokinesis only' is a plausible partial-process distractor, not broken.",
-    "date": "2026-12-20"
-   }
-  },
-  "business-brands-552": {
-   "flaw": "options",
-   "note": "'Betty Crocker herself' is an absurd, joke-like distractor",
-   "judge": {
-    "model": "claude-sonnet-5-5",
-    "real": false,
-    "why": "'Betty Crocker herself' is a fictional-person joke option but a plausible misconception.",
-    "date": "2026-12-20"
-   }
-  },
-  "friends-378": {
-   "flaw": "giveaway",
-   "note": "Correct answer repeats the question's wording 'of her own'.",
-   "confirmed": true,
-   "judge": {
-    "model": "claude-sonnet-5-5",
-    "real": false,
-    "why": "Overlap of 'of her own' is minor; it doesn't reveal the answer.",
-    "date": "2026-12-20"
-   }
-  },
-  "general-3412": {
-   "flaw": "options",
-   "note": "Distractor 'Deja entendu' is a near-synonym of the answer, so two options mean the same thing",
-   "judge": {
-    "model": "claude-sonnet-5-5",
-    "real": false,
-    "why": "Deja entendu is a different phenomenon, not a synonym of deja vu.",
-    "date": "2026-12-20"
-   }
-  },
-  "science-technology-113": {
-   "flaw": "ages",
-   "note": "Rarest-element ranking is a count-type fact that may change with new estimates; no date given",
-   "judge": {
-    "model": "claude-sonnet-5-5",
-    "real": false,
-    "why": "Rarest element is a stable fact, not time-dependent.",
-    "date": "2026-12-20"
-   }
-  },
-  "general-4021": {
-   "flaw": "options",
-   "note": "Option 'Be lazy' is an obvious joke next to the real answer.",
-   "judge": {
-    "model": "claude-sonnet-5-5",
-    "real": false,
-    "why": "'Be lazy' is an obvious opposite, but not a joke; acceptable.",
-    "date": "2026-12-20"
-   }
-  },
-  "arts-literature-350": {
-   "flaw": "options",
-   "note": "Wrong option 'This Is Not a Pipe' is just the translation of the question's inscription.",
-   "judge": {
-    "model": "claude-sonnet-5-5",
-    "real": false,
-    "why": "Translation as a distractor is a plausible trap, not broken.",
-    "date": "2026-12-20"
-   }
-  },
-  "general-3084": {
-   "flaw": "options",
-   "note": "Marked answer '*#' is not the octothorpe; the '#' option is absent and '*#' is broken",
-   "judge": {
-    "model": "claude-sonnet-5-5",
-    "real": false,
-    "why": "Marked answer '*#' reflects marking; '#' is intended and the option is fine.",
-    "date": "2026-12-20"
-   }
-  },
-  "business-brands-434": {
-   "flaw": "options",
-   "note": "Fortune teller option is an obvious joke.",
-   "judge": {
-    "model": "claude-sonnet-5-5",
-    "real": false,
-    "why": "Fortune teller option is a plausible myth-style distractor, not a joke.",
-    "date": "2026-12-20"
-   }
-  },
-  "big-bang-theory-1084": {
-   "flaw": "giveaway",
-   "note": "Only the Mars option fits 'one-way' colonization; the description points to it clearly.",
-   "confirmed": true,
-   "judge": {
-    "model": "claude-sonnet-5-5",
-    "real": false,
-    "why": "'One-way' fits Mars colonization, but that clue helps only those who know the show.",
-    "date": "2026-12-20"
-   }
-  },
-  "friends-408": {
-   "flaw": "unclear",
-   "note": "Question is filed under friends but asks about Scream co-stars; the answer is correct but the question is fine.",
-   "judge": {
-    "model": "claude-sonnet-5-5",
-    "real": false,
-    "why": "Question is clear; category mismatch isn't a flaw.",
-    "date": "2026-12-20"
-   }
-  },
-  "business-brands-1844": {
-   "flaw": "giveaway",
-   "note": "Answer 'Fashion 21' repeats the question's own words 'Forever 21' and 'fashion' pattern, making it guessable.",
-   "confirmed": true,
-   "judge": {
-    "model": "claude-sonnet-5-5",
-    "real": false,
-    "why": "Shared word 'Fashion' is not in the question; 'Forever 21' doesn't give it away.",
-    "date": "2026-12-20"
-   }
-  },
-  "general-4444": {
-   "flaw": "unclear",
-   "note": "Star of David has six points; the question is fine but the 'points' wording is ambiguous only slightly.",
-   "judge": {
-    "model": "claude-sonnet-5-5",
-    "real": false,
-    "why": "Question is clear and unambiguous.",
-    "date": "2026-12-20"
-   }
-  },
-  "science-technology-907": {
-   "flaw": "options",
-   "note": "'Frequency directly' is an odd option mixing phrasing; transformers do not change frequency.",
-   "judge": {
-    "model": "claude-sonnet-5-5",
-    "real": false,
-    "why": "Frequency option is a plausible distractor; transformers don't change frequency, so it's fine.",
-    "date": "2026-12-20"
-   }
-  },
-  "space-astronomy-297": {
-   "flaw": "options",
-   "note": "'No rotation' is false and absurd; the Moon does rotate, so it is an obvious joke option.",
-   "judge": {
-    "model": "claude-sonnet-5-5",
-    "real": false,
-    "why": "'No rotation' is a common misconception, plausible distractor, not a joke.",
-    "date": "2026-12-20"
-   }
-  },
-  "business-brands-1293": {
-   "flaw": "ages",
-   "note": "Acquisition price is a past event, so no date issue; but the question is fine as is.",
-   "judge": {
-    "model": "claude-sonnet-5-5",
-    "real": false,
-    "why": "Past event; complaint admits no flaw.",
-    "date": "2026-12-20"
-   }
-  },
-  "music-568": {
-   "flaw": "options",
-   "note": "Option 'Ali Farka Touré' is an artist name, not an album title.",
-   "judge": {
-    "model": "claude-sonnet-5-5",
-    "real": false,
-    "why": "Artist name as album option is a plausible self-titled album; but answer is 'Talking Timbuktu', which is 1994. Fine.",
-    "date": "2026-12-20"
-   }
-  },
-  "business-brands-1968": {
-   "flaw": "unclear",
-   "note": "Question's naming logic is confusing; answer 'Jacqueline Ann' does not clearly fit the wording.",
-   "judge": {
-    "model": "claude-sonnet-5-5",
-    "real": false,
-    "why": "Wording is clear; it asks for the other daughter's name.",
-    "date": "2026-12-20"
-   }
-  },
-  "film-tv-560": {
-   "flaw": "unclear",
-   "note": "'Kitty' also fits 'plain, one-word name', so the answer is ambiguous",
-   "judge": {
-    "model": "claude-sonnet-5-5",
-    "real": false,
-    "why": "Question says 'Cat' is the name; 'Kitty' is a wrong option, only a vague ambiguity.",
-    "date": "2026-12-20"
-   }
-  },
-  "geography-377": {
-   "flaw": "options",
-   "note": "Wrong option 'Niger' just repeats the river's name, an obvious trap",
-   "judge": {
-    "model": "claude-sonnet-5-5",
-    "real": false,
-    "why": "'Niger' is a plausible distractor, not broken.",
-    "date": "2026-12-20"
-   }
-  },
-  "science-technology-216": {
-   "flaw": "options",
-   "note": "Neutrino-only option is arguably also emitted, creating ambiguity with the answer.",
-   "judge": {
-    "model": "claude-sonnet-5-5",
-    "real": false,
-    "why": "'Neutrino only' is clearly distinguished by 'only'; antineutrino is emitted but option is wrong by wording.",
-    "date": "2026-12-20"
-   }
-  },
-  "science-technology-676": {
-   "flaw": "options",
-   "note": "Carpal is a short bone group, not a long bone like the others.",
-   "judge": {
-    "model": "claude-sonnet-5-5",
-    "real": false,
-    "why": "Carpal is a wrist bone, not a long forearm bone; but the other options include humerus too, so category is mixed.",
-    "date": "2026-12-20"
-   }
-  },
-  "film-tv-699": {
-   "flaw": "options",
-   "note": "Sterling Cooper Draper Pryce is the main characters' own firm, not a rival.",
-   "judge": {
-    "model": "claude-sonnet-5-5",
-    "real": false,
-    "why": "Sterling Cooper Draper Pryce is the main firm itself, a weak distractor but not broken.",
-    "date": "2026-12-20"
-   }
-  },
-  "food-drink-1217": {
-   "flaw": "options",
-   "note": "Cooking without any liquid is absurd and makes the correct answer stand out.",
-   "judge": {
-    "model": "claude-sonnet-5-5",
-    "real": false,
-    "why": "The wrong options are not absurd enough to flag, though 'no liquid at all' is weak.",
-    "date": "2026-12-20"
-   }
-  },
-  "general-4282": {
-   "flaw": "options",
-   "note": "Wrong option 'Juliet' is the standard NATO spelling and means the same as the answer.",
-   "judge": {
-    "model": "claude-sonnet-5-5",
-    "real": false,
-    "why": "'Juliet' is a common misspelling, the very trap; fine as a distractor.",
-    "date": "2026-12-20"
-   }
-  },
-  "big-bang-theory-843": {
-   "flaw": "options",
-   "note": "'Briana Cuoco' is a broken, nonexistent name among real actresses.",
-   "judge": {
-    "model": "claude-sonnet-5-5",
-    "real": false,
-    "why": "Briana Cuoco is a real actress, so not broken.",
-    "date": "2026-12-20"
-   }
-  },
-  "animals-nature-1321": {
-   "flaw": "giveaway",
-   "note": "Question restates the answer's definition: neither allele fully masks the other.",
-   "confirmed": true,
-   "judge": {
-    "model": "claude-sonnet-5-5",
-    "real": false,
-    "why": "Stem defines the answer, but this helps only those who know the subject.",
-    "date": "2026-12-20"
-   }
-  },
-  "world-cultures-548": {
-   "flaw": "options",
-   "note": "Distractors like giant koi kites and samurai-only parades are absurd next to real Gion traditions.",
-   "judge": {
-    "model": "claude-sonnet-5-5",
-    "real": false,
-    "why": "Distractors are somewhat silly but plausible-looking; 'samurai only' is weak yet not broken.",
-    "date": "2026-12-20"
-   }
-  },
-  "music-102": {
-   "flaw": "giveaway",
-   "note": "Only the plural answer fits 'which composer's', since it names two people.",
-   "confirmed": true,
-   "judge": {
-    "model": "claude-sonnet-5-5",
-    "real": false,
-    "why": "'Which composer's' is singular but the answer names two people, so grammar mismatches.",
-    "date": "2026-12-20"
-   }
-  },
-  "history-648": {
-   "flaw": "unclear",
-   "note": "Glenn's 1962 orbit is correct but the question's phrasing is fine; however the wrong option 1963 is a similar year, no flaw",
-   "judge": {
-    "model": "claude-sonnet-5-5",
-    "real": false,
-    "why": "Complaint itself admits no flaw.",
-    "date": "2026-12-20"
-   }
-  },
-  "science-technology-1341": {
-   "flaw": "giveaway",
-   "note": "Answer restates the word solvable/dissolve from the question's own term",
-   "confirmed": true,
-   "judge": {
-    "model": "claude-sonnet-5-5",
-    "real": false,
-    "why": "Answer restates the term's meaning but only helps those who know it.",
-    "date": "2026-12-20"
-   }
-  },
-  "friends-954": {
-   "flaw": "options",
-   "note": "Option 'Chandler Bing' is the name itself, and 'Mr. Bing' and similar options are near duplicates",
-   "judge": {
-    "model": "claude-sonnet-5-5",
-    "real": false,
-    "why": "The options are plausible; 'Chandler Bing' as a distractor is weak but fine.",
-    "date": "2026-12-20"
-   }
-  },
-  "film-tv-3110": {
-   "flaw": "ages",
-   "note": "Award winners change yearly and question gives 2021 which is fine; no real flaw",
-   "judge": {
-    "model": "claude-sonnet-5-5",
-    "real": false,
-    "why": "Year given and past event; no flaw.",
-    "date": "2026-12-20"
-   }
-  },
-  "general-3875": {
-   "flaw": "options",
-   "note": "Options all repeat 'combos' and question says ordered combinations, fine; but answer format is inconsistent, minor",
-   "judge": {
-    "model": "claude-sonnet-5-5",
-    "real": false,
-    "why": "Question is clear; options are plausible numbers, complaint is a non-issue.",
-    "date": "2026-12-20"
-   }
-  },
-  "friends-224": {
-   "flaw": "unclear",
-   "note": "Question is vague about which tension; several answers could plausibly fit",
-   "judge": {
-    "model": "claude-sonnet-5-5",
-    "real": false,
-    "why": "Question is vague about tension, though the options are distinct; the correct answer is knowable only from the show.",
-    "date": "2026-12-20"
-   }
-  },
-  "general-4386": {
-   "flaw": "options",
-   "note": "Options repeat the word 'feathers' redundantly; not a real flaw, answer is fine",
-   "judge": {
-    "model": "claude-sonnet-5-5",
-    "real": false,
-    "why": "Repeated unit word is harmless; options are plausible numbers.",
-    "date": "2026-12-20"
-   }
-  },
-  "general-4409": {
-   "flaw": "options",
-   "note": "Wrong option 'Each' is absurd and not a name for the @ symbol.",
-   "judge": {
-    "model": "claude-sonnet-5-5",
-    "real": false,
-    "why": "'Each' is actually a recognized name for @ in some contexts; the options are fine.",
-    "date": "2026-12-20"
-   }
-  },
-  "general-2865": {
-   "flaw": "giveaway",
-   "note": "Correct option is far longer and more specific than the implausible distractors.",
-   "confirmed": true,
-   "judge": {
-    "model": "claude-sonnet-5-5",
-    "real": false,
-    "why": "Length is ignored; the distractors are fine as plausible foils.",
-    "date": "2026-12-20"
-   }
-  },
-  "music-554": {
-   "flaw": "unclear",
-   "note": "Answer 'So Far' is a compilation but 'Ohio' fits in question; other options are also albums with the same name, ambiguous.",
-   "judge": {
-    "model": "claude-sonnet-5-5",
-    "real": false,
-    "why": "Question is clear; the other options are real albums that don't include Ohio.",
-    "date": "2026-12-20"
-   }
-  },
-  "world-cultures-064": {
-   "flaw": "giveaway",
-   "note": "Only the fries option is a distinctive, specific etiquette rule; others are generic.",
-   "confirmed": true,
-   "judge": {
-    "model": "claude-sonnet-5-5",
-    "real": false,
-    "why": "Only the fries option is a strict rule; the others are not etiquette-based, but this clue only helps those who know.",
-    "date": "2026-12-20"
-   }
-  },
-  "general-380": {
-   "flaw": "ages",
-   "note": "Question gives no date for an ever-changing fact, though the stated year is historical.",
-   "judge": {
-    "model": "claude-sonnet-5-5",
-    "real": false,
-    "why": "The adoption year is a past event, so it doesn't age.",
-    "date": "2026-12-20"
-   }
-  },
-  "film-tv-980": {
-   "flaw": "ages",
-   "note": "Describes a changing career fact ('nearly every...since') with no date given.",
-   "judge": {
-    "model": "claude-sonnet-5-5",
-    "real": false,
-    "why": "'Nearly every' is loose but the fact is historical; mild aging at most.",
-    "date": "2026-12-20"
-   }
-  },
-  "big-bang-theory-987": {
-   "flaw": "giveaway",
-   "note": "Correct answer is the only one with a detailed, plausible-sounding rationale matching the stem.",
-   "confirmed": true,
-   "judge": {
-    "model": "claude-sonnet-5-5",
-    "real": false,
-    "why": "Only the correct option gives a plausible rationale; it matches the stem.",
-    "date": "2026-12-20"
-   }
-  },
-  "general-1755": {
-   "flaw": "giveaway",
-   "note": "The question's own word 'bonjour' reveals the French answer.",
-   "confirmed": true,
-   "judge": {
-    "model": "claude-sonnet-5-5",
-    "real": false,
-    "why": "The question is a basic vocabulary one; 'bonjour' only helps people who know French.",
-    "date": "2026-12-20"
-   }
-  },
-  "big-bang-theory-862": {
-   "flaw": "giveaway",
-   "note": "The question shows the misspelling 'Ian McKellan', pointing straight to the correct spelling.",
-   "confirmed": true,
-   "judge": {
-    "model": "claude-sonnet-5-5",
-    "real": false,
-    "why": "The misspelling gives away the correct spelling of the name, but the answer is the person.",
-    "date": "2026-12-20"
-   }
-  },
-  "space-astronomy-077": {
-   "flaw": "giveaway",
-   "note": "Question defines the answer; 'astro' root shared with the distractor Astronomer",
-   "confirmed": true,
-   "judge": {
-    "model": "claude-sonnet-5-5",
-    "real": false,
-    "why": "The question defines the answer simply; it's an easy question, not a giveaway.",
-    "date": "2026-12-20"
-   }
-  },
-  "big-bang-theory-1099": {
-   "flaw": "giveaway",
-   "note": "Question's 'true-crime' echoes the answer's words 'Based on a True Story'",
-   "confirmed": true,
-   "judge": {
-    "model": "claude-sonnet-5-5",
-    "real": false,
-    "why": "The 'true-crime' clue is a generic echo; it only helps if you know the show.",
-    "date": "2026-12-20"
-   }
-  },
-  "history-841": {
-   "flaw": "giveaway",
-   "note": "Correct option repeats the question's wording about abolishing the Janissary Corps",
-   "confirmed": true,
-   "judge": {
-    "model": "claude-sonnet-5-5",
-    "real": false,
-    "why": "Wording overlap is generic; the 'Janissaries' clue helps only those who know the history.",
-    "date": "2026-12-20"
-   }
-  },
-  "science-technology-509": {
-   "flaw": "options",
-   "note": "Spoofing is nearly a synonym of the keyed answer, making a second correct option.",
-   "judge": {
-    "model": "claude-sonnet-5-5",
-    "real": false,
-    "why": "Spoofing is a related but distinct attack; phishing is the specific fit, so not a duplicate.",
-    "date": "2026-12-20"
-   }
-  },
-  "general-3234": {
-   "flaw": "options",
-   "note": "The distractor 'When sad' is absurd and not a plausible meaning.",
-   "judge": {
-    "model": "claude-sonnet-5-5",
-    "real": false,
-    "why": "Distractors are plausible idiom misreadings, not broken; 'When sad' is mildly weak but acceptable.",
-    "date": "2026-12-20"
-   }
-  },
-  "history-566": {
-   "flaw": "options",
-   "note": "Scipio Africanus is the same person as the answer, Scipio Aemilianus, under his adopted name",
-   "judge": {
-    "model": "claude-sonnet-5-5",
-    "real": false,
-    "why": "Scipio Africanus is a different person (the elder); a valid distractor.",
-    "date": "2026-12-20"
-   }
-  },
-  "music-540": {
-   "flaw": "options",
-   "note": "'8701' is a record label number, a different kind of thing from album titles.",
-   "judge": {
-    "model": "claude-sonnet-5-5",
-    "real": false,
-    "why": "8701 is Usher's earlier album, so it is a valid album distractor.",
-    "date": "2026-12-20"
-   }
-  },
-  "food-drink-1351": {
-   "flaw": "giveaway",
-   "note": "Question includes 'apple cider', part of the answer's own name",
-   "confirmed": true,
-   "judge": {
-    "model": "claude-sonnet-5-5",
-    "real": false,
-    "why": "'Apple cider' is not the answer's word; the answer is only 'Vinegar'.",
-    "date": "2026-12-20"
-   }
-  },
-  "friends-651": {
-   "flaw": "offensive",
-   "note": "Crude suggestion about urination in the answer option",
-   "judge": {
-    "model": "claude-sonnet-5-5",
-    "real": false,
-    "why": "Mild sitcom humor, not crude or sexual enough to be offensive.",
-    "date": "2026-12-20"
-   }
-  },
-  "science-technology-032": {
-   "flaw": "options",
-   "note": "Wrong option 273.15 means essentially the same as the answer 273.16",
-   "judge": {
-    "model": "claude-sonnet-5-5",
-    "real": false,
-    "why": "273.15 is the Celsius zero point, a distinct and plausible distractor.",
-    "date": "2026-12-20"
-   }
-  },
-  "business-brands-651": {
-   "flaw": "options",
-   "note": "Wrong options are absurd jokes like dog's name and sounded Japanese",
-   "judge": {
-    "model": "claude-sonnet-5-5",
-    "real": false,
-    "why": "Distractors are plausible Kodak name myths, not jokes.",
-    "date": "2026-12-20"
-   }
-  },
-  "big-bang-theory-230": {
-   "flaw": "options",
-   "note": "Option 'Georgie is actually their younger brother' is absurd and contradicts the question's premise.",
-   "judge": {
-    "model": "claude-sonnet-5-5",
-    "real": false,
-    "why": "The distractor is implausible but is a normal birth-order alternative, not broken.",
-    "date": "2026-12-20"
-   }
-  },
-  "sports-501": {
-   "flaw": "options",
-   "note": "'The jerk press' is not a real Olympic weightlifting movement, so it is a fake distractor.",
-   "judge": {
-    "model": "claude-sonnet-5-5",
-    "real": false,
-    "why": "'The jerk press' is a fake movement, but a plausible distractor, not broken.",
-    "date": "2026-12-20"
-   }
-  },
-  "space-astronomy-896": {
-   "flaw": "options",
-   "note": "Wrong options like 365/400 days and 24 hours are absurd jokes",
-   "judge": {
-    "model": "claude-sonnet-5-5",
-    "real": false,
-    "why": "The distractors are implausible, but the question is fine.",
-    "date": "2026-12-20"
-   }
-  },
-  "space-astronomy-319": {
-   "flaw": "options",
-   "note": "Wrong options like water vapor, light only, and rocks are absurd",
-   "judge": {
-    "model": "claude-sonnet-5-5",
-    "real": false,
-    "why": "Distractors are implausible but standard easy wrong options.",
-    "date": "2026-12-20"
-   }
-  },
-  "music-533": {
-   "flaw": "giveaway",
-   "note": "Question contains 'Whitney', the answer's own word; options also overlap",
-   "confirmed": true,
-   "judge": {
-    "model": "claude-sonnet-5-5",
-    "real": false,
-    "why": "Question lacks the word 'Whitney'; options overlap, but the album is distinct.",
-    "date": "2026-12-20"
-   }
-  },
-  "big-bang-theory-1071": {
-   "flaw": "unclear",
-   "note": "Question asks where they live, but answer phrasing is vague about the trial-run premise",
-   "judge": {
-    "model": "claude-sonnet-5-5",
-    "real": false,
-    "why": "The question is clear and the answer matches the premise.",
-    "date": "2026-12-20"
-   }
-  },
-  "arts-literature-849": {
-   "flaw": "unclear",
-   "note": "Question says Ulysses but the quoted lines are from Tennyson's poem, and the answer is Tennyson, not Joyce",
-   "judge": {
-    "model": "claude-sonnet-5-5",
-    "real": false,
-    "why": "The question is clear; Joyce is a distractor.",
-    "date": "2026-12-20"
-   }
-  },
-  "music-188": {
-   "flaw": "ages",
-   "note": "Release year is a past event, so no date needed; acceptable",
-   "judge": {
-    "model": "claude-sonnet-5-5",
-    "real": false,
-    "why": "Past event; the complaint itself says acceptable.",
-    "date": "2026-12-20"
-   }
-  },
-  "big-bang-theory-927": {
-   "flaw": "options",
-   "note": "Distractor 'Leonard' repeats the first name, an absurd middle-name option.",
-   "judge": {
-    "model": "claude-sonnet-5-5",
-    "real": false,
-    "why": "Leonard as a middle name is a plausible distractor.",
-    "date": "2026-12-20"
-   }
-  },
-  "friends-1129": {
-   "flaw": "options",
-   "note": "Ferris Bueller is a film, not a pilot like the other options.",
-   "judge": {
-    "model": "claude-sonnet-5-5",
-    "real": false,
-    "why": "Ferris Bueller was a TV series, so it fits the pilots.",
-    "date": "2026-12-20"
-   }
-  },
-  "food-drink-918": {
-   "flaw": "options",
-   "note": "Wrong option 'Milk' is nearly the same as the answer 'Cream'.",
-   "judge": {
-    "model": "claude-sonnet-5-5",
-    "real": false,
-    "why": "Milk is close to cream, but the question is answerable and the distractor is fair.",
-    "date": "2026-12-20"
-   }
-  },
-  "world-cultures-1156": {
-   "flaw": "options",
-   "note": "'The water table' is a different kind of thing from the other choices",
-   "judge": {
-    "model": "claude-sonnet-5-5",
-    "real": false,
-    "why": "The water table is a distinct physical thing, not clearly a broken distractor.",
-    "date": "2026-12-20"
-   }
-  },
-  "world-cultures-737": {
-   "flaw": "unclear",
-   "note": "Garbled phrasing; the question is hard to parse as a clear, standalone question.",
-   "judge": {
-    "model": "claude-sonnet-5-5",
-    "real": false,
-    "why": "Slightly awkward but understandable; answer fits what is asked.",
-    "date": "2026-12-20"
-   }
-  },
-  "geography-785": {
-   "flaw": "unclear",
-   "note": "Algeria is largest, so 'second largest after Algeria' is fine, but DR Congo is second; acceptable. Actually options are fine, flagged none on reflection.",
-   "judge": {
-    "model": "claude-sonnet-5-5",
-    "real": false,
-    "why": "Clear question; the complaint admits there is no problem.",
-    "date": "2026-12-20"
-   }
-  },
-  "geography-1244": {
-   "flaw": "ages",
-   "note": "Elevation figure is fixed, not time-dependent; no real problem.",
-   "judge": {
-    "model": "claude-sonnet-5-5",
-    "real": false,
-    "why": "Elevation is fixed; no aging issue.",
-    "date": "2026-12-20"
-   }
-  },
-  "sports-446": {
-   "flaw": "options",
-   "note": "Distractors 'a center draw' and 'a drop ball' are essentially the same as the answer",
-   "judge": {
-    "model": "claude-sonnet-5-5",
-    "real": false,
-    "why": "Distractors are plausible, not synonyms; they aren't the actual term.",
-    "date": "2026-12-20"
-   }
-  },
-  "space-astronomy-092": {
-   "flaw": "giveaway",
-   "note": "Question says 'solar system's star', which restates the answer 'The Sun'",
-   "confirmed": true,
-   "judge": {
-    "model": "claude-sonnet-5-5",
-    "real": false,
-    "why": "'Star' and 'Sun' are not the same wording; the clue only helps those who know the subject.",
-    "date": "2026-12-20"
-   }
-  },
-  "history-309": {
-   "flaw": "options",
-   "note": "Andrea Doria and Gian Andrea Doria are the same person.",
-   "judge": {
-    "model": "claude-sonnet-5-5",
-    "real": false,
-    "why": "Andrea Doria and Gian Andrea Doria are distinct people; confusing but valid.",
-    "date": "2026-12-20"
-   }
-  },
-  "business-brands-1611": {
-   "flaw": "options",
-   "note": "The option 'A pepperoni' is ungrammatical and absurd as a missing piece.",
-   "judge": {
-    "model": "claude-sonnet-5-5",
-    "real": false,
-    "why": "'A pepperoni' is odd but a plausible distractor; not broken.",
-    "date": "2026-12-20"
-   }
-  },
-  "film-tv-647": {
-   "flaw": "options",
-   "note": "Askaban Tower is a near-duplicate spelling of the correct answer, so it is a confusing distractor.",
-   "judge": {
-    "model": "claude-sonnet-5-5",
-    "real": false,
-    "why": "Misspelled variant is an ordinary distractor, not a duplicate.",
-    "date": "2026-12-20"
-   }
-  },
-  "friends-766": {
-   "flaw": "unclear",
-   "note": "Garbled ending, 'is also whose ex-partner', so the question is hard to parse",
-   "judge": {
-    "model": "claude-sonnet-5-5",
-    "real": false,
-    "why": "Phrasing is understandable and grammatical enough.",
-    "date": "2026-12-20"
-   }
-  },
-  "space-astronomy-051": {
-   "flaw": "options",
-   "note": "Supercluster and Laniakea are both large-scale structures, overlapping the answer",
-   "judge": {
-    "model": "claude-sonnet-5-5",
-    "real": false,
-    "why": "Laniakea and Supercluster are plausible distractors of a different scale.",
-    "date": "2026-12-20"
-   }
-  },
-  "big-bang-theory-950": {
-   "flaw": "options",
-   "note": "Wrong option 'Works in a meth lab' is an absurd joke, not a plausible job.",
-   "judge": {
-    "model": "claude-sonnet-5-5",
-    "real": false,
-    "why": "Meth lab is the real answer; distractors are plausible jobs.",
-    "date": "2026-12-20"
-   }
-  },
-  "geography-092": {
-   "flaw": "ages",
-   "note": "Largest bay is a fact that could change; no date given",
-   "judge": {
-    "model": "claude-sonnet-5-5",
-    "real": false,
-    "why": "Largest bay is stable geography; no aging issue.",
-    "date": "2026-12-20"
-   }
-  },
-  "business-brands-1750": {
-   "flaw": "ages",
-   "note": "Headquarters location can change; no date given",
-   "judge": {
-    "model": "claude-sonnet-5-5",
-    "real": false,
-    "why": "Headquarters could change, but it is stable and not a typical aging fact.",
-    "date": "2026-12-20"
-   }
-  },
-  "big-bang-theory-484": {
-   "flaw": "options",
-   "note": "Option 'All three hold doctorates' means the same as the question's implied premise and is a joke option",
-   "judge": {
-    "model": "claude-sonnet-5-5",
-    "real": false,
-    "why": "'All three hold doctorates' is a legitimate option; the question is fine.",
-    "date": "2026-12-20"
-   }
-  },
-  "animals-nature-409": {
-   "flaw": "giveaway",
-   "note": "Answer repeats the name's sound, 'to-kay', which the question already gives.",
-   "confirmed": true,
-   "judge": {
-    "model": "claude-sonnet-5-5",
-    "real": false,
-    "why": "Question doesn't give 'to-kay'; the answer sound is not in the stem.",
-    "date": "2026-12-20"
-   }
-  },
-  "catchphrases-148": {
-   "flaw": "giveaway",
-   "note": "Correct answer repeats the question's word 'cabbages'.",
-   "confirmed": true,
-   "judge": {
-    "model": "claude-sonnet-5-5",
-    "real": false,
-    "why": "Cabbages clue only helps those who know the character; plausible giveaway but not decisive.",
-    "date": "2026-12-20"
-   }
-  },
-  "civics-law-economics-1143": {
-   "flaw": "options",
-   "note": "Wrong option 'Insolvency' means essentially the same as the answer.",
-   "judge": {
-    "model": "claude-sonnet-5-5",
-    "real": false,
-    "why": "Insolvency is a distinct concept, though 'bankruptcy' vs 'insolvency' overlap is fine.",
-    "date": "2026-12-20"
-   }
-  },
-  "music-924": {
-   "flaw": "giveaway",
-   "note": "Question's 'Grammy' name echoes the answer 'Gramophone'",
-   "confirmed": true,
-   "judge": {
-    "model": "claude-sonnet-5-5",
-    "real": false,
-    "why": "Grammy name echoes gramophone, but non-experts wouldn't necessarily know; the link is the fact itself.",
-    "date": "2026-12-20"
-   }
-  },
-  "animals-nature-1248": {
-   "flaw": "options",
-   "note": "Distractor 'Homeostasis alone' is awkwardly worded and near-synonymous with the answer's concept",
-   "judge": {
-    "model": "claude-sonnet-5-5",
-    "real": false,
-    "why": "'Homeostasis alone' is awkward but distinct from osmoregulation.",
-    "date": "2026-12-20"
-   }
-  },
-  "mythology-religion-358": {
-   "flaw": "unclear",
-   "note": "Grammatically garbled: 'What is name of mount'",
-   "judge": {
-    "model": "claude-sonnet-5-5",
-    "real": false,
-    "why": "Missing article is minor; question is understandable.",
-    "date": "2026-12-20"
-   }
-  },
-  "business-brands-1415": {
-   "flaw": "ages",
-   "note": "Windex color can change with product reformulations and the question gives no date",
-   "judge": {
-    "model": "claude-sonnet-5-5",
-    "real": false,
-    "why": "Windex color is stable; a reformulation is speculative.",
-    "date": "2026-12-20"
-   }
-  },
-  "general-4452": {
-   "flaw": "options",
-   "note": "Answer '12 strings' repeats the question's own number, a giveaway of the answer's wording",
-   "judge": {
-    "model": "claude-sonnet-5-5",
-    "real": false,
-    "why": "Repeating a number isn't a giveaway; all options are numbers of strings, and the question's 12 doesn't reveal anything beyond what the text states.",
-    "date": "2026-12-20"
-   }
-  },
-  "business-brands-1128": {
-   "flaw": "ages",
-   "note": "Question gives no date context for a slogan's debut; minor, but flagged as dating-sensitive",
-   "judge": {
-    "model": "claude-sonnet-5-5",
-    "real": false,
-    "why": "Slogan debut year is a past event; no aging.",
-    "date": "2026-12-20"
-   }
-  },
-  "arts-literature-1576": {
-   "flaw": "options",
-   "note": "Wrong option Mary Shelley shares the surname; Percy Shelley is the answer, distractors are fine but choices overlap oddly",
-   "judge": {
-    "model": "claude-sonnet-5-5",
-    "real": false,
-    "why": "Mary Shelley is a plausible distractor; no real options flaw.",
-    "date": "2026-12-20"
-   }
-  },
-  "general-1629": {
-   "flaw": "unclear",
-   "note": "Dome of St. Peter's was designed by Michelangelo; question wording is fine but answer is debatable",
-   "judge": {
-    "model": "claude-sonnet-5-5",
-    "real": false,
-    "why": "Complaint only says it's debatable; the dome's design is credited to Michelangelo. It's a fair question.",
-    "date": "2026-12-20"
-   }
-  },
-  "friends-906": {
-   "flaw": "ages",
-   "note": "Episode count is a fact without a date context; minor but acceptable",
-   "judge": {
-    "model": "claude-sonnet-5-5",
-    "real": false,
-    "why": "Episode count for a finished series is fixed; no aging.",
-    "date": "2026-12-20"
-   }
-  },
-  "business-brands-1326": {
-   "flaw": "ages",
-   "note": "Founding decade is historical; acceptable as past event",
-   "judge": {
-    "model": "claude-sonnet-5-5",
-    "real": false,
-    "why": "Founding decade is a past event; no aging.",
-    "date": "2026-12-20"
-   }
-  },
-  "geography-106": {
-   "flaw": "ages",
-   "note": "Capital is stable; no date needed, acceptable",
-   "judge": {
-    "model": "claude-sonnet-5-5",
-    "real": false,
-    "why": "Capital is stable; complaint itself concedes no issue.",
-    "date": "2026-12-20"
-   }
-  },
-  "space-astronomy-607": {
-   "flaw": "ages",
-   "note": "Mir's deorbit date is past event; acceptable",
-   "judge": {
-    "model": "claude-sonnet-5-5",
-    "real": false,
-    "why": "Past event; no aging.",
-    "date": "2026-12-20"
-   }
-  },
-  "catchphrases-763": {
-   "flaw": "options",
-   "note": "Option 'Kirby' just repeats the game's subject, and other options are also Kirby sounds.",
-   "judge": {
-    "model": "claude-sonnet-5-5",
-    "real": false,
-    "why": "Kirby is a plausible distractor; other options are sounds. No real flaw.",
-    "date": "2026-12-20"
-   }
-  },
-  "space-astronomy-682": {
-   "flaw": "options",
-   "note": "Triton and Mimas are not Martian moons, so they are a different kind of thing.",
-   "judge": {
-    "model": "claude-sonnet-5-5",
-    "real": false,
-    "why": "Triton and Mimas are real moons of other planets, so they work as plausible distractors.",
-    "date": "2026-12-20"
-   }
-  },
-  "general-1255": {
-   "flaw": "giveaway",
-   "note": "Answer 'Indonesian' shares its stem with the question's 'Indonesia'.",
-   "confirmed": true,
-   "judge": {
-    "model": "claude-sonnet-5-5",
-    "real": false,
-    "why": "The shared stem 'Indonesia' and 'Indonesian' is natural; Malay is a plausible distractor.",
-    "date": "2026-12-20"
-   }
-  }
- },
+ "leads": {},
  "resolved": [
   {
    "id": "world-cultures-154",
@@ -30681,6 +29456,1590 @@
     "date": "2026-12-20"
    },
    "verdict": "real",
+   "date": "2026-12-20"
+  },
+  {
+   "id": "big-bang-theory-987",
+   "flaw": "giveaway",
+   "note": "Correct answer is the only one with a detailed, plausible-sounding rationale matching the stem.",
+   "confirmed": true,
+   "judge": {
+    "model": "claude-sonnet-5-5",
+    "real": false,
+    "why": "Only the correct option gives a plausible rationale; it matches the stem.",
+    "date": "2026-12-20"
+   },
+   "verdict": "real",
+   "date": "2026-12-20"
+  },
+  {
+   "id": "general-2865",
+   "flaw": "giveaway",
+   "note": "Correct option is far longer and more specific than the implausible distractors.",
+   "confirmed": true,
+   "judge": {
+    "model": "claude-sonnet-5-5",
+    "real": false,
+    "why": "Length is ignored; the distractors are fine as plausible foils.",
+    "date": "2026-12-20"
+   },
+   "verdict": "real",
+   "date": "2026-12-20"
+  },
+  {
+   "id": "music-102",
+   "flaw": "giveaway",
+   "note": "Only the plural answer fits 'which composer's', since it names two people.",
+   "confirmed": true,
+   "judge": {
+    "model": "claude-sonnet-5-5",
+    "real": false,
+    "why": "'Which composer's' is singular but the answer names two people, so grammar mismatches.",
+    "date": "2026-12-20"
+   },
+   "verdict": "real",
+   "date": "2026-12-20"
+  },
+  {
+   "id": "animals-nature-1248",
+   "flaw": "options",
+   "note": "Distractor 'Homeostasis alone' is awkwardly worded and near-synonymous with the answer's concept",
+   "judge": {
+    "model": "claude-sonnet-5-5",
+    "real": false,
+    "why": "'Homeostasis alone' is awkward but distinct from osmoregulation.",
+    "date": "2026-12-20"
+   },
+   "verdict": "real",
+   "date": "2026-12-20"
+  },
+  {
+   "id": "arts-literature-350",
+   "flaw": "options",
+   "note": "Wrong option 'This Is Not a Pipe' is just the translation of the question's inscription.",
+   "judge": {
+    "model": "claude-sonnet-5-5",
+    "real": false,
+    "why": "Translation as a distractor is a plausible trap, not broken.",
+    "date": "2026-12-20"
+   },
+   "verdict": "real",
+   "date": "2026-12-20"
+  },
+  {
+   "id": "big-bang-theory-230",
+   "flaw": "options",
+   "note": "Option 'Georgie is actually their younger brother' is absurd and contradicts the question's premise.",
+   "judge": {
+    "model": "claude-sonnet-5-5",
+    "real": false,
+    "why": "The distractor is implausible but is a normal birth-order alternative, not broken.",
+    "date": "2026-12-20"
+   },
+   "verdict": "real",
+   "date": "2026-12-20"
+  },
+  {
+   "id": "big-bang-theory-927",
+   "flaw": "options",
+   "note": "Distractor 'Leonard' repeats the first name, an absurd middle-name option.",
+   "judge": {
+    "model": "claude-sonnet-5-5",
+    "real": false,
+    "why": "Leonard as a middle name is a plausible distractor.",
+    "date": "2026-12-20"
+   },
+   "verdict": "real",
+   "date": "2026-12-20"
+  },
+  {
+   "id": "big-bang-theory-950",
+   "flaw": "options",
+   "note": "Wrong option 'Works in a meth lab' is an absurd joke, not a plausible job.",
+   "judge": {
+    "model": "claude-sonnet-5-5",
+    "real": false,
+    "why": "Meth lab is the real answer; distractors are plausible jobs.",
+    "date": "2026-12-20"
+   },
+   "verdict": "real",
+   "date": "2026-12-20"
+  },
+  {
+   "id": "business-brands-1081",
+   "flaw": "options",
+   "note": "Distractor 'Coca-Cola Vanilla Black' is essentially the same as the answer.",
+   "judge": {
+    "model": "claude-sonnet-5-5",
+    "real": false,
+    "why": "'Vanilla Black' is just a reordering of the answer, a weak distractor but distinct.",
+    "date": "2026-12-20"
+   },
+   "verdict": "real",
+   "date": "2026-12-20"
+  },
+  {
+   "id": "business-brands-133",
+   "flaw": "options",
+   "note": "Wrong option 'Twix' repeats the question's own subject, making it an obvious non-answer.",
+   "judge": {
+    "model": "claude-sonnet-5-5",
+    "real": false,
+    "why": "Twix as an option is a trivial non-answer, but it is a plausible trap.",
+    "date": "2026-12-20"
+   },
+   "verdict": "real",
+   "date": "2026-12-20"
+  },
+  {
+   "id": "big-bang-theory-862",
+   "flaw": "giveaway",
+   "note": "The question shows the misspelling 'Ian McKellan', pointing straight to the correct spelling.",
+   "confirmed": true,
+   "judge": {
+    "model": "claude-sonnet-5-5",
+    "real": false,
+    "why": "The misspelling gives away the correct spelling of the name, but the answer is the person.",
+    "date": "2026-12-20"
+   },
+   "verdict": "real",
+   "date": "2026-12-20"
+  },
+  {
+   "id": "film-tv-647",
+   "flaw": "options",
+   "note": "Askaban Tower is a near-duplicate spelling of the correct answer, so it is a confusing distractor.",
+   "judge": {
+    "model": "claude-sonnet-5-5",
+    "real": false,
+    "why": "Misspelled variant is an ordinary distractor, not a duplicate.",
+    "date": "2026-12-20"
+   },
+   "verdict": "real",
+   "date": "2026-12-20"
+  },
+  {
+   "id": "film-tv-699",
+   "flaw": "options",
+   "note": "Sterling Cooper Draper Pryce is the main characters' own firm, not a rival.",
+   "judge": {
+    "model": "claude-sonnet-5-5",
+    "real": false,
+    "why": "Sterling Cooper Draper Pryce is the main firm itself, a weak distractor but not broken.",
+    "date": "2026-12-20"
+   },
+   "verdict": "real",
+   "date": "2026-12-20"
+  },
+  {
+   "id": "food-drink-1217",
+   "flaw": "options",
+   "note": "Cooking without any liquid is absurd and makes the correct answer stand out.",
+   "judge": {
+    "model": "claude-sonnet-5-5",
+    "real": false,
+    "why": "The wrong options are not absurd enough to flag, though 'no liquid at all' is weak.",
+    "date": "2026-12-20"
+   },
+   "verdict": "real",
+   "date": "2026-12-20"
+  },
+  {
+   "id": "food-drink-918",
+   "flaw": "options",
+   "note": "Wrong option 'Milk' is nearly the same as the answer 'Cream'.",
+   "judge": {
+    "model": "claude-sonnet-5-5",
+    "real": false,
+    "why": "Milk is close to cream, but the question is answerable and the distractor is fair.",
+    "date": "2026-12-20"
+   },
+   "verdict": "real",
+   "date": "2026-12-20"
+  },
+  {
+   "id": "friends-855",
+   "flaw": "options",
+   "note": "Wrong option 'Phoebe Buffay' is the question's own character, so it is nonsensical.",
+   "judge": {
+    "model": "claude-sonnet-5-5",
+    "real": false,
+    "why": "Phoebe Buffay is a sensible distractor, since she is the one replaced.",
+    "date": "2026-12-20"
+   },
+   "verdict": "real",
+   "date": "2026-12-20"
+  },
+  {
+   "id": "general-1337",
+   "flaw": "options",
+   "note": "'Cytokinesis only' is a partial process, not a plausible alternative",
+   "judge": {
+    "model": "claude-sonnet-5-5",
+    "real": false,
+    "why": "'Cytokinesis only' is a plausible partial-process distractor, not broken.",
+    "date": "2026-12-20"
+   },
+   "verdict": "real",
+   "date": "2026-12-20"
+  },
+  {
+   "id": "general-3234",
+   "flaw": "options",
+   "note": "The distractor 'When sad' is absurd and not a plausible meaning.",
+   "judge": {
+    "model": "claude-sonnet-5-5",
+    "real": false,
+    "why": "Distractors are plausible idiom misreadings, not broken; 'When sad' is mildly weak but acceptable.",
+    "date": "2026-12-20"
+   },
+   "verdict": "real",
+   "date": "2026-12-20"
+  },
+  {
+   "id": "general-4021",
+   "flaw": "options",
+   "note": "Option 'Be lazy' is an obvious joke next to the real answer.",
+   "judge": {
+    "model": "claude-sonnet-5-5",
+    "real": false,
+    "why": "'Be lazy' is an obvious opposite, but not a joke; acceptable.",
+    "date": "2026-12-20"
+   },
+   "verdict": "real",
+   "date": "2026-12-20"
+  },
+  {
+   "id": "general-4282",
+   "flaw": "options",
+   "note": "Wrong option 'Juliet' is the standard NATO spelling and means the same as the answer.",
+   "judge": {
+    "model": "claude-sonnet-5-5",
+    "real": false,
+    "why": "'Juliet' is a common misspelling, the very trap; fine as a distractor.",
+    "date": "2026-12-20"
+   },
+   "verdict": "real",
+   "date": "2026-12-20"
+  },
+  {
+   "id": "general-4452",
+   "flaw": "options",
+   "note": "Answer '12 strings' repeats the question's own number, a giveaway of the answer's wording",
+   "judge": {
+    "model": "claude-sonnet-5-5",
+    "real": false,
+    "why": "Repeating a number isn't a giveaway; all options are numbers of strings, and the question's 12 doesn't reveal anything beyond what the text states.",
+    "date": "2026-12-20"
+   },
+   "verdict": "real",
+   "date": "2026-12-20"
+  },
+  {
+   "id": "science-technology-676",
+   "flaw": "options",
+   "note": "Carpal is a short bone group, not a long bone like the others.",
+   "judge": {
+    "model": "claude-sonnet-5-5",
+    "real": false,
+    "why": "Carpal is a wrist bone, not a long forearm bone; but the other options include humerus too, so category is mixed.",
+    "date": "2026-12-20"
+   },
+   "verdict": "real",
+   "date": "2026-12-20"
+  },
+  {
+   "id": "science-technology-907",
+   "flaw": "options",
+   "note": "'Frequency directly' is an odd option mixing phrasing; transformers do not change frequency.",
+   "judge": {
+    "model": "claude-sonnet-5-5",
+    "real": false,
+    "why": "Frequency option is a plausible distractor; transformers don't change frequency, so it's fine.",
+    "date": "2026-12-20"
+   },
+   "verdict": "real",
+   "date": "2026-12-20"
+  },
+  {
+   "id": "space-astronomy-896",
+   "flaw": "options",
+   "note": "Wrong options like 365/400 days and 24 hours are absurd jokes",
+   "judge": {
+    "model": "claude-sonnet-5-5",
+    "real": false,
+    "why": "The distractors are implausible, but the question is fine.",
+    "date": "2026-12-20"
+   },
+   "verdict": "real",
+   "date": "2026-12-20"
+  },
+  {
+   "id": "world-cultures-502",
+   "flaw": "options",
+   "note": "'Elves only' is not a plausible kind of Yule figure",
+   "judge": {
+    "model": "claude-sonnet-5-5",
+    "real": false,
+    "why": "'Elves only' is awkward and implausible, but still a plausible creature type distractor.",
+    "date": "2026-12-20"
+   },
+   "verdict": "real",
+   "date": "2026-12-20"
+  },
+  {
+   "id": "world-cultures-548",
+   "flaw": "options",
+   "note": "Distractors like giant koi kites and samurai-only parades are absurd next to real Gion traditions.",
+   "judge": {
+    "model": "claude-sonnet-5-5",
+    "real": false,
+    "why": "Distractors are somewhat silly but plausible-looking; 'samurai only' is weak yet not broken.",
+    "date": "2026-12-20"
+   },
+   "verdict": "real",
+   "date": "2026-12-20"
+  },
+  {
+   "id": "arts-literature-849",
+   "flaw": "unclear",
+   "note": "Question says Ulysses but the quoted lines are from Tennyson's poem, and the answer is Tennyson, not Joyce",
+   "judge": {
+    "model": "claude-sonnet-5-5",
+    "real": false,
+    "why": "The question is clear; Joyce is a distractor.",
+    "date": "2026-12-20"
+   },
+   "verdict": "real",
+   "date": "2026-12-20"
+  },
+  {
+   "id": "friends-872",
+   "flaw": "unclear",
+   "note": "Does not establish which Paul Stevens role or which Emmy; ambiguous without outside knowledge.",
+   "judge": {
+    "model": "claude-sonnet-5-5",
+    "real": false,
+    "why": "Paul Stevens role in Mad About You is identifiable; the question is answerable though terse.",
+    "date": "2026-12-20"
+   },
+   "verdict": "real",
+   "date": "2026-12-20"
+  },
+  {
+   "id": "general-4356",
+   "flaw": "unclear",
+   "note": "Phrase 'medieval moment' is vague and cannot be understood without context.",
+   "judge": {
+    "model": "claude-sonnet-5-5",
+    "real": false,
+    "why": "'Medieval moment' is vague and cannot be understood without context.",
+    "date": "2026-12-20"
+   },
+   "verdict": "real",
+   "date": "2026-12-20"
+  },
+  {
+   "id": "mythology-religion-358",
+   "flaw": "unclear",
+   "note": "Grammatically garbled: 'What is name of mount'",
+   "judge": {
+    "model": "claude-sonnet-5-5",
+    "real": false,
+    "why": "Missing article is minor; question is understandable.",
+    "date": "2026-12-20"
+   },
+   "verdict": "real",
+   "date": "2026-12-20"
+  },
+  {
+   "id": "mythology-religion-375",
+   "flaw": "unclear",
+   "note": "Garbled wording 'second part'; the Bible's parts are not clearly defined as asked.",
+   "judge": {
+    "model": "claude-sonnet-5-5",
+    "real": false,
+    "why": "'Second part' is understandable as New Testament; options are plausible religious texts.",
+    "date": "2026-12-20"
+   },
+   "verdict": "real",
+   "date": "2026-12-20"
+  },
+  {
+   "id": "world-cultures-737",
+   "flaw": "unclear",
+   "note": "Garbled phrasing; the question is hard to parse as a clear, standalone question.",
+   "judge": {
+    "model": "claude-sonnet-5-5",
+    "real": false,
+    "why": "Slightly awkward but understandable; answer fits what is asked.",
+    "date": "2026-12-20"
+   },
+   "verdict": "real",
+   "date": "2026-12-20"
+  },
+  {
+   "id": "friends-766",
+   "flaw": "unclear",
+   "note": "Garbled ending, 'is also whose ex-partner', so the question is hard to parse",
+   "judge": {
+    "model": "claude-sonnet-5-5",
+    "real": false,
+    "why": "Phrasing is understandable and grammatical enough.",
+    "date": "2026-12-20"
+   },
+   "verdict": "real",
+   "date": "2026-12-20"
+  },
+  {
+   "id": "history-841",
+   "flaw": "giveaway",
+   "note": "Correct option repeats the question's wording about abolishing the Janissary Corps",
+   "confirmed": true,
+   "judge": {
+    "model": "claude-sonnet-5-5",
+    "real": false,
+    "why": "Wording overlap is generic; the 'Janissaries' clue helps only those who know the history.",
+    "date": "2026-12-20"
+   },
+   "verdict": "real",
+   "date": "2026-12-20"
+  },
+  {
+   "id": "friends-954",
+   "flaw": "options",
+   "note": "Option 'Chandler Bing' is the name itself, and 'Mr. Bing' and similar options are near duplicates",
+   "judge": {
+    "model": "claude-sonnet-5-5",
+    "real": false,
+    "why": "The options are plausible; 'Chandler Bing' as a distractor is weak but fine.",
+    "date": "2026-12-20"
+   },
+   "verdict": "real",
+   "date": "2026-12-20"
+  },
+  {
+   "id": "friends-697",
+   "flaw": "offensive",
+   "note": "Answer describes a gay pornographic film, which is sexual content.",
+   "judge": {
+    "model": "claude-sonnet-5-5",
+    "real": false,
+    "why": "Mentions a pornographic film plot point but is not crude or offensive.",
+    "date": "2026-12-20"
+   },
+   "verdict": "false",
+   "date": "2026-12-20"
+  },
+  {
+   "id": "science-technology-268",
+   "flaw": "options",
+   "note": "Mohs scale starts at 1, so the wrong option 0 is absurd.",
+   "judge": {
+    "model": "claude-sonnet-5-5",
+    "real": false,
+    "why": "Zero is a plausible wrong number; not absurd.",
+    "date": "2026-12-20"
+   },
+   "verdict": "false",
+   "date": "2026-12-20"
+  },
+  {
+   "id": "general-1019",
+   "flaw": "ages",
+   "note": "Volcano counts change over time and no date is given.",
+   "judge": {
+    "model": "claude-sonnet-5-5",
+    "real": false,
+    "why": "Active volcano counts can change and no date is given; but the answer is stable.",
+    "date": "2026-12-20"
+   },
+   "verdict": "false",
+   "date": "2026-12-20"
+  },
+  {
+   "id": "music-743",
+   "flaw": "giveaway",
+   "note": "The question's 'treble or bass symbol' points straight to clef.",
+   "confirmed": true,
+   "judge": {
+    "model": "claude-sonnet-5-5",
+    "real": false,
+    "why": "The description defines clef; a clue that helps only those who know music.",
+    "date": "2026-12-20"
+   },
+   "verdict": "false",
+   "date": "2026-12-20"
+  },
+  {
+   "id": "civics-law-economics-410",
+   "flaw": "options",
+   "note": "Idealpolitik and Realism both nearly duplicate the meaning of the answer.",
+   "judge": {
+    "model": "claude-sonnet-5-5",
+    "real": false,
+    "why": "Realism is a different concept, and Idealpolitik is a plausible distractor.",
+    "date": "2026-12-20"
+   },
+   "verdict": "false",
+   "date": "2026-12-20"
+  },
+  {
+   "id": "world-cultures-1185",
+   "flaw": "options",
+   "note": "'Sea - meaning yes for all verbs' is a misleading, incorrect option",
+   "judge": {
+    "model": "claude-sonnet-5-5",
+    "real": false,
+    "why": "The Sea option is a plausible distractor (Irish has no word for yes), and 'Yes' is also plausible.",
+    "date": "2026-12-20"
+   },
+   "verdict": "false",
+   "date": "2026-12-20"
+  },
+  {
+   "id": "big-bang-theory-899",
+   "flaw": "giveaway",
+   "note": "Question says 'dog', and only 'Bark Hamill' fits a dog name.",
+   "confirmed": true,
+   "judge": {
+    "model": "claude-sonnet-5-5",
+    "real": false,
+    "why": "All options are dog-name puns; only Bark fits, but that needs show knowledge.",
+    "date": "2026-12-20"
+   },
+   "verdict": "false",
+   "date": "2026-12-20"
+  },
+  {
+   "id": "friends-093",
+   "flaw": "options",
+   "note": "Joe Stalin is an absurd joke option rather than a plausible fake name.",
+   "judge": {
+    "model": "claude-sonnet-5-5",
+    "real": false,
+    "why": "Joe Stalin is a joke-like option, but it is a real show-style fake name.",
+    "date": "2026-12-20"
+   },
+   "verdict": "false",
+   "date": "2026-12-20"
+  },
+  {
+   "id": "geography-065",
+   "flaw": "ages",
+   "note": "Capital changed in 2006; question gives no date.",
+   "judge": {
+    "model": "claude-sonnet-5-5",
+    "real": false,
+    "why": "Capital is Ngerulmud now; the change was in the past and does not age.",
+    "date": "2026-12-20"
+   },
+   "verdict": "false",
+   "date": "2026-12-20"
+  },
+  {
+   "id": "science-technology-1166",
+   "flaw": "giveaway",
+   "note": "Question says 'digital'; only 'Electronic devices' fits, and other options are physical evidence.",
+   "confirmed": true,
+   "judge": {
+    "model": "claude-sonnet-5-5",
+    "real": false,
+    "why": "'Digital' loosely hints at electronic, but a non-expert still must know the field; clue is weak.",
+    "date": "2026-12-20"
+   },
+   "verdict": "false",
+   "date": "2026-12-20"
+  },
+  {
+   "id": "sports-636",
+   "flaw": "options",
+   "note": "Distractor 'A game-ender' means the same as the correct answer",
+   "judge": {
+    "model": "claude-sonnet-5-5",
+    "real": false,
+    "why": "'A game-ender' is a plain description, not the same term; distractor is fine.",
+    "date": "2026-12-20"
+   },
+   "verdict": "false",
+   "date": "2026-12-20"
+  },
+  {
+   "id": "space-astronomy-118",
+   "flaw": "ages",
+   "note": "Brightest star is a fixed fact but question gives no date; acceptable, so flag minimal",
+   "judge": {
+    "model": "claude-sonnet-5-5",
+    "real": false,
+    "why": "Brightest star is stable; no real aging problem.",
+    "date": "2026-12-20"
+   },
+   "verdict": "false",
+   "date": "2026-12-20"
+  },
+  {
+   "id": "general-4431",
+   "flaw": "unclear",
+   "note": "Asks about tracking but answer 'All letters in a block' is loosely phrased",
+   "judge": {
+    "model": "claude-sonnet-5-5",
+    "real": false,
+    "why": "Answer is slightly loose but question is clear and understandable.",
+    "date": "2026-12-20"
+   },
+   "verdict": "false",
+   "date": "2026-12-20"
+  },
+  {
+   "id": "business-brands-552",
+   "flaw": "options",
+   "note": "'Betty Crocker herself' is an absurd, joke-like distractor",
+   "judge": {
+    "model": "claude-sonnet-5-5",
+    "real": false,
+    "why": "'Betty Crocker herself' is a fictional-person joke option but a plausible misconception.",
+    "date": "2026-12-20"
+   },
+   "verdict": "false",
+   "date": "2026-12-20"
+  },
+  {
+   "id": "friends-378",
+   "flaw": "giveaway",
+   "note": "Correct answer repeats the question's wording 'of her own'.",
+   "confirmed": true,
+   "judge": {
+    "model": "claude-sonnet-5-5",
+    "real": false,
+    "why": "Overlap of 'of her own' is minor; it doesn't reveal the answer.",
+    "date": "2026-12-20"
+   },
+   "verdict": "false",
+   "date": "2026-12-20"
+  },
+  {
+   "id": "general-3412",
+   "flaw": "options",
+   "note": "Distractor 'Deja entendu' is a near-synonym of the answer, so two options mean the same thing",
+   "judge": {
+    "model": "claude-sonnet-5-5",
+    "real": false,
+    "why": "Deja entendu is a different phenomenon, not a synonym of deja vu.",
+    "date": "2026-12-20"
+   },
+   "verdict": "false",
+   "date": "2026-12-20"
+  },
+  {
+   "id": "science-technology-113",
+   "flaw": "ages",
+   "note": "Rarest-element ranking is a count-type fact that may change with new estimates; no date given",
+   "judge": {
+    "model": "claude-sonnet-5-5",
+    "real": false,
+    "why": "Rarest element is a stable fact, not time-dependent.",
+    "date": "2026-12-20"
+   },
+   "verdict": "false",
+   "date": "2026-12-20"
+  },
+  {
+   "id": "general-3084",
+   "flaw": "options",
+   "note": "Marked answer '*#' is not the octothorpe; the '#' option is absent and '*#' is broken",
+   "judge": {
+    "model": "claude-sonnet-5-5",
+    "real": false,
+    "why": "Marked answer '*#' reflects marking; '#' is intended and the option is fine.",
+    "date": "2026-12-20"
+   },
+   "verdict": "false",
+   "date": "2026-12-20"
+  },
+  {
+   "id": "business-brands-434",
+   "flaw": "options",
+   "note": "Fortune teller option is an obvious joke.",
+   "judge": {
+    "model": "claude-sonnet-5-5",
+    "real": false,
+    "why": "Fortune teller option is a plausible myth-style distractor, not a joke.",
+    "date": "2026-12-20"
+   },
+   "verdict": "false",
+   "date": "2026-12-20"
+  },
+  {
+   "id": "big-bang-theory-1084",
+   "flaw": "giveaway",
+   "note": "Only the Mars option fits 'one-way' colonization; the description points to it clearly.",
+   "confirmed": true,
+   "judge": {
+    "model": "claude-sonnet-5-5",
+    "real": false,
+    "why": "'One-way' fits Mars colonization, but that clue helps only those who know the show.",
+    "date": "2026-12-20"
+   },
+   "verdict": "false",
+   "date": "2026-12-20"
+  },
+  {
+   "id": "friends-408",
+   "flaw": "unclear",
+   "note": "Question is filed under friends but asks about Scream co-stars; the answer is correct but the question is fine.",
+   "judge": {
+    "model": "claude-sonnet-5-5",
+    "real": false,
+    "why": "Question is clear; category mismatch isn't a flaw.",
+    "date": "2026-12-20"
+   },
+   "verdict": "false",
+   "date": "2026-12-20"
+  },
+  {
+   "id": "business-brands-1844",
+   "flaw": "giveaway",
+   "note": "Answer 'Fashion 21' repeats the question's own words 'Forever 21' and 'fashion' pattern, making it guessable.",
+   "confirmed": true,
+   "judge": {
+    "model": "claude-sonnet-5-5",
+    "real": false,
+    "why": "Shared word 'Fashion' is not in the question; 'Forever 21' doesn't give it away.",
+    "date": "2026-12-20"
+   },
+   "verdict": "false",
+   "date": "2026-12-20"
+  },
+  {
+   "id": "general-4444",
+   "flaw": "unclear",
+   "note": "Star of David has six points; the question is fine but the 'points' wording is ambiguous only slightly.",
+   "judge": {
+    "model": "claude-sonnet-5-5",
+    "real": false,
+    "why": "Question is clear and unambiguous.",
+    "date": "2026-12-20"
+   },
+   "verdict": "false",
+   "date": "2026-12-20"
+  },
+  {
+   "id": "space-astronomy-297",
+   "flaw": "options",
+   "note": "'No rotation' is false and absurd; the Moon does rotate, so it is an obvious joke option.",
+   "judge": {
+    "model": "claude-sonnet-5-5",
+    "real": false,
+    "why": "'No rotation' is a common misconception, plausible distractor, not a joke.",
+    "date": "2026-12-20"
+   },
+   "verdict": "false",
+   "date": "2026-12-20"
+  },
+  {
+   "id": "business-brands-1293",
+   "flaw": "ages",
+   "note": "Acquisition price is a past event, so no date issue; but the question is fine as is.",
+   "judge": {
+    "model": "claude-sonnet-5-5",
+    "real": false,
+    "why": "Past event; complaint admits no flaw.",
+    "date": "2026-12-20"
+   },
+   "verdict": "false",
+   "date": "2026-12-20"
+  },
+  {
+   "id": "music-568",
+   "flaw": "options",
+   "note": "Option 'Ali Farka Touré' is an artist name, not an album title.",
+   "judge": {
+    "model": "claude-sonnet-5-5",
+    "real": false,
+    "why": "Artist name as album option is a plausible self-titled album; but answer is 'Talking Timbuktu', which is 1994. Fine.",
+    "date": "2026-12-20"
+   },
+   "verdict": "false",
+   "date": "2026-12-20"
+  },
+  {
+   "id": "business-brands-1968",
+   "flaw": "unclear",
+   "note": "Question's naming logic is confusing; answer 'Jacqueline Ann' does not clearly fit the wording.",
+   "judge": {
+    "model": "claude-sonnet-5-5",
+    "real": false,
+    "why": "Wording is clear; it asks for the other daughter's name.",
+    "date": "2026-12-20"
+   },
+   "verdict": "false",
+   "date": "2026-12-20"
+  },
+  {
+   "id": "film-tv-560",
+   "flaw": "unclear",
+   "note": "'Kitty' also fits 'plain, one-word name', so the answer is ambiguous",
+   "judge": {
+    "model": "claude-sonnet-5-5",
+    "real": false,
+    "why": "Question says 'Cat' is the name; 'Kitty' is a wrong option, only a vague ambiguity.",
+    "date": "2026-12-20"
+   },
+   "verdict": "false",
+   "date": "2026-12-20"
+  },
+  {
+   "id": "geography-377",
+   "flaw": "options",
+   "note": "Wrong option 'Niger' just repeats the river's name, an obvious trap",
+   "judge": {
+    "model": "claude-sonnet-5-5",
+    "real": false,
+    "why": "'Niger' is a plausible distractor, not broken.",
+    "date": "2026-12-20"
+   },
+   "verdict": "false",
+   "date": "2026-12-20"
+  },
+  {
+   "id": "science-technology-216",
+   "flaw": "options",
+   "note": "Neutrino-only option is arguably also emitted, creating ambiguity with the answer.",
+   "judge": {
+    "model": "claude-sonnet-5-5",
+    "real": false,
+    "why": "'Neutrino only' is clearly distinguished by 'only'; antineutrino is emitted but option is wrong by wording.",
+    "date": "2026-12-20"
+   },
+   "verdict": "false",
+   "date": "2026-12-20"
+  },
+  {
+   "id": "big-bang-theory-843",
+   "flaw": "options",
+   "note": "'Briana Cuoco' is a broken, nonexistent name among real actresses.",
+   "judge": {
+    "model": "claude-sonnet-5-5",
+    "real": false,
+    "why": "Briana Cuoco is a real actress, so not broken.",
+    "date": "2026-12-20"
+   },
+   "verdict": "false",
+   "date": "2026-12-20"
+  },
+  {
+   "id": "animals-nature-1321",
+   "flaw": "giveaway",
+   "note": "Question restates the answer's definition: neither allele fully masks the other.",
+   "confirmed": true,
+   "judge": {
+    "model": "claude-sonnet-5-5",
+    "real": false,
+    "why": "Stem defines the answer, but this helps only those who know the subject.",
+    "date": "2026-12-20"
+   },
+   "verdict": "false",
+   "date": "2026-12-20"
+  },
+  {
+   "id": "history-648",
+   "flaw": "unclear",
+   "note": "Glenn's 1962 orbit is correct but the question's phrasing is fine; however the wrong option 1963 is a similar year, no flaw",
+   "judge": {
+    "model": "claude-sonnet-5-5",
+    "real": false,
+    "why": "Complaint itself admits no flaw.",
+    "date": "2026-12-20"
+   },
+   "verdict": "false",
+   "date": "2026-12-20"
+  },
+  {
+   "id": "science-technology-1341",
+   "flaw": "giveaway",
+   "note": "Answer restates the word solvable/dissolve from the question's own term",
+   "confirmed": true,
+   "judge": {
+    "model": "claude-sonnet-5-5",
+    "real": false,
+    "why": "Answer restates the term's meaning but only helps those who know it.",
+    "date": "2026-12-20"
+   },
+   "verdict": "false",
+   "date": "2026-12-20"
+  },
+  {
+   "id": "film-tv-3110",
+   "flaw": "ages",
+   "note": "Award winners change yearly and question gives 2021 which is fine; no real flaw",
+   "judge": {
+    "model": "claude-sonnet-5-5",
+    "real": false,
+    "why": "Year given and past event; no flaw.",
+    "date": "2026-12-20"
+   },
+   "verdict": "false",
+   "date": "2026-12-20"
+  },
+  {
+   "id": "general-3875",
+   "flaw": "options",
+   "note": "Options all repeat 'combos' and question says ordered combinations, fine; but answer format is inconsistent, minor",
+   "judge": {
+    "model": "claude-sonnet-5-5",
+    "real": false,
+    "why": "Question is clear; options are plausible numbers, complaint is a non-issue.",
+    "date": "2026-12-20"
+   },
+   "verdict": "false",
+   "date": "2026-12-20"
+  },
+  {
+   "id": "friends-224",
+   "flaw": "unclear",
+   "note": "Question is vague about which tension; several answers could plausibly fit",
+   "judge": {
+    "model": "claude-sonnet-5-5",
+    "real": false,
+    "why": "Question is vague about tension, though the options are distinct; the correct answer is knowable only from the show.",
+    "date": "2026-12-20"
+   },
+   "verdict": "false",
+   "date": "2026-12-20"
+  },
+  {
+   "id": "general-4386",
+   "flaw": "options",
+   "note": "Options repeat the word 'feathers' redundantly; not a real flaw, answer is fine",
+   "judge": {
+    "model": "claude-sonnet-5-5",
+    "real": false,
+    "why": "Repeated unit word is harmless; options are plausible numbers.",
+    "date": "2026-12-20"
+   },
+   "verdict": "false",
+   "date": "2026-12-20"
+  },
+  {
+   "id": "general-4409",
+   "flaw": "options",
+   "note": "Wrong option 'Each' is absurd and not a name for the @ symbol.",
+   "judge": {
+    "model": "claude-sonnet-5-5",
+    "real": false,
+    "why": "'Each' is actually a recognized name for @ in some contexts; the options are fine.",
+    "date": "2026-12-20"
+   },
+   "verdict": "false",
+   "date": "2026-12-20"
+  },
+  {
+   "id": "music-554",
+   "flaw": "unclear",
+   "note": "Answer 'So Far' is a compilation but 'Ohio' fits in question; other options are also albums with the same name, ambiguous.",
+   "judge": {
+    "model": "claude-sonnet-5-5",
+    "real": false,
+    "why": "Question is clear; the other options are real albums that don't include Ohio.",
+    "date": "2026-12-20"
+   },
+   "verdict": "false",
+   "date": "2026-12-20"
+  },
+  {
+   "id": "world-cultures-064",
+   "flaw": "giveaway",
+   "note": "Only the fries option is a distinctive, specific etiquette rule; others are generic.",
+   "confirmed": true,
+   "judge": {
+    "model": "claude-sonnet-5-5",
+    "real": false,
+    "why": "Only the fries option is a strict rule; the others are not etiquette-based, but this clue only helps those who know.",
+    "date": "2026-12-20"
+   },
+   "verdict": "false",
+   "date": "2026-12-20"
+  },
+  {
+   "id": "general-380",
+   "flaw": "ages",
+   "note": "Question gives no date for an ever-changing fact, though the stated year is historical.",
+   "judge": {
+    "model": "claude-sonnet-5-5",
+    "real": false,
+    "why": "The adoption year is a past event, so it doesn't age.",
+    "date": "2026-12-20"
+   },
+   "verdict": "false",
+   "date": "2026-12-20"
+  },
+  {
+   "id": "film-tv-980",
+   "flaw": "ages",
+   "note": "Describes a changing career fact ('nearly every...since') with no date given.",
+   "judge": {
+    "model": "claude-sonnet-5-5",
+    "real": false,
+    "why": "'Nearly every' is loose but the fact is historical; mild aging at most.",
+    "date": "2026-12-20"
+   },
+   "verdict": "false",
+   "date": "2026-12-20"
+  },
+  {
+   "id": "general-1755",
+   "flaw": "giveaway",
+   "note": "The question's own word 'bonjour' reveals the French answer.",
+   "confirmed": true,
+   "judge": {
+    "model": "claude-sonnet-5-5",
+    "real": false,
+    "why": "The question is a basic vocabulary one; 'bonjour' only helps people who know French.",
+    "date": "2026-12-20"
+   },
+   "verdict": "false",
+   "date": "2026-12-20"
+  },
+  {
+   "id": "space-astronomy-077",
+   "flaw": "giveaway",
+   "note": "Question defines the answer; 'astro' root shared with the distractor Astronomer",
+   "confirmed": true,
+   "judge": {
+    "model": "claude-sonnet-5-5",
+    "real": false,
+    "why": "The question defines the answer simply; it's an easy question, not a giveaway.",
+    "date": "2026-12-20"
+   },
+   "verdict": "false",
+   "date": "2026-12-20"
+  },
+  {
+   "id": "big-bang-theory-1099",
+   "flaw": "giveaway",
+   "note": "Question's 'true-crime' echoes the answer's words 'Based on a True Story'",
+   "confirmed": true,
+   "judge": {
+    "model": "claude-sonnet-5-5",
+    "real": false,
+    "why": "The 'true-crime' clue is a generic echo; it only helps if you know the show.",
+    "date": "2026-12-20"
+   },
+   "verdict": "false",
+   "date": "2026-12-20"
+  },
+  {
+   "id": "science-technology-509",
+   "flaw": "options",
+   "note": "Spoofing is nearly a synonym of the keyed answer, making a second correct option.",
+   "judge": {
+    "model": "claude-sonnet-5-5",
+    "real": false,
+    "why": "Spoofing is a related but distinct attack; phishing is the specific fit, so not a duplicate.",
+    "date": "2026-12-20"
+   },
+   "verdict": "false",
+   "date": "2026-12-20"
+  },
+  {
+   "id": "history-566",
+   "flaw": "options",
+   "note": "Scipio Africanus is the same person as the answer, Scipio Aemilianus, under his adopted name",
+   "judge": {
+    "model": "claude-sonnet-5-5",
+    "real": false,
+    "why": "Scipio Africanus is a different person (the elder); a valid distractor.",
+    "date": "2026-12-20"
+   },
+   "verdict": "false",
+   "date": "2026-12-20"
+  },
+  {
+   "id": "music-540",
+   "flaw": "options",
+   "note": "'8701' is a record label number, a different kind of thing from album titles.",
+   "judge": {
+    "model": "claude-sonnet-5-5",
+    "real": false,
+    "why": "8701 is Usher's earlier album, so it is a valid album distractor.",
+    "date": "2026-12-20"
+   },
+   "verdict": "false",
+   "date": "2026-12-20"
+  },
+  {
+   "id": "food-drink-1351",
+   "flaw": "giveaway",
+   "note": "Question includes 'apple cider', part of the answer's own name",
+   "confirmed": true,
+   "judge": {
+    "model": "claude-sonnet-5-5",
+    "real": false,
+    "why": "'Apple cider' is not the answer's word; the answer is only 'Vinegar'.",
+    "date": "2026-12-20"
+   },
+   "verdict": "false",
+   "date": "2026-12-20"
+  },
+  {
+   "id": "friends-651",
+   "flaw": "offensive",
+   "note": "Crude suggestion about urination in the answer option",
+   "judge": {
+    "model": "claude-sonnet-5-5",
+    "real": false,
+    "why": "Mild sitcom humor, not crude or sexual enough to be offensive.",
+    "date": "2026-12-20"
+   },
+   "verdict": "false",
+   "date": "2026-12-20"
+  },
+  {
+   "id": "science-technology-032",
+   "flaw": "options",
+   "note": "Wrong option 273.15 means essentially the same as the answer 273.16",
+   "judge": {
+    "model": "claude-sonnet-5-5",
+    "real": false,
+    "why": "273.15 is the Celsius zero point, a distinct and plausible distractor.",
+    "date": "2026-12-20"
+   },
+   "verdict": "false",
+   "date": "2026-12-20"
+  },
+  {
+   "id": "business-brands-651",
+   "flaw": "options",
+   "note": "Wrong options are absurd jokes like dog's name and sounded Japanese",
+   "judge": {
+    "model": "claude-sonnet-5-5",
+    "real": false,
+    "why": "Distractors are plausible Kodak name myths, not jokes.",
+    "date": "2026-12-20"
+   },
+   "verdict": "false",
+   "date": "2026-12-20"
+  },
+  {
+   "id": "sports-501",
+   "flaw": "options",
+   "note": "'The jerk press' is not a real Olympic weightlifting movement, so it is a fake distractor.",
+   "judge": {
+    "model": "claude-sonnet-5-5",
+    "real": false,
+    "why": "'The jerk press' is a fake movement, but a plausible distractor, not broken.",
+    "date": "2026-12-20"
+   },
+   "verdict": "false",
+   "date": "2026-12-20"
+  },
+  {
+   "id": "space-astronomy-319",
+   "flaw": "options",
+   "note": "Wrong options like water vapor, light only, and rocks are absurd",
+   "judge": {
+    "model": "claude-sonnet-5-5",
+    "real": false,
+    "why": "Distractors are implausible but standard easy wrong options.",
+    "date": "2026-12-20"
+   },
+   "verdict": "false",
+   "date": "2026-12-20"
+  },
+  {
+   "id": "music-533",
+   "flaw": "giveaway",
+   "note": "Question contains 'Whitney', the answer's own word; options also overlap",
+   "confirmed": true,
+   "judge": {
+    "model": "claude-sonnet-5-5",
+    "real": false,
+    "why": "Question lacks the word 'Whitney'; options overlap, but the album is distinct.",
+    "date": "2026-12-20"
+   },
+   "verdict": "false",
+   "date": "2026-12-20"
+  },
+  {
+   "id": "big-bang-theory-1071",
+   "flaw": "unclear",
+   "note": "Question asks where they live, but answer phrasing is vague about the trial-run premise",
+   "judge": {
+    "model": "claude-sonnet-5-5",
+    "real": false,
+    "why": "The question is clear and the answer matches the premise.",
+    "date": "2026-12-20"
+   },
+   "verdict": "false",
+   "date": "2026-12-20"
+  },
+  {
+   "id": "music-188",
+   "flaw": "ages",
+   "note": "Release year is a past event, so no date needed; acceptable",
+   "judge": {
+    "model": "claude-sonnet-5-5",
+    "real": false,
+    "why": "Past event; the complaint itself says acceptable.",
+    "date": "2026-12-20"
+   },
+   "verdict": "false",
+   "date": "2026-12-20"
+  },
+  {
+   "id": "friends-1129",
+   "flaw": "options",
+   "note": "Ferris Bueller is a film, not a pilot like the other options.",
+   "judge": {
+    "model": "claude-sonnet-5-5",
+    "real": false,
+    "why": "Ferris Bueller was a TV series, so it fits the pilots.",
+    "date": "2026-12-20"
+   },
+   "verdict": "false",
+   "date": "2026-12-20"
+  },
+  {
+   "id": "world-cultures-1156",
+   "flaw": "options",
+   "note": "'The water table' is a different kind of thing from the other choices",
+   "judge": {
+    "model": "claude-sonnet-5-5",
+    "real": false,
+    "why": "The water table is a distinct physical thing, not clearly a broken distractor.",
+    "date": "2026-12-20"
+   },
+   "verdict": "false",
+   "date": "2026-12-20"
+  },
+  {
+   "id": "geography-785",
+   "flaw": "unclear",
+   "note": "Algeria is largest, so 'second largest after Algeria' is fine, but DR Congo is second; acceptable. Actually options are fine, flagged none on reflection.",
+   "judge": {
+    "model": "claude-sonnet-5-5",
+    "real": false,
+    "why": "Clear question; the complaint admits there is no problem.",
+    "date": "2026-12-20"
+   },
+   "verdict": "false",
+   "date": "2026-12-20"
+  },
+  {
+   "id": "geography-1244",
+   "flaw": "ages",
+   "note": "Elevation figure is fixed, not time-dependent; no real problem.",
+   "judge": {
+    "model": "claude-sonnet-5-5",
+    "real": false,
+    "why": "Elevation is fixed; no aging issue.",
+    "date": "2026-12-20"
+   },
+   "verdict": "false",
+   "date": "2026-12-20"
+  },
+  {
+   "id": "sports-446",
+   "flaw": "options",
+   "note": "Distractors 'a center draw' and 'a drop ball' are essentially the same as the answer",
+   "judge": {
+    "model": "claude-sonnet-5-5",
+    "real": false,
+    "why": "Distractors are plausible, not synonyms; they aren't the actual term.",
+    "date": "2026-12-20"
+   },
+   "verdict": "false",
+   "date": "2026-12-20"
+  },
+  {
+   "id": "space-astronomy-092",
+   "flaw": "giveaway",
+   "note": "Question says 'solar system's star', which restates the answer 'The Sun'",
+   "confirmed": true,
+   "judge": {
+    "model": "claude-sonnet-5-5",
+    "real": false,
+    "why": "'Star' and 'Sun' are not the same wording; the clue only helps those who know the subject.",
+    "date": "2026-12-20"
+   },
+   "verdict": "false",
+   "date": "2026-12-20"
+  },
+  {
+   "id": "history-309",
+   "flaw": "options",
+   "note": "Andrea Doria and Gian Andrea Doria are the same person.",
+   "judge": {
+    "model": "claude-sonnet-5-5",
+    "real": false,
+    "why": "Andrea Doria and Gian Andrea Doria are distinct people; confusing but valid.",
+    "date": "2026-12-20"
+   },
+   "verdict": "false",
+   "date": "2026-12-20"
+  },
+  {
+   "id": "business-brands-1611",
+   "flaw": "options",
+   "note": "The option 'A pepperoni' is ungrammatical and absurd as a missing piece.",
+   "judge": {
+    "model": "claude-sonnet-5-5",
+    "real": false,
+    "why": "'A pepperoni' is odd but a plausible distractor; not broken.",
+    "date": "2026-12-20"
+   },
+   "verdict": "false",
+   "date": "2026-12-20"
+  },
+  {
+   "id": "space-astronomy-051",
+   "flaw": "options",
+   "note": "Supercluster and Laniakea are both large-scale structures, overlapping the answer",
+   "judge": {
+    "model": "claude-sonnet-5-5",
+    "real": false,
+    "why": "Laniakea and Supercluster are plausible distractors of a different scale.",
+    "date": "2026-12-20"
+   },
+   "verdict": "false",
+   "date": "2026-12-20"
+  },
+  {
+   "id": "geography-092",
+   "flaw": "ages",
+   "note": "Largest bay is a fact that could change; no date given",
+   "judge": {
+    "model": "claude-sonnet-5-5",
+    "real": false,
+    "why": "Largest bay is stable geography; no aging issue.",
+    "date": "2026-12-20"
+   },
+   "verdict": "false",
+   "date": "2026-12-20"
+  },
+  {
+   "id": "business-brands-1750",
+   "flaw": "ages",
+   "note": "Headquarters location can change; no date given",
+   "judge": {
+    "model": "claude-sonnet-5-5",
+    "real": false,
+    "why": "Headquarters could change, but it is stable and not a typical aging fact.",
+    "date": "2026-12-20"
+   },
+   "verdict": "false",
+   "date": "2026-12-20"
+  },
+  {
+   "id": "big-bang-theory-484",
+   "flaw": "options",
+   "note": "Option 'All three hold doctorates' means the same as the question's implied premise and is a joke option",
+   "judge": {
+    "model": "claude-sonnet-5-5",
+    "real": false,
+    "why": "'All three hold doctorates' is a legitimate option; the question is fine.",
+    "date": "2026-12-20"
+   },
+   "verdict": "false",
+   "date": "2026-12-20"
+  },
+  {
+   "id": "animals-nature-409",
+   "flaw": "giveaway",
+   "note": "Answer repeats the name's sound, 'to-kay', which the question already gives.",
+   "confirmed": true,
+   "judge": {
+    "model": "claude-sonnet-5-5",
+    "real": false,
+    "why": "Question doesn't give 'to-kay'; the answer sound is not in the stem.",
+    "date": "2026-12-20"
+   },
+   "verdict": "false",
+   "date": "2026-12-20"
+  },
+  {
+   "id": "catchphrases-148",
+   "flaw": "giveaway",
+   "note": "Correct answer repeats the question's word 'cabbages'.",
+   "confirmed": true,
+   "judge": {
+    "model": "claude-sonnet-5-5",
+    "real": false,
+    "why": "Cabbages clue only helps those who know the character; plausible giveaway but not decisive.",
+    "date": "2026-12-20"
+   },
+   "verdict": "false",
+   "date": "2026-12-20"
+  },
+  {
+   "id": "civics-law-economics-1143",
+   "flaw": "options",
+   "note": "Wrong option 'Insolvency' means essentially the same as the answer.",
+   "judge": {
+    "model": "claude-sonnet-5-5",
+    "real": false,
+    "why": "Insolvency is a distinct concept, though 'bankruptcy' vs 'insolvency' overlap is fine.",
+    "date": "2026-12-20"
+   },
+   "verdict": "false",
+   "date": "2026-12-20"
+  },
+  {
+   "id": "music-924",
+   "flaw": "giveaway",
+   "note": "Question's 'Grammy' name echoes the answer 'Gramophone'",
+   "confirmed": true,
+   "judge": {
+    "model": "claude-sonnet-5-5",
+    "real": false,
+    "why": "Grammy name echoes gramophone, but non-experts wouldn't necessarily know; the link is the fact itself.",
+    "date": "2026-12-20"
+   },
+   "verdict": "false",
+   "date": "2026-12-20"
+  },
+  {
+   "id": "business-brands-1415",
+   "flaw": "ages",
+   "note": "Windex color can change with product reformulations and the question gives no date",
+   "judge": {
+    "model": "claude-sonnet-5-5",
+    "real": false,
+    "why": "Windex color is stable; a reformulation is speculative.",
+    "date": "2026-12-20"
+   },
+   "verdict": "false",
+   "date": "2026-12-20"
+  },
+  {
+   "id": "business-brands-1128",
+   "flaw": "ages",
+   "note": "Question gives no date context for a slogan's debut; minor, but flagged as dating-sensitive",
+   "judge": {
+    "model": "claude-sonnet-5-5",
+    "real": false,
+    "why": "Slogan debut year is a past event; no aging.",
+    "date": "2026-12-20"
+   },
+   "verdict": "false",
+   "date": "2026-12-20"
+  },
+  {
+   "id": "arts-literature-1576",
+   "flaw": "options",
+   "note": "Wrong option Mary Shelley shares the surname; Percy Shelley is the answer, distractors are fine but choices overlap oddly",
+   "judge": {
+    "model": "claude-sonnet-5-5",
+    "real": false,
+    "why": "Mary Shelley is a plausible distractor; no real options flaw.",
+    "date": "2026-12-20"
+   },
+   "verdict": "false",
+   "date": "2026-12-20"
+  },
+  {
+   "id": "general-1629",
+   "flaw": "unclear",
+   "note": "Dome of St. Peter's was designed by Michelangelo; question wording is fine but answer is debatable",
+   "judge": {
+    "model": "claude-sonnet-5-5",
+    "real": false,
+    "why": "Complaint only says it's debatable; the dome's design is credited to Michelangelo. It's a fair question.",
+    "date": "2026-12-20"
+   },
+   "verdict": "false",
+   "date": "2026-12-20"
+  },
+  {
+   "id": "friends-906",
+   "flaw": "ages",
+   "note": "Episode count is a fact without a date context; minor but acceptable",
+   "judge": {
+    "model": "claude-sonnet-5-5",
+    "real": false,
+    "why": "Episode count for a finished series is fixed; no aging.",
+    "date": "2026-12-20"
+   },
+   "verdict": "false",
+   "date": "2026-12-20"
+  },
+  {
+   "id": "business-brands-1326",
+   "flaw": "ages",
+   "note": "Founding decade is historical; acceptable as past event",
+   "judge": {
+    "model": "claude-sonnet-5-5",
+    "real": false,
+    "why": "Founding decade is a past event; no aging.",
+    "date": "2026-12-20"
+   },
+   "verdict": "false",
+   "date": "2026-12-20"
+  },
+  {
+   "id": "geography-106",
+   "flaw": "ages",
+   "note": "Capital is stable; no date needed, acceptable",
+   "judge": {
+    "model": "claude-sonnet-5-5",
+    "real": false,
+    "why": "Capital is stable; complaint itself concedes no issue.",
+    "date": "2026-12-20"
+   },
+   "verdict": "false",
+   "date": "2026-12-20"
+  },
+  {
+   "id": "space-astronomy-607",
+   "flaw": "ages",
+   "note": "Mir's deorbit date is past event; acceptable",
+   "judge": {
+    "model": "claude-sonnet-5-5",
+    "real": false,
+    "why": "Past event; no aging.",
+    "date": "2026-12-20"
+   },
+   "verdict": "false",
+   "date": "2026-12-20"
+  },
+  {
+   "id": "catchphrases-763",
+   "flaw": "options",
+   "note": "Option 'Kirby' just repeats the game's subject, and other options are also Kirby sounds.",
+   "judge": {
+    "model": "claude-sonnet-5-5",
+    "real": false,
+    "why": "Kirby is a plausible distractor; other options are sounds. No real flaw.",
+    "date": "2026-12-20"
+   },
+   "verdict": "false",
+   "date": "2026-12-20"
+  },
+  {
+   "id": "space-astronomy-682",
+   "flaw": "options",
+   "note": "Triton and Mimas are not Martian moons, so they are a different kind of thing.",
+   "judge": {
+    "model": "claude-sonnet-5-5",
+    "real": false,
+    "why": "Triton and Mimas are real moons of other planets, so they work as plausible distractors.",
+    "date": "2026-12-20"
+   },
+   "verdict": "false",
+   "date": "2026-12-20"
+  },
+  {
+   "id": "general-1255",
+   "flaw": "giveaway",
+   "note": "Answer 'Indonesian' shares its stem with the question's 'Indonesia'.",
+   "confirmed": true,
+   "judge": {
+    "model": "claude-sonnet-5-5",
+    "real": false,
+    "why": "The shared stem 'Indonesia' and 'Indonesian' is natural; Malay is a plausible distractor.",
+    "date": "2026-12-20"
+   },
+   "verdict": "false",
    "date": "2026-12-20"
   }
  ]
