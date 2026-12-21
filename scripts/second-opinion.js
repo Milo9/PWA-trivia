@@ -87,7 +87,9 @@ let provider = { name: "codex", model: MODEL };
 function useProvider(name, model) {
   if (name === "codex") provider = { name, model: model || MODEL };
   else if (name === "gemini") provider = { name, model: model || GEMINI_MODEL };
-  else throw new Error(`unknown provider ${name}: codex or gemini`);
+  // Free models only (ids ending in :free); the runner refuses any other before sending.
+  else if (name === "openrouter") { if (!model) throw new Error("--model=<id>:free is required for openrouter"); provider = { name, model }; }
+  else throw new Error(`unknown provider ${name}: codex, gemini or openrouter`);
 }
 const askModel = (prompt, opts = {}) => (provider.name === "codex" ? askCodex(prompt, opts) : askFreeAgent(prompt, opts));
 
@@ -102,11 +104,13 @@ function freeAgentScript() {
   return fs.readFileSync(file, "utf8").trim();
 }
 const GEMINI_MODEL = "gemini-4-hydrogen";
+// Some OpenRouter models (GLM, Intellect) take only low, high or max.
+const thinkingFor = (effort) => (provider.name === "openrouter" && effort === "medium" ? "high" : effort);
 function askFreeAgent(prompt, { schema = SCHEMA, effort = "medium", onUsage = () => {}, onModel = () => {} } = {}) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "free-agent-"));
   fs.writeFileSync(path.join(dir, "schema.json"), JSON.stringify(schema));
   const args = [freeAgentScript(), "ask", "--provider", provider.name, "--model", provider.model, "--schema", path.join(dir, "schema.json"),
-    "--timeout", String(TIMEOUT_MS / 1000 - 10), ...(provider.model.startsWith("gemma") ? [] : ["--thinking", effort])]; // Gemma has no thinking setting
+    "--timeout", String(TIMEOUT_MS / 1000 - 10), ...(provider.model.startsWith("gemma") ? [] : ["--thinking", thinkingFor(effort)])]; // Gemma has no thinking setting
   return new Promise((resolve, reject) => {
     const child = spawn(process.env.FREE_AGENT_PYTHON || "python", args, { env: { ...process.env, PYTHONIOENCODING: "utf-8" } });
     let out = "", err = "";

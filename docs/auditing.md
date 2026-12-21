@@ -215,7 +215,9 @@ sends two batches of about 80, whatever `--batch` says). Run a model twice befor
 First real Helium run, 2026-12-20: 1,800 read in 15 calls, 20 flagged, 14 left after the second
 look, all real (0.8% of those read; Codex found 2%). Half were "as of" pins, the rest giveaways and
 one repeated option.
-Tested offline with a fake server: `FREE_AGENT_HOME` and `FREE_AGENT_GEMINI_URL` point the
+`--provider=openrouter --model=<id>:free` uses OpenRouter's free models instead: 50 calls a day across
+all of them (UTC day), 80 questions a batch by default; "medium" effort is sent as "high", which
+GLM and Intellect need. Tested offline with a fake server: `FREE_AGENT_HOME` and `FREE_AGENT_GEMINI_URL` point the
 runner at a scratch folder and a local server.
 
 The first 7,000 of the ~21,000 never-read questions were read on 2026-12-20, in random
