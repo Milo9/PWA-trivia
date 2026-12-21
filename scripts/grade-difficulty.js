@@ -15,15 +15,20 @@
 
 const fs = require("fs");
 const path = require("path");
-const { MODEL, askModel, loadQuestions, onlyPublic, idsFrom, sha, today, shownOptions, contentHash } = require("./second-opinion.js");
+const { MODEL, askModel, useProvider, currentProvider, loadQuestions, onlyPublic, idsFrom, sha, today, shownOptions, contentHash } = require("./second-opinion.js");
 
-const STATE_FILE = path.join(__dirname, "..", "audit", "difficulty.json");
+const MAIN_FILE = path.join(__dirname, "..", "audit", "difficulty.json");
+// `--recheck` grades with another model into audit/difficulty-recheck/<model>.json,
+// leaving the grades the app uses alone; `compare` then shows where the two disagree.
+const RECHECK_DIR = path.join(__dirname, "..", "audit", "difficulty-recheck");
+let STATE_FILE = MAIN_FILE, BY = MODEL;
 // 100 per call at low effort graded as well as 50 at medium, for 40% fewer tokens.
 // id -> date, or "removed <date>" (kept, or the next feedback-pull would add
 // the mark again from the database). A player's 🤷 always means level 5, whatever the model says and
 // however the question is edited later. `npm run feedback-pull` adds these.
 const NO_IDEA_FILE = path.join(__dirname, "..", "audit", "no-idea.json");
-const BATCH = 100, EFFORT = "low";
+let BATCH = 100;
+const EFFORT = "low";
 // Raise after changing RUBRIC: every question then needs a new grade. Grades
 // with no version were given by version 1.
 const RUBRIC_VERSION = 1;
@@ -108,18 +113,26 @@ async function run(limit, ids) {
   // Hash order mixes the categories, so batches and partial runs are a fair sample.
   const open = onlyPublic(loadQuestions()).filter((q) => (!ids || ids.includes(q.id)) && !gradeOf(state, q)).sort((a, b) => (sha(a.id) < sha(b.id) ? -1 : 1));
   const todo = open.slice(0, limit);
+  const { logEvent } = require("./run-log.js");
+  console.log(`Asking ${BY}: ${todo.length} question(s) in ${Math.ceil(todo.length / BATCH)} call(s)`);
+  logEvent("run_start", { tool: "grade-difficulty", ...currentProvider(), todo: todo.length });
+  const started = Date.now();
   let done = 0;
   for (let i = 0; i < todo.length; i += BATCH) {
     const batch = todo.slice(i, i + BATCH);
     let grades;
-    try { grades = await gradeBatch(batch); }
-    catch (e) { console.error(`Stopped, progress saved: ${e.message}`); process.exitCode = 1; break; }
-    for (const q of batch) state[q.id] = `${contentHash(q)} ${grades.get(q.id)} ${today()} ${MODEL} v${RUBRIC_VERSION}`;
+    const t0 = Date.now(), used = {};
+    try { grades = await gradeBatch(batch, { onUsage: (u) => { for (const k in u) used[k] = (used[k] || 0) + u[k]; } }); }
+    catch (e) { console.error(`Stopped, progress saved: ${e.message}`); logEvent("stop", { reason: e.message, kind: e.kind }); process.exitCode = 1; break; }
+    for (const q of batch) state[q.id] = `${contentHash(q)} ${grades.get(q.id)} ${today()} ${BY} v${RUBRIC_VERSION}`;
     fs.writeFileSync(STATE_FILE, JSON.stringify(state, null, 1) + "\n");
     done += batch.length;
-    if (done % 500 === 0) console.log(`  ${done} graded`);
+    const secs = (Date.now() - t0) / 1000, perMin = done / ((Date.now() - started) / 60000);
+    logEvent("batch", { done, todo: todo.length, size: batch.length, secs, tokens: used, model: BY, totalFlagged: 0, perMin });
+    console.log(`  ${done}/${todo.length} graded in ${secs.toFixed(0)}s | ~${Math.ceil((todo.length - done) / perMin)} min left`);
   }
   console.log(`${done} graded, ${open.length - done} still to go`);
+  if (!process.exitCode) logEvent("run_end", { done, flagged: 0, left: open.length - done, mins: +((Date.now() - started) / 60000).toFixed(1), tokens: {} });
 }
 
 function printStatus() {
@@ -142,12 +155,35 @@ function printList({ level, category, limit }) {
   }
 }
 
+// Where a second model's grades differ from the app's. Neighbouring levels are
+// noise (two runs of one model agree within a level ~97% of the time).
+function compare(model, { gap = 2, show = 40 } = {}) {
+  const main = JSON.parse(fs.readFileSync(MAIN_FILE, "utf8")), other = JSON.parse(fs.readFileSync(path.join(RECHECK_DIR, `${model}.json`), "utf8"));
+  const noIdea = loadNoIdea(), rows = [], grid = {};
+  for (const q of loadQuestions()) {
+    const a = gradeOf(main, q, noIdea), b = gradeOf(other, q);
+    if (!a || !b) continue;
+    grid[a] ??= {}; grid[a][b] = (grid[a][b] || 0) + 1;
+    if (Math.abs(a - b) >= gap && !isMarked(noIdea, q.id)) rows.push({ q, a, b });
+  }
+  console.log(`app grade (rows) against ${model} (columns):`);
+  for (const a of [1, 2, 3, 4, 5]) console.log(`  ${a}: ${[1, 2, 3, 4, 5].map((b) => String(grid[a]?.[b] || 0).padStart(6)).join("")}`);
+  const n = Object.values(grid).flatMap((r) => Object.entries(r)), total = n.reduce((t, [, c]) => t + c, 0);
+  const same = [1, 2, 3, 4, 5].reduce((t, g) => t + (grid[g]?.[g] || 0), 0);
+  console.log(`${total} graded by both: ${((100 * same) / total).toFixed(0)}% the same, ${rows.length} differ by ${gap}+`);
+  for (const { q, a, b } of rows.slice(0, show)) console.log(`${a}->${b} ${q.id}: ${q.question} => ${q.answer}`);
+}
+
 async function main() {
   const [command, ...rest] = process.argv.slice(2);
   const flag = (name) => (rest.find((a) => a.startsWith(`--${name}=`)) || "").split("=")[1];
   const limit = Number(flag("limit") || (command === "run" ? 1000 : 50));
   if (!Number.isInteger(limit) || limit < 1) throw new Error("--limit must be a positive whole number");
-  if (command === "run") await run(limit, idsFrom(flag));
+  if (flag("batch")) BATCH = Number(flag("batch"));
+  if (flag("provider")) { useProvider(flag("provider"), flag("model"), { loose: rest.includes("--loose") }); BY = currentProvider().model; }
+  if (rest.includes("--recheck")) { fs.mkdirSync(RECHECK_DIR, { recursive: true }); STATE_FILE = path.join(RECHECK_DIR, `${BY}.json`); }
+  if (command === "run") { require("./run-log.js").teeConsole(); await run(limit, idsFrom(flag)); }
+  else if (command === "compare") compare(flag("model"), { gap: Number(flag("gap") || 2), show: limit });
   else if (command === "no-idea") {
     const ids = rest.filter((a) => !a.startsWith("--"));
     const known = new Set(loadQuestions().map((q) => q.id)), unknown = ids.filter((id) => !known.has(id));

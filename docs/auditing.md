@@ -341,6 +341,18 @@ and the Daily Challenge. A player's 🤷 in the app overrides the grade with lev
 (`audit/no-idea.json`, filled by `npm run feedback-pull`). Two runs agree exactly about 60% of the time and within one level
 about 97%, so treat neighbouring levels as a blur and don't argue over one step.
 
+### A second grader (December 2026)
+
+`run --recheck --provider=gemini --model=<m> [--batch=40]` grades into
+`audit/difficulty-recheck/<model>.json` without touching the app's grades;
+`compare --model=<m>` shows the grid and the questions 2+ levels apart.
+Flash-Lite 3.1 graded the whole bank on 2026-12-20 (220 calls, 40 min): 53%
+the same as Luna, 95% within one level, no lean either way, 1,040 questions 2+
+apart. A third grade (Flash-Lite 3.5) on 600 of those sided with 3.1 in 219,
+with Luna in 75, and fell between in 306. Luna's Experts are the biggest group
+it pulls down (97 of 600 to level 3). Gemma 31B times out or answers 503;
+Flash-Lite 2.5 is retired (HTTP 404).
+
 ## Free second opinion (Codex)
 
 `scripts/second-opinion.js` has Codex answer questions without seeing the
@@ -414,3 +426,14 @@ worth a fix (space-astronomy-1146, history-264, arts-literature-1131): about
 1 in 700. The exam overstates what they will find, because everything in it was
 an error the first check *did* catch. Flash-Lite 3.1 needs 25 per call; at 40 one
 call ran out of time.
+
+Full run, 2026-12-20, Flash-Lite 3.5 (it reached its 500-call daily limit after
+17,317 questions; 3,928 left): 319 flags, Sonnet called 30 real ($0.19). The
+trial undersold it. 20 of the 30 were real errors (Burundi doesn't border
+Uganda, Germany borders Switzerland, Nepal also borders only China and India,
+Mars's air is CO2 too, Childish Gambino *is* Donald Glover) and 10 were false.
+Reading the 289 doubted found 12 more, nearly all a second true option
+(Prufrock asks all three questions, Malenkov did succeed Stalin). So 32 fixes
+in 17,317: worth it at this price. The usual error is a distractor that's also
+true, so look for that first. Removing a wrong option can turn two questions
+into a plain repeat: run `repeats.js list` after a fix pass.
