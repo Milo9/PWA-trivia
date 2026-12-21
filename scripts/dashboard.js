@@ -67,7 +67,9 @@ function coverage() {
 const alive = (pid) => { try { process.kill(pid, 0); return true; } catch (e) { return e.code === "EPERM"; } };
 
 async function snapshot() {
-  const events = readEvents(4000);
+  // Printed lines are most of the log: keep the newest 400 of them, and every other event.
+  const all = readEvents(50000), outs = all.filter((e) => e.type === "out").slice(-400);
+  const events = [...all.filter((e) => e.type !== "out"), ...outs].sort((a, b) => (a.ts < b.ts ? -1 : a.ts > b.ts ? 1 : 0));
   const pids = [...new Set(events.filter((e) => e.type === "run_start" || e.type === "exam_start").map((e) => e.pid))];
   const [gemini, openrouter, codex] = await Promise.all([cached("gemini", 30000, () => usage("gemini")), cached("openrouter", 30000, () => usage("openrouter")),
     cached("codex", 120000, codexUsage)]);

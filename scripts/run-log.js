@@ -17,6 +17,19 @@ function logEvent(type, fields = {}) {
   } catch (e) { /* the dashboard is a nicety */ }
 }
 
+// Copies everything the script prints (console.log/error/table) into the log
+// as "out" events, line by line, for the dashboard's output window.
+function teeConsole() {
+  const util = require("util");
+  for (const [name, stream] of [["log", "out"], ["info", "out"], ["error", "err"], ["warn", "err"]]) {
+    const original = console[name].bind(console);
+    console[name] = (...args) => {
+      original(...args);
+      for (const text of util.format(...args).split("\n")) logEvent("out", { stream, text });
+    };
+  }
+}
+
 // The last `max` events, oldest first.
 function readEvents(max = 5000) {
   if (!fs.existsSync(LOG_FILE)) return [];
@@ -24,4 +37,4 @@ function readEvents(max = 5000) {
   return lines.flatMap((l) => { try { return [JSON.parse(l)]; } catch (e) { return []; } });
 }
 
-module.exports = { LOG_FILE, logEvent, readEvents };
+module.exports = { LOG_FILE, logEvent, readEvents, teeConsole };

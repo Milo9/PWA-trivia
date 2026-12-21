@@ -41,6 +41,9 @@
   .opts b { color: var(--text); font-weight: 600; }
   .scroll { max-height: 420px; overflow: auto; }
   code { font-size: 12px; color: var(--dim); }
+  pre#out { margin: 0; height: 260px; overflow: auto; background: #0a0d10; border: 1px solid var(--line); border-radius: 6px; padding: 8px 10px; font: 12px/1.4 Consolas, "Cascadia Mono", monospace; white-space: pre; }
+  pre#out .err { color: var(--orange); }
+  pre#out .t { color: #5c6773; }
 </style>
 </head>
 <body>
@@ -51,6 +54,7 @@
 </header>
 <main>
   <section class="wide" id="run"></section>
+  <section class="wide"><h2>Output <span class="muted" id="outwho" style="text-transform:none;letter-spacing:0"></span></h2><pre id="out"></pre></section>
   <section id="usage"></section>
   <section id="coverage"></section>
   <section class="wide" id="exams"></section>
@@ -154,6 +158,17 @@ function renderFlags(c) {
   return `<h2>Open flags (${c.leads.length})</h2><div class="scroll">${c.leads.map((l) => `<div class="lead"><span class="tag flag">${esc(l.flaw)}</span> <code>${esc(l.id)}</code>${l.confirmed ? ' <span class="tag note">kept by second look</span>' : ""}<div>${esc(l.question || "(question no longer exists)")}</div><div class="opts">${(l.options || []).map((o) => (o === l.answer ? `<b>✓ ${esc(o)}</b>` : esc(o))).join(" · ")}</div><div class="muted">${esc(l.note)}</div></div>`).join("") || '<p class="muted">None open.</p>'}</div>`;
 }
 
+// The printed output of the run shown above, or the latest output if it printed none.
+function renderOutput(shown, events) {
+  const outs = events.filter((e) => e.type === "out");
+  const mine = shown ? outs.filter((e) => e.run === shown.id) : [];
+  const lines = (mine.length ? mine : outs).slice(-300);
+  const box = $("out"), atBottom = box.scrollHeight - box.scrollTop - box.clientHeight < 30;
+  box.innerHTML = lines.map((e) => `<span class="t">${clock(e.ts)}</span> <span class="${e.stream === "err" ? "err" : ""}">${esc(e.text)}</span>`).join("\n") || '<span class="t">Nothing printed yet.</span>';
+  $("outwho").textContent = lines.length ? `· last ${lines.length} lines${mine.length ? "" : " (latest run with output)"} · orange = error stream` : "";
+  if (atBottom) box.scrollTop = box.scrollHeight;
+}
+
 function renderHistory(runs, s) {
   const rows = runs.filter((r) => r.start?.type === "run_start" || r.end?.type === "run_end").slice(-15).reverse();
   return `<h2>Recent reads</h2><table><tr><th>started</th><th>model</th><th class="num">read</th><th class="num">flagged</th><th class="num">min</th><th>ended</th></tr>
@@ -171,6 +186,7 @@ async function tick() {
     $("status").textContent = active ? "LIVE" : "idle";
     $("updated").textContent = "updated " + clock(s.now);
     $("run").innerHTML = renderRun(shown, s);
+    renderOutput(shown, s.events);
     $("usage").innerHTML = renderUsage(s.usage);
     $("coverage").innerHTML = renderCoverage(s.coverage);
     $("exams").innerHTML = renderExams(s.events);

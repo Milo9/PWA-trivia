@@ -28,7 +28,7 @@ const fs = require("fs");
 const path = require("path");
 const { askModel, useProvider, currentProvider, loadQuestions, onlyPublic, idsFrom, sha, today, shownOptions, contentHash } = require("./second-opinion.js");
 const { qualityLeads } = require("./quality-leads.js");
-const { logEvent } = require("./run-log.js");
+const { logEvent, teeConsole } = require("./run-log.js");
 
 const AUDIT_DIR = path.join(__dirname, "..", "audit");
 const STATE_FILE = path.join(AUDIT_DIR, "quality-read.json");
@@ -280,6 +280,7 @@ async function main() {
   else throw new Error("usage: quality-read.js run|confirm|leads|resolve|exam (see the top of this file)");
 }
 
+if (require.main === module) teeConsole();
 if (require.main === module) main().catch((e) => { console.error(e.message); logEvent("error", { message: e.message }); process.exit(1); });
 
 module.exports = { buildPrompt, batchProblem, readBatch, confirmBatch, loadState, readAsIs, scoreExam };

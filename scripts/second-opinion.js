@@ -116,7 +116,8 @@ function askFreeAgent(prompt, { schema = SCHEMA, effort = "medium", onUsage = ()
     const child = spawn(process.env.FREE_AGENT_PYTHON || "python", args, { env: { ...process.env, PYTHONIOENCODING: "utf-8" } });
     let out = "", err = "";
     child.stdout.on("data", (d) => { out += d; });
-    child.stderr.on("data", (d) => { err += d; });
+    // The runner's waits and retries ("per-minute limit, waiting 30s") are worth seeing live.
+    child.stderr.on("data", (d) => { err += d; for (const l of String(d).split(/\r?\n/).filter(Boolean)) console.error(`  runner: ${l}`); });
     const timer = setTimeout(() => child.kill(), TIMEOUT_MS);
     child.on("error", reject);
     child.on("close", (code) => {
