@@ -3,11 +3,11 @@
     "id": "friends",
     "name": "Friends",
     "file": "questions/friends.json",
-    "questionCount": 873,
+    "questionCount": 871,
     "difficultyCounts": {
       "easy": 99,
-      "medium": 217,
-      "tricky": 275,
+      "medium": 216,
+      "tricky": 274,
       "hard": 201,
       "expert": 81
     }
@@ -16,13 +16,13 @@
     "id": "big-bang-theory",
     "name": "The Big Bang Theory",
     "file": "questions/big-bang-theory.json",
-    "questionCount": 884,
+    "questionCount": 880,
     "difficultyCounts": {
       "easy": 38,
-      "medium": 179,
+      "medium": 178,
       "tricky": 206,
-      "hard": 248,
-      "expert": 213
+      "hard": 247,
+      "expert": 211
     }
   },
   {
@@ -30,12 +30,12 @@
     "name": "History",
     "file": "questions/history.json",
     "dupeGroup": "general",
-    "questionCount": 1167,
+    "questionCount": 1164,
     "difficultyCounts": {
-      "easy": 186,
+      "easy": 184,
       "medium": 277,
       "tricky": 279,
-      "hard": 239,
+      "hard": 238,
       "expert": 186
     }
   },
@@ -44,11 +44,11 @@
     "name": "Geography",
     "file": "questions/geography.json",
     "dupeGroup": "general",
-    "questionCount": 1347,
+    "questionCount": 1346,
     "difficultyCounts": {
       "easy": 297,
       "medium": 391,
-      "tricky": 332,
+      "tricky": 331,
       "hard": 241,
       "expert": 86
     }
@@ -58,11 +58,11 @@
     "name": "Science & Technology",
     "file": "questions/science-technology.json",
     "dupeGroup": "general",
-    "questionCount": 1558,
+    "questionCount": 1555,
     "difficultyCounts": {
       "easy": 337,
-      "medium": 496,
-      "tricky": 396,
+      "medium": 494,
+      "tricky": 395,
       "hard": 231,
       "expert": 98
     }
@@ -72,9 +72,9 @@
     "name": "Animals & Nature",
     "file": "questions/animals-nature.json",
     "dupeGroup": "general",
-    "questionCount": 1440,
+    "questionCount": 1439,
     "difficultyCounts": {
-      "easy": 121,
+      "easy": 120,
       "medium": 238,
       "tricky": 346,
       "hard": 461,
@@ -86,12 +86,12 @@
     "name": "Space & Astronomy",
     "file": "questions/space-astronomy.json",
     "dupeGroup": "general",
-    "questionCount": 999,
+    "questionCount": 993,
     "difficultyCounts": {
       "easy": 112,
-      "medium": 207,
-      "tricky": 270,
-      "hard": 237,
+      "medium": 204,
+      "tricky": 269,
+      "hard": 235,
       "expert": 173
     }
   },
@@ -100,10 +100,10 @@
     "name": "Arts & Literature",
     "file": "questions/arts-literature.json",
     "dupeGroup": "general",
-    "questionCount": 1577,
+    "questionCount": 1574,
     "difficultyCounts": {
-      "easy": 231,
-      "medium": 350,
+      "easy": 230,
+      "medium": 348,
       "tricky": 378,
       "hard": 352,
       "expert": 266
@@ -114,10 +114,10 @@
     "name": "Film & TV",
     "file": "questions/film-tv.json",
     "dupeGroup": "general",
-    "questionCount": 1457,
+    "questionCount": 1454,
     "difficultyCounts": {
-      "easy": 568,
-      "medium": 480,
+      "easy": 566,
+      "medium": 479,
       "tricky": 239,
       "hard": 132,
       "expert": 38
@@ -128,11 +128,11 @@
     "name": "Music",
     "file": "questions/music.json",
     "dupeGroup": "general",
-    "questionCount": 1039,
+    "questionCount": 1036,
     "difficultyCounts": {
-      "easy": 215,
-      "medium": 302,
-      "tricky": 226,
+      "easy": 214,
+      "medium": 301,
+      "tricky": 225,
       "hard": 189,
       "expert": 107
     }
@@ -142,9 +142,9 @@
     "name": "Sports",
     "file": "questions/sports.json",
     "dupeGroup": "general",
-    "questionCount": 548,
+    "questionCount": 547,
     "difficultyCounts": {
-      "easy": 287,
+      "easy": 286,
       "medium": 178,
       "tricky": 70,
       "hard": 12,
@@ -156,12 +156,12 @@
     "name": "Food & Drink",
     "file": "questions/food-drink.json",
     "dupeGroup": "general",
-    "questionCount": 1404,
+    "questionCount": 1400,
     "difficultyCounts": {
-      "easy": 213,
+      "easy": 211,
       "medium": 345,
       "tricky": 333,
-      "hard": 327,
+      "hard": 325,
       "expert": 186
     }
   },
@@ -170,9 +170,9 @@
     "name": "Mythology & Religion",
     "file": "questions/mythology-religion.json",
     "dupeGroup": "general",
-    "questionCount": 704,
+    "questionCount": 703,
     "difficultyCounts": {
-      "easy": 155,
+      "easy": 154,
       "medium": 152,
       "tricky": 137,
       "hard": 139,
@@ -184,11 +184,11 @@
     "name": "World Cultures & Languages",
     "file": "questions/world-cultures.json",
     "dupeGroup": "general",
-    "questionCount": 1449,
+    "questionCount": 1448,
     "difficultyCounts": {
       "easy": 123,
       "medium": 221,
-      "tricky": 334,
+      "tricky": 333,
       "hard": 454,
       "expert": 317
     }
@@ -198,12 +198,12 @@
     "name": "General Knowledge",
     "file": "questions/general.json",
     "dupeGroup": "general",
-    "questionCount": 1798,
+    "questionCount": 1797,
     "difficultyCounts": {
       "easy": 497,
       "medium": 384,
       "tricky": 332,
-      "hard": 357,
+      "hard": 356,
       "expert": 228
     }
   },

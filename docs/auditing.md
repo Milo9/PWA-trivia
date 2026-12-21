@@ -182,6 +182,28 @@ and lapse when either question is edited.
   round is drawn, so they need no editing. The Daily doesn't use it, since that
   would change everyone's picks.
 
+### Repeats in different words (`dupe-hunt.js`)
+
+`repeats.js` needs shared wording. `scripts/dupe-hunt.js` sends every group of
+questions that share an answer (about 6,100 questions in 1,900 groups) to a
+model, which names the pairs that test the same fact. Pairs marked with
+`repeats.js ok` are skipped. Progress is in `audit/dupe-hunt.json`, and a
+group is sent again only when one of its questions changes.
+
+```
+node scripts/dupe-hunt.js run --provider=gemini --model=gemini-3.1-flash-lite
+node scripts/dupe-hunt.js leads
+node scripts/repeats.js ok <a> <b>; node scripts/dupe-hunt.js done <a> <b>   # different facts
+```
+
+First run, 2026-12-20, Flash-Lite 3.1: 60 free calls, 74 pairs, 37 real
+repeats cut (Gandhi twice, Venus as hottest twice, Faraday's law twice...).
+The prompt needs its "same answer is not enough" examples: without them, 22
+pairs from 600 questions held 5 repeats, against 5 of 6 with them. The tighter
+prompt missed one real pair (the Tommy rock opera), so it trades some recall
+for far less reading. Catchphrase pairs and "capital of X" against "city with
+feature Y" are the usual false alarms.
+
 ## Quality read (Codex with a checklist)
 
 `scripts/quality-read.js` has Codex read questions for being guessable, unclear,
