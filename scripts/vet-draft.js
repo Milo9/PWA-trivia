@@ -194,7 +194,8 @@ async function main() {
   if (files[0] === "report") return printReport(files[1], JSON.parse(fs.readFileSync(reportFile(files[1]), "utf8")));
   if (!files[0]) throw new Error("usage: vet-draft.js <draft.js> | record <draft.js> | report <draft.js>");
   const provider = flag("provider", "claude");
-  if (!["claude", "claude-cli"].includes(provider)) throw new Error("a draft isn't public yet, so it goes only to Claude (--provider=claude or claude-cli)");
+  // A draft isn't public: only the paid Claude API, or a model on this PC (lmstudio), may see it.
+  if (!["claude", "claude-cli", "lmstudio"].includes(provider)) throw new Error("a draft isn't public yet, so it goes only to Claude (--provider=claude or claude-cli) or a local model (--provider=lmstudio)");
   teeConsole();
   await vet(files[0], { provider, model: flag("model", "claude-haiku-5-5"), judge: flag("judge", "claude-sonnet-5-5") });
 }

@@ -34,7 +34,8 @@ const MODEL = "gpt-6-luna";
 let BATCH = 50;
 let PARALLEL = 1;
 let EFFORT = "medium"; // --effort=minimal for models with a small output allowance (Qwen on Groq: 1,000 tokens a minute)
-const TIMEOUT_MS = 180_000;
+// ASK_TIMEOUT_S raises it for slow local models (Gemma 26B on this PC: about 6.5 tokens a second).
+const TIMEOUT_MS = Number(process.env.ASK_TIMEOUT_S || 180) * 1000;
 const SKIPPED_CATEGORIES = ["friends", "big-bang-theory"];
 const LETTERS = ["A", "B", "C", "D"];
 
@@ -98,12 +99,15 @@ function useProvider(name, model, { loose = false } = {}) {
   // Groq's free plan (no payment method on the account): 100 calls a day per model and only
   // 8,000 tokens a minute, so keep batches small (--batch=20 or so).
   else if (name === "groq") { if (!model) throw new Error("--model=<id> is required for groq"); provider = { name, model, loose }; }
+  // lmstudio: a model running on this PC. Nothing leaves it, so it may see unpushed text too (vet-draft.js).
+  // One local model at a time, so run lmstudio jobs one after another.
+  else if (name === "lmstudio") { if (!model) throw new Error("--model=<id> is required for lmstudio"); provider = { name, model, loose }; }
   // claude: the Claude API through the free-agent runner, paid from the plan's monthly API credit,
   // capped by the runner ($2 a day, $50 a month). claude-cli: the Claude Code command line, which
   // spends the plan's session allowance instead.
   else if (name === "claude") provider = { name, model: model || "claude-haiku-5-5" };
   else if (name === "claude-cli") provider = { name, model: model || "claude-haiku-5-5" };
-  else throw new Error(`unknown provider ${name}: codex, gemini, openrouter, groq, claude or claude-cli`);
+  else throw new Error(`unknown provider ${name}: codex, gemini, openrouter, groq, lmstudio, claude or claude-cli`);
 }
 const currentProvider = () => ({ ...provider });
 const askOnce = (prompt, opts = {}) =>
@@ -480,7 +484,7 @@ async function main() {
   if (flag("batch")) BATCH = Number(flag("batch"));
   if (flag("effort")) EFFORT = flag("effort");
   if (flag("parallel")) PARALLEL = Number(flag("parallel")); // the runner allows 2 at once on the Flash-Lites
-  if (rest.includes("--recheck")) { fs.mkdirSync(RECHECK_DIR, { recursive: true }); STATE_FILE = path.join(RECHECK_DIR, `${provider.model}.json`); }
+  if (rest.includes("--recheck")) { fs.mkdirSync(RECHECK_DIR, { recursive: true }); STATE_FILE = path.join(RECHECK_DIR, `${provider.model.replace(/[\/:]/g, "_")}.json`); } // qwen/qwen3.8-27b -> qwen_qwen3.8-27b.json
   if (["run", "exam", "judge"].includes(command)) require("./run-log.js").teeConsole();
   if (command === "exam") await factExam();
   else if (command === "judge") await judgeRecheck();

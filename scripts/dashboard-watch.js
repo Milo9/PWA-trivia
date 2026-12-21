@@ -76,6 +76,8 @@ function checkLog(startedAt) {
     const ended = evs.some((e) => ["run_end", "exam_end", "judge_end", "stop", "error"].includes(e.type));
     let alive = false; try { process.kill(start.pid, 0); alive = true; } catch (e) { alive = e.code === "EPERM"; }
     const last = all.filter((e) => e.run === id).pop();
+    // Windows reuses process ids: a run silent for over 45 min (longer than any call's time limit) is gone.
+    if (last && Date.now() - new Date(last.ts) > 45 * 60 * 1000) alive = false;
     if (!ended && alive && last && Date.now() - new Date(last.ts) > QUIET_MS) {
       say(`quiet:${id}:${last.ts}`, `QUIET: ${what} has logged nothing for ${Math.round((Date.now() - new Date(last.ts)) / 60000)} min (last: ${short(last.text || last.type, 80)})`);
     }

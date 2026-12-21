@@ -91,7 +91,11 @@ async function snapshot() {
   try { cov = coverage(); } catch (e) { cov = { error: e.message }; }
   let hist;
   try { hist = history(); } catch (e) { hist = { error: e.message }; }
-  return { now: new Date().toISOString(), log: LOG_FILE, events, alive: Object.fromEntries(pids.map((p) => [p, alive(p)])), usage: { gemini, openrouter, groq, claude, codex }, coverage: cov, history: hist };
+  return { now: new Date().toISOString(), log: LOG_FILE, events, alive: Object.fromEntries(pids.map((p) => {
+    // Windows reuses process ids: a run silent for over 45 min (longer than any call's time limit) is gone.
+    const last = events.filter((e) => e.pid === p).pop();
+    return [p, alive(p) && !!last && Date.now() - new Date(last.ts) < 45 * 60 * 1000];
+  })), usage: { gemini, openrouter, groq, claude, codex }, coverage: cov, history: hist };
 }
 
 const server = http.createServer(async (req, res) => {

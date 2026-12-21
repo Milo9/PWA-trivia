@@ -158,7 +158,7 @@ function printList({ level, category, limit }) {
 // Where a second model's grades differ from the app's. Neighbouring levels are
 // noise (two runs of one model agree within a level ~97% of the time).
 function compare(model, { gap = 2, show = 40 } = {}) {
-  const main = JSON.parse(fs.readFileSync(MAIN_FILE, "utf8")), other = JSON.parse(fs.readFileSync(path.join(RECHECK_DIR, `${model}.json`), "utf8"));
+  const main = JSON.parse(fs.readFileSync(MAIN_FILE, "utf8")), other = JSON.parse(fs.readFileSync(path.join(RECHECK_DIR, `${model.replace(/[\/:]/g, "_")}.json`), "utf8"));
   const noIdea = loadNoIdea(), rows = [], grid = {};
   for (const q of loadQuestions()) {
     const a = gradeOf(main, q, noIdea), b = gradeOf(other, q);
@@ -179,7 +179,7 @@ function compare(model, { gap = 2, show = 40 } = {}) {
 // The entry keeps all three as "middle:<app>/<second>/<third>" in its model field.
 function settle(second, third) {
   const main = JSON.parse(fs.readFileSync(MAIN_FILE, "utf8")), noIdea = loadNoIdea();
-  const [A, B] = [second, third].map((m) => JSON.parse(fs.readFileSync(path.join(RECHECK_DIR, `${m}.json`), "utf8")));
+  const [A, B] = [second, third].map((m) => JSON.parse(fs.readFileSync(path.join(RECHECK_DIR, `${m.replace(/[\/:]/g, "_")}.json`), "utf8")));
   let changed = 0, same = 0, waiting = 0;
   for (const q of loadQuestions()) {
     if (isMarked(noIdea, q.id)) continue;
@@ -202,7 +202,7 @@ async function main() {
   if (!Number.isInteger(limit) || limit < 1) throw new Error("--limit must be a positive whole number");
   if (flag("batch")) BATCH = Number(flag("batch"));
   if (flag("provider")) { useProvider(flag("provider"), flag("model"), { loose: rest.includes("--loose") }); BY = currentProvider().model; }
-  if (rest.includes("--recheck")) { fs.mkdirSync(RECHECK_DIR, { recursive: true }); STATE_FILE = path.join(RECHECK_DIR, `${BY}.json`); }
+  if (rest.includes("--recheck")) { fs.mkdirSync(RECHECK_DIR, { recursive: true }); STATE_FILE = path.join(RECHECK_DIR, `${BY.replace(/[\/:]/g, "_")}.json`); }
   if (command === "run") { require("./run-log.js").teeConsole(); await run(limit, idsFrom(flag)); }
   else if (command === "settle") settle(flag("second"), flag("third"));
   else if (command === "compare") compare(flag("model"), { gap: Number(flag("gap") || 2), show: limit });

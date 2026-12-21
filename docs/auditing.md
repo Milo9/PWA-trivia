@@ -435,6 +435,13 @@ read: gpt-oss-120b caught 7 of 50 at medium thinking, too few; Qwen can't fit
 the 20-question minimum batch in 950 tokens; gpt-oss-20b failed every exam
 (malformed or cut-off answers). Use Groq for fact rechecks only, Qwen first.
 
+First real Qwen recheck, 2026-12-21: 557 questions (its 100 calls), 75 flags
+(13%, against about 2% for the Flash-Lites). Sonnet called none real ($0.044);
+reading them found 2 worth a wording fix (Sweden's island count, pears in
+Calvados). Nearly all were Qwen picking a plainly wrong option (Nimoy as Kirk),
+so its exam score came from flagging a lot, not from knowing more. Not worth a
+full pass; keep it for exams and as a tie-breaker.
+
 Gemma 31B and 26B returned HTTP 503 (busy) on 2026-12-20; try again another
 day. Gemma 31B also ran out of time with 80 questions per call.
 
