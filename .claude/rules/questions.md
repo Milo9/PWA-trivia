@@ -242,6 +242,17 @@ use judgment for the obviously fine.
   options or stem first, cut second, and mark the fine ones `quality-ok`. Add "as of" only to facts that
   can change, never to rivers, rules or definitions. Being
   obscure isn't a reason to cut on its own.
+- **Rewording to a new angle:** grep the new fact and answer across the whole
+  corpus first; the new angle often already exists (a TKO, Gunther's Dutch). A
+  new stem or date pin must not state another question's answer ("Africa's most
+  populous nation").
+- **After any fix pass, run `node scripts/repeats.js list` and `clash` as well as
+  `validate`.** Rewording both makes repeats and uncovers ones the old wording hid.
+- **A model's "real" verdict on a flag is a lead.** Deliberate trick questions
+  (the capital of Singapore or Monaco) stay, and check the keyed answer yourself
+  before believing "the answer doesn't fit".
+- After a script edits `data/questions/`, run `npm run stamp` before reading the
+  diff: it restores the one-question-per-line layout.
 - Duplicate pairs needing explicit tracking live only in `audit/backlog.json`.
 - **Orphan chunks of generic layers** (music basics, world-cultures dress and
   holidays, mythology-religion easy/medium, food-drink brand identity)

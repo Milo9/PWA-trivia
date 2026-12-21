@@ -2029,3 +2029,31 @@ One batch of 50 from `templates/general.md`, one call, no web searches made:
 formulaic (NATO J and nine Morse letters). Several facts were also asked two to
 four times within the batch. The template still called most of these angles
 "still open", so the trial measured a stale template as well as the model.
+
+## Paid models on the quality read (2026-12-20)
+
+**Haiku read the rest of the bank for $0.27** (9,750 questions; all 23,006 have now
+had a quality read) and Sonnet judged the 272 open flags for $0.18. Through the
+API, Haiku scored 35 of 50 with 1 false alarm on the exam; Sonnet 46 with 8, and
+as a judge after Haiku it kept every real flaw and dropped every false alarm.
+
+**Of the 152 flags the judge called real, 5 were not:** three deliberate trick
+questions (capitals of Singapore, Monaco, Panama), an asterism/dinkus pair, and
+catchphrases-226, where it claimed Frozone's "Where is my super suit?" belonged to
+Mr. Incredible.
+
+**Rewording 145 questions made 9 new repeat pairs and uncovered 2 old ones.**
+Business-brands-421 had been reworded until it read word for word like -118;
+food-drink-587 was rewritten into -1018; a date pin turned history-932's "Africa's
+most populous nation" into a giveaway for general-1004; and a new angle for
+big-bang-theory-1006 (the Nobel city) was the title of -344. Several planned new
+angles (a TKO, the Four Noble Truths, Gunther's Dutch) already existed, which a grep
+caught before writing.
+
+**The judge started during Haiku's second look.** The read logs "finished" before
+that step, which also saves `quality-read.json`, so the busy check let the judge
+in. It was stopped before it could cost anything; the check now treats a read as
+busy while its process is alive.
+
+**A ship during a live read** committed the progress file mid-run. It parsed, but
+nothing guaranteed that; ship now refuses an `audit/*.json` that doesn't parse.

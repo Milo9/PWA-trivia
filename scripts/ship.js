@@ -161,6 +161,15 @@ function main() {
     process.exit(1);
   }
 
+  // A quality read saves audit/*.json after every batch; shipping mid-save would
+  // commit half a file, which nothing else parses until the next run breaks.
+  for (const f of fs.readdirSync(path.join(ROOT, "audit")).filter((x) => x.endsWith(".json"))) {
+    try { JSON.parse(fs.readFileSync(path.join(ROOT, "audit", f), "utf8")); } catch (e) {
+      console.error(`\naudit/${f} doesn't parse (${e.message}): a run may be saving it. Rerun ship in a moment.`);
+      process.exit(1);
+    }
+  }
+
   if (treeFingerprint() !== treeAtStart) {
     console.error("\nFiles changed while the tests and validation ran, so the tree isn't the one that was checked. Nothing was staged or committed; rerun ship once the other work is finished.");
     process.exit(1);
