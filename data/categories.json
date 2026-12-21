@@ -3,9 +3,9 @@
     "id": "friends",
     "name": "Friends",
     "file": "questions/friends.json",
-    "questionCount": 871,
+    "questionCount": 870,
     "difficultyCounts": {
-      "easy": 93,
+      "easy": 92,
       "medium": 208,
       "tricky": 306,
       "hard": 199,
@@ -58,12 +58,12 @@
     "name": "Science & Technology",
     "file": "questions/science-technology.json",
     "dupeGroup": "general",
-    "questionCount": 1554,
+    "questionCount": 1553,
     "difficultyCounts": {
       "easy": 330,
       "medium": 476,
       "tricky": 408,
-      "hard": 244,
+      "hard": 243,
       "expert": 96
     }
   },

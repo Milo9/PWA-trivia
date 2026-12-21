@@ -2047,26 +2047,7 @@
   "nvidia/nemotron-3.5-super-vl:free|boxing": "2988b48cb02f 2026-12-21 nvidia/nemotron-3.5-super-vl:free",
   "nvidia/nemotron-3.5-super-vl:free|it crowd": "3312498b71f3 2026-12-21 nvidia/nemotron-3.5-super-vl:free"
  },
- "leads": {
-  "science-technology-247 space-astronomy-343": {
-   "ids": [
-    "science-technology-247",
-    "space-astronomy-343"
-   ],
-   "why": "Both state iron is the endpoint of exothermic stellar fusion.",
-   "model": "nvidia/nemotron-3.5-super-vl:free",
-   "date": "2026-12-21"
-  },
-  "friends-400 general-406": {
-   "ids": [
-    "friends-400",
-    "general-406"
-   ],
-   "why": "Both identify Seinfeld using the same 'show about nothing' fact.",
-   "model": "nvidia/nemotron-3.5-super-vl:free",
-   "date": "2026-12-21"
-  }
- },
+ "leads": {},
  "done": [
   "animals-nature-761 geography-769",
   "geography-1183 geography-726",
@@ -2141,6 +2122,8 @@
   "science-technology-293 science-technology-770",
   "big-bang-theory-708 big-bang-theory-904",
   "general-1464 geography-480",
-  "general-1257 science-technology-726"
+  "general-1257 science-technology-726",
+  "science-technology-247 space-astronomy-343",
+  "friends-400 general-406"
  ]
 }
