@@ -91,6 +91,7 @@ function useProvider(name, model) {
   else if (name === "openrouter") { if (!model) throw new Error("--model=<id>:free is required for openrouter"); provider = { name, model }; }
   else throw new Error(`unknown provider ${name}: codex, gemini or openrouter`);
 }
+const currentProvider = () => ({ ...provider });
 const askModel = (prompt, opts = {}) => (provider.name === "codex" ? askCodex(prompt, opts) : askFreeAgent(prompt, opts));
 
 // The free-agent runner, a local tool kept outside this repo (its CONTRACT.md
@@ -314,4 +315,4 @@ async function main() {
 
 if (require.main === module) main().catch((e) => { console.error(e.message); process.exit(1); });
 
-module.exports = { MODEL, askModel, useProvider, loadState, checkedAsIs, loadQuestions, hashesAt, onlyPublic, changedQuestions, idsFrom, sha, today, buildPrompt, compare, shownOptions, contentHash };
+module.exports = { MODEL, askModel, useProvider, currentProvider, freeAgentScript, loadState, checkedAsIs, loadQuestions, hashesAt, onlyPublic, changedQuestions, idsFrom, sha, today, buildPrompt, compare, shownOptions, contentHash };

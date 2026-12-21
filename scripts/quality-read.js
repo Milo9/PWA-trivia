@@ -26,8 +26,9 @@
 
 const fs = require("fs");
 const path = require("path");
-const { askModel, useProvider, loadQuestions, onlyPublic, idsFrom, sha, today, shownOptions, contentHash } = require("./second-opinion.js");
+const { askModel, useProvider, currentProvider, loadQuestions, onlyPublic, idsFrom, sha, today, shownOptions, contentHash } = require("./second-opinion.js");
 const { qualityLeads } = require("./quality-leads.js");
+const { logEvent } = require("./run-log.js");
 
 const AUDIT_DIR = path.join(__dirname, "..", "audit");
 const STATE_FILE = path.join(AUDIT_DIR, "quality-read.json");
@@ -128,6 +129,7 @@ async function confirm() {
     saveState(state);
   }
   console.log(`Second look: ${kept} kept, ${dropped} dropped`);
+  if (todo.length) logEvent("confirm", { kept, dropped });
 }
 
 const loadState = () => (fs.existsSync(STATE_FILE) ? JSON.parse(fs.readFileSync(STATE_FILE, "utf8")) : { checked: {}, leads: {}, resolved: [] });
@@ -144,6 +146,7 @@ async function run({ limit, category, ids }) {
   const batches = [], tokens = { input: 0, output: 0, thinking: 0 }, kinds = {}, started = Date.now();
   for (let i = 0; i < todo.length; i += BATCH) batches.push(todo.slice(i, i + BATCH));
   console.log(`Reading ${todo.length} of ${open.length} unread, ${batches.length} batches of up to ${BATCH}`);
+  logEvent("run_start", { tool: "quality-read", ...currentProvider(), todo: todo.length, open: open.length, batch: BATCH });
   while (batches.length) {
     const batch = batches.shift();
     let results, model;
@@ -155,11 +158,12 @@ async function run({ limit, category, ids }) {
       const tooBig = e.kind === "bad_answer" || (e.kind === "unavailable" && /no answer within/.test(e.message));
       if (tooBig && batch.length >= SMALLEST_SPLIT * 2) {
         console.error(`  ${e.message}: splitting ${batch.length} in half`);
+        logEvent("split", { size: batch.length, reason: e.message });
         batches.unshift(batch.slice(0, batch.length / 2), batch.slice(batch.length / 2));
         continue;
       }
-      if (tooBig) { console.error(`  ${e.message}: ${batch.length} left unread`); skipped += batch.length; continue; }
-      console.error(`Stopped, progress saved: ${e.message}`); process.exitCode = 1; break;
+      if (tooBig) { console.error(`  ${e.message}: ${batch.length} left unread`); logEvent("skip", { size: batch.length, reason: e.message }); skipped += batch.length; continue; }
+      console.error(`Stopped, progress saved: ${e.message}`); logEvent("stop", { reason: e.message, kind: e.kind }); process.exitCode = 1; break;
     }
     batch.forEach((q, j) => {
       state.checked[q.id] = `${contentHash(q)} v${CHECKLIST_VERSION} ${today()} ${model}`;
@@ -176,11 +180,14 @@ async function run({ limit, category, ids }) {
     console.log(`  ${done}/${todo.length} | +${batch.length} in ${secs.toFixed(0)}s, ${mine.length} flagged${kindText} | ` +
       `tokens in ${used.input} out ${used.output} think ${used.thinking} | ${flagged} flagged so far (${(100 * flagged / done).toFixed(1)}%) | ` +
       `${(rate * 60).toFixed(0)}/min, ~${Math.ceil(left / rate / 60)} min left | ${model}`);
+    logEvent("batch", { done, todo: todo.length, size: batch.length, secs, tokens: used, model, totalFlagged: flagged, perMin: rate * 60,
+      flags: batch.map((q, j) => ({ id: q.id, ...results[j] })).filter((x) => x.flaw !== "none") });
   }
   const mins = ((Date.now() - started) / 60000).toFixed(1);
   console.log(`${done} read, ${flagged} flagged, ${skipped ? `${skipped} skipped, ` : ""}${open.length - done} still to go`);
   console.log(`  ${mins} min, ${calls} answers, tokens in ${tokens.input} out ${tokens.output} think ${tokens.thinking}` +
     (flagged ? ` | ${Object.entries(kinds).map(([k, n]) => `${k} ${n}`).join(", ")}` : ""));
+  logEvent("run_end", { done, flagged, skipped, left: open.length - done, mins: Number(mins), tokens, kinds, stopped: process.exitCode === 1 });
   if (process.exitCode !== 1) await confirm();
 }
 
@@ -225,6 +232,7 @@ async function exam() {
   const all = ["bad", "good"].flatMap((side) => items.filter((x) => x[side]).map((x) => ({ ...x[side], id: `${x.id}@${x.commit}-${side}`, category: x.category, side, x })));
   const order = (q) => sha(q.x.id + q.x.commit), half = (q) => (parseInt(order(q)[0], 16) % 2) ^ (q.side === "bad" ? 1 : 0);
   const verdicts = new Map(), usage = {};
+  logEvent("exam_start", { ...currentProvider(), questions: all.length });
   for (const h of [0, 1]) {
     const qs = all.filter((q) => half(q) === h).sort((a, b) => (order(a) < order(b) ? -1 : 1));
     for (let i = 0; i < qs.length; i += BATCH) {
@@ -245,6 +253,10 @@ async function exam() {
   }
   console.log("After the second look:");
   score();
+  const rows = scoreExam(items, (q, x) => verdict(x, q === x.bad ? "bad" : "good").flaw !== "none");
+  const judged = Object.entries(rows).filter(([flaw]) => flaw !== "giveaway-length"); // length is the word rules' job
+  logEvent("exam_end", { ...currentProvider(), rows, caught: judged.reduce((n, [, r]) => n + r.caught, 0), of: judged.reduce((n, [, r]) => n + r.bad, 0),
+    falseAlarms: judged.reduce((n, [, r]) => n + r.falseAlarms, 0), good: judged.reduce((n, [, r]) => n + r.good, 0) });
   for (const x of items) {
     if (verdict(x, "bad").flaw === "none") console.log(`missed ${x.id} (${x.flaw}): ${x.bad.question.slice(0, 150)} -> ${x.bad.answer.slice(0, 60)}`);
     if (x.good && verdict(x, "good").flaw !== "none") console.log(`false alarm? ${x.id} [${verdict(x, "good").flaw}: ${verdict(x, "good").note}] ${x.good.question.slice(0, 130)} -> ${x.good.answer.slice(0, 60)}`);
@@ -268,6 +280,6 @@ async function main() {
   else throw new Error("usage: quality-read.js run|confirm|leads|resolve|exam (see the top of this file)");
 }
 
-if (require.main === module) main().catch((e) => { console.error(e.message); process.exit(1); });
+if (require.main === module) main().catch((e) => { console.error(e.message); logEvent("error", { message: e.message }); process.exit(1); });
 
 module.exports = { buildPrompt, batchProblem, readBatch, confirmBatch, loadState, readAsIs, scoreExam };

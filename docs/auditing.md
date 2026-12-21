@@ -197,6 +197,11 @@ node scripts/quality-read.js exam                # score the checklist
 Every batch hides one broken question, and a batch that misses it is rejected.
 Giveaway flags get a second look at the end of a `run`.
 
+**Watching a run:** `npm run dashboard`, then open http://localhost:8795. It shows the run in progress
+(per batch: flags, seconds, tokens, speed, time left), calls left per model, the exam scoreboard,
+coverage and the open flags. `quality-read.js` logs its events to `~/.offline-trivia/runs.jsonl`
+(`scripts/run-log.js`); exam scores before 2026-12-21 were added to it from these notes.
+
 **Gemini instead of Codex:** add `--provider=gemini` (to `run`, `confirm` or `exam`). It
 goes through the local free-agent runner, kept outside this repo (its path is in
 `~/.offline-trivia/free-agent.txt`, its CONTRACT.md beside it; `free_agent.py usage` counts today's calls) with 150 questions a call, and records the model

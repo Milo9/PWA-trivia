@@ -1,0 +1,84 @@
+#!/usr/bin/env node
+// A live page for watching the checking runs: npm run dashboard, then open
+// http://localhost:8795. It reads the run log (scripts/run-log.js), the free
+// models' call counts (the free-agent runner's `usage`), and the quality
+// read's state. Read-only: it never starts or stops a run. localhost only.
+
+const http = require("http");
+const fs = require("fs");
+const path = require("path");
+const { execFile } = require("child_process");
+const { readEvents, LOG_FILE } = require("./run-log.js");
+const { loadQuestions, freeAgentScript } = require("./second-opinion.js");
+const { loadState, readAsIs } = require("./quality-read.js");
+
+const PORT = Number(process.argv[2] || 8795);
+const PAGE = path.join(__dirname, "dashboard.html");
+const STATE_FILE = path.join(__dirname, "..", "audit", "quality-read.json");
+
+// Cached so a page left open doesn't spawn Python or reread 23,000 questions every few seconds.
+const cache = {};
+async function cached(key, ms, make) {
+  const c = cache[key];
+  if (c && Date.now() - c.at < ms) return c.value;
+  if (c && c.pending) return c.value;
+  cache[key] = { ...(c || {}), pending: true };
+  try { cache[key] = { value: await make(), at: Date.now() }; }
+  catch (e) { cache[key] = { value: { error: e.message }, at: Date.now() }; }
+  return cache[key].value;
+}
+
+const usage = (provider) => new Promise((resolve) => {
+  let script;
+  try { script = freeAgentScript(); } catch (e) { return resolve({ error: e.message }); }
+  execFile(process.env.FREE_AGENT_PYTHON || "python", [script, "usage", "--provider", provider], { timeout: 20000 }, (err, out) => {
+    try { resolve(JSON.parse(out)); } catch (e) { resolve({ error: err ? err.message : "no answer" }); }
+  });
+});
+
+function coverage() {
+  const stamp = fs.statSync(STATE_FILE).mtimeMs;
+  if (cache.cov && cache.cov.stamp === stamp) return cache.cov.value;
+  const questions = loadQuestions(), state = loadState(), byId = new Map(questions.map((q) => [q.id, q]));
+  const read = questions.filter((q) => readAsIs(state, q));
+  const models = {};
+  for (const q of read) { const m = state.checked[q.id].split(" ")[3] || "?"; models[m] = (models[m] || 0) + 1; }
+  const leads = Object.entries(state.leads).map(([id, l]) => {
+    const q = byId.get(id);
+    return { id, ...l, question: q && q.question, options: q && q.options, answer: q && q.answer };
+  });
+  const value = { total: questions.length, read: read.length, byModel: models, leads, resolved: state.resolved.length };
+  cache.cov = { stamp, value };
+  return value;
+}
+
+const alive = (pid) => { try { process.kill(pid, 0); return true; } catch (e) { return e.code === "EPERM"; } };
+
+async function snapshot() {
+  const events = readEvents(4000);
+  const pids = [...new Set(events.filter((e) => e.type === "run_start" || e.type === "exam_start").map((e) => e.pid))];
+  const [gemini, openrouter] = await Promise.all([cached("gemini", 30000, () => usage("gemini")), cached("openrouter", 30000, () => usage("openrouter"))]);
+  let cov;
+  try { cov = coverage(); } catch (e) { cov = { error: e.message }; }
+  return { now: new Date().toISOString(), log: LOG_FILE, events, alive: Object.fromEntries(pids.map((p) => [p, alive(p)])), usage: { gemini, openrouter }, coverage: cov };
+}
+
+const server = http.createServer(async (req, res) => {
+  try {
+    if (req.url === "/api/state") {
+      res.writeHead(200, { "content-type": "application/json", "cache-control": "no-store" });
+      return res.end(JSON.stringify(await snapshot()));
+    }
+    if (req.url === "/" || req.url === "/index.html") {
+      res.writeHead(200, { "content-type": "text/html; charset=utf-8", "cache-control": "no-store" });
+      return res.end(fs.readFileSync(PAGE));
+    }
+    res.writeHead(404); res.end("not found");
+  } catch (e) { res.writeHead(500); res.end(e.message); }
+});
+
+if (require.main === module) {
+  server.listen(PORT, "localhost", () => console.log(`Dashboard: http://localhost:${PORT}  (Ctrl+C to stop)`));
+}
+
+module.exports = { snapshot, server };
