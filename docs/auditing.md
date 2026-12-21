@@ -205,7 +205,11 @@ both save `quality-read.json` (a read keeps saving after "finished", during its 
 `judge-exam --first=claude:claude-haiku-5-5` tests the whole chain on the exam. 2026-12-20: Haiku's
 first read 36/50 with 1 false alarm, after its own second look 34/1, after Sonnet's judgement 34/0
 ($0.04): the judge dropped no real flaw and every false alarm. On the bank it judged 272 flags for
-$0.18: 152 real, 120 doubted.
+$0.18: 152 real, 120 doubted. Of the 152, 145 were reworded, 4 were duplicates (two hidden until the
+rewording, two created by it) and 5 were fine as they were: the classic trick questions (capital of
+Singapore, Monaco, Panama), a correct keyed answer the judge misread (Frozone does say "Where is my super
+suit?"), and a dinkus/asterism pair the judge itself called different. So "real" is a strong lead, not a
+verdict. Rewording made 9 new repeat pairs: run `repeats.js list` and `clash` after every fix pass.
 
 **Combining cheap passes** (`node scripts/exam-combos.js`): every `exam` saves each question's
 verdict to `audit/exam-verdicts.jsonl` (first read as soon as it's done, final after the second look),

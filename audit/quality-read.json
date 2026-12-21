@@ -23280,27 +23280,6 @@
     "date": "2026-12-20"
    }
   },
-  "big-bang-theory-246": {
-   "flaw": "options",
-   "note": "Spaceship-shaped moped is an obvious joke option",
-   "judge": {
-    "model": "claude-sonnet-5-5",
-    "real": true,
-    "why": "Spaceship-shaped moped is a joke option unlike the other real vehicles.",
-    "date": "2026-12-20"
-   }
-  },
-  "business-brands-376": {
-   "flaw": "giveaway",
-   "note": "Question names the flavor 'Cherry Garcia', containing the answer's surname",
-   "confirmed": true,
-   "judge": {
-    "model": "claude-sonnet-5-5",
-    "real": true,
-    "why": "Surname Garcia in the question points directly to Jerry Garcia; the answer shares its words.",
-    "date": "2026-12-20"
-   }
-  },
   "world-cultures-502": {
    "flaw": "options",
    "note": "'Elves only' is not a plausible kind of Yule figure",
@@ -23308,26 +23287,6 @@
     "model": "claude-sonnet-5-5",
     "real": false,
     "why": "'Elves only' is awkward and implausible, but still a plausible creature type distractor.",
-    "date": "2026-12-20"
-   }
-  },
-  "big-bang-theory-916": {
-   "flaw": "unclear",
-   "note": "Wrong options repeat the clue's number, so the clue is ambiguous.",
-   "judge": {
-    "model": "claude-sonnet-5-5",
-    "real": true,
-    "why": "Question is garbled: 'original retconned address shown as 2311' is unclear and confusing.",
-    "date": "2026-12-20"
-   }
-  },
-  "general-4118": {
-   "flaw": "options",
-   "note": "'The king is trapped' is a near-synonym of the answer 'helpless'.",
-   "judge": {
-    "model": "claude-sonnet-5-5",
-    "real": true,
-    "why": "'Trapped' and 'helpless' are near synonyms, so options overlap with the answer.",
     "date": "2026-12-20"
    }
   },
@@ -23361,26 +23320,6 @@
     "date": "2026-12-20"
    }
   },
-  "food-drink-604": {
-   "flaw": "options",
-   "note": "Ochazuke is a variant spelling of the same dish as the answer.",
-   "judge": {
-    "model": "claude-sonnet-5-5",
-    "real": true,
-    "why": "Ochazuke is the standard spelling of the dish; the answer Chazuke is a variant, so options duplicate.",
-    "date": "2026-12-20"
-   }
-  },
-  "friends-917": {
-   "flaw": "options",
-   "note": "'They won contest' is broken, ungrammatical, and obviously wrong.",
-   "judge": {
-    "model": "claude-sonnet-5-5",
-    "real": true,
-    "why": "'They won contest' is ungrammatical and obviously wrong, unlike the other options.",
-    "date": "2026-12-20"
-   }
-  },
   "friends-697": {
    "flaw": "offensive",
    "note": "Answer describes a gay pornographic film, which is sexual content.",
@@ -23388,16 +23327,6 @@
     "model": "claude-sonnet-5-5",
     "real": false,
     "why": "Mentions a pornographic film plot point but is not crude or offensive.",
-    "date": "2026-12-20"
-   }
-  },
-  "friends-712": {
-   "flaw": "ages",
-   "note": "Finale's ranking among most-watched changes over time; no date given.",
-   "judge": {
-    "model": "claude-sonnet-5-5",
-    "real": true,
-    "why": "Finale ranking could change over time and no date is given.",
     "date": "2026-12-20"
    }
   },
@@ -23418,27 +23347,6 @@
     "model": "claude-sonnet-5-5",
     "real": false,
     "why": "Active volcano counts can change and no date is given; but the answer is stable.",
-    "date": "2026-12-20"
-   }
-  },
-  "space-astronomy-697": {
-   "flaw": "options",
-   "note": "'Inside rings' is an absurd wrong option, not a plausible location.",
-   "judge": {
-    "model": "claude-sonnet-5-5",
-    "real": true,
-    "why": "'Inside rings' is not a plausible location; it is an absurd distractor.",
-    "date": "2026-12-20"
-   }
-  },
-  "geography-373": {
-   "flaw": "giveaway",
-   "note": "Question contains 'Panama', which is the answer's own first word.",
-   "confirmed": true,
-   "judge": {
-    "model": "claude-sonnet-5-5",
-    "real": true,
-    "why": "Shared word Panama is in the question and the answer's name; only option with 'Panama' is a giveaway.",
     "date": "2026-12-20"
    }
   },
@@ -23473,26 +23381,6 @@
     "date": "2026-12-20"
    }
   },
-  "friends-688": {
-   "flaw": "options",
-   "note": "'Dylan Sprouss' is a misspelled wrong option that is obviously broken.",
-   "judge": {
-    "model": "claude-sonnet-5-5",
-    "real": true,
-    "why": "Dylan Sprouss is a misspelled duplicate of the answer, a broken option.",
-    "date": "2026-12-20"
-   }
-  },
-  "friends-335": {
-   "flaw": "options",
-   "note": "'A talking cat' is an absurd joke option",
-   "judge": {
-    "model": "claude-sonnet-5-5",
-    "real": true,
-    "why": "A talking cat is an obvious joke option unlike the others.",
-    "date": "2026-12-20"
-   }
-  },
   "world-cultures-1185": {
    "flaw": "options",
    "note": "'Sea - meaning yes for all verbs' is a misleading, incorrect option",
@@ -23500,47 +23388,6 @@
     "model": "claude-sonnet-5-5",
     "real": false,
     "why": "The Sea option is a plausible distractor (Irish has no word for yes), and 'Yes' is also plausible.",
-    "date": "2026-12-20"
-   }
-  },
-  "world-cultures-497": {
-   "flaw": "options",
-   "note": "'Bali alone only' and 'only' options are awkward and unlike the others",
-   "judge": {
-    "model": "claude-sonnet-5-5",
-    "real": true,
-    "why": "'Bali alone only' and the 'only' options are awkward fillers and signal Java as the answer.",
-    "date": "2026-12-20"
-   }
-  },
-  "general-3978": {
-   "flaw": "giveaway",
-   "note": "Only 'A small amount' is a meaning phrase; other options are single nouns.",
-   "confirmed": true,
-   "judge": {
-    "model": "claude-sonnet-5-5",
-    "real": true,
-    "why": "Only the answer is a meaning phrase; the other options are single nouns that do not fit.",
-    "date": "2026-12-20"
-   }
-  },
-  "sports-312": {
-   "flaw": "options",
-   "note": "EPFL is a university, an absurd option for a football body",
-   "judge": {
-    "model": "claude-sonnet-5-5",
-    "real": true,
-    "why": "EPFL is a Swiss university, a different kind of thing from the sports bodies.",
-    "date": "2026-12-20"
-   }
-  },
-  "food-drink-220": {
-   "flaw": "options",
-   "note": "Distractor 'Poutine' is the very word the question asks about, a joke option",
-   "judge": {
-    "model": "claude-sonnet-5-5",
-    "real": true,
-    "why": "Poutine as an option is the word being asked about, an obvious joke option.",
     "date": "2026-12-20"
    }
   },
@@ -23555,90 +23402,6 @@
     "date": "2026-12-20"
    }
   },
-  "general-4100": {
-   "flaw": "unclear",
-   "note": "Question describes adaptation of foreign words, but answer names a specific glossary term.",
-   "judge": {
-    "model": "claude-sonnet-5-5",
-    "real": true,
-    "why": "Hobson-Jobson is a specific term for anglicized Indian words, not the general linguistic term asked.",
-    "date": "2026-12-20"
-   }
-  },
-  "general-1782": {
-   "flaw": "giveaway",
-   "note": "Question names 'onion soup', which contains the answer 'Onions'.",
-   "confirmed": true,
-   "judge": {
-    "model": "claude-sonnet-5-5",
-    "real": true,
-    "why": "Question says 'onion soup' and the answer is Onions; a giveaway.",
-    "date": "2026-12-20"
-   }
-  },
-  "business-brands-1493": {
-   "flaw": "giveaway",
-   "note": "Question names 'Pine-Sol' and the answer is 'Pine trees', sharing its words.",
-   "confirmed": true,
-   "judge": {
-    "model": "claude-sonnet-5-5",
-    "real": true,
-    "why": "Pine in Pine-Sol points directly to pine trees; the question gives away the answer.",
-    "date": "2026-12-20"
-   }
-  },
-  "geography-1024": {
-   "flaw": "giveaway",
-   "note": "Question says 'Syria' and the answer is 'Syrian Desert', sharing its words.",
-   "confirmed": true,
-   "judge": {
-    "model": "claude-sonnet-5-5",
-    "real": true,
-    "why": "Syria in the question and Syrian Desert share a word; answer is given away.",
-    "date": "2026-12-20"
-   }
-  },
-  "friends-893": {
-   "flaw": "unclear",
-   "note": "Yes/no question paired with mismatched options; the format doesn't fit.",
-   "judge": {
-    "model": "claude-sonnet-5-5",
-    "real": true,
-    "why": "A yes/no question with mismatched options such as Middle class and Unknown is poorly formed.",
-    "date": "2026-12-20"
-   }
-  },
-  "civics-law-economics-699": {
-   "flaw": "options",
-   "note": "Wrong options describe different kinds of legal concepts, so the correct answer stands out.",
-   "judge": {
-    "model": "claude-sonnet-5-5",
-    "real": true,
-    "why": "Distractors are different legal concepts, not deed types, so the answer stands out.",
-    "date": "2026-12-20"
-   }
-  },
-  "food-drink-118": {
-   "flaw": "giveaway",
-   "note": "Only the correct option fits; the distractors are absurd and clearly wrong.",
-   "confirmed": true,
-   "judge": {
-    "model": "claude-sonnet-5-5",
-    "real": true,
-    "why": "Distractors are absurd, and only the license option is plausible.",
-    "date": "2026-12-20"
-   }
-  },
-  "civics-law-economics-887": {
-   "flaw": "options",
-   "note": "Euroization is a synonym for the same concept as the answer.",
-   "judge": {
-    "model": "claude-sonnet-5-5",
-    "real": true,
-    "why": "Euroization is a real specific case of the same concept, so it overlaps the answer.",
-    "date": "2026-12-20"
-   }
-  },
   "friends-093": {
    "flaw": "options",
    "note": "Joe Stalin is an absurd joke option rather than a plausible fake name.",
@@ -23646,16 +23409,6 @@
     "model": "claude-sonnet-5-5",
     "real": false,
     "why": "Joe Stalin is a joke-like option, but it is a real show-style fake name.",
-    "date": "2026-12-20"
-   }
-  },
-  "general-4312": {
-   "flaw": "options",
-   "note": "Bare asterisk option duplicates the answer's symbol and confuses with the marker.",
-   "judge": {
-    "model": "claude-sonnet-5-5",
-    "real": true,
-    "why": "Options are mixed symbols and '*' and '*/' are confusing and nearly duplicate the answer; answer is also unmarked.",
     "date": "2026-12-20"
    }
   },
@@ -23690,58 +23443,6 @@
     "date": "2026-12-20"
    }
   },
-  "world-cultures-085": {
-   "flaw": "ages",
-   "note": "Speaker counts change over time and no date is given.",
-   "judge": {
-    "model": "claude-sonnet-5-5",
-    "real": true,
-    "why": "Speaker counts change over time and no date is given.",
-    "date": "2026-12-20"
-   }
-  },
-  "animals-nature-511": {
-   "flaw": "giveaway",
-   "note": "Question's 'no lungs' echoes the answer's 'Lungless', the only salamander option.",
-   "confirmed": true,
-   "judge": {
-    "model": "claude-sonnet-5-5",
-    "real": true,
-    "why": "'No lungs' echoes 'Lungless' in the answer; a non-expert can pick it.",
-    "date": "2026-12-20"
-   }
-  },
-  "friends-038": {
-   "flaw": "giveaway",
-   "note": "The quoted line contains 'Joey', which is the answer itself.",
-   "confirmed": true,
-   "judge": {
-    "model": "claude-sonnet-5-5",
-    "real": true,
-    "why": "Quoted line contains 'Joey', directly giving away the answer.",
-    "date": "2026-12-20"
-   }
-  },
-  "food-drink-587": {
-   "flaw": "options",
-   "note": "'Salt-preserved lemons' and 'Pickled lemons' mean the same thing.",
-   "judge": {
-    "model": "claude-sonnet-5-5",
-    "real": true,
-    "why": "Pickled and salt-preserved lemons overlap; the question's 'salt' wording also points to the answer.",
-    "date": "2026-12-20"
-   }
-  },
-  "big-bang-theory-965": {
-   "flaw": "unclear",
-   "note": "Question asks about Zack's company, but the answer is hard to tie; options vague",
-   "judge": {
-    "model": "claude-sonnet-5-5",
-    "real": true,
-    "why": "Question is vague and answer 'Designs menus' is hard to tie to the show.",
-    "date": "2026-12-20"
-   }
-  },
   "sports-636": {
    "flaw": "options",
    "note": "Distractor 'A game-ender' means the same as the correct answer",
@@ -23749,16 +23450,6 @@
     "model": "claude-sonnet-5-5",
     "real": false,
     "why": "'A game-ender' is a plain description, not the same term; distractor is fine.",
-    "date": "2026-12-20"
-   }
-  },
-  "friends-817": {
-   "flaw": "unclear",
-   "note": "Asks in what season, but no character or show named",
-   "judge": {
-    "model": "claude-sonnet-5-5",
-    "real": true,
-    "why": "Show is not named and 'Amanda' is ambiguous; can't be understood alone.",
     "date": "2026-12-20"
    }
   },
@@ -23782,17 +23473,6 @@
     "date": "2026-12-20"
    }
   },
-  "music-473": {
-   "flaw": "giveaway",
-   "note": "Question names 'The B-52's' as the album title and the answer matches it",
-   "confirmed": true,
-   "judge": {
-    "model": "claude-sonnet-5-5",
-    "real": true,
-    "why": "Album title matches the band name in the question, giving away the answer.",
-    "date": "2026-12-20"
-   }
-  },
   "general-1337": {
    "flaw": "options",
    "note": "'Cytokinesis only' is a partial process, not a plausible alternative",
@@ -23810,69 +23490,6 @@
     "model": "claude-sonnet-5-5",
     "real": false,
     "why": "'Betty Crocker herself' is a fictional-person joke option but a plausible misconception.",
-    "date": "2026-12-20"
-   }
-  },
-  "general-4320": {
-   "flaw": "giveaway",
-   "note": "Question repeats the answer's number, 90, in its wording",
-   "confirmed": true,
-   "judge": {
-    "model": "claude-sonnet-5-5",
-    "real": true,
-    "why": "Question's 90-ball wording repeats the answer's number.",
-    "date": "2026-12-20"
-   }
-  },
-  "general-4075": {
-   "flaw": "giveaway",
-   "note": "Question contains the answer's words 'service mark'; 'Service symbol' is near-duplicate",
-   "confirmed": true,
-   "judge": {
-    "model": "claude-sonnet-5-5",
-    "real": true,
-    "why": "Question says 'service mark' and the answer repeats it.",
-    "date": "2026-12-20"
-   }
-  },
-  "geography-430": {
-   "flaw": "ages",
-   "note": "Volcano counts and shares change over time; no date given",
-   "judge": {
-    "model": "claude-sonnet-5-5",
-    "real": true,
-    "why": "Volcano counts and shares are estimates that change; no date given.",
-    "date": "2026-12-20"
-   }
-  },
-  "music-919": {
-   "flaw": "ages",
-   "note": "Grammy records change over time; no date given",
-   "judge": {
-    "model": "claude-sonnet-5-5",
-    "real": true,
-    "why": "Grammy win record can change; no date given.",
-    "date": "2026-12-20"
-   }
-  },
-  "mythology-religion-128": {
-   "flaw": "giveaway",
-   "note": "Question contains 'Benedict', which is the answer's own root word",
-   "confirmed": true,
-   "judge": {
-    "model": "claude-sonnet-5-5",
-    "real": true,
-    "why": "'Benedict' in the question points to Benedictines, a clear giveaway.",
-    "date": "2026-12-20"
-   }
-  },
-  "business-brands-1500": {
-   "flaw": "unclear",
-   "note": "Garbled sentence; 'what' is misplaced and the question is hard to parse.",
-   "judge": {
-    "model": "claude-sonnet-5-5",
-    "real": true,
-    "why": "Sentence is awkward, with 'what' misplaced, but understandable.",
     "date": "2026-12-20"
    }
   },
@@ -23907,26 +23524,6 @@
     "date": "2026-12-20"
    }
   },
-  "general-2089": {
-   "flaw": "options",
-   "note": "Ridley Scott is a director, a different kind of thing from actors.",
-   "judge": {
-    "model": "claude-sonnet-5-5",
-    "real": true,
-    "why": "Ridley Scott is a director among actors; different kind of thing.",
-    "date": "2026-12-20"
-   }
-  },
-  "general-1847": {
-   "flaw": "ages",
-   "note": "Population rankings change over time; no date given.",
-   "judge": {
-    "model": "claude-sonnet-5-5",
-    "real": true,
-    "why": "Population rankings change over time and no date is given.",
-    "date": "2026-12-20"
-   }
-  },
   "general-4021": {
    "flaw": "options",
    "note": "Option 'Be lazy' is an obvious joke next to the real answer.",
@@ -23947,80 +23544,6 @@
     "date": "2026-12-20"
    }
   },
-  "world-cultures-1425": {
-   "flaw": "options",
-   "note": "Distractor Atithi devo means the same concept as the answer.",
-   "judge": {
-    "model": "claude-sonnet-5-5",
-    "real": true,
-    "why": "Atithi devo is a Sanskrit concept with the same meaning as the answer.",
-    "date": "2026-12-20"
-   }
-  },
-  "friends-813": {
-   "flaw": "giveaway",
-   "note": "Question says she lived in England, so the British accent is obvious.",
-   "confirmed": true,
-   "judge": {
-    "model": "claude-sonnet-5-5",
-    "real": true,
-    "why": "Question says England and the answer is British; the other options don't fit.",
-    "date": "2026-12-20"
-   }
-  },
-  "big-bang-theory-313": {
-   "flaw": "giveaway",
-   "note": "Only the option naming the show itself fits the stage-naming tribute.",
-   "confirmed": true,
-   "judge": {
-    "model": "claude-sonnet-5-5",
-    "real": true,
-    "why": "Only the option naming the show fits a tribute renaming.",
-    "date": "2026-12-20"
-   }
-  },
-  "friends-1091": {
-   "flaw": "giveaway",
-   "note": "The question's word 'sail' points to a boat, which is the answer.",
-   "confirmed": true,
-   "judge": {
-    "model": "claude-sonnet-5-5",
-    "real": true,
-    "why": "'Sail' points to a boat; only the boat option fits.",
-    "date": "2026-12-20"
-   }
-  },
-  "geography-767": {
-   "flaw": "options",
-   "note": "Transform and strike-slip boundaries mean the same thing.",
-   "judge": {
-    "model": "claude-sonnet-5-5",
-    "real": true,
-    "why": "Transform and strike-slip boundaries are essentially the same thing.",
-    "date": "2026-12-20"
-   }
-  },
-  "business-brands-1192": {
-   "flaw": "unclear",
-   "note": "Garbled sentence with missing verb; unclear what is asked",
-   "judge": {
-    "model": "claude-sonnet-5-5",
-    "real": true,
-    "why": "Sentence is missing a verb and is garbled.",
-    "date": "2026-12-20"
-   }
-  },
-  "friends-659": {
-   "flaw": "giveaway",
-   "note": "Question says 'morning news program' and the answer repeats 'Morning'",
-   "confirmed": true,
-   "judge": {
-    "model": "claude-sonnet-5-5",
-    "real": true,
-    "why": "Question's 'morning news program' echoes 'The Morning Show'.",
-    "date": "2026-12-20"
-   }
-  },
   "general-3084": {
    "flaw": "options",
    "note": "Marked answer '*#' is not the octothorpe; the '#' option is absent and '*#' is broken",
@@ -24038,17 +23561,6 @@
     "model": "claude-sonnet-5-5",
     "real": false,
     "why": "Fortune teller option is a plausible myth-style distractor, not a joke.",
-    "date": "2026-12-20"
-   }
-  },
-  "catchphrases-942": {
-   "flaw": "giveaway",
-   "note": "Question names 'Big', which is the answer's own word.",
-   "confirmed": true,
-   "judge": {
-    "model": "claude-sonnet-5-5",
-    "real": true,
-    "why": "Question names 'Big', which is the answer's own word.",
     "date": "2026-12-20"
    }
   },
@@ -24124,16 +23636,6 @@
     "date": "2026-12-20"
    }
   },
-  "food-drink-1155": {
-   "flaw": "options",
-   "note": "'Petroleum natural gas wine' is an absurd joke option",
-   "judge": {
-    "model": "claude-sonnet-5-5",
-    "real": true,
-    "why": "'Petroleum natural gas wine' is an obvious joke option.",
-    "date": "2026-12-20"
-   }
-  },
   "music-568": {
    "flaw": "options",
    "note": "Option 'Ali Farka Touré' is an artist name, not an album title.",
@@ -24154,17 +23656,6 @@
     "date": "2026-12-20"
    }
   },
-  "mythology-religion-699": {
-   "flaw": "giveaway",
-   "note": "Question says 'baptized', and the answer repeats the word 'Baptist'",
-   "confirmed": true,
-   "judge": {
-    "model": "claude-sonnet-5-5",
-    "real": true,
-    "why": "'Baptized' and 'Baptist' share a word, which gives away the answer.",
-    "date": "2026-12-20"
-   }
-  },
   "film-tv-560": {
    "flaw": "unclear",
    "note": "'Kitty' also fits 'plain, one-word name', so the answer is ambiguous",
@@ -24182,58 +23673,6 @@
     "model": "claude-sonnet-5-5",
     "real": false,
     "why": "'Niger' is a plausible distractor, not broken.",
-    "date": "2026-12-20"
-   }
-  },
-  "business-brands-169": {
-   "flaw": "options",
-   "note": "'Dayton-Hudson Corporation' is a company, not a department store like the others",
-   "judge": {
-    "model": "claude-sonnet-5-5",
-    "real": true,
-    "why": "Dayton-Hudson Corporation is a company, not a store; different kind of thing and also later parent.",
-    "date": "2026-12-20"
-   }
-  },
-  "general-752": {
-   "flaw": "ages",
-   "note": "Medal totals change over time and the question gives no date",
-   "judge": {
-    "model": "claude-sonnet-5-5",
-    "real": true,
-    "why": "Medal totals change over time and no date is given.",
-    "date": "2026-12-20"
-   }
-  },
-  "world-cultures-452": {
-   "flaw": "giveaway",
-   "note": "Question says 'bowing' and the answer is 'Big bow', so the word gives it away",
-   "confirmed": true,
-   "judge": {
-    "model": "claude-sonnet-5-5",
-    "real": true,
-    "why": "Question is garbled, includes the Korean word and answer options are odd English glosses; 'bowing' also gives away 'Big bow'.",
-    "date": "2026-12-20"
-   }
-  },
-  "history-980": {
-   "flaw": "giveaway",
-   "note": "Correct answer repeats the question's word 'beard'; wording gives it away.",
-   "confirmed": true,
-   "judge": {
-    "model": "claude-sonnet-5-5",
-    "real": true,
-    "why": "'Beard tax' repeats the stem's beard wording, giving it away.",
-    "date": "2026-12-20"
-   }
-  },
-  "space-astronomy-834": {
-   "flaw": "unclear",
-   "note": "Confusing stem; asks thickness in sea-level terms, answer is pressure-like",
-   "judge": {
-    "model": "claude-sonnet-5-5",
-    "real": true,
-    "why": "Stem is garbled, mixing pressure with thickness and awkwardly worded.",
     "date": "2026-12-20"
    }
   },
@@ -24277,16 +23716,6 @@
     "date": "2026-12-20"
    }
   },
-  "food-drink-110": {
-   "flaw": "options",
-   "note": "Answer is a recycled product, unlike the other filling-type ingredients.",
-   "judge": {
-    "model": "claude-sonnet-5-5",
-    "real": true,
-    "why": "The keyed answer is a joke-like or wrong fact, unlike the other options; actually the filling is crushed wafer, so this is out of kind.",
-    "date": "2026-12-20"
-   }
-  },
   "general-4282": {
    "flaw": "options",
    "note": "Wrong option 'Juliet' is the standard NATO spelling and means the same as the answer.",
@@ -24294,90 +23723,6 @@
     "model": "claude-sonnet-5-5",
     "real": false,
     "why": "'Juliet' is a common misspelling, the very trap; fine as a distractor.",
-    "date": "2026-12-20"
-   }
-  },
-  "general-3068": {
-   "flaw": "giveaway",
-   "note": "Answer repeats 'Draw four' from the stem's 'Wild Draw Four', so it is clued.",
-   "confirmed": true,
-   "judge": {
-    "model": "claude-sonnet-5-5",
-    "real": true,
-    "why": "The answer repeating 'Draw four' from the stem is a giveaway.",
-    "date": "2026-12-20"
-   }
-  },
-  "history-399": {
-   "flaw": "giveaway",
-   "note": "Answer shares the distinctive word 'Erie' with the stem, which wrong options do not.",
-   "confirmed": true,
-   "judge": {
-    "model": "claude-sonnet-5-5",
-    "real": true,
-    "why": "Answer 'Erie Canal' repeats 'Erie' from the stem, giving it away.",
-    "date": "2026-12-20"
-   }
-  },
-  "general-2370": {
-   "flaw": "ages",
-   "note": "Largest oil exporter changes over time, and no date is given.",
-   "judge": {
-    "model": "claude-sonnet-5-5",
-    "real": true,
-    "why": "Top oil exporter changes over time and no date is given.",
-    "date": "2026-12-20"
-   }
-  },
-  "film-tv-503": {
-   "flaw": "options",
-   "note": "Distractor 'Lightyear' is also a Pixar film with the same line, so the answer is arguable.",
-   "judge": {
-    "model": "claude-sonnet-5-5",
-    "real": true,
-    "why": "Lightyear is a Pixar film and may also contain the line, making it arguable.",
-    "date": "2026-12-20"
-   }
-  },
-  "sports-680": {
-   "flaw": "giveaway",
-   "note": "Question's own wording 'knocked down' and 'unable to get up' describes the answer 'Knockout'.",
-   "confirmed": true,
-   "judge": {
-    "model": "claude-sonnet-5-5",
-    "real": true,
-    "why": "Stem describes a knockout, giving away 'Knockout' by definition.",
-    "date": "2026-12-20"
-   }
-  },
-  "business-brands-879": {
-   "flaw": "options",
-   "note": "Obvious joke wrong options, like 'I Keep Everything Assembled', undercut the question",
-   "judge": {
-    "model": "claude-sonnet-5-5",
-    "real": true,
-    "why": "The joke options are obviously silly beside the real acronym.",
-    "date": "2026-12-20"
-   }
-  },
-  "music-646": {
-   "flaw": "options",
-   "note": "Wrong option 'The Bad Seeds' means the same as the correct answer",
-   "judge": {
-    "model": "claude-sonnet-5-5",
-    "real": true,
-    "why": "'The Bad Seeds' nearly duplicates the correct answer, and the question is ambiguous.",
-    "date": "2026-12-20"
-   }
-  },
-  "animals-nature-783": {
-   "flaw": "giveaway",
-   "note": "Question's word 'bushmaster' contains the answer 'bush'.",
-   "confirmed": true,
-   "judge": {
-    "model": "claude-sonnet-5-5",
-    "real": true,
-    "why": "'Bushmaster' contains 'bush', which gives away the answer.",
     "date": "2026-12-20"
    }
   },
@@ -24402,36 +23747,6 @@
     "date": "2026-12-20"
    }
   },
-  "food-drink-347": {
-   "flaw": "unclear",
-   "note": "Brussels waffle is also a Belgian yeast waffle, so the answer is ambiguous.",
-   "judge": {
-    "model": "claude-sonnet-5-5",
-    "real": true,
-    "why": "Brussels waffle also fits as a Belgian yeast waffle, so ambiguous.",
-    "date": "2026-12-20"
-   }
-  },
-  "film-tv-083": {
-   "flaw": "ages",
-   "note": "Emmy record for drama series changes over time; no date given.",
-   "judge": {
-    "model": "claude-sonnet-5-5",
-    "real": true,
-    "why": "Emmy win record changes over time and no date is given.",
-    "date": "2026-12-20"
-   }
-  },
-  "catchphrases-989": {
-   "flaw": "options",
-   "note": "Wrong option 'Go Beyond' means the same as the correct answer.",
-   "judge": {
-    "model": "claude-sonnet-5-5",
-    "real": true,
-    "why": "'Go Beyond' is a literal translation, same meaning as the answer.",
-    "date": "2026-12-20"
-   }
-  },
   "world-cultures-548": {
    "flaw": "options",
    "note": "Distractors like giant koi kites and samurai-only parades are absurd next to real Gion traditions.",
@@ -24439,16 +23754,6 @@
     "model": "claude-sonnet-5-5",
     "real": false,
     "why": "Distractors are somewhat silly but plausible-looking; 'samurai only' is weak yet not broken.",
-    "date": "2026-12-20"
-   }
-  },
-  "friends-694": {
-   "flaw": "options",
-   "note": "Wrong option 'As a special guest' means the same as the answer 'As a guest star'.",
-   "judge": {
-    "model": "claude-sonnet-5-5",
-    "real": true,
-    "why": "'Special guest' and 'guest star' are near synonyms, so options overlap.",
     "date": "2026-12-20"
    }
   },
@@ -24534,119 +23839,6 @@
     "date": "2026-12-20"
    }
   },
-  "general-901": {
-   "flaw": "giveaway",
-   "note": "Question says 'Chinese philosophy, central to Taoism', pointing directly to Tao",
-   "confirmed": true,
-   "judge": {
-    "model": "claude-sonnet-5-5",
-    "real": true,
-    "why": "Tao is named in the stem as 'Taoism'; the answer's root word is given away.",
-    "date": "2026-12-20"
-   }
-  },
-  "friends-115": {
-   "flaw": "options",
-   "note": "'A masseuse like Phoebe' is a joke option referencing a character.",
-   "judge": {
-    "model": "claude-sonnet-5-5",
-    "real": true,
-    "why": "'Like Phoebe' is a joke-ish option that hints at a different occupation and breaks parallelism.",
-    "date": "2026-12-20"
-   }
-  },
-  "space-astronomy-163": {
-   "flaw": "ages",
-   "note": "Moon counts change over time and the question gives no date.",
-   "judge": {
-    "model": "claude-sonnet-5-5",
-    "real": true,
-    "why": "Moon counts change with discoveries and no date is given, though Pluto vs Eris is unsettled.",
-    "date": "2026-12-20"
-   }
-  },
-  "food-drink-393": {
-   "flaw": "giveaway",
-   "note": "Question says 'French 75' and the answer is '75mm field gun'.",
-   "confirmed": true,
-   "judge": {
-    "model": "claude-sonnet-5-5",
-    "real": true,
-    "why": "Shared number 75 is a generic echo; the clue only helps those who know the subject.",
-    "date": "2026-12-20"
-   }
-  },
-  "space-astronomy-462": {
-   "flaw": "unclear",
-   "note": "Asks for the Japanese name, but the answer is the English acronym SLIM.",
-   "judge": {
-    "model": "claude-sonnet-5-5",
-    "real": true,
-    "why": "Asks for the 'Japanese name' but the answer is an English acronym; mismatch.",
-    "date": "2026-12-20"
-   }
-  },
-  "catchphrases-812": {
-   "flaw": "unclear",
-   "note": "Asks which line was never said, but the marked answer is the line actually said",
-   "judge": {
-    "model": "claude-sonnet-5-5",
-    "real": true,
-    "why": "Question asks which was never said, but the marked answer 'Well' is the line often joked about; confusing.",
-    "date": "2026-12-20"
-   }
-  },
-  "geography-541": {
-   "flaw": "ages",
-   "note": "Largest soybean producer changes over time; no date given",
-   "judge": {
-    "model": "claude-sonnet-5-5",
-    "real": true,
-    "why": "Top producer could change over time and no date is given, though Brazil has led for years.",
-    "date": "2026-12-20"
-   }
-  },
-  "general-4063": {
-   "flaw": "options",
-   "note": "Wrong option 'Daniel Fahrenheit' nearly duplicates the correct answer.",
-   "judge": {
-    "model": "claude-sonnet-5-5",
-    "real": true,
-    "why": "Near-duplicate options like 'Daniel Fahrenheit' and 'Gabriel Fahrenheit' are partial names, and the correct one is the full name; muddled.",
-    "date": "2026-12-20"
-   }
-  },
-  "film-tv-770": {
-   "flaw": "giveaway",
-   "note": "Answer 'TOPGUN' repeats the question's own title words.",
-   "confirmed": true,
-   "judge": {
-    "model": "claude-sonnet-5-5",
-    "real": true,
-    "why": "Answer TOPGUN matches the title in the question, so it is a giveaway.",
-    "date": "2026-12-20"
-   }
-  },
-  "geography-1234": {
-   "flaw": "ages",
-   "note": "Time zone count can change over time; no date given.",
-   "judge": {
-    "model": "claude-sonnet-5-5",
-    "real": true,
-    "why": "Mexico's time zones changed in 2022; no date is given.",
-    "date": "2026-12-20"
-   }
-  },
-  "food-drink-453": {
-   "flaw": "options",
-   "note": "Wrong option 'Thousand layers' means the same as the correct answer.",
-   "judge": {
-    "model": "claude-sonnet-5-5",
-    "real": true,
-    "why": "'Thousand layers' effectively means the same as the correct answer, so the options overlap.",
-    "date": "2026-12-20"
-   }
-  },
   "general-4409": {
    "flaw": "options",
    "note": "Wrong option 'Each' is absurd and not a name for the @ symbol.",
@@ -24654,16 +23846,6 @@
     "model": "claude-sonnet-5-5",
     "real": false,
     "why": "'Each' is actually a recognized name for @ in some contexts; the options are fine.",
-    "date": "2026-12-20"
-   }
-  },
-  "film-tv-346": {
-   "flaw": "options",
-   "note": "Wrong option 'Rick's American Bar' means the same as the correct answer.",
-   "judge": {
-    "model": "claude-sonnet-5-5",
-    "real": true,
-    "why": "'Rick's American Bar' is essentially the same as 'Rick's Café Américain'; overlap.",
     "date": "2026-12-20"
    }
   },
@@ -24730,68 +23912,6 @@
     "date": "2026-12-20"
    }
   },
-  "world-cultures-1193": {
-   "flaw": "options",
-   "note": "'Nosotros vs vosotros' is Spanish, not a Tok Pisin option, so it is a different kind.",
-   "judge": {
-    "model": "claude-sonnet-5-5",
-    "real": true,
-    "why": "Spanish option is a different kind of thing, and the others are also pronoun pairs; absurd distractor.",
-    "date": "2026-12-20"
-   }
-  },
-  "general-2849": {
-   "flaw": "options",
-   "note": "'Over a century' and 'Nearly 200 years' both describe the span, so two options overlap.",
-   "judge": {
-    "model": "claude-sonnet-5-5",
-    "real": true,
-    "why": "'Over a century' and 'Nearly 200 years' overlap, so both could be correct.",
-    "date": "2026-12-20"
-   }
-  },
-  "general-1747": {
-   "flaw": "options",
-   "note": "Rounders also has a diamond infield and bases, so it fits too",
-   "judge": {
-    "model": "claude-sonnet-5-5",
-    "real": true,
-    "why": "Rounders is also played on a diamond-shaped layout with bases, so multiple options fit.",
-    "date": "2026-12-20"
-   }
-  },
-  "big-bang-theory-227": {
-   "flaw": "giveaway",
-   "note": "Only the correct option describes analyzing a son, so the question gives it away.",
-   "confirmed": true,
-   "judge": {
-    "model": "claude-sonnet-5-5",
-    "real": true,
-    "why": "The stem says analyzing her son, so only one option fits; this is a giveaway.",
-    "date": "2026-12-20"
-   }
-  },
-  "world-cultures-1361": {
-   "flaw": "giveaway",
-   "note": "Question repeats the answer's own spelling, Þorrablót, which gives it away.",
-   "confirmed": true,
-   "judge": {
-    "model": "claude-sonnet-5-5",
-    "real": true,
-    "why": "Stem includes the answer's name, only transliterated; this gives it away.",
-    "date": "2026-12-20"
-   }
-  },
-  "film-tv-406": {
-   "flaw": "options",
-   "note": "Distractor 'Gamgee' is the hobbit surname from the question itself.",
-   "judge": {
-    "model": "claude-sonnet-5-5",
-    "real": true,
-    "why": "Gamgee appears as a distractor in the question and also as the stem's name; it's a poor option.",
-    "date": "2026-12-20"
-   }
-  },
   "general-1755": {
    "flaw": "giveaway",
    "note": "The question's own word 'bonjour' reveals the French answer.",
@@ -24811,88 +23931,6 @@
     "model": "claude-sonnet-5-5",
     "real": false,
     "why": "The misspelling gives away the correct spelling of the name, but the answer is the person.",
-    "date": "2026-12-20"
-   }
-  },
-  "space-astronomy-116": {
-   "flaw": "options",
-   "note": "Correct answer is a group of moons, not a single moon like the others",
-   "judge": {
-    "model": "claude-sonnet-5-5",
-    "real": true,
-    "why": "The correct answer is a group, not a single moon; the question is also flawed.",
-    "date": "2026-12-20"
-   }
-  },
-  "general-3808": {
-   "flaw": "unclear",
-   "note": "Answer gives two names for one victim, so it is ambiguous",
-   "judge": {
-    "model": "claude-sonnet-5-5",
-    "real": true,
-    "why": "The answer gives two names, and the victim is ambiguous; the question is unclear.",
-    "date": "2026-12-20"
-   }
-  },
-  "film-tv-395": {
-   "flaw": "giveaway",
-   "note": "Question's 'Daniels' nickname mirrors the answer's 'Daniel' names; wrong options are other duos.",
-   "confirmed": true,
-   "judge": {
-    "model": "claude-sonnet-5-5",
-    "real": true,
-    "why": "'Daniels' nickname just matches the answer; this only helps those who know it, yet it's a clear hint.",
-    "date": "2026-12-20"
-   }
-  },
-  "big-bang-theory-1006": {
-   "flaw": "unclear",
-   "note": "Garbled wording; 'finale timeline' and 'win Nobel' make it hard to parse.",
-   "judge": {
-    "model": "claude-sonnet-5-5",
-    "real": true,
-    "why": "Garbled phrasing like 'finale timeline' and 'win Nobel' is hard to parse.",
-    "date": "2026-12-20"
-   }
-  },
-  "general-760": {
-   "flaw": "ages",
-   "note": "Most World Cup titles is a running count that changes over time; no date given.",
-   "judge": {
-    "model": "claude-sonnet-5-5",
-    "real": true,
-    "why": "World Cup title counts change with each tournament and no date is given.",
-    "date": "2026-12-20"
-   }
-  },
-  "friends-524": {
-   "flaw": "giveaway",
-   "note": "Only the intellectual-inferiority option fits; question's 'highly intelligent' echoes it",
-   "confirmed": true,
-   "judge": {
-    "model": "claude-sonnet-5-5",
-    "real": true,
-    "why": "The question hints at intellectual inferiority via 'highly intelligent'; only that option fits.",
-    "date": "2026-12-20"
-   }
-  },
-  "geography-830": {
-   "flaw": "options",
-   "note": "Monte Carlo is a district of Monaco, overlapping the correct answer",
-   "judge": {
-    "model": "claude-sonnet-5-5",
-    "real": true,
-    "why": "Monte Carlo is a district of Monaco, but not the same thing as the capital; arguably overlapping though.",
-    "date": "2026-12-20"
-   }
-  },
-  "friends-931": {
-   "flaw": "unclear",
-   "note": "Question asks who Sid is while already naming him Sid; asks one thing poorly.",
-   "judge": {
-    "model": "claude-sonnet-5-5",
-    "real": true,
-    "why": "Asks who Sid is while naming Sid; the options include unrelated names.",
     "date": "2026-12-20"
    }
   },
@@ -24939,16 +23977,6 @@
     "date": "2026-12-20"
    }
   },
-  "big-bang-theory-851": {
-   "flaw": "options",
-   "note": "Two near-identical options differ only by species, creating ambiguity.",
-   "judge": {
-    "model": "claude-sonnet-5-5",
-    "real": true,
-    "why": "Crystal the Chimp and Crystal the Monkey are near-identical, making the answer ambiguous.",
-    "date": "2026-12-20"
-   }
-  },
   "general-3234": {
    "flaw": "options",
    "note": "The distractor 'When sad' is absurd and not a plausible meaning.",
@@ -24969,36 +23997,6 @@
     "date": "2026-12-20"
    }
   },
-  "big-bang-theory-904": {
-   "flaw": "options",
-   "note": "Correct option alone uses 'Prod Code' label and format, unlike the other options",
-   "judge": {
-    "model": "claude-sonnet-5-5",
-    "real": true,
-    "why": "Formatting inconsistency: the correct option alone has 'Prod Code', a giveaway signal worth fixing.",
-    "date": "2026-12-20"
-   }
-  },
-  "friends-850": {
-   "flaw": "unclear",
-   "note": "Does not say which Terry; cannot be answered without context",
-   "judge": {
-    "model": "claude-sonnet-5-5",
-    "real": true,
-    "why": "Doesn't say which Terry; also ages; unanswerable without context.",
-    "date": "2026-12-20"
-   }
-  },
-  "general-3966": {
-   "flaw": "options",
-   "note": "\"A hidden gift\" is a near-synonym of the correct answer, creating ambiguity",
-   "judge": {
-    "model": "claude-sonnet-5-5",
-    "real": true,
-    "why": "'A hidden gift' is nearly synonymous with the correct answer, creating ambiguity.",
-    "date": "2026-12-20"
-   }
-  },
   "music-540": {
    "flaw": "options",
    "note": "'8701' is a record label number, a different kind of thing from album titles.",
@@ -25006,36 +24004,6 @@
     "model": "claude-sonnet-5-5",
     "real": false,
     "why": "8701 is Usher's earlier album, so it is a valid album distractor.",
-    "date": "2026-12-20"
-   }
-  },
-  "science-technology-815": {
-   "flaw": "options",
-   "note": "'Uran' is the German name for uranium, so it means the same as the answer.",
-   "judge": {
-    "model": "claude-sonnet-5-5",
-    "real": true,
-    "why": "Uran means uranium, and Ununbium and Upsilon are not planets' elements; Uran duplicates the answer.",
-    "date": "2026-12-20"
-   }
-  },
-  "civics-law-economics-736": {
-   "flaw": "unclear",
-   "note": "Question text is garbled; 'pressures even a contestable market' is incoherent.",
-   "judge": {
-    "model": "claude-sonnet-5-5",
-    "real": true,
-    "why": "Clause 'pressures even a contestable market' is awkward and garbled, though answerable.",
-    "date": "2026-12-20"
-   }
-  },
-  "general-2402": {
-   "flaw": "unclear",
-   "note": "Question asks for rust process, but corrosion fits better and is not the marked answer.",
-   "judge": {
-    "model": "claude-sonnet-5-5",
-    "real": true,
-    "why": "Corrosion fits the question better than oxidation; the keyed answer is arguable.",
     "date": "2026-12-20"
    }
   },
@@ -25060,17 +24028,6 @@
     "date": "2026-12-20"
    }
   },
-  "mythology-religion-093": {
-   "flaw": "giveaway",
-   "note": "Question says 'Eightfold', which states the answer directly",
-   "confirmed": true,
-   "judge": {
-    "model": "claude-sonnet-5-5",
-    "real": true,
-    "why": "The question says 'Eightfold' and the answer is Eight; it gives the answer away.",
-    "date": "2026-12-20"
-   }
-  },
   "science-technology-032": {
    "flaw": "options",
    "note": "Wrong option 273.15 means essentially the same as the answer 273.16",
@@ -25078,27 +24035,6 @@
     "model": "claude-sonnet-5-5",
     "real": false,
     "why": "273.15 is the Celsius zero point, a distinct and plausible distractor.",
-    "date": "2026-12-20"
-   }
-  },
-  "world-cultures-526": {
-   "flaw": "options",
-   "note": "Wrong options 'El silbo' and 'Silbo' mean the same thing",
-   "judge": {
-    "model": "claude-sonnet-5-5",
-    "real": true,
-    "why": "El silbo and Silbo are the same language, so the two options are duplicates.",
-    "date": "2026-12-20"
-   }
-  },
-  "science-technology-336": {
-   "flaw": "giveaway",
-   "note": "Question's own phrasing names Glenn Seaborg, matching the answer Seaborgium.",
-   "confirmed": true,
-   "judge": {
-    "model": "claude-sonnet-5-5",
-    "real": true,
-    "why": "The question names Seaborg and the answer is Seaborgium; a giveaway.",
     "date": "2026-12-20"
    }
   },
@@ -25183,16 +24119,6 @@
     "date": "2026-12-20"
    }
   },
-  "music-642": {
-   "flaw": "options",
-   "note": "Distractor 'Husker Du' is the same band named in the question",
-   "judge": {
-    "model": "claude-sonnet-5-5",
-    "real": true,
-    "why": "Husker Du is the former band named in the question, so it's a nonsensical distractor.",
-    "date": "2026-12-20"
-   }
-  },
   "music-188": {
    "flaw": "ages",
    "note": "Release year is a past event, so no date needed; acceptable",
@@ -25200,27 +24126,6 @@
     "model": "claude-sonnet-5-5",
     "real": false,
     "why": "Past event; the complaint itself says acceptable.",
-    "date": "2026-12-20"
-   }
-  },
-  "business-brands-421": {
-   "flaw": "giveaway",
-   "note": "Only the correct answer is worn on a finger, so the question gives it away.",
-   "confirmed": true,
-   "judge": {
-    "model": "claude-sonnet-5-5",
-    "real": true,
-    "why": "Only a pipe ring fits 'worn on the finger'; the clue is a giveaway.",
-    "date": "2026-12-20"
-   }
-  },
-  "world-cultures-002": {
-   "flaw": "unclear",
-   "note": "Asks about speakers, but the correct answer counts inhabitants; options mix kinds of answers.",
-   "judge": {
-    "model": "claude-sonnet-5-5",
-    "real": true,
-    "why": "Options mix counts with 'Only the elderly', and the answer says inhabitants; the question is muddled.",
     "date": "2026-12-20"
    }
   },
@@ -25244,17 +24149,6 @@
     "date": "2026-12-20"
    }
   },
-  "general-2028": {
-   "flaw": "giveaway",
-   "note": "The question's 'two-point' wording contains the answer 'Two'.",
-   "confirmed": true,
-   "judge": {
-    "model": "claude-sonnet-5-5",
-    "real": true,
-    "why": "The question wording 'two-point' repeats the answer 'Two', giving it away.",
-    "date": "2026-12-20"
-   }
-  },
   "food-drink-918": {
    "flaw": "options",
    "note": "Wrong option 'Milk' is nearly the same as the answer 'Cream'.",
@@ -25262,38 +24156,6 @@
     "model": "claude-sonnet-5-5",
     "real": false,
     "why": "Milk is close to cream, but the question is answerable and the distractor is fair.",
-    "date": "2026-12-20"
-   }
-  },
-  "business-brands-109": {
-   "flaw": "options",
-   "note": "'TwitchTV' is essentially the same brand as the platform, not a distinct alternative.",
-   "judge": {
-    "model": "claude-sonnet-5-5",
-    "real": true,
-    "why": "TwitchTV is the platform's own later name, not a distinct earlier name.",
-    "date": "2026-12-20"
-   }
-  },
-  "business-brands-275": {
-   "flaw": "giveaway",
-   "note": "Question asks for a 'fizzy drink', and only the 'Soda' option fits that category.",
-   "confirmed": true,
-   "judge": {
-    "model": "claude-sonnet-5-5",
-    "real": true,
-    "why": "The fizzy drink clue points to Soda, though Water and Energy could also be fizzy.",
-    "date": "2026-12-20"
-   }
-  },
-  "catchphrases-540": {
-   "flaw": "giveaway",
-   "note": "Question contains the answer's words 'the Moon' inside the quoted phrase.",
-   "confirmed": true,
-   "judge": {
-    "model": "claude-sonnet-5-5",
-    "real": true,
-    "why": "Quote includes 'Moon', matching the answer 'Sailor Moon'; a giveaway.",
     "date": "2026-12-20"
    }
   },
@@ -25307,27 +24169,6 @@
     "date": "2026-12-20"
    }
   },
-  "geography-015": {
-   "flaw": "ages",
-   "note": "Car and population counts change over time; no date given",
-   "judge": {
-    "model": "claude-sonnet-5-5",
-    "real": true,
-    "why": "Counts change over time and the question gives no date.",
-    "date": "2026-12-20"
-   }
-  },
-  "big-bang-theory-221": {
-   "flaw": "giveaway",
-   "note": "'Profession, if any' lets only the non-profession answer fit",
-   "confirmed": true,
-   "judge": {
-    "model": "claude-sonnet-5-5",
-    "real": true,
-    "why": "Awkward phrasing, and the profession clue lets only the homemaker option fit.",
-    "date": "2026-12-20"
-   }
-  },
   "world-cultures-737": {
    "flaw": "unclear",
    "note": "Garbled phrasing; the question is hard to parse as a clear, standalone question.",
@@ -25335,46 +24176,6 @@
     "model": "claude-sonnet-5-5",
     "real": false,
     "why": "Slightly awkward but understandable; answer fits what is asked.",
-    "date": "2026-12-20"
-   }
-  },
-  "general-4415": {
-   "flaw": "options",
-   "note": "Wrong option 'Alphabetical' just restates the question's wording, not a term.",
-   "judge": {
-    "model": "claude-sonnet-5-5",
-    "real": true,
-    "why": "'Alphabetical' just restates the question and is not a term; weak distractor.",
-    "date": "2026-12-20"
-   }
-  },
-  "music-825": {
-   "flaw": "unclear",
-   "note": "Asks whose house band, but Stax's house band was not any singer's; answer fits loosely.",
-   "judge": {
-    "model": "claude-sonnet-5-5",
-    "real": true,
-    "why": "Booker T. & the M.G.'s weren't any one singer's house band; premise is flawed.",
-    "date": "2026-12-20"
-   }
-  },
-  "world-cultures-172": {
-   "flaw": "options",
-   "note": "Wrong option 'Evil eye stone' means the same as the correct answer.",
-   "judge": {
-    "model": "claude-sonnet-5-5",
-    "real": true,
-    "why": "'Evil eye stone' is a translation of the answer, so it means the same.",
-    "date": "2026-12-20"
-   }
-  },
-  "arts-literature-1021": {
-   "flaw": "unclear",
-   "note": "Question ends mid-phrase, missing the noun after 'equally sized'.",
-   "judge": {
-    "model": "claude-sonnet-5-5",
-    "real": true,
-    "why": "Question ends with 'equally sized?' missing the noun; the options supply it, but it is garbled.",
     "date": "2026-12-20"
    }
   },
@@ -25395,16 +24196,6 @@
     "model": "claude-sonnet-5-5",
     "real": false,
     "why": "Elevation is fixed; no aging issue.",
-    "date": "2026-12-20"
-   }
-  },
-  "music-511": {
-   "flaw": "offensive",
-   "note": "Distractor option contains crude profanity",
-   "judge": {
-    "model": "claude-sonnet-5-5",
-    "real": true,
-    "why": "Option is a real album title with profanity; crude wording is a minor issue.",
     "date": "2026-12-20"
    }
   },
@@ -25439,16 +24230,6 @@
     "date": "2026-12-20"
    }
   },
-  "general-4077": {
-   "flaw": "options",
-   "note": "Dinkus is essentially the same section-break symbol as the answer.",
-   "judge": {
-    "model": "claude-sonnet-5-5",
-    "real": true,
-    "why": "Dinkus is a different symbol from the asterism; the question is also about section breaks.",
-    "date": "2026-12-20"
-   }
-  },
   "business-brands-1611": {
    "flaw": "options",
    "note": "The option 'A pepperoni' is ungrammatical and absurd as a missing piece.",
@@ -25459,27 +24240,6 @@
     "date": "2026-12-20"
    }
   },
-  "business-brands-625": {
-   "flaw": "giveaway",
-   "note": "Correct answer repeats the question's word 'target' as 'targeting'",
-   "confirmed": true,
-   "judge": {
-    "model": "claude-sonnet-5-5",
-    "real": true,
-    "why": "'Targeting' echoes 'Target' in the question and gives away the answer.",
-    "date": "2026-12-20"
-   }
-  },
-  "film-tv-669": {
-   "flaw": "options",
-   "note": "Quinta Brunson is named in the question, so the option is an obvious non-answer.",
-   "judge": {
-    "model": "claude-sonnet-5-5",
-    "real": true,
-    "why": "Option names the question's own subject, making it an obvious non-answer.",
-    "date": "2026-12-20"
-   }
-  },
   "film-tv-647": {
    "flaw": "options",
    "note": "Askaban Tower is a near-duplicate spelling of the correct answer, so it is a confusing distractor.",
@@ -25487,17 +24247,6 @@
     "model": "claude-sonnet-5-5",
     "real": false,
     "why": "Misspelled variant is an ordinary distractor, not a duplicate.",
-    "date": "2026-12-20"
-   }
-  },
-  "food-drink-550": {
-   "flaw": "giveaway",
-   "note": "Question says 'not restricted to blue agave', pointing straight to the correct answer.",
-   "confirmed": true,
-   "judge": {
-    "model": "claude-sonnet-5-5",
-    "real": true,
-    "why": "Question's phrase 'not restricted to blue agave' points to the answer, and 'Only blue agave' is contradictory.",
     "date": "2026-12-20"
    }
   },
@@ -25518,26 +24267,6 @@
     "model": "claude-sonnet-5-5",
     "real": false,
     "why": "Laniakea and Supercluster are plausible distractors of a different scale.",
-    "date": "2026-12-20"
-   }
-  },
-  "film-tv-482": {
-   "flaw": "options",
-   "note": "'Armored Transport All Terrain' is a near-duplicate of the correct answer",
-   "judge": {
-    "model": "claude-sonnet-5-5",
-    "real": true,
-    "why": "Option is a reordering of the answer; confusing near-duplicate distractors.",
-    "date": "2026-12-20"
-   }
-  },
-  "business-brands-1103": {
-   "flaw": "unclear",
-   "note": "Garbled question; the letter-color repetition it describes is not clear.",
-   "judge": {
-    "model": "claude-sonnet-5-5",
-    "real": true,
-    "why": "Garbled phrasing and unclear letter-color premise.",
     "date": "2026-12-20"
    }
   },
@@ -25581,16 +24310,6 @@
     "date": "2026-12-20"
    }
   },
-  "general-1004": {
-   "flaw": "ages",
-   "note": "Most populous country changes over time; no date given.",
-   "judge": {
-    "model": "claude-sonnet-5-5",
-    "real": true,
-    "why": "Most populous country changes over time and no date is given.",
-    "date": "2026-12-20"
-   }
-  },
   "animals-nature-409": {
    "flaw": "giveaway",
    "note": "Answer repeats the name's sound, 'to-kay', which the question already gives.",
@@ -25599,16 +24318,6 @@
     "model": "claude-sonnet-5-5",
     "real": false,
     "why": "Question doesn't give 'to-kay'; the answer sound is not in the stem.",
-    "date": "2026-12-20"
-   }
-  },
-  "friends-044": {
-   "flaw": "options",
-   "note": "Wrong option 'Naked Guy' nearly duplicates the correct answer.",
-   "judge": {
-    "model": "claude-sonnet-5-5",
-    "real": true,
-    "why": "'Naked Guy' is a near-duplicate of the correct answer.",
     "date": "2026-12-20"
    }
   },
@@ -25633,27 +24342,6 @@
     "date": "2026-12-20"
    }
   },
-  "general-840": {
-   "flaw": "giveaway",
-   "note": "Question contains the answer's own word 'solo' in its description",
-   "confirmed": true,
-   "judge": {
-    "model": "claude-sonnet-5-5",
-    "real": true,
-    "why": "Question's description includes 'solo', echoing the answer directly.",
-    "date": "2026-12-20"
-   }
-  },
-  "space-astronomy-1123": {
-   "flaw": "options",
-   "note": "Wrong options are absurd and of mixed kinds (Moon, Earth mass, multiples)",
-   "judge": {
-    "model": "claude-sonnet-5-5",
-    "real": true,
-    "why": "Distractors are absurd and mixed in kind.",
-    "date": "2026-12-20"
-   }
-  },
   "music-924": {
    "flaw": "giveaway",
    "note": "Question's 'Grammy' name echoes the answer 'Gramophone'",
@@ -25662,36 +24350,6 @@
     "model": "claude-sonnet-5-5",
     "real": false,
     "why": "Grammy name echoes gramophone, but non-experts wouldn't necessarily know; the link is the fact itself.",
-    "date": "2026-12-20"
-   }
-  },
-  "space-astronomy-235": {
-   "flaw": "unclear",
-   "note": "Schwabe cycle is sunspot cycle; the polarity flip is the Hale cycle",
-   "judge": {
-    "model": "claude-sonnet-5-5",
-    "real": true,
-    "why": "The polarity flip is the Hale cycle; the answer mismatches the question.",
-    "date": "2026-12-20"
-   }
-  },
-  "business-brands-858": {
-   "flaw": "options",
-   "note": "Wrong options 'Lanolin' and 'Lanolin oil' mean the same thing",
-   "judge": {
-    "model": "claude-sonnet-5-5",
-    "real": true,
-    "why": "'Lanolin' and 'Lanolin oil' are near-synonyms among the wrong options.",
-    "date": "2026-12-20"
-   }
-  },
-  "friends-793": {
-   "flaw": "offensive",
-   "note": "Crude sexual insult content",
-   "judge": {
-    "model": "claude-sonnet-5-5",
-    "real": true,
-    "why": "Quoted insult is crude sexual content, but it is a fact from the show.",
     "date": "2026-12-20"
    }
   },
@@ -25725,17 +24383,6 @@
     "date": "2026-12-20"
    }
   },
-  "business-brands-2037": {
-   "flaw": "giveaway",
-   "note": "Answer 'The Bull Tractor Company' repeats the clue word 'Bull' from the question",
-   "confirmed": true,
-   "judge": {
-    "model": "claude-sonnet-5-5",
-    "real": true,
-    "why": "'Bull' in the question gives away 'The Bull Tractor Company'.",
-    "date": "2026-12-20"
-   }
-  },
   "general-4452": {
    "flaw": "options",
    "note": "Answer '12 strings' repeats the question's own number, a giveaway of the answer's wording",
@@ -25753,27 +24400,6 @@
     "model": "claude-sonnet-5-5",
     "real": false,
     "why": "Slogan debut year is a past event; no aging.",
-    "date": "2026-12-20"
-   }
-  },
-  "geography-513": {
-   "flaw": "giveaway",
-   "note": "Question names Singapore and the answer is also Singapore, so it's given away.",
-   "confirmed": true,
-   "judge": {
-    "model": "claude-sonnet-5-5",
-    "real": true,
-    "why": "Answer repeats the question's own word Singapore; a city-state capital question is trivially given away.",
-    "date": "2026-12-20"
-   }
-  },
-  "catchphrases-226": {
-   "flaw": "unclear",
-   "note": "Keyed answer Frozone doesn't fit the question; the super suit line is Mr. Incredible's, a distractor.",
-   "judge": {
-    "model": "claude-sonnet-5-5",
-    "real": true,
-    "why": "The line is Mr. Incredible's, but the key says Frozone; the keyed answer mismatches the question.",
     "date": "2026-12-20"
    }
   },
@@ -25807,16 +24433,6 @@
     "date": "2026-12-20"
    }
   },
-  "world-cultures-1461": {
-   "flaw": "options",
-   "note": "Distractor 'Bento generic' is a broken, nonsensical option",
-   "judge": {
-    "model": "claude-sonnet-5-5",
-    "real": true,
-    "why": "'Bento generic' is a broken, nonsensical option, and Obento also overlaps the answer's meaning.",
-    "date": "2026-12-20"
-   }
-  },
   "business-brands-1326": {
    "flaw": "ages",
    "note": "Founding decade is historical; acceptable as past event",
@@ -25847,112 +24463,6 @@
     "date": "2026-12-20"
    }
   },
-  "geography-604": {
-   "flaw": "giveaway",
-   "note": "Question says 'contains Italy' and names the Italian Peninsula's own words",
-   "confirmed": true,
-   "judge": {
-    "model": "claude-sonnet-5-5",
-    "real": true,
-    "why": "The question says 'contains Italy' and the answer is the 'Italian Peninsula', so only one option fits.",
-    "date": "2026-12-20"
-   }
-  },
-  "big-bang-theory-963": {
-   "flaw": "unclear",
-   "note": "Question is ungrammatical and missing context; 'after winning grant' is garbled",
-   "judge": {
-    "model": "claude-sonnet-5-5",
-    "real": true,
-    "why": "The question is garbled and lacks context, with an ungrammatical 'after winning grant'.",
-    "date": "2026-12-20"
-   }
-  },
-  "geography-540": {
-   "flaw": "ages",
-   "note": "Largest maize producer changes over time; no year given.",
-   "judge": {
-    "model": "claude-sonnet-5-5",
-    "real": true,
-    "why": "Top producer rankings change over time and no year is given.",
-    "date": "2026-12-20"
-   }
-  },
-  "arts-literature-314": {
-   "flaw": "giveaway",
-   "note": "Question's 'disgraced' repeats the answer's word 'Disgrace'.",
-   "confirmed": true,
-   "judge": {
-    "model": "claude-sonnet-5-5",
-    "real": true,
-    "why": "'Disgraced' echoes 'Disgrace', so someone who doesn't know the book could pick it.",
-    "date": "2026-12-20"
-   }
-  },
-  "general-1724": {
-   "flaw": "giveaway",
-   "note": "Question says 'skateboard' and the answer is 'Skateboarding'; the word gives it away.",
-   "confirmed": true,
-   "judge": {
-    "model": "claude-sonnet-5-5",
-    "real": true,
-    "why": "The question says 'skateboard' and the answer is 'Skateboarding'; it's an obvious giveaway.",
-    "date": "2026-12-20"
-   }
-  },
-  "general-3831": {
-   "flaw": "giveaway",
-   "note": "The question's 'cry wolf' reference already contains the answer 'wolf'.",
-   "confirmed": true,
-   "judge": {
-    "model": "claude-sonnet-5-5",
-    "real": true,
-    "why": "'Cry wolf' contains the answer word 'wolf', so the answer is given away.",
-    "date": "2026-12-20"
-   }
-  },
-  "geography-601": {
-   "flaw": "giveaway",
-   "note": "Question says \"Hawaii\" and the answer repeats it as \"Hawaiian\".",
-   "confirmed": true,
-   "judge": {
-    "model": "claude-sonnet-5-5",
-    "real": true,
-    "why": "The question's 'Hawaii' leads straight to 'Hawaiian Islands', so it's a giveaway.",
-    "date": "2026-12-20"
-   }
-  },
-  "business-brands-1083": {
-   "flaw": "giveaway",
-   "note": "Question's tagline 'Everything is going to be OK' repeats the answer's name.",
-   "confirmed": true,
-   "judge": {
-    "model": "claude-sonnet-5-5",
-    "real": true,
-    "why": "The tagline contains 'OK', which matches the answer 'OK Soda', so it's given away.",
-    "date": "2026-12-20"
-   }
-  },
-  "big-bang-theory-494": {
-   "flaw": "options",
-   "note": "Answer 'Glasses' overlaps with 'Reading glasses' and 'Prescription sunglasses' as a generic term.",
-   "judge": {
-    "model": "claude-sonnet-5-5",
-    "real": true,
-    "why": "'Glasses' overlaps with 'Reading glasses' and 'Prescription sunglasses', and 'Contact lenses from the start' contradicts the question.",
-    "date": "2026-12-20"
-   }
-  },
-  "general-4346": {
-   "flaw": "unclear",
-   "note": "Ambiguous: 'modern paper quantities' does not specify a clear, single standard bundle size.",
-   "judge": {
-    "model": "claude-sonnet-5-5",
-    "real": true,
-    "why": "Bundle size varies; question is vague about standard.",
-    "date": "2026-12-20"
-   }
-  },
   "catchphrases-763": {
    "flaw": "options",
    "note": "Option 'Kirby' just repeats the game's subject, and other options are also Kirby sounds.",
@@ -25960,27 +24470,6 @@
     "model": "claude-sonnet-5-5",
     "real": false,
     "why": "Kirby is a plausible distractor; other options are sounds. No real flaw.",
-    "date": "2026-12-20"
-   }
-  },
-  "world-cultures-1522": {
-   "flaw": "giveaway",
-   "note": "Question already contains 'Walpurgis Night', nearly the answer's own words.",
-   "confirmed": true,
-   "judge": {
-    "model": "claude-sonnet-5-5",
-    "real": true,
-    "why": "The question gives 'Walpurgis Night' and the answer is 'Walpurgisnacht', its direct translation.",
-    "date": "2026-12-20"
-   }
-  },
-  "film-tv-417": {
-   "flaw": "options",
-   "note": "Miles Teller is an actor, not a character, unlike the other options.",
-   "judge": {
-    "model": "claude-sonnet-5-5",
-    "real": true,
-    "why": "Miles Teller is the actor, not a character, so it's a different kind of thing from the others.",
     "date": "2026-12-20"
    }
   },
@@ -25994,59 +24483,6 @@
     "date": "2026-12-20"
    }
   },
-  "general-531": {
-   "flaw": "options",
-   "note": "Treble is also a common term for three goals, so it is a correct synonym",
-   "judge": {
-    "model": "claude-sonnet-5-5",
-    "real": true,
-    "why": "Treble is sometimes used for three goals, and Triple is also close, so there are multiple valid answers.",
-    "date": "2026-12-20"
-   }
-  },
-  "business-brands-1995": {
-   "flaw": "giveaway",
-   "note": "Question's 'for their own home' repeats the answer's words 'home use'.",
-   "confirmed": true,
-   "judge": {
-    "model": "claude-sonnet-5-5",
-    "real": true,
-    "why": "'Home' appears in the question and 'Safe for home use' repeats it; the other options don't fit.",
-    "date": "2026-12-20"
-   }
-  },
-  "world-cultures-1322": {
-   "flaw": "giveaway",
-   "note": "Question's word 'greeting' points directly to the answer 'Hello'.",
-   "confirmed": true,
-   "judge": {
-    "model": "claude-sonnet-5-5",
-    "real": true,
-    "why": "'Greeting' hints at 'Hello', but the other options aren't greetings, so only one option fits the question's category.",
-    "date": "2026-12-20"
-   }
-  },
-  "arts-literature-1189": {
-   "flaw": "options",
-   "note": "'A dream' and 'A vision in a dream' mean essentially the same thing.",
-   "judge": {
-    "model": "claude-sonnet-5-5",
-    "real": true,
-    "why": "'A dream' and 'A vision in a dream' overlap in meaning, and 'An opium reverie' is too close to the answer as well.",
-    "date": "2026-12-20"
-   }
-  },
-  "history-983": {
-   "flaw": "giveaway",
-   "note": "The question names Azov, which is repeated in the answer 'Azov campaigns'.",
-   "confirmed": true,
-   "judge": {
-    "model": "claude-sonnet-5-5",
-    "real": true,
-    "why": "Azov appears in both the question and the answer, so the question is a giveaway.",
-    "date": "2026-12-20"
-   }
-  },
   "general-1255": {
    "flaw": "giveaway",
    "note": "Answer 'Indonesian' shares its stem with the question's 'Indonesia'.",
@@ -26055,16 +24491,6 @@
     "model": "claude-sonnet-5-5",
     "real": false,
     "why": "The shared stem 'Indonesia' and 'Indonesian' is natural; Malay is a plausible distractor.",
-    "date": "2026-12-20"
-   }
-  },
-  "history-017": {
-   "flaw": "ages",
-   "note": "'Currently circulating' currency changes over time; no date given.",
-   "judge": {
-    "model": "claude-sonnet-5-5",
-    "real": true,
-    "why": "'Currently circulating' is timebound without a date, and the currency lineup could change.",
     "date": "2026-12-20"
    }
   }
@@ -30225,6 +28651,2036 @@
    "note": "Only the correct option names a mental ability; the others are conditions.",
    "verdict": "dropped",
    "why": "Needs knowledge of Sheldon's character; the wording doesn't point to eidetic memory.",
+   "date": "2026-12-20"
+  },
+  {
+   "id": "animals-nature-511",
+   "flaw": "giveaway",
+   "note": "Question's 'no lungs' echoes the answer's 'Lungless', the only salamander option.",
+   "confirmed": true,
+   "judge": {
+    "model": "claude-sonnet-5-5",
+    "real": true,
+    "why": "'No lungs' echoes 'Lungless' in the answer; a non-expert can pick it.",
+    "date": "2026-12-20"
+   },
+   "verdict": "real",
+   "date": "2026-12-20"
+  },
+  {
+   "id": "animals-nature-783",
+   "flaw": "giveaway",
+   "note": "Question's word 'bushmaster' contains the answer 'bush'.",
+   "confirmed": true,
+   "judge": {
+    "model": "claude-sonnet-5-5",
+    "real": true,
+    "why": "'Bushmaster' contains 'bush', which gives away the answer.",
+    "date": "2026-12-20"
+   },
+   "verdict": "real",
+   "date": "2026-12-20"
+  },
+  {
+   "id": "arts-literature-1021",
+   "flaw": "unclear",
+   "note": "Question ends mid-phrase, missing the noun after 'equally sized'.",
+   "judge": {
+    "model": "claude-sonnet-5-5",
+    "real": true,
+    "why": "Question ends with 'equally sized?' missing the noun; the options supply it, but it is garbled.",
+    "date": "2026-12-20"
+   },
+   "verdict": "real",
+   "date": "2026-12-20"
+  },
+  {
+   "id": "arts-literature-1189",
+   "flaw": "options",
+   "note": "'A dream' and 'A vision in a dream' mean essentially the same thing.",
+   "judge": {
+    "model": "claude-sonnet-5-5",
+    "real": true,
+    "why": "'A dream' and 'A vision in a dream' overlap in meaning, and 'An opium reverie' is too close to the answer as well.",
+    "date": "2026-12-20"
+   },
+   "verdict": "real",
+   "date": "2026-12-20"
+  },
+  {
+   "id": "arts-literature-314",
+   "flaw": "giveaway",
+   "note": "Question's 'disgraced' repeats the answer's word 'Disgrace'.",
+   "confirmed": true,
+   "judge": {
+    "model": "claude-sonnet-5-5",
+    "real": true,
+    "why": "'Disgraced' echoes 'Disgrace', so someone who doesn't know the book could pick it.",
+    "date": "2026-12-20"
+   },
+   "verdict": "real",
+   "date": "2026-12-20"
+  },
+  {
+   "id": "big-bang-theory-1006",
+   "flaw": "unclear",
+   "note": "Garbled wording; 'finale timeline' and 'win Nobel' make it hard to parse.",
+   "judge": {
+    "model": "claude-sonnet-5-5",
+    "real": true,
+    "why": "Garbled phrasing like 'finale timeline' and 'win Nobel' is hard to parse.",
+    "date": "2026-12-20"
+   },
+   "verdict": "real",
+   "date": "2026-12-20"
+  },
+  {
+   "id": "big-bang-theory-221",
+   "flaw": "giveaway",
+   "note": "'Profession, if any' lets only the non-profession answer fit",
+   "confirmed": true,
+   "judge": {
+    "model": "claude-sonnet-5-5",
+    "real": true,
+    "why": "Awkward phrasing, and the profession clue lets only the homemaker option fit.",
+    "date": "2026-12-20"
+   },
+   "verdict": "real",
+   "date": "2026-12-20"
+  },
+  {
+   "id": "big-bang-theory-227",
+   "flaw": "giveaway",
+   "note": "Only the correct option describes analyzing a son, so the question gives it away.",
+   "confirmed": true,
+   "judge": {
+    "model": "claude-sonnet-5-5",
+    "real": true,
+    "why": "The stem says analyzing her son, so only one option fits; this is a giveaway.",
+    "date": "2026-12-20"
+   },
+   "verdict": "real",
+   "date": "2026-12-20"
+  },
+  {
+   "id": "big-bang-theory-246",
+   "flaw": "options",
+   "note": "Spaceship-shaped moped is an obvious joke option",
+   "judge": {
+    "model": "claude-sonnet-5-5",
+    "real": true,
+    "why": "Spaceship-shaped moped is a joke option unlike the other real vehicles.",
+    "date": "2026-12-20"
+   },
+   "verdict": "real",
+   "date": "2026-12-20"
+  },
+  {
+   "id": "big-bang-theory-313",
+   "flaw": "giveaway",
+   "note": "Only the option naming the show itself fits the stage-naming tribute.",
+   "confirmed": true,
+   "judge": {
+    "model": "claude-sonnet-5-5",
+    "real": true,
+    "why": "Only the option naming the show fits a tribute renaming.",
+    "date": "2026-12-20"
+   },
+   "verdict": "real",
+   "date": "2026-12-20"
+  },
+  {
+   "id": "big-bang-theory-494",
+   "flaw": "options",
+   "note": "Answer 'Glasses' overlaps with 'Reading glasses' and 'Prescription sunglasses' as a generic term.",
+   "judge": {
+    "model": "claude-sonnet-5-5",
+    "real": true,
+    "why": "'Glasses' overlaps with 'Reading glasses' and 'Prescription sunglasses', and 'Contact lenses from the start' contradicts the question.",
+    "date": "2026-12-20"
+   },
+   "verdict": "real",
+   "date": "2026-12-20"
+  },
+  {
+   "id": "big-bang-theory-851",
+   "flaw": "options",
+   "note": "Two near-identical options differ only by species, creating ambiguity.",
+   "judge": {
+    "model": "claude-sonnet-5-5",
+    "real": true,
+    "why": "Crystal the Chimp and Crystal the Monkey are near-identical, making the answer ambiguous.",
+    "date": "2026-12-20"
+   },
+   "verdict": "real",
+   "date": "2026-12-20"
+  },
+  {
+   "id": "big-bang-theory-904",
+   "flaw": "options",
+   "note": "Correct option alone uses 'Prod Code' label and format, unlike the other options",
+   "judge": {
+    "model": "claude-sonnet-5-5",
+    "real": true,
+    "why": "Formatting inconsistency: the correct option alone has 'Prod Code', a giveaway signal worth fixing.",
+    "date": "2026-12-20"
+   },
+   "verdict": "real",
+   "date": "2026-12-20"
+  },
+  {
+   "id": "big-bang-theory-916",
+   "flaw": "unclear",
+   "note": "Wrong options repeat the clue's number, so the clue is ambiguous.",
+   "judge": {
+    "model": "claude-sonnet-5-5",
+    "real": true,
+    "why": "Question is garbled: 'original retconned address shown as 2311' is unclear and confusing.",
+    "date": "2026-12-20"
+   },
+   "verdict": "real",
+   "date": "2026-12-20"
+  },
+  {
+   "id": "big-bang-theory-963",
+   "flaw": "unclear",
+   "note": "Question is ungrammatical and missing context; 'after winning grant' is garbled",
+   "judge": {
+    "model": "claude-sonnet-5-5",
+    "real": true,
+    "why": "The question is garbled and lacks context, with an ungrammatical 'after winning grant'.",
+    "date": "2026-12-20"
+   },
+   "verdict": "real",
+   "date": "2026-12-20"
+  },
+  {
+   "id": "business-brands-1083",
+   "flaw": "giveaway",
+   "note": "Question's tagline 'Everything is going to be OK' repeats the answer's name.",
+   "confirmed": true,
+   "judge": {
+    "model": "claude-sonnet-5-5",
+    "real": true,
+    "why": "The tagline contains 'OK', which matches the answer 'OK Soda', so it's given away.",
+    "date": "2026-12-20"
+   },
+   "verdict": "real",
+   "date": "2026-12-20"
+  },
+  {
+   "id": "business-brands-109",
+   "flaw": "options",
+   "note": "'TwitchTV' is essentially the same brand as the platform, not a distinct alternative.",
+   "judge": {
+    "model": "claude-sonnet-5-5",
+    "real": true,
+    "why": "TwitchTV is the platform's own later name, not a distinct earlier name.",
+    "date": "2026-12-20"
+   },
+   "verdict": "real",
+   "date": "2026-12-20"
+  },
+  {
+   "id": "business-brands-1103",
+   "flaw": "unclear",
+   "note": "Garbled question; the letter-color repetition it describes is not clear.",
+   "judge": {
+    "model": "claude-sonnet-5-5",
+    "real": true,
+    "why": "Garbled phrasing and unclear letter-color premise.",
+    "date": "2026-12-20"
+   },
+   "verdict": "real",
+   "date": "2026-12-20"
+  },
+  {
+   "id": "business-brands-1192",
+   "flaw": "unclear",
+   "note": "Garbled sentence with missing verb; unclear what is asked",
+   "judge": {
+    "model": "claude-sonnet-5-5",
+    "real": true,
+    "why": "Sentence is missing a verb and is garbled.",
+    "date": "2026-12-20"
+   },
+   "verdict": "real",
+   "date": "2026-12-20"
+  },
+  {
+   "id": "business-brands-1493",
+   "flaw": "giveaway",
+   "note": "Question names 'Pine-Sol' and the answer is 'Pine trees', sharing its words.",
+   "confirmed": true,
+   "judge": {
+    "model": "claude-sonnet-5-5",
+    "real": true,
+    "why": "Pine in Pine-Sol points directly to pine trees; the question gives away the answer.",
+    "date": "2026-12-20"
+   },
+   "verdict": "real",
+   "date": "2026-12-20"
+  },
+  {
+   "id": "business-brands-1500",
+   "flaw": "unclear",
+   "note": "Garbled sentence; 'what' is misplaced and the question is hard to parse.",
+   "judge": {
+    "model": "claude-sonnet-5-5",
+    "real": true,
+    "why": "Sentence is awkward, with 'what' misplaced, but understandable.",
+    "date": "2026-12-20"
+   },
+   "verdict": "real",
+   "date": "2026-12-20"
+  },
+  {
+   "id": "business-brands-169",
+   "flaw": "options",
+   "note": "'Dayton-Hudson Corporation' is a company, not a department store like the others",
+   "judge": {
+    "model": "claude-sonnet-5-5",
+    "real": true,
+    "why": "Dayton-Hudson Corporation is a company, not a store; different kind of thing and also later parent.",
+    "date": "2026-12-20"
+   },
+   "verdict": "real",
+   "date": "2026-12-20"
+  },
+  {
+   "id": "business-brands-1995",
+   "flaw": "giveaway",
+   "note": "Question's 'for their own home' repeats the answer's words 'home use'.",
+   "confirmed": true,
+   "judge": {
+    "model": "claude-sonnet-5-5",
+    "real": true,
+    "why": "'Home' appears in the question and 'Safe for home use' repeats it; the other options don't fit.",
+    "date": "2026-12-20"
+   },
+   "verdict": "real",
+   "date": "2026-12-20"
+  },
+  {
+   "id": "business-brands-2037",
+   "flaw": "giveaway",
+   "note": "Answer 'The Bull Tractor Company' repeats the clue word 'Bull' from the question",
+   "confirmed": true,
+   "judge": {
+    "model": "claude-sonnet-5-5",
+    "real": true,
+    "why": "'Bull' in the question gives away 'The Bull Tractor Company'.",
+    "date": "2026-12-20"
+   },
+   "verdict": "real",
+   "date": "2026-12-20"
+  },
+  {
+   "id": "business-brands-275",
+   "flaw": "giveaway",
+   "note": "Question asks for a 'fizzy drink', and only the 'Soda' option fits that category.",
+   "confirmed": true,
+   "judge": {
+    "model": "claude-sonnet-5-5",
+    "real": true,
+    "why": "The fizzy drink clue points to Soda, though Water and Energy could also be fizzy.",
+    "date": "2026-12-20"
+   },
+   "verdict": "real",
+   "date": "2026-12-20"
+  },
+  {
+   "id": "business-brands-376",
+   "flaw": "giveaway",
+   "note": "Question names the flavor 'Cherry Garcia', containing the answer's surname",
+   "confirmed": true,
+   "judge": {
+    "model": "claude-sonnet-5-5",
+    "real": true,
+    "why": "Surname Garcia in the question points directly to Jerry Garcia; the answer shares its words.",
+    "date": "2026-12-20"
+   },
+   "verdict": "real",
+   "date": "2026-12-20"
+  },
+  {
+   "id": "business-brands-625",
+   "flaw": "giveaway",
+   "note": "Correct answer repeats the question's word 'target' as 'targeting'",
+   "confirmed": true,
+   "judge": {
+    "model": "claude-sonnet-5-5",
+    "real": true,
+    "why": "'Targeting' echoes 'Target' in the question and gives away the answer.",
+    "date": "2026-12-20"
+   },
+   "verdict": "real",
+   "date": "2026-12-20"
+  },
+  {
+   "id": "business-brands-858",
+   "flaw": "options",
+   "note": "Wrong options 'Lanolin' and 'Lanolin oil' mean the same thing",
+   "judge": {
+    "model": "claude-sonnet-5-5",
+    "real": true,
+    "why": "'Lanolin' and 'Lanolin oil' are near-synonyms among the wrong options.",
+    "date": "2026-12-20"
+   },
+   "verdict": "real",
+   "date": "2026-12-20"
+  },
+  {
+   "id": "business-brands-879",
+   "flaw": "options",
+   "note": "Obvious joke wrong options, like 'I Keep Everything Assembled', undercut the question",
+   "judge": {
+    "model": "claude-sonnet-5-5",
+    "real": true,
+    "why": "The joke options are obviously silly beside the real acronym.",
+    "date": "2026-12-20"
+   },
+   "verdict": "real",
+   "date": "2026-12-20"
+  },
+  {
+   "id": "catchphrases-540",
+   "flaw": "giveaway",
+   "note": "Question contains the answer's words 'the Moon' inside the quoted phrase.",
+   "confirmed": true,
+   "judge": {
+    "model": "claude-sonnet-5-5",
+    "real": true,
+    "why": "Quote includes 'Moon', matching the answer 'Sailor Moon'; a giveaway.",
+    "date": "2026-12-20"
+   },
+   "verdict": "real",
+   "date": "2026-12-20"
+  },
+  {
+   "id": "catchphrases-812",
+   "flaw": "unclear",
+   "note": "Asks which line was never said, but the marked answer is the line actually said",
+   "judge": {
+    "model": "claude-sonnet-5-5",
+    "real": true,
+    "why": "Question asks which was never said, but the marked answer 'Well' is the line often joked about; confusing.",
+    "date": "2026-12-20"
+   },
+   "verdict": "real",
+   "date": "2026-12-20"
+  },
+  {
+   "id": "catchphrases-942",
+   "flaw": "giveaway",
+   "note": "Question names 'Big', which is the answer's own word.",
+   "confirmed": true,
+   "judge": {
+    "model": "claude-sonnet-5-5",
+    "real": true,
+    "why": "Question names 'Big', which is the answer's own word.",
+    "date": "2026-12-20"
+   },
+   "verdict": "real",
+   "date": "2026-12-20"
+  },
+  {
+   "id": "catchphrases-989",
+   "flaw": "options",
+   "note": "Wrong option 'Go Beyond' means the same as the correct answer.",
+   "judge": {
+    "model": "claude-sonnet-5-5",
+    "real": true,
+    "why": "'Go Beyond' is a literal translation, same meaning as the answer.",
+    "date": "2026-12-20"
+   },
+   "verdict": "real",
+   "date": "2026-12-20"
+  },
+  {
+   "id": "civics-law-economics-699",
+   "flaw": "options",
+   "note": "Wrong options describe different kinds of legal concepts, so the correct answer stands out.",
+   "judge": {
+    "model": "claude-sonnet-5-5",
+    "real": true,
+    "why": "Distractors are different legal concepts, not deed types, so the answer stands out.",
+    "date": "2026-12-20"
+   },
+   "verdict": "real",
+   "date": "2026-12-20"
+  },
+  {
+   "id": "civics-law-economics-736",
+   "flaw": "unclear",
+   "note": "Question text is garbled; 'pressures even a contestable market' is incoherent.",
+   "judge": {
+    "model": "claude-sonnet-5-5",
+    "real": true,
+    "why": "Clause 'pressures even a contestable market' is awkward and garbled, though answerable.",
+    "date": "2026-12-20"
+   },
+   "verdict": "real",
+   "date": "2026-12-20"
+  },
+  {
+   "id": "civics-law-economics-887",
+   "flaw": "options",
+   "note": "Euroization is a synonym for the same concept as the answer.",
+   "judge": {
+    "model": "claude-sonnet-5-5",
+    "real": true,
+    "why": "Euroization is a real specific case of the same concept, so it overlaps the answer.",
+    "date": "2026-12-20"
+   },
+   "verdict": "real",
+   "date": "2026-12-20"
+  },
+  {
+   "id": "film-tv-083",
+   "flaw": "ages",
+   "note": "Emmy record for drama series changes over time; no date given.",
+   "judge": {
+    "model": "claude-sonnet-5-5",
+    "real": true,
+    "why": "Emmy win record changes over time and no date is given.",
+    "date": "2026-12-20"
+   },
+   "verdict": "real",
+   "date": "2026-12-20"
+  },
+  {
+   "id": "film-tv-346",
+   "flaw": "options",
+   "note": "Wrong option 'Rick's American Bar' means the same as the correct answer.",
+   "judge": {
+    "model": "claude-sonnet-5-5",
+    "real": true,
+    "why": "'Rick's American Bar' is essentially the same as 'Rick's Café Américain'; overlap.",
+    "date": "2026-12-20"
+   },
+   "verdict": "real",
+   "date": "2026-12-20"
+  },
+  {
+   "id": "film-tv-395",
+   "flaw": "giveaway",
+   "note": "Question's 'Daniels' nickname mirrors the answer's 'Daniel' names; wrong options are other duos.",
+   "confirmed": true,
+   "judge": {
+    "model": "claude-sonnet-5-5",
+    "real": true,
+    "why": "'Daniels' nickname just matches the answer; this only helps those who know it, yet it's a clear hint.",
+    "date": "2026-12-20"
+   },
+   "verdict": "real",
+   "date": "2026-12-20"
+  },
+  {
+   "id": "film-tv-406",
+   "flaw": "options",
+   "note": "Distractor 'Gamgee' is the hobbit surname from the question itself.",
+   "judge": {
+    "model": "claude-sonnet-5-5",
+    "real": true,
+    "why": "Gamgee appears as a distractor in the question and also as the stem's name; it's a poor option.",
+    "date": "2026-12-20"
+   },
+   "verdict": "real",
+   "date": "2026-12-20"
+  },
+  {
+   "id": "film-tv-417",
+   "flaw": "options",
+   "note": "Miles Teller is an actor, not a character, unlike the other options.",
+   "judge": {
+    "model": "claude-sonnet-5-5",
+    "real": true,
+    "why": "Miles Teller is the actor, not a character, so it's a different kind of thing from the others.",
+    "date": "2026-12-20"
+   },
+   "verdict": "real",
+   "date": "2026-12-20"
+  },
+  {
+   "id": "film-tv-482",
+   "flaw": "options",
+   "note": "'Armored Transport All Terrain' is a near-duplicate of the correct answer",
+   "judge": {
+    "model": "claude-sonnet-5-5",
+    "real": true,
+    "why": "Option is a reordering of the answer; confusing near-duplicate distractors.",
+    "date": "2026-12-20"
+   },
+   "verdict": "real",
+   "date": "2026-12-20"
+  },
+  {
+   "id": "film-tv-503",
+   "flaw": "options",
+   "note": "Distractor 'Lightyear' is also a Pixar film with the same line, so the answer is arguable.",
+   "judge": {
+    "model": "claude-sonnet-5-5",
+    "real": true,
+    "why": "Lightyear is a Pixar film and may also contain the line, making it arguable.",
+    "date": "2026-12-20"
+   },
+   "verdict": "real",
+   "date": "2026-12-20"
+  },
+  {
+   "id": "film-tv-669",
+   "flaw": "options",
+   "note": "Quinta Brunson is named in the question, so the option is an obvious non-answer.",
+   "judge": {
+    "model": "claude-sonnet-5-5",
+    "real": true,
+    "why": "Option names the question's own subject, making it an obvious non-answer.",
+    "date": "2026-12-20"
+   },
+   "verdict": "real",
+   "date": "2026-12-20"
+  },
+  {
+   "id": "film-tv-770",
+   "flaw": "giveaway",
+   "note": "Answer 'TOPGUN' repeats the question's own title words.",
+   "confirmed": true,
+   "judge": {
+    "model": "claude-sonnet-5-5",
+    "real": true,
+    "why": "Answer TOPGUN matches the title in the question, so it is a giveaway.",
+    "date": "2026-12-20"
+   },
+   "verdict": "real",
+   "date": "2026-12-20"
+  },
+  {
+   "id": "food-drink-110",
+   "flaw": "options",
+   "note": "Answer is a recycled product, unlike the other filling-type ingredients.",
+   "judge": {
+    "model": "claude-sonnet-5-5",
+    "real": true,
+    "why": "The keyed answer is a joke-like or wrong fact, unlike the other options; actually the filling is crushed wafer, so this is out of kind.",
+    "date": "2026-12-20"
+   },
+   "verdict": "real",
+   "date": "2026-12-20"
+  },
+  {
+   "id": "food-drink-1155",
+   "flaw": "options",
+   "note": "'Petroleum natural gas wine' is an absurd joke option",
+   "judge": {
+    "model": "claude-sonnet-5-5",
+    "real": true,
+    "why": "'Petroleum natural gas wine' is an obvious joke option.",
+    "date": "2026-12-20"
+   },
+   "verdict": "real",
+   "date": "2026-12-20"
+  },
+  {
+   "id": "food-drink-118",
+   "flaw": "giveaway",
+   "note": "Only the correct option fits; the distractors are absurd and clearly wrong.",
+   "confirmed": true,
+   "judge": {
+    "model": "claude-sonnet-5-5",
+    "real": true,
+    "why": "Distractors are absurd, and only the license option is plausible.",
+    "date": "2026-12-20"
+   },
+   "verdict": "real",
+   "date": "2026-12-20"
+  },
+  {
+   "id": "food-drink-220",
+   "flaw": "options",
+   "note": "Distractor 'Poutine' is the very word the question asks about, a joke option",
+   "judge": {
+    "model": "claude-sonnet-5-5",
+    "real": true,
+    "why": "Poutine as an option is the word being asked about, an obvious joke option.",
+    "date": "2026-12-20"
+   },
+   "verdict": "real",
+   "date": "2026-12-20"
+  },
+  {
+   "id": "food-drink-347",
+   "flaw": "unclear",
+   "note": "Brussels waffle is also a Belgian yeast waffle, so the answer is ambiguous.",
+   "judge": {
+    "model": "claude-sonnet-5-5",
+    "real": true,
+    "why": "Brussels waffle also fits as a Belgian yeast waffle, so ambiguous.",
+    "date": "2026-12-20"
+   },
+   "verdict": "real",
+   "date": "2026-12-20"
+  },
+  {
+   "id": "food-drink-393",
+   "flaw": "giveaway",
+   "note": "Question says 'French 75' and the answer is '75mm field gun'.",
+   "confirmed": true,
+   "judge": {
+    "model": "claude-sonnet-5-5",
+    "real": true,
+    "why": "Shared number 75 is a generic echo; the clue only helps those who know the subject.",
+    "date": "2026-12-20"
+   },
+   "verdict": "real",
+   "date": "2026-12-20"
+  },
+  {
+   "id": "food-drink-453",
+   "flaw": "options",
+   "note": "Wrong option 'Thousand layers' means the same as the correct answer.",
+   "judge": {
+    "model": "claude-sonnet-5-5",
+    "real": true,
+    "why": "'Thousand layers' effectively means the same as the correct answer, so the options overlap.",
+    "date": "2026-12-20"
+   },
+   "verdict": "real",
+   "date": "2026-12-20"
+  },
+  {
+   "id": "food-drink-550",
+   "flaw": "giveaway",
+   "note": "Question says 'not restricted to blue agave', pointing straight to the correct answer.",
+   "confirmed": true,
+   "judge": {
+    "model": "claude-sonnet-5-5",
+    "real": true,
+    "why": "Question's phrase 'not restricted to blue agave' points to the answer, and 'Only blue agave' is contradictory.",
+    "date": "2026-12-20"
+   },
+   "verdict": "real",
+   "date": "2026-12-20"
+  },
+  {
+   "id": "food-drink-587",
+   "flaw": "options",
+   "note": "'Salt-preserved lemons' and 'Pickled lemons' mean the same thing.",
+   "judge": {
+    "model": "claude-sonnet-5-5",
+    "real": true,
+    "why": "Pickled and salt-preserved lemons overlap; the question's 'salt' wording also points to the answer.",
+    "date": "2026-12-20"
+   },
+   "verdict": "real",
+   "date": "2026-12-20"
+  },
+  {
+   "id": "food-drink-604",
+   "flaw": "options",
+   "note": "Ochazuke is a variant spelling of the same dish as the answer.",
+   "judge": {
+    "model": "claude-sonnet-5-5",
+    "real": true,
+    "why": "Ochazuke is the standard spelling of the dish; the answer Chazuke is a variant, so options duplicate.",
+    "date": "2026-12-20"
+   },
+   "verdict": "real",
+   "date": "2026-12-20"
+  },
+  {
+   "id": "friends-038",
+   "flaw": "giveaway",
+   "note": "The quoted line contains 'Joey', which is the answer itself.",
+   "confirmed": true,
+   "judge": {
+    "model": "claude-sonnet-5-5",
+    "real": true,
+    "why": "Quoted line contains 'Joey', directly giving away the answer.",
+    "date": "2026-12-20"
+   },
+   "verdict": "real",
+   "date": "2026-12-20"
+  },
+  {
+   "id": "friends-044",
+   "flaw": "options",
+   "note": "Wrong option 'Naked Guy' nearly duplicates the correct answer.",
+   "judge": {
+    "model": "claude-sonnet-5-5",
+    "real": true,
+    "why": "'Naked Guy' is a near-duplicate of the correct answer.",
+    "date": "2026-12-20"
+   },
+   "verdict": "real",
+   "date": "2026-12-20"
+  },
+  {
+   "id": "friends-1091",
+   "flaw": "giveaway",
+   "note": "The question's word 'sail' points to a boat, which is the answer.",
+   "confirmed": true,
+   "judge": {
+    "model": "claude-sonnet-5-5",
+    "real": true,
+    "why": "'Sail' points to a boat; only the boat option fits.",
+    "date": "2026-12-20"
+   },
+   "verdict": "real",
+   "date": "2026-12-20"
+  },
+  {
+   "id": "friends-115",
+   "flaw": "options",
+   "note": "'A masseuse like Phoebe' is a joke option referencing a character.",
+   "judge": {
+    "model": "claude-sonnet-5-5",
+    "real": true,
+    "why": "'Like Phoebe' is a joke-ish option that hints at a different occupation and breaks parallelism.",
+    "date": "2026-12-20"
+   },
+   "verdict": "real",
+   "date": "2026-12-20"
+  },
+  {
+   "id": "friends-335",
+   "flaw": "options",
+   "note": "'A talking cat' is an absurd joke option",
+   "judge": {
+    "model": "claude-sonnet-5-5",
+    "real": true,
+    "why": "A talking cat is an obvious joke option unlike the others.",
+    "date": "2026-12-20"
+   },
+   "verdict": "real",
+   "date": "2026-12-20"
+  },
+  {
+   "id": "friends-524",
+   "flaw": "giveaway",
+   "note": "Only the intellectual-inferiority option fits; question's 'highly intelligent' echoes it",
+   "confirmed": true,
+   "judge": {
+    "model": "claude-sonnet-5-5",
+    "real": true,
+    "why": "The question hints at intellectual inferiority via 'highly intelligent'; only that option fits.",
+    "date": "2026-12-20"
+   },
+   "verdict": "real",
+   "date": "2026-12-20"
+  },
+  {
+   "id": "friends-659",
+   "flaw": "giveaway",
+   "note": "Question says 'morning news program' and the answer repeats 'Morning'",
+   "confirmed": true,
+   "judge": {
+    "model": "claude-sonnet-5-5",
+    "real": true,
+    "why": "Question's 'morning news program' echoes 'The Morning Show'.",
+    "date": "2026-12-20"
+   },
+   "verdict": "real",
+   "date": "2026-12-20"
+  },
+  {
+   "id": "friends-688",
+   "flaw": "options",
+   "note": "'Dylan Sprouss' is a misspelled wrong option that is obviously broken.",
+   "judge": {
+    "model": "claude-sonnet-5-5",
+    "real": true,
+    "why": "Dylan Sprouss is a misspelled duplicate of the answer, a broken option.",
+    "date": "2026-12-20"
+   },
+   "verdict": "real",
+   "date": "2026-12-20"
+  },
+  {
+   "id": "friends-694",
+   "flaw": "options",
+   "note": "Wrong option 'As a special guest' means the same as the answer 'As a guest star'.",
+   "judge": {
+    "model": "claude-sonnet-5-5",
+    "real": true,
+    "why": "'Special guest' and 'guest star' are near synonyms, so options overlap.",
+    "date": "2026-12-20"
+   },
+   "verdict": "real",
+   "date": "2026-12-20"
+  },
+  {
+   "id": "friends-712",
+   "flaw": "ages",
+   "note": "Finale's ranking among most-watched changes over time; no date given.",
+   "judge": {
+    "model": "claude-sonnet-5-5",
+    "real": true,
+    "why": "Finale ranking could change over time and no date is given.",
+    "date": "2026-12-20"
+   },
+   "verdict": "real",
+   "date": "2026-12-20"
+  },
+  {
+   "id": "friends-793",
+   "flaw": "offensive",
+   "note": "Crude sexual insult content",
+   "judge": {
+    "model": "claude-sonnet-5-5",
+    "real": true,
+    "why": "Quoted insult is crude sexual content, but it is a fact from the show.",
+    "date": "2026-12-20"
+   },
+   "verdict": "real",
+   "date": "2026-12-20"
+  },
+  {
+   "id": "friends-813",
+   "flaw": "giveaway",
+   "note": "Question says she lived in England, so the British accent is obvious.",
+   "confirmed": true,
+   "judge": {
+    "model": "claude-sonnet-5-5",
+    "real": true,
+    "why": "Question says England and the answer is British; the other options don't fit.",
+    "date": "2026-12-20"
+   },
+   "verdict": "real",
+   "date": "2026-12-20"
+  },
+  {
+   "id": "friends-817",
+   "flaw": "unclear",
+   "note": "Asks in what season, but no character or show named",
+   "judge": {
+    "model": "claude-sonnet-5-5",
+    "real": true,
+    "why": "Show is not named and 'Amanda' is ambiguous; can't be understood alone.",
+    "date": "2026-12-20"
+   },
+   "verdict": "real",
+   "date": "2026-12-20"
+  },
+  {
+   "id": "friends-850",
+   "flaw": "unclear",
+   "note": "Does not say which Terry; cannot be answered without context",
+   "judge": {
+    "model": "claude-sonnet-5-5",
+    "real": true,
+    "why": "Doesn't say which Terry; also ages; unanswerable without context.",
+    "date": "2026-12-20"
+   },
+   "verdict": "real",
+   "date": "2026-12-20"
+  },
+  {
+   "id": "friends-893",
+   "flaw": "unclear",
+   "note": "Yes/no question paired with mismatched options; the format doesn't fit.",
+   "judge": {
+    "model": "claude-sonnet-5-5",
+    "real": true,
+    "why": "A yes/no question with mismatched options such as Middle class and Unknown is poorly formed.",
+    "date": "2026-12-20"
+   },
+   "verdict": "real",
+   "date": "2026-12-20"
+  },
+  {
+   "id": "friends-917",
+   "flaw": "options",
+   "note": "'They won contest' is broken, ungrammatical, and obviously wrong.",
+   "judge": {
+    "model": "claude-sonnet-5-5",
+    "real": true,
+    "why": "'They won contest' is ungrammatical and obviously wrong, unlike the other options.",
+    "date": "2026-12-20"
+   },
+   "verdict": "real",
+   "date": "2026-12-20"
+  },
+  {
+   "id": "friends-931",
+   "flaw": "unclear",
+   "note": "Question asks who Sid is while already naming him Sid; asks one thing poorly.",
+   "judge": {
+    "model": "claude-sonnet-5-5",
+    "real": true,
+    "why": "Asks who Sid is while naming Sid; the options include unrelated names.",
+    "date": "2026-12-20"
+   },
+   "verdict": "real",
+   "date": "2026-12-20"
+  },
+  {
+   "id": "general-1004",
+   "flaw": "ages",
+   "note": "Most populous country changes over time; no date given.",
+   "judge": {
+    "model": "claude-sonnet-5-5",
+    "real": true,
+    "why": "Most populous country changes over time and no date is given.",
+    "date": "2026-12-20"
+   },
+   "verdict": "real",
+   "date": "2026-12-20"
+  },
+  {
+   "id": "general-1724",
+   "flaw": "giveaway",
+   "note": "Question says 'skateboard' and the answer is 'Skateboarding'; the word gives it away.",
+   "confirmed": true,
+   "judge": {
+    "model": "claude-sonnet-5-5",
+    "real": true,
+    "why": "The question says 'skateboard' and the answer is 'Skateboarding'; it's an obvious giveaway.",
+    "date": "2026-12-20"
+   },
+   "verdict": "real",
+   "date": "2026-12-20"
+  },
+  {
+   "id": "general-1747",
+   "flaw": "options",
+   "note": "Rounders also has a diamond infield and bases, so it fits too",
+   "judge": {
+    "model": "claude-sonnet-5-5",
+    "real": true,
+    "why": "Rounders is also played on a diamond-shaped layout with bases, so multiple options fit.",
+    "date": "2026-12-20"
+   },
+   "verdict": "real",
+   "date": "2026-12-20"
+  },
+  {
+   "id": "general-1782",
+   "flaw": "giveaway",
+   "note": "Question names 'onion soup', which contains the answer 'Onions'.",
+   "confirmed": true,
+   "judge": {
+    "model": "claude-sonnet-5-5",
+    "real": true,
+    "why": "Question says 'onion soup' and the answer is Onions; a giveaway.",
+    "date": "2026-12-20"
+   },
+   "verdict": "real",
+   "date": "2026-12-20"
+  },
+  {
+   "id": "general-1847",
+   "flaw": "ages",
+   "note": "Population rankings change over time; no date given.",
+   "judge": {
+    "model": "claude-sonnet-5-5",
+    "real": true,
+    "why": "Population rankings change over time and no date is given.",
+    "date": "2026-12-20"
+   },
+   "verdict": "real",
+   "date": "2026-12-20"
+  },
+  {
+   "id": "general-2028",
+   "flaw": "giveaway",
+   "note": "The question's 'two-point' wording contains the answer 'Two'.",
+   "confirmed": true,
+   "judge": {
+    "model": "claude-sonnet-5-5",
+    "real": true,
+    "why": "The question wording 'two-point' repeats the answer 'Two', giving it away.",
+    "date": "2026-12-20"
+   },
+   "verdict": "real",
+   "date": "2026-12-20"
+  },
+  {
+   "id": "general-2089",
+   "flaw": "options",
+   "note": "Ridley Scott is a director, a different kind of thing from actors.",
+   "judge": {
+    "model": "claude-sonnet-5-5",
+    "real": true,
+    "why": "Ridley Scott is a director among actors; different kind of thing.",
+    "date": "2026-12-20"
+   },
+   "verdict": "real",
+   "date": "2026-12-20"
+  },
+  {
+   "id": "general-2370",
+   "flaw": "ages",
+   "note": "Largest oil exporter changes over time, and no date is given.",
+   "judge": {
+    "model": "claude-sonnet-5-5",
+    "real": true,
+    "why": "Top oil exporter changes over time and no date is given.",
+    "date": "2026-12-20"
+   },
+   "verdict": "real",
+   "date": "2026-12-20"
+  },
+  {
+   "id": "general-2402",
+   "flaw": "unclear",
+   "note": "Question asks for rust process, but corrosion fits better and is not the marked answer.",
+   "judge": {
+    "model": "claude-sonnet-5-5",
+    "real": true,
+    "why": "Corrosion fits the question better than oxidation; the keyed answer is arguable.",
+    "date": "2026-12-20"
+   },
+   "verdict": "real",
+   "date": "2026-12-20"
+  },
+  {
+   "id": "general-2849",
+   "flaw": "options",
+   "note": "'Over a century' and 'Nearly 200 years' both describe the span, so two options overlap.",
+   "judge": {
+    "model": "claude-sonnet-5-5",
+    "real": true,
+    "why": "'Over a century' and 'Nearly 200 years' overlap, so both could be correct.",
+    "date": "2026-12-20"
+   },
+   "verdict": "real",
+   "date": "2026-12-20"
+  },
+  {
+   "id": "general-3068",
+   "flaw": "giveaway",
+   "note": "Answer repeats 'Draw four' from the stem's 'Wild Draw Four', so it is clued.",
+   "confirmed": true,
+   "judge": {
+    "model": "claude-sonnet-5-5",
+    "real": true,
+    "why": "The answer repeating 'Draw four' from the stem is a giveaway.",
+    "date": "2026-12-20"
+   },
+   "verdict": "real",
+   "date": "2026-12-20"
+  },
+  {
+   "id": "general-3808",
+   "flaw": "unclear",
+   "note": "Answer gives two names for one victim, so it is ambiguous",
+   "judge": {
+    "model": "claude-sonnet-5-5",
+    "real": true,
+    "why": "The answer gives two names, and the victim is ambiguous; the question is unclear.",
+    "date": "2026-12-20"
+   },
+   "verdict": "real",
+   "date": "2026-12-20"
+  },
+  {
+   "id": "general-3831",
+   "flaw": "giveaway",
+   "note": "The question's 'cry wolf' reference already contains the answer 'wolf'.",
+   "confirmed": true,
+   "judge": {
+    "model": "claude-sonnet-5-5",
+    "real": true,
+    "why": "'Cry wolf' contains the answer word 'wolf', so the answer is given away.",
+    "date": "2026-12-20"
+   },
+   "verdict": "real",
+   "date": "2026-12-20"
+  },
+  {
+   "id": "general-3966",
+   "flaw": "options",
+   "note": "\"A hidden gift\" is a near-synonym of the correct answer, creating ambiguity",
+   "judge": {
+    "model": "claude-sonnet-5-5",
+    "real": true,
+    "why": "'A hidden gift' is nearly synonymous with the correct answer, creating ambiguity.",
+    "date": "2026-12-20"
+   },
+   "verdict": "real",
+   "date": "2026-12-20"
+  },
+  {
+   "id": "general-3978",
+   "flaw": "giveaway",
+   "note": "Only 'A small amount' is a meaning phrase; other options are single nouns.",
+   "confirmed": true,
+   "judge": {
+    "model": "claude-sonnet-5-5",
+    "real": true,
+    "why": "Only the answer is a meaning phrase; the other options are single nouns that do not fit.",
+    "date": "2026-12-20"
+   },
+   "verdict": "real",
+   "date": "2026-12-20"
+  },
+  {
+   "id": "general-4063",
+   "flaw": "options",
+   "note": "Wrong option 'Daniel Fahrenheit' nearly duplicates the correct answer.",
+   "judge": {
+    "model": "claude-sonnet-5-5",
+    "real": true,
+    "why": "Near-duplicate options like 'Daniel Fahrenheit' and 'Gabriel Fahrenheit' are partial names, and the correct one is the full name; muddled.",
+    "date": "2026-12-20"
+   },
+   "verdict": "real",
+   "date": "2026-12-20"
+  },
+  {
+   "id": "general-4075",
+   "flaw": "giveaway",
+   "note": "Question contains the answer's words 'service mark'; 'Service symbol' is near-duplicate",
+   "confirmed": true,
+   "judge": {
+    "model": "claude-sonnet-5-5",
+    "real": true,
+    "why": "Question says 'service mark' and the answer repeats it.",
+    "date": "2026-12-20"
+   },
+   "verdict": "real",
+   "date": "2026-12-20"
+  },
+  {
+   "id": "general-4100",
+   "flaw": "unclear",
+   "note": "Question describes adaptation of foreign words, but answer names a specific glossary term.",
+   "judge": {
+    "model": "claude-sonnet-5-5",
+    "real": true,
+    "why": "Hobson-Jobson is a specific term for anglicized Indian words, not the general linguistic term asked.",
+    "date": "2026-12-20"
+   },
+   "verdict": "real",
+   "date": "2026-12-20"
+  },
+  {
+   "id": "general-4118",
+   "flaw": "options",
+   "note": "'The king is trapped' is a near-synonym of the answer 'helpless'.",
+   "judge": {
+    "model": "claude-sonnet-5-5",
+    "real": true,
+    "why": "'Trapped' and 'helpless' are near synonyms, so options overlap with the answer.",
+    "date": "2026-12-20"
+   },
+   "verdict": "real",
+   "date": "2026-12-20"
+  },
+  {
+   "id": "general-4312",
+   "flaw": "options",
+   "note": "Bare asterisk option duplicates the answer's symbol and confuses with the marker.",
+   "judge": {
+    "model": "claude-sonnet-5-5",
+    "real": true,
+    "why": "Options are mixed symbols and '*' and '*/' are confusing and nearly duplicate the answer; answer is also unmarked.",
+    "date": "2026-12-20"
+   },
+   "verdict": "real",
+   "date": "2026-12-20"
+  },
+  {
+   "id": "general-4320",
+   "flaw": "giveaway",
+   "note": "Question repeats the answer's number, 90, in its wording",
+   "confirmed": true,
+   "judge": {
+    "model": "claude-sonnet-5-5",
+    "real": true,
+    "why": "Question's 90-ball wording repeats the answer's number.",
+    "date": "2026-12-20"
+   },
+   "verdict": "real",
+   "date": "2026-12-20"
+  },
+  {
+   "id": "general-4346",
+   "flaw": "unclear",
+   "note": "Ambiguous: 'modern paper quantities' does not specify a clear, single standard bundle size.",
+   "judge": {
+    "model": "claude-sonnet-5-5",
+    "real": true,
+    "why": "Bundle size varies; question is vague about standard.",
+    "date": "2026-12-20"
+   },
+   "verdict": "real",
+   "date": "2026-12-20"
+  },
+  {
+   "id": "general-4415",
+   "flaw": "options",
+   "note": "Wrong option 'Alphabetical' just restates the question's wording, not a term.",
+   "judge": {
+    "model": "claude-sonnet-5-5",
+    "real": true,
+    "why": "'Alphabetical' just restates the question and is not a term; weak distractor.",
+    "date": "2026-12-20"
+   },
+   "verdict": "real",
+   "date": "2026-12-20"
+  },
+  {
+   "id": "general-531",
+   "flaw": "options",
+   "note": "Treble is also a common term for three goals, so it is a correct synonym",
+   "judge": {
+    "model": "claude-sonnet-5-5",
+    "real": true,
+    "why": "Treble is sometimes used for three goals, and Triple is also close, so there are multiple valid answers.",
+    "date": "2026-12-20"
+   },
+   "verdict": "real",
+   "date": "2026-12-20"
+  },
+  {
+   "id": "general-752",
+   "flaw": "ages",
+   "note": "Medal totals change over time and the question gives no date",
+   "judge": {
+    "model": "claude-sonnet-5-5",
+    "real": true,
+    "why": "Medal totals change over time and no date is given.",
+    "date": "2026-12-20"
+   },
+   "verdict": "real",
+   "date": "2026-12-20"
+  },
+  {
+   "id": "general-760",
+   "flaw": "ages",
+   "note": "Most World Cup titles is a running count that changes over time; no date given.",
+   "judge": {
+    "model": "claude-sonnet-5-5",
+    "real": true,
+    "why": "World Cup title counts change with each tournament and no date is given.",
+    "date": "2026-12-20"
+   },
+   "verdict": "real",
+   "date": "2026-12-20"
+  },
+  {
+   "id": "general-840",
+   "flaw": "giveaway",
+   "note": "Question contains the answer's own word 'solo' in its description",
+   "confirmed": true,
+   "judge": {
+    "model": "claude-sonnet-5-5",
+    "real": true,
+    "why": "Question's description includes 'solo', echoing the answer directly.",
+    "date": "2026-12-20"
+   },
+   "verdict": "real",
+   "date": "2026-12-20"
+  },
+  {
+   "id": "general-901",
+   "flaw": "giveaway",
+   "note": "Question says 'Chinese philosophy, central to Taoism', pointing directly to Tao",
+   "confirmed": true,
+   "judge": {
+    "model": "claude-sonnet-5-5",
+    "real": true,
+    "why": "Tao is named in the stem as 'Taoism'; the answer's root word is given away.",
+    "date": "2026-12-20"
+   },
+   "verdict": "real",
+   "date": "2026-12-20"
+  },
+  {
+   "id": "geography-015",
+   "flaw": "ages",
+   "note": "Car and population counts change over time; no date given",
+   "judge": {
+    "model": "claude-sonnet-5-5",
+    "real": true,
+    "why": "Counts change over time and the question gives no date.",
+    "date": "2026-12-20"
+   },
+   "verdict": "real",
+   "date": "2026-12-20"
+  },
+  {
+   "id": "geography-1024",
+   "flaw": "giveaway",
+   "note": "Question says 'Syria' and the answer is 'Syrian Desert', sharing its words.",
+   "confirmed": true,
+   "judge": {
+    "model": "claude-sonnet-5-5",
+    "real": true,
+    "why": "Syria in the question and Syrian Desert share a word; answer is given away.",
+    "date": "2026-12-20"
+   },
+   "verdict": "real",
+   "date": "2026-12-20"
+  },
+  {
+   "id": "geography-1234",
+   "flaw": "ages",
+   "note": "Time zone count can change over time; no date given.",
+   "judge": {
+    "model": "claude-sonnet-5-5",
+    "real": true,
+    "why": "Mexico's time zones changed in 2022; no date is given.",
+    "date": "2026-12-20"
+   },
+   "verdict": "real",
+   "date": "2026-12-20"
+  },
+  {
+   "id": "geography-430",
+   "flaw": "ages",
+   "note": "Volcano counts and shares change over time; no date given",
+   "judge": {
+    "model": "claude-sonnet-5-5",
+    "real": true,
+    "why": "Volcano counts and shares are estimates that change; no date given.",
+    "date": "2026-12-20"
+   },
+   "verdict": "real",
+   "date": "2026-12-20"
+  },
+  {
+   "id": "geography-540",
+   "flaw": "ages",
+   "note": "Largest maize producer changes over time; no year given.",
+   "judge": {
+    "model": "claude-sonnet-5-5",
+    "real": true,
+    "why": "Top producer rankings change over time and no year is given.",
+    "date": "2026-12-20"
+   },
+   "verdict": "real",
+   "date": "2026-12-20"
+  },
+  {
+   "id": "geography-541",
+   "flaw": "ages",
+   "note": "Largest soybean producer changes over time; no date given",
+   "judge": {
+    "model": "claude-sonnet-5-5",
+    "real": true,
+    "why": "Top producer could change over time and no date is given, though Brazil has led for years.",
+    "date": "2026-12-20"
+   },
+   "verdict": "real",
+   "date": "2026-12-20"
+  },
+  {
+   "id": "geography-601",
+   "flaw": "giveaway",
+   "note": "Question says \"Hawaii\" and the answer repeats it as \"Hawaiian\".",
+   "confirmed": true,
+   "judge": {
+    "model": "claude-sonnet-5-5",
+    "real": true,
+    "why": "The question's 'Hawaii' leads straight to 'Hawaiian Islands', so it's a giveaway.",
+    "date": "2026-12-20"
+   },
+   "verdict": "real",
+   "date": "2026-12-20"
+  },
+  {
+   "id": "geography-604",
+   "flaw": "giveaway",
+   "note": "Question says 'contains Italy' and names the Italian Peninsula's own words",
+   "confirmed": true,
+   "judge": {
+    "model": "claude-sonnet-5-5",
+    "real": true,
+    "why": "The question says 'contains Italy' and the answer is the 'Italian Peninsula', so only one option fits.",
+    "date": "2026-12-20"
+   },
+   "verdict": "real",
+   "date": "2026-12-20"
+  },
+  {
+   "id": "geography-767",
+   "flaw": "options",
+   "note": "Transform and strike-slip boundaries mean the same thing.",
+   "judge": {
+    "model": "claude-sonnet-5-5",
+    "real": true,
+    "why": "Transform and strike-slip boundaries are essentially the same thing.",
+    "date": "2026-12-20"
+   },
+   "verdict": "real",
+   "date": "2026-12-20"
+  },
+  {
+   "id": "history-017",
+   "flaw": "ages",
+   "note": "'Currently circulating' currency changes over time; no date given.",
+   "judge": {
+    "model": "claude-sonnet-5-5",
+    "real": true,
+    "why": "'Currently circulating' is timebound without a date, and the currency lineup could change.",
+    "date": "2026-12-20"
+   },
+   "verdict": "real",
+   "date": "2026-12-20"
+  },
+  {
+   "id": "history-399",
+   "flaw": "giveaway",
+   "note": "Answer shares the distinctive word 'Erie' with the stem, which wrong options do not.",
+   "confirmed": true,
+   "judge": {
+    "model": "claude-sonnet-5-5",
+    "real": true,
+    "why": "Answer 'Erie Canal' repeats 'Erie' from the stem, giving it away.",
+    "date": "2026-12-20"
+   },
+   "verdict": "real",
+   "date": "2026-12-20"
+  },
+  {
+   "id": "history-980",
+   "flaw": "giveaway",
+   "note": "Correct answer repeats the question's word 'beard'; wording gives it away.",
+   "confirmed": true,
+   "judge": {
+    "model": "claude-sonnet-5-5",
+    "real": true,
+    "why": "'Beard tax' repeats the stem's beard wording, giving it away.",
+    "date": "2026-12-20"
+   },
+   "verdict": "real",
+   "date": "2026-12-20"
+  },
+  {
+   "id": "history-983",
+   "flaw": "giveaway",
+   "note": "The question names Azov, which is repeated in the answer 'Azov campaigns'.",
+   "confirmed": true,
+   "judge": {
+    "model": "claude-sonnet-5-5",
+    "real": true,
+    "why": "Azov appears in both the question and the answer, so the question is a giveaway.",
+    "date": "2026-12-20"
+   },
+   "verdict": "real",
+   "date": "2026-12-20"
+  },
+  {
+   "id": "music-473",
+   "flaw": "giveaway",
+   "note": "Question names 'The B-52's' as the album title and the answer matches it",
+   "confirmed": true,
+   "judge": {
+    "model": "claude-sonnet-5-5",
+    "real": true,
+    "why": "Album title matches the band name in the question, giving away the answer.",
+    "date": "2026-12-20"
+   },
+   "verdict": "real",
+   "date": "2026-12-20"
+  },
+  {
+   "id": "music-511",
+   "flaw": "offensive",
+   "note": "Distractor option contains crude profanity",
+   "judge": {
+    "model": "claude-sonnet-5-5",
+    "real": true,
+    "why": "Option is a real album title with profanity; crude wording is a minor issue.",
+    "date": "2026-12-20"
+   },
+   "verdict": "real",
+   "date": "2026-12-20"
+  },
+  {
+   "id": "music-642",
+   "flaw": "options",
+   "note": "Distractor 'Husker Du' is the same band named in the question",
+   "judge": {
+    "model": "claude-sonnet-5-5",
+    "real": true,
+    "why": "Husker Du is the former band named in the question, so it's a nonsensical distractor.",
+    "date": "2026-12-20"
+   },
+   "verdict": "real",
+   "date": "2026-12-20"
+  },
+  {
+   "id": "music-646",
+   "flaw": "options",
+   "note": "Wrong option 'The Bad Seeds' means the same as the correct answer",
+   "judge": {
+    "model": "claude-sonnet-5-5",
+    "real": true,
+    "why": "'The Bad Seeds' nearly duplicates the correct answer, and the question is ambiguous.",
+    "date": "2026-12-20"
+   },
+   "verdict": "real",
+   "date": "2026-12-20"
+  },
+  {
+   "id": "music-825",
+   "flaw": "unclear",
+   "note": "Asks whose house band, but Stax's house band was not any singer's; answer fits loosely.",
+   "judge": {
+    "model": "claude-sonnet-5-5",
+    "real": true,
+    "why": "Booker T. & the M.G.'s weren't any one singer's house band; premise is flawed.",
+    "date": "2026-12-20"
+   },
+   "verdict": "real",
+   "date": "2026-12-20"
+  },
+  {
+   "id": "music-919",
+   "flaw": "ages",
+   "note": "Grammy records change over time; no date given",
+   "judge": {
+    "model": "claude-sonnet-5-5",
+    "real": true,
+    "why": "Grammy win record can change; no date given.",
+    "date": "2026-12-20"
+   },
+   "verdict": "real",
+   "date": "2026-12-20"
+  },
+  {
+   "id": "mythology-religion-093",
+   "flaw": "giveaway",
+   "note": "Question says 'Eightfold', which states the answer directly",
+   "confirmed": true,
+   "judge": {
+    "model": "claude-sonnet-5-5",
+    "real": true,
+    "why": "The question says 'Eightfold' and the answer is Eight; it gives the answer away.",
+    "date": "2026-12-20"
+   },
+   "verdict": "real",
+   "date": "2026-12-20"
+  },
+  {
+   "id": "mythology-religion-128",
+   "flaw": "giveaway",
+   "note": "Question contains 'Benedict', which is the answer's own root word",
+   "confirmed": true,
+   "judge": {
+    "model": "claude-sonnet-5-5",
+    "real": true,
+    "why": "'Benedict' in the question points to Benedictines, a clear giveaway.",
+    "date": "2026-12-20"
+   },
+   "verdict": "real",
+   "date": "2026-12-20"
+  },
+  {
+   "id": "mythology-religion-699",
+   "flaw": "giveaway",
+   "note": "Question says 'baptized', and the answer repeats the word 'Baptist'",
+   "confirmed": true,
+   "judge": {
+    "model": "claude-sonnet-5-5",
+    "real": true,
+    "why": "'Baptized' and 'Baptist' share a word, which gives away the answer.",
+    "date": "2026-12-20"
+   },
+   "verdict": "real",
+   "date": "2026-12-20"
+  },
+  {
+   "id": "science-technology-336",
+   "flaw": "giveaway",
+   "note": "Question's own phrasing names Glenn Seaborg, matching the answer Seaborgium.",
+   "confirmed": true,
+   "judge": {
+    "model": "claude-sonnet-5-5",
+    "real": true,
+    "why": "The question names Seaborg and the answer is Seaborgium; a giveaway.",
+    "date": "2026-12-20"
+   },
+   "verdict": "real",
+   "date": "2026-12-20"
+  },
+  {
+   "id": "science-technology-815",
+   "flaw": "options",
+   "note": "'Uran' is the German name for uranium, so it means the same as the answer.",
+   "judge": {
+    "model": "claude-sonnet-5-5",
+    "real": true,
+    "why": "Uran means uranium, and Ununbium and Upsilon are not planets' elements; Uran duplicates the answer.",
+    "date": "2026-12-20"
+   },
+   "verdict": "real",
+   "date": "2026-12-20"
+  },
+  {
+   "id": "space-astronomy-1123",
+   "flaw": "options",
+   "note": "Wrong options are absurd and of mixed kinds (Moon, Earth mass, multiples)",
+   "judge": {
+    "model": "claude-sonnet-5-5",
+    "real": true,
+    "why": "Distractors are absurd and mixed in kind.",
+    "date": "2026-12-20"
+   },
+   "verdict": "real",
+   "date": "2026-12-20"
+  },
+  {
+   "id": "space-astronomy-116",
+   "flaw": "options",
+   "note": "Correct answer is a group of moons, not a single moon like the others",
+   "judge": {
+    "model": "claude-sonnet-5-5",
+    "real": true,
+    "why": "The correct answer is a group, not a single moon; the question is also flawed.",
+    "date": "2026-12-20"
+   },
+   "verdict": "real",
+   "date": "2026-12-20"
+  },
+  {
+   "id": "space-astronomy-163",
+   "flaw": "ages",
+   "note": "Moon counts change over time and the question gives no date.",
+   "judge": {
+    "model": "claude-sonnet-5-5",
+    "real": true,
+    "why": "Moon counts change with discoveries and no date is given, though Pluto vs Eris is unsettled.",
+    "date": "2026-12-20"
+   },
+   "verdict": "real",
+   "date": "2026-12-20"
+  },
+  {
+   "id": "space-astronomy-235",
+   "flaw": "unclear",
+   "note": "Schwabe cycle is sunspot cycle; the polarity flip is the Hale cycle",
+   "judge": {
+    "model": "claude-sonnet-5-5",
+    "real": true,
+    "why": "The polarity flip is the Hale cycle; the answer mismatches the question.",
+    "date": "2026-12-20"
+   },
+   "verdict": "real",
+   "date": "2026-12-20"
+  },
+  {
+   "id": "space-astronomy-462",
+   "flaw": "unclear",
+   "note": "Asks for the Japanese name, but the answer is the English acronym SLIM.",
+   "judge": {
+    "model": "claude-sonnet-5-5",
+    "real": true,
+    "why": "Asks for the 'Japanese name' but the answer is an English acronym; mismatch.",
+    "date": "2026-12-20"
+   },
+   "verdict": "real",
+   "date": "2026-12-20"
+  },
+  {
+   "id": "space-astronomy-697",
+   "flaw": "options",
+   "note": "'Inside rings' is an absurd wrong option, not a plausible location.",
+   "judge": {
+    "model": "claude-sonnet-5-5",
+    "real": true,
+    "why": "'Inside rings' is not a plausible location; it is an absurd distractor.",
+    "date": "2026-12-20"
+   },
+   "verdict": "real",
+   "date": "2026-12-20"
+  },
+  {
+   "id": "space-astronomy-834",
+   "flaw": "unclear",
+   "note": "Confusing stem; asks thickness in sea-level terms, answer is pressure-like",
+   "judge": {
+    "model": "claude-sonnet-5-5",
+    "real": true,
+    "why": "Stem is garbled, mixing pressure with thickness and awkwardly worded.",
+    "date": "2026-12-20"
+   },
+   "verdict": "real",
+   "date": "2026-12-20"
+  },
+  {
+   "id": "sports-312",
+   "flaw": "options",
+   "note": "EPFL is a university, an absurd option for a football body",
+   "judge": {
+    "model": "claude-sonnet-5-5",
+    "real": true,
+    "why": "EPFL is a Swiss university, a different kind of thing from the sports bodies.",
+    "date": "2026-12-20"
+   },
+   "verdict": "real",
+   "date": "2026-12-20"
+  },
+  {
+   "id": "sports-680",
+   "flaw": "giveaway",
+   "note": "Question's own wording 'knocked down' and 'unable to get up' describes the answer 'Knockout'.",
+   "confirmed": true,
+   "judge": {
+    "model": "claude-sonnet-5-5",
+    "real": true,
+    "why": "Stem describes a knockout, giving away 'Knockout' by definition.",
+    "date": "2026-12-20"
+   },
+   "verdict": "real",
+   "date": "2026-12-20"
+  },
+  {
+   "id": "world-cultures-002",
+   "flaw": "unclear",
+   "note": "Asks about speakers, but the correct answer counts inhabitants; options mix kinds of answers.",
+   "judge": {
+    "model": "claude-sonnet-5-5",
+    "real": true,
+    "why": "Options mix counts with 'Only the elderly', and the answer says inhabitants; the question is muddled.",
+    "date": "2026-12-20"
+   },
+   "verdict": "real",
+   "date": "2026-12-20"
+  },
+  {
+   "id": "world-cultures-085",
+   "flaw": "ages",
+   "note": "Speaker counts change over time and no date is given.",
+   "judge": {
+    "model": "claude-sonnet-5-5",
+    "real": true,
+    "why": "Speaker counts change over time and no date is given.",
+    "date": "2026-12-20"
+   },
+   "verdict": "real",
+   "date": "2026-12-20"
+  },
+  {
+   "id": "world-cultures-1193",
+   "flaw": "options",
+   "note": "'Nosotros vs vosotros' is Spanish, not a Tok Pisin option, so it is a different kind.",
+   "judge": {
+    "model": "claude-sonnet-5-5",
+    "real": true,
+    "why": "Spanish option is a different kind of thing, and the others are also pronoun pairs; absurd distractor.",
+    "date": "2026-12-20"
+   },
+   "verdict": "real",
+   "date": "2026-12-20"
+  },
+  {
+   "id": "world-cultures-1322",
+   "flaw": "giveaway",
+   "note": "Question's word 'greeting' points directly to the answer 'Hello'.",
+   "confirmed": true,
+   "judge": {
+    "model": "claude-sonnet-5-5",
+    "real": true,
+    "why": "'Greeting' hints at 'Hello', but the other options aren't greetings, so only one option fits the question's category.",
+    "date": "2026-12-20"
+   },
+   "verdict": "real",
+   "date": "2026-12-20"
+  },
+  {
+   "id": "world-cultures-1425",
+   "flaw": "options",
+   "note": "Distractor Atithi devo means the same concept as the answer.",
+   "judge": {
+    "model": "claude-sonnet-5-5",
+    "real": true,
+    "why": "Atithi devo is a Sanskrit concept with the same meaning as the answer.",
+    "date": "2026-12-20"
+   },
+   "verdict": "real",
+   "date": "2026-12-20"
+  },
+  {
+   "id": "world-cultures-1461",
+   "flaw": "options",
+   "note": "Distractor 'Bento generic' is a broken, nonsensical option",
+   "judge": {
+    "model": "claude-sonnet-5-5",
+    "real": true,
+    "why": "'Bento generic' is a broken, nonsensical option, and Obento also overlaps the answer's meaning.",
+    "date": "2026-12-20"
+   },
+   "verdict": "real",
+   "date": "2026-12-20"
+  },
+  {
+   "id": "world-cultures-1522",
+   "flaw": "giveaway",
+   "note": "Question already contains 'Walpurgis Night', nearly the answer's own words.",
+   "confirmed": true,
+   "judge": {
+    "model": "claude-sonnet-5-5",
+    "real": true,
+    "why": "The question gives 'Walpurgis Night' and the answer is 'Walpurgisnacht', its direct translation.",
+    "date": "2026-12-20"
+   },
+   "verdict": "real",
+   "date": "2026-12-20"
+  },
+  {
+   "id": "world-cultures-172",
+   "flaw": "options",
+   "note": "Wrong option 'Evil eye stone' means the same as the correct answer.",
+   "judge": {
+    "model": "claude-sonnet-5-5",
+    "real": true,
+    "why": "'Evil eye stone' is a translation of the answer, so it means the same.",
+    "date": "2026-12-20"
+   },
+   "verdict": "real",
+   "date": "2026-12-20"
+  },
+  {
+   "id": "world-cultures-452",
+   "flaw": "giveaway",
+   "note": "Question says 'bowing' and the answer is 'Big bow', so the word gives it away",
+   "confirmed": true,
+   "judge": {
+    "model": "claude-sonnet-5-5",
+    "real": true,
+    "why": "Question is garbled, includes the Korean word and answer options are odd English glosses; 'bowing' also gives away 'Big bow'.",
+    "date": "2026-12-20"
+   },
+   "verdict": "real",
+   "date": "2026-12-20"
+  },
+  {
+   "id": "world-cultures-497",
+   "flaw": "options",
+   "note": "'Bali alone only' and 'only' options are awkward and unlike the others",
+   "judge": {
+    "model": "claude-sonnet-5-5",
+    "real": true,
+    "why": "'Bali alone only' and the 'only' options are awkward fillers and signal Java as the answer.",
+    "date": "2026-12-20"
+   },
+   "verdict": "real",
+   "date": "2026-12-20"
+  },
+  {
+   "id": "world-cultures-526",
+   "flaw": "options",
+   "note": "Wrong options 'El silbo' and 'Silbo' mean the same thing",
+   "judge": {
+    "model": "claude-sonnet-5-5",
+    "real": true,
+    "why": "El silbo and Silbo are the same language, so the two options are duplicates.",
+    "date": "2026-12-20"
+   },
+   "verdict": "real",
+   "date": "2026-12-20"
+  },
+  {
+   "id": "world-cultures-1361",
+   "flaw": "giveaway",
+   "note": "Question repeats the answer's own spelling, Þorrablót, which gives it away.",
+   "confirmed": true,
+   "judge": {
+    "model": "claude-sonnet-5-5",
+    "real": true,
+    "why": "Stem includes the answer's name, only transliterated; this gives it away.",
+    "date": "2026-12-20"
+   },
+   "verdict": "real",
+   "date": "2026-12-20"
+  },
+  {
+   "id": "geography-373",
+   "flaw": "giveaway",
+   "note": "Question contains 'Panama', which is the answer's own first word.",
+   "confirmed": true,
+   "judge": {
+    "model": "claude-sonnet-5-5",
+    "real": true,
+    "why": "Shared word Panama is in the question and the answer's name; only option with 'Panama' is a giveaway.",
+    "date": "2026-12-20"
+   },
+   "verdict": "false",
+   "date": "2026-12-20"
+  },
+  {
+   "id": "geography-513",
+   "flaw": "giveaway",
+   "note": "Question names Singapore and the answer is also Singapore, so it's given away.",
+   "confirmed": true,
+   "judge": {
+    "model": "claude-sonnet-5-5",
+    "real": true,
+    "why": "Answer repeats the question's own word Singapore; a city-state capital question is trivially given away.",
+    "date": "2026-12-20"
+   },
+   "verdict": "false",
+   "date": "2026-12-20"
+  },
+  {
+   "id": "geography-830",
+   "flaw": "options",
+   "note": "Monte Carlo is a district of Monaco, overlapping the correct answer",
+   "judge": {
+    "model": "claude-sonnet-5-5",
+    "real": true,
+    "why": "Monte Carlo is a district of Monaco, but not the same thing as the capital; arguably overlapping though.",
+    "date": "2026-12-20"
+   },
+   "verdict": "false",
+   "date": "2026-12-20"
+  },
+  {
+   "id": "general-4077",
+   "flaw": "options",
+   "note": "Dinkus is essentially the same section-break symbol as the answer.",
+   "judge": {
+    "model": "claude-sonnet-5-5",
+    "real": true,
+    "why": "Dinkus is a different symbol from the asterism; the question is also about section breaks.",
+    "date": "2026-12-20"
+   },
+   "verdict": "false",
+   "date": "2026-12-20"
+  },
+  {
+   "id": "catchphrases-226",
+   "flaw": "unclear",
+   "note": "Keyed answer Frozone doesn't fit the question; the super suit line is Mr. Incredible's, a distractor.",
+   "judge": {
+    "model": "claude-sonnet-5-5",
+    "real": true,
+    "why": "The line is Mr. Incredible's, but the key says Frozone; the keyed answer mismatches the question.",
+    "date": "2026-12-20"
+   },
+   "verdict": "false",
+   "date": "2026-12-20"
+  },
+  {
+   "id": "business-brands-421",
+   "flaw": "giveaway",
+   "note": "Only the correct answer is worn on a finger, so the question gives it away.",
+   "confirmed": true,
+   "judge": {
+    "model": "claude-sonnet-5-5",
+    "real": true,
+    "why": "Only a pipe ring fits 'worn on the finger'; the clue is a giveaway.",
+    "date": "2026-12-20"
+   },
+   "verdict": "real",
+   "date": "2026-12-20"
+  },
+  {
+   "id": "big-bang-theory-965",
+   "flaw": "unclear",
+   "note": "Question asks about Zack's company, but the answer is hard to tie; options vague",
+   "judge": {
+    "model": "claude-sonnet-5-5",
+    "real": true,
+    "why": "Question is vague and answer 'Designs menus' is hard to tie to the show.",
+    "date": "2026-12-20"
+   },
+   "verdict": "real",
    "date": "2026-12-20"
   }
  ]

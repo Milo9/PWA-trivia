@@ -8,21 +8,21 @@
       "easy": 99,
       "medium": 218,
       "tricky": 275,
-      "hard": 200,
-      "expert": 83
+      "hard": 201,
+      "expert": 82
     }
   },
   {
     "id": "big-bang-theory",
     "name": "The Big Bang Theory",
     "file": "questions/big-bang-theory.json",
-    "questionCount": 887,
+    "questionCount": 885,
     "difficultyCounts": {
       "easy": 38,
       "medium": 179,
-      "tricky": 207,
+      "tricky": 206,
       "hard": 249,
-      "expert": 214
+      "expert": 213
     }
   },
   {
@@ -35,8 +35,8 @@
       "easy": 186,
       "medium": 277,
       "tricky": 279,
-      "hard": 238,
-      "expert": 188
+      "hard": 239,
+      "expert": 187
     }
   },
   {
@@ -63,8 +63,8 @@
       "easy": 337,
       "medium": 496,
       "tricky": 396,
-      "hard": 230,
-      "expert": 99
+      "hard": 231,
+      "expert": 98
     }
   },
   {
@@ -89,9 +89,9 @@
     "questionCount": 999,
     "difficultyCounts": {
       "easy": 112,
-      "medium": 206,
+      "medium": 207,
       "tricky": 270,
-      "hard": 238,
+      "hard": 237,
       "expert": 173
     }
   },
@@ -144,8 +144,8 @@
     "dupeGroup": "general",
     "questionCount": 548,
     "difficultyCounts": {
-      "easy": 288,
-      "medium": 177,
+      "easy": 287,
+      "medium": 178,
       "tricky": 70,
       "hard": 12,
       "expert": 1
@@ -156,9 +156,9 @@
     "name": "Food & Drink",
     "file": "questions/food-drink.json",
     "dupeGroup": "general",
-    "questionCount": 1405,
+    "questionCount": 1404,
     "difficultyCounts": {
-      "easy": 214,
+      "easy": 213,
       "medium": 345,
       "tricky": 333,
       "hard": 327,
@@ -172,8 +172,8 @@
     "dupeGroup": "general",
     "questionCount": 704,
     "difficultyCounts": {
-      "easy": 156,
-      "medium": 151,
+      "easy": 155,
+      "medium": 152,
       "tricky": 137,
       "hard": 139,
       "expert": 121
@@ -211,13 +211,13 @@
     "id": "business-brands",
     "name": "Business & Brands",
     "file": "questions/business-brands.json",
-    "questionCount": 1836,
+    "questionCount": 1835,
     "difficultyCounts": {
       "easy": 177,
       "medium": 259,
       "tricky": 381,
       "hard": 514,
-      "expert": 505
+      "expert": 504
     }
   },
   {
@@ -241,8 +241,8 @@
     "dupeGroup": "general",
     "questionCount": 925,
     "difficultyCounts": {
-      "easy": 331,
-      "medium": 365,
+      "easy": 330,
+      "medium": 366,
       "tricky": 167,
       "hard": 51,
       "expert": 11
