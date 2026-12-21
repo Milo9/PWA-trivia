@@ -59,7 +59,7 @@ function checkLog(startedAt) {
   for (const [id, evs] of runs) {
     const start = evs.find((e) => ["run_start", "exam_start", "judge_start"].includes(e.type));
     if (!start) continue;
-    const what = `${{ exam_start: "exam", judge_start: "judging" }[start.type] || { "dupe-hunt": "duplicate hunt", "grade-difficulty": "grading", "vet-draft": "draft vetting" }[start.tool] || (start.check === "fact" ? "fact recheck" : "read")} on ${start.model}`;
+    const what = `${{ exam_start: "exam", judge_start: "judging" }[start.type] || { "dupe-hunt": "duplicate hunt", "grade-difficulty": "grading", "vet-draft": "draft vetting", "draft-from-article": "question drafting" }[start.tool] || (start.check === "fact" ? "fact recheck" : "read")} on ${start.model}`;
     const recent = (e) => new Date(e.ts) >= startedAt;
     if (recent(start)) say(`start:${id}`, `STARTED ${what}${start.todo ? `: ${start.todo} questions` : ""}`);
     for (const e of evs.filter(recent)) {

@@ -163,3 +163,40 @@ test("a timeout splits the batch on a free model, but stops a paid run", () => {
   useProvider("gemini", "gemini-3.5-flash-lite");
   assert.equal(tooBig(timeout), true);
 });
+
+test("drafting from an article: public questions shown, bad entries dropped, resumes after a stop", async () => {
+  const D = require("../scripts/draft-from-article.js");
+  const { useProvider } = require("../scripts/second-opinion.js");
+  useProvider("gemini", "gemini-3.1-flash-lite");
+  const topics = D.readTopics("# comment\nPeafowl | animals-nature | peacock\nKaraoke | music", new Set(["animals-nature", "music"]));
+  assert.equal(D.alreadyAsked(["Bogotá"], [{ question: "What is the capital of Colombia?", answer: "Bogota" }, { question: "Which city is Bogotá's rival?", answer: "Medellín" }]).length, 2);
+  assert.throws(() => D.readTopics("Peafowl | birds", new Set(["music"])), /category/);
+  const bank = [{ question: "Which bird is sacred to Hera?", answer: "The peacock" }, { question: "What is a pea?", answer: "A seed" }];
+  const text = "Peafowl roost in trees at night. In 2004 the inventor won an Ig Nobel Prize for it.";
+  const good = { question: "Where do peafowl sleep?", options: ["In trees", "In burrows", "On cliffs", "On water"], answer: "In trees", difficulty: "easy", evidence: "Peafowl roost in trees at night." };
+  const results = [good, { ...good, evidence: "Peafowl sleep on cliffs at night." }, { ...good, options: ["2004", "2005", "2006", "2007"], answer: "2004" }, { ...good, answer: "In a nest" }, { ...good, question: "According to the article, where do they sleep?" }];
+  const out = path.join(require("node:os").tmpdir(), `draft-test-${process.pid}.js`), prompts = [], state = {};
+  const common = { topics, out, each: 5, bank, state, pause: 0, log: () => {}, fetchArticle: async (title) => ({ title, text }) };
+  let busy = true;
+  const ask = async (p) => { prompts.push(p); if (p.includes("TOPIC: Karaoke") && busy) throw Object.assign(new Error("HTTP 503"), { kind: "unavailable" }); return results; };
+  try {
+    await D.draft({ ...common, ask });
+    process.exitCode = 0;
+    assert.ok(prompts[0].includes("sacred to Hera") && !prompts[0].includes("What is a pea"));
+    assert.ok(prompts[0].includes("AUDIENCE:") && prompts[0].includes("Rules for each entry:"));
+    assert.deepEqual(state.Peafowl.dropped, { "quote not in the article": 1, "bare figure": 1, "answer not among the options": 1, "about the article, or a NOT question": 1 });
+    assert.equal(state.Karaoke, undefined);
+    busy = false;
+    await D.draft({ ...common, ask });
+    assert.equal(prompts.length, 3); // Peafowl isn't asked again
+    delete require.cache[out];
+    const saved = require(out);
+    assert.deepEqual(saved.map((q) => q.category), ["animals-nature", "music"]);
+    assert.equal(saved[0].source, "https://en.wikipedia.org/wiki/Peafowl");
+  } finally { for (const f of [out, out.replace(/\.js$/, ".progress.json")]) fs.rmSync(f, { force: true }); }
+});
+
+test("every category's template has the parts the drafting script borrows", () => {
+  const { templateRules } = require("../scripts/draft-from-article.js");
+  for (const c of JSON.parse(fs.readFileSync(path.join(__dirname, "..", "data", "categories.json"), "utf8"))) assert.ok(templateRules(c.id).length > 500, c.id);
+});

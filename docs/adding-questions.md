@@ -136,6 +136,23 @@ tokens and re-auditing shouldn't:
    (difficulty grading, and a second fact check if wanted) can run on them.
    Then move the draft and its `.vet.json` to `questions_inbox/processed/`.
 
+## Small batches from a free model
+
+`scripts/draft-from-article.js` has a free model draft up to five questions per subject from its
+Wikipedia article, and shows it our own questions on that subject. Its header has the commands.
+
+1. The lead picks about ten subjects: `suggest` lists well-known ones the bank barely mentions, most of them dull, so
+   choose by eye. Give each its category and the words our own questions would use for it.
+2. `run` writes the draft. When the model is busy it stops; the same command carries on.
+3. Then steps 2 onwards above, as for any draft: `check-draft`, `vet-draft`, a full read. Remove `source` and `evidence`
+   when merging.
+
+In the 2026-12-21 trial (ten subjects) `gemini-3.1-flash-lite` gave about 2 or 3 keepers per article: half of what it
+wrote. Showing it our own questions took repeats from up to 7 per set to none. Writing from memory was the worst (a
+quarter kept, most wrong facts). The usual reason to reject one is dullness, which no check catches. Two
+warnings: an exact quote can still be a wrong fact, because the article is wrong, and the vetting judge
+dismissed a flag that was right.
+
 ## Finding what to draft next
 
 `npm run analyze` reports difficulty balance, correct-answer position bias,

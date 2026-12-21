@@ -212,6 +212,7 @@ async function main() {
   if (rest.includes("--recheck")) { fs.mkdirSync(RECHECK_DIR, { recursive: true }); STATE_FILE = path.join(RECHECK_DIR, `${BY.replace(/[\/:]/g, "_")}.json`); }
   if (command === "run") { require("./run-log.js").teeConsole(); await run(limit, idsFrom(flag)); }
   else if (command === "settle") settle(flag("second"), flag("third"));
+  else if (command === "compare" && !flag("model")) throw new Error("compare needs --model=<m>");
   else if (command === "compare") compare(flag("model"), { gap: Number(flag("gap") || 2), show: limit });
   else if (command === "no-idea") {
     const ids = rest.filter((a) => !a.startsWith("--"));
