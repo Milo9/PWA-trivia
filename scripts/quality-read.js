@@ -6,6 +6,9 @@
 // public, i.e. pushed.
 //
 //   node scripts/quality-read.js run [--limit=500] [--category=<id>] [--ids=a,b | --since=<commit>]
+//   node scripts/quality-read.js run --reread [--first-reader=<model>] ...  # second read by another
+//     model, of questions read once (only those <model> read first); --no-second-look leaves new
+//     flags for `judge` instead of the model's own second look
 //   node scripts/quality-read.js confirm        # second look at new flags; run does this at the end
 //   node scripts/quality-read.js leads [--flaw=<type>] [--limit=50]
 //   node scripts/quality-read.js resolve <real|false> <id> [<id> ...]   # before fixing
@@ -39,6 +42,7 @@ const EXAM_VERDICTS = path.join(AUDIT_DIR, "exam-verdicts.jsonl");
 const CHECKLIST_VERSION = 1;
 let BATCH = 100;
 const CONFIRM_BATCH = 40, SMALLEST_SPLIT = 20;
+let NO_SECOND_LOOK = false; // a cheap model's own second look loses real flaws: leave the flags to `judge`
 let EFFORT = "low"; // --effort=medium: gpt-oss on Groq caught the planted question only sometimes at low
 const FLAWS = ["none", "giveaway", "unclear", "options", "ages", "offensive"];
 
@@ -148,7 +152,7 @@ async function judgeBatch(flagged, { onUsage, ask = askModel } = {}) {
 // for as long as its process is alive, whatever it has logged.
 function otherLiveRun() {
   const runs = new Map();
-  for (const e of readEvents(20000)) if (e.type === "run_start" || e.type === "judge_start") runs.set(e.run, e);
+  for (const e of readEvents(20000)) if ((e.type === "run_start" && e.tool === "quality-read") || (e.type === "judge_start" && !e.check)) runs.set(e.run, e);
   return [...runs.values()].find((e) => { if (e.pid === process.pid) return false; try { process.kill(e.pid, 0); return true; } catch (err) { return err.code === "EPERM"; } });
 }
 
@@ -199,18 +203,27 @@ async function confirm() {
 const loadState = () => (fs.existsSync(STATE_FILE) ? JSON.parse(fs.readFileSync(STATE_FILE, "utf8")) : { checked: {}, leads: {}, resolved: [] });
 const saveState = (state) => fs.writeFileSync(STATE_FILE, JSON.stringify(state, null, 1) + "\n");
 const readAsIs = (state, q) => (state.checked[q.id] || "").startsWith(`${contentHash(q)} v${CHECKLIST_VERSION} `);
+// A second read (--reread) by a different model, kept apart in state.reread so
+// the first reader stays on record. It skips questions this model read first.
+const rereadAsIs = (state, q) => ((state.reread || {})[q.id] || "").startsWith(`${contentHash(q)} v${CHECKLIST_VERSION} `);
+const firstReader = (state, q) => (state.checked[q.id] || "").split(" ")[3];
+const wantsRead = (state, q, reread, onlyAfter) =>
+  reread ? readAsIs(state, q) && !rereadAsIs(state, q) && firstReader(state, q) !== currentProvider().model && (!onlyAfter || firstReader(state, q) === onlyAfter)
+    : !readAsIs(state, q);
 
-async function run({ limit, category, ids }) {
+async function run({ limit, category, ids, reread, onlyAfter }) {
+  const other = otherLiveRun();
+  if (other) throw new Error(`another quality read or judge (pid ${other.pid}, ${other.model}) is saving ${path.basename(STATE_FILE)}: wait for it or stop it`);
   const state = loadState();
   const open = onlyPublic(loadQuestions())
-    .filter((q) => (!ids || ids.includes(q.id)) && (!category || q.category === category) && !readAsIs(state, q))
+    .filter((q) => (!ids || ids.includes(q.id)) && (!category || q.category === category) && wantsRead(state, q, reread, onlyAfter))
     .sort((a, b) => (sha(a.id) < sha(b.id) ? -1 : 1));
   const todo = open.slice(0, limit);
   let done = 0, flagged = 0, skipped = 0, calls = 0;
   const batches = [], tokens = { input: 0, output: 0, thinking: 0, usd: 0 }, kinds = {}, started = Date.now();
   for (let i = 0; i < todo.length; i += BATCH) batches.push(todo.slice(i, i + BATCH));
   console.log(`Reading ${todo.length} of ${open.length} unread, ${batches.length} batches of up to ${BATCH}`);
-  logEvent("run_start", { tool: "quality-read", ...currentProvider(), todo: todo.length, open: open.length, batch: BATCH });
+  logEvent("run_start", { tool: "quality-read", ...currentProvider(), todo: todo.length, open: open.length, batch: BATCH, reread: !!reread });
   while (batches.length) {
     const batch = batches.shift();
     let results, model;
@@ -231,7 +244,14 @@ async function run({ limit, category, ids }) {
       console.error(`Stopped, progress saved: ${e.message}`); logEvent("stop", { reason: e.message, kind: e.kind }); process.exitCode = 1; break;
     }
     batch.forEach((q, j) => {
-      state.checked[q.id] = `${contentHash(q)} v${CHECKLIST_VERSION} ${today()} ${model}`;
+      const stamp = `${contentHash(q)} v${CHECKLIST_VERSION} ${today()} ${model}`;
+      if (reread) {
+        // Keep an open flag from the first read; the second read only adds.
+        (state.reread ||= {})[q.id] = stamp;
+        if (results[j].flaw !== "none" && !state.leads[q.id]) { state.leads[q.id] = { ...results[j], reread: true }; flagged++; }
+        return;
+      }
+      state.checked[q.id] = stamp;
       delete state.leads[q.id];
       if (results[j].flaw !== "none") { state.leads[q.id] = results[j]; flagged++; }
     });
@@ -253,7 +273,7 @@ async function run({ limit, category, ids }) {
   console.log(`  ${mins} min, ${calls} answers, tokens in ${tokens.input} out ${tokens.output} think ${tokens.thinking}${tokens.usd ? `, cost $${tokens.usd.toFixed(4)}` : ""}` +
     (flagged ? ` | ${Object.entries(kinds).map(([k, n]) => `${k} ${n}`).join(", ")}` : ""));
   logEvent("run_end", { done, flagged, skipped, left: open.length - done, mins: Number(mins), tokens, kinds, stopped: process.exitCode === 1 });
-  if (process.exitCode !== 1) await confirm();
+  if (process.exitCode !== 1 && !NO_SECOND_LOOK) await confirm();
 }
 
 function printLeads({ flaw, limit }) {
@@ -405,11 +425,12 @@ async function main() {
   const flag = (name) => (rest.find((a) => a.startsWith(`--${name}=`)) || "").split("=")[1];
   if (flag("provider")) { useProvider(flag("provider"), flag("model"), { loose: rest.includes("--loose") }); if (flag("provider") === "gemini") BATCH = 150; if (["openrouter", "claude", "claude-cli"].includes(flag("provider"))) BATCH = 80; }
   if (flag("batch")) BATCH = Number(flag("batch"));
+  NO_SECOND_LOOK = rest.includes("--no-second-look");
   if (flag("effort")) EFFORT = flag("effort");
   if (!Number.isInteger(BATCH) || BATCH < SMALLEST_SPLIT) throw new Error(`--batch must be a whole number, at least ${SMALLEST_SPLIT}`);
   const limit = Number(flag("limit") || (command === "run" ? 500 : 50));
   if (!Number.isInteger(limit) || limit < 1) throw new Error("--limit must be a positive whole number");
-  if (command === "run") await run({ limit, category: flag("category"), ids: idsFrom(flag) });
+  if (command === "run") await run({ limit, category: flag("category"), ids: idsFrom(flag), reread: rest.includes("--reread") || !!flag("first-reader"), onlyAfter: flag("first-reader") });
   else if (command === "confirm") await confirm();
   else if (command === "judge") await judge({ limit: Number(flag("limit") || 100000) });
   else if (command === "judge-exam") await judgeExam(rest.find((x) => x.startsWith("--first="))?.slice(8));

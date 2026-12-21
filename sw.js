@@ -1,7 +1,7 @@
 // Stamped by scripts/stamp-version.js — do not edit by hand.
 // Changes automatically whenever app shell or question data changes,
 // which forces old cached data to be replaced next time we're online.
-const CACHE_VERSION = "v1-b5ca95e5";
+const CACHE_VERSION = "v1-42d113b8";
 
 // Per-file content hashes for everything CACHE_VERSION covers. Lets
 // precache() tell which files actually changed and copy the rest forward
@@ -15,18 +15,18 @@ const FILE_HASHES = {
   "feedback-queue.js": "0f9dff1864cd05b6",
   "app.js": "ee6527935ab18e04",
   "manifest.webmanifest": "0095442db9e18c94",
-  "version.json": "5a9244198f53aaa4",
-  "data/categories.json": "776e874660bd73f5",
+  "version.json": "dd0f11a3da60017b",
+  "data/categories.json": "71d270e5274e00ea",
   "data/questions/animals-nature.json": "b9ef02be40312c1e",
   "data/questions/arts-literature.json": "3747eab7d0b0fdc3",
   "data/questions/big-bang-theory.json": "40690dddc9aaf17c",
   "data/questions/business-brands.json": "30261201bb4896e7",
   "data/questions/catchphrases.json": "04349b22e476f743",
-  "data/questions/civics-law-economics.json": "6f2e552d15ef24e2",
+  "data/questions/civics-law-economics.json": "22eb9899069c6b1f",
   "data/questions/film-tv.json": "7aa390480dd1c392",
-  "data/questions/food-drink.json": "286781436258fb73",
-  "data/questions/friends.json": "3312a9eede853c22",
-  "data/questions/general.json": "20984f541dfa1a70",
+  "data/questions/food-drink.json": "ea59fb68c191b494",
+  "data/questions/friends.json": "7658149c62c154b6",
+  "data/questions/general.json": "98362db73fa0abce",
   "data/questions/geography.json": "350bab4525d1f41c",
   "data/questions/history.json": "b1435cd6cbc64bd9",
   "data/questions/music.json": "02bcd89391dd02d8",
@@ -35,7 +35,7 @@ const FILE_HASHES = {
   "data/questions/space-astronomy.json": "9cb29ad19689bd8f",
   "data/questions/sports.json": "7c1ab27000f55cc7",
   "data/questions/tv-catchphrases.json": "d77319e8a08e4d77",
-  "data/questions/world-cultures.json": "53890face23f5115"
+  "data/questions/world-cultures.json": "b4b5035b212a6371"
 };
 
 const CACHE_NAME = `trivia-cache-${CACHE_VERSION}`;

@@ -82,6 +82,7 @@
   .track i { position: absolute; top: 3px; width: 10px; height: 10px; margin-left: -5px; border-radius: 50%; background: var(--blue); }
   .track i.old { background: var(--panel); border: 2px solid var(--blue); }
   .axis { display: flex; justify-content: space-between; color: var(--dim); font-size: 11px; font-weight: 400; }
+.status-line { margin-top: 6px; padding-top: 6px; border-top: 1px dashed #30363d; color: #e3b341; }
 </style>
 </head>
 <body>
@@ -94,6 +95,7 @@
   <div class="wide kpis" id="kpis"></div>
   <section class="wide" id="run"></section>
   <section class="wide" id="outsec"><h2>Output <span class="sub muted" id="outwho"></span></h2><pre id="out"></pre></section>
+  <section class="wide" id="timers"></section>
   <section id="flags"></section>
   <section class="wide" id="checks"></section>
   <section class="wide" id="timeline"></section>
@@ -139,6 +141,57 @@ function groupRuns(events) {
   return [...runs.values()].filter((r) => r.start || r.end);
 }
 
+// Models we're waiting on: a run stopped because the model was busy or out of its daily
+// allowance, and nothing from that model has worked since. Timeouts and bad answers aren't
+// here: waiting doesn't fix them, a smaller batch does. Busy has no official end, so it gets
+// a suggested hour; a daily limit waits for the provider's reset.
+const BUSY_WAIT_MIN = 60;
+function waitingOn(runs, s) {
+  const byModel = new Map();
+  for (const r of runs) {
+    const st = r.start || r.end || {}, key = `${st.name} ${st.model}`;
+    for (const e of r.events) {
+      const worked = e.type === "batch" || e.type === "exam_part" || e.type === "exam_end" || e.type === "judge_end" || (e.type === "run_end" && e.done > 0 && !e.stopped);
+      if (worked) { byModel.delete(key); continue; }
+      if (e.type !== "stop" && e.type !== "error") continue;
+      if (new Date(s.now) - new Date(e.ts) > 24 * 3600000) continue; // older than a day: no longer a plan
+      const text = e.reason || e.message || "";
+      const busy = /HTTP 503|high demand|HTTP 429|provider busy|overloaded|DEGRADED/i.test(text);
+      const daily = /daily limit|per day|\(RPD\)/i.test(text);
+      if (!busy && !daily) continue;
+      byModel.set(key, { name: st.name, model: st.model, at: e.ts, why: daily ? "daily limit reached" : "busy", text, until: retryAt(st.name, text, e.ts, daily, s) });
+    }
+  }
+  return [...byModel.values()].sort((a, b) => new Date(a.until) - new Date(b.until));
+}
+function retryAt(name, text, ts, daily, s) {
+  if (!daily) return new Date(new Date(ts).getTime() + BUSY_WAIT_MIN * 60000).toISOString();
+  const m = text.match(/try again in (?:(\d+)h)?(?:(\d+)m)?(?:([\d.]+)s)?/i);
+  if (m && (m[1] || m[2] || m[3])) return new Date(new Date(ts).getTime() + ((+m[1] || 0) * 3600 + (+m[2] || 0) * 60 + (+m[3] || 0)) * 1000).toISOString();
+  const reset = s.usage?.[name]?.resets_at;
+  if (reset) return new Date(reset).toISOString();
+  const d = new Date(ts); d.setHours(24, 0, 0, 0); return d.toISOString(); // no reset known: local midnight
+}
+const countdown = (until, now) => { const ms = new Date(until) - new Date(now); if (ms <= 0) return "now"; const m = Math.ceil(ms / 60000); return m < 60 ? `${m} min` : `${Math.floor(m / 60)} h ${m % 60} min`; };
+function renderTimers(runs, s) {
+  const waits = waitingOn(runs, s);
+  // A live run's own short retry, from its last printed line ("runner: HTTP 503, retrying in 30s").
+  const retrying = runs.filter((r) => isLive(r, s)).map((r) => {
+    const last = r.events.filter((e) => e.type === "out").pop(), m = last && last.text.match(/retrying in (\d+)\s*s/);
+    return m ? { model: r.start?.model, at: last.ts, secs: +m[1], text: last.text.trim() } : null;
+  }).filter(Boolean);
+  if (!waits.length && !retrying.length) return `<h2>Waiting to retry <span class="sub muted">· nothing: no model is busy or out of its allowance</span></h2>`;
+  const rows = [
+    ...retrying.map((w) => `<tr><td>${esc(shortModel(w.model))}</td><td><span class="tag note">retrying by itself</span></td><td class="muted">${esc(w.text)}</td><td class="num">${countdown(new Date(new Date(w.at).getTime() + w.secs * 1000).toISOString(), s.now)}</td></tr>`),
+    ...waits.map((w) => { const ready = new Date(w.until) <= new Date(s.now);
+      return `<tr><td>${esc(shortModel(w.model))} <span class="muted">${esc(w.name || "")}</span></td><td><span class="tag ${ready ? "note" : "flag"}">${esc(w.why)}</span></td>` +
+        `<td class="muted" title="${esc(w.text)}">stopped ${when(w.at, s.now)}${w.why === "busy" ? ` · retry suggested after ${BUSY_WAIT_MIN} min` : ""}</td>` +
+        `<td class="num">${ready ? '<b>ready to retry</b>' : `${countdown(w.until, s.now)} <span class="muted">(${clock(w.until)})</span>`}</td></tr>`; }),
+  ];
+  return `<h2>Waiting to retry <span class="sub muted">· runs that stopped on a busy model or a used-up allowance; a row clears when that model next works · hover for the message</span></h2>
+  <table><tr><th>model</th><th>why</th><th></th><th class="num">retry in</th></tr>${rows.join("")}</table>`;
+}
+
 // The five numbers to see at a glance.
 function renderKpis(s, live) {
   const c = s.coverage, u = s.usage, k = [];
@@ -152,6 +205,24 @@ function renderKpis(s, live) {
   const acct = u.openrouter?.account;
   k.push(`<div class="kpi"><b>${acct ? `${n(acct.left)} <small>/ ${n(acct.limit_per_day)}</small>` : "–"}</b><span>OpenRouter calls left today</span></div>`);
   return k.join("");
+}
+
+// A local (LM Studio) run: what the PC is doing. Local models have no allowance, so they stay out of "Calls and spend".
+const isLocal = (run) => (run.start?.name || run.end?.name) === "lmstudio";
+function localNow(s) {
+  const lo = s.usage?.local || {}, m = (lo.models || [])[0], g = lo.gen;
+  const fresh = g && new Date(s.now) - new Date(g.at) < 15000; // LM Studio logs every 3 s while it writes
+  return { m, fresh, g, ram: lo.ramFreeGb, card: lo.gpu ? lo.gpu.totalGb - lo.gpu.usedGb : null, lowRam: lo.ramFreeGb < 2 };
+}
+function localTiles(s) {
+  const L = localNow(s);
+  return `<div class="tiles">
+    <div class="tile"><b>${L.m ? esc(L.m.status) : "none"}</b><span>${L.m ? `loaded · ${n(L.m.context)} context` : "no model loaded"}</span></div>
+    <div class="tile"><b>${L.fresh ? n(L.g.tokens) : "–"}</b><span>tokens in this answer so far</span></div>
+    <div class="tile"><b>${L.fresh ? L.g.perSec.toFixed(1) : "–"}</b><span>tokens / s</span></div>
+    <div class="tile"><b${L.lowRam ? ' style="color:var(--warn,#f0a35e)"' : ""}>${L.ram == null ? "–" : L.ram.toFixed(1) + " GB"}</b><span>RAM free</span></div>
+    ${L.card == null ? "" : `<div class="tile"><b>${L.card.toFixed(1)} GB</b><span>card memory free</span></div>`}
+  </div>`;
 }
 
 function renderRun(run, s) {
@@ -168,7 +239,7 @@ function renderRun(run, s) {
   if (exam) {
     const e = run.end;
     return head + (e ? `<div class="tiles"><div class="tile"><b>${e.caught}/${e.of}</b><span>flaws caught</span></div><div class="tile"><b>${e.falseAlarms}/${e.good}</b><span>false alarms</span></div>${e.usd ? `<div class="tile"><b>$${e.usd.toFixed(3)}</b><span>cost</span></div>` : ""}</div>`
-      : `<p class="muted" style="margin:8px 0 0">First read in two halves, then a second look at its giveaway flags. The score appears when it ends; the Output below shows each call.</p>`);
+      : (isLocal(run) && live ? localTiles(s) : "") + `<p class="muted" style="margin:8px 0 0">First read in two halves, then a second look at its giveaway flags. The score appears when it ends; the Output below shows each call.</p>`);
   }
   const done = last ? last.done : 0, todo = st.todo || (last && last.todo) || 0;
   const tok = batches.reduce((t, b) => { for (const k of ["input", "output", "thinking", "usd"]) t[k] += (b.tokens && b.tokens[k]) || 0; return t; }, { input: 0, output: 0, thinking: 0, usd: 0 });
@@ -188,7 +259,37 @@ function renderRun(run, s) {
     <div class="tile"><b>${n(tok.input + tok.output)}</b><span>tokens · ${n(tok.thinking)} thinking</span></div>
     ${tok.usd ? `<div class="tile"><b>$${tok.usd.toFixed(3)}</b><span>spent${per1k ? ` · $${per1k.toFixed(3)} per 1,000` : ""}</span></div>` : ""}
   </div>
+  ${isLocal(run) && live ? localTiles(s) : ""}
   ${run.start?.tool || run.start?.check ? "" : `<div class="muted">Flags by kind: ${Object.entries(kinds).sort((a, b) => b[1] - a[1]).map(([k, v]) => `<span class="tag flag">${esc(k)} ${v}</span>`).join(" ") || "none yet"}</div>`}`;
+}
+
+// The last line of a live run's Output: what it is doing right now, with the arithmetic done.
+// A call in flight starts at its "Asking" line; the runner's retries print "retrying in Ns" (503s,
+// up to 3: 5, 15, 30 s) or "waiting Ns" (busy or rate limits) and nothing more until the answer.
+const dur = (x) => (x < 60 ? `${Math.round(x)} s` : `${Math.floor(x / 60)} m ${String(Math.round(x % 60)).padStart(2, "0")} s`);
+function liveStatus(run, lines, s) {
+  const now = new Date(s.now), ago = (t) => (now - new Date(t)) / 1000;
+  const texts = lines.map((e) => e.text.trim());
+  const askAt = texts.map((t, i) => (/^Asking /.test(t) ? i : -1)).filter((i) => i >= 0);
+  const took = [...texts.map((t) => +(t.match(/answered in (\d+) s/) || [])[1]).filter(Boolean),
+    ...run.events.filter((e) => e.type === "batch").map((e) => e.secs)];
+  const avg = took.length ? took.reduce((a, b) => a + b, 0) / took.length : null;
+  const typical = took.length ? `this run's answers took ${dur(Math.min(...took))}–${dur(Math.max(...took))}, about ${dur(avg)}` : "no answer yet in this run";
+  const callNo = askAt.length, ask = askAt.length ? lines[askAt[askAt.length - 1]] : null;
+  const limit = run.start?.timeoutS, inFlight = ask ? ago(ask.ts) : null;
+  const left = limit && ask ? `time limit ${dur(limit)}, ${limit - inFlight > 0 ? `${dur(limit - inFlight)} left` : "past it: about to fail"}` : "";
+  const parts = [];
+  const last = lines[lines.length - 1], m = last.text.match(/retrying in (\d+)s|waiting (\d+)s/);
+  if (m) {
+    const wait = +(m[1] || m[2]), fire = new Date(new Date(last.ts).getTime() + wait * 1000);
+    const tries = lines.slice(askAt.length ? askAt[askAt.length - 1] : 0).filter((e) => /retrying in|waiting \d+s/.test(e.text)).length;
+    parts.push(fire > now ? `⏳ retry ${tries} in ${dur((fire - now) / 1000)} (at ${clock(fire)})` : `↻ retry ${tries} sent at ${clock(fire)} · waiting for its answer ${dur((now - fire) / 1000)}`);
+  } else if (ask && askAt[askAt.length - 1] === lines.length - 1) parts.push(`⏳ call ${callNo} out · waiting for the answer ${dur(inFlight)}`);
+  else parts.push(`working · last line ${dur(ago(last.ts))} ago`);
+  if (ask) parts.push(`call started ${clock(ask.ts)}`);
+  parts.push(typical);
+  if (left) parts.push(left);
+  return `<div class="status-line"><span class="t">now</span><span>${parts.map(esc).join(" · ")}</span></div>`;
 }
 
 // The printed output of the run shown above, or the latest output if it printed none.
@@ -199,11 +300,17 @@ function renderOutput(shown, events, s) {
   const box = $("out"), atBottom = box.scrollHeight - box.scrollTop - box.clientHeight < 30;
   let lastT = ""; // the time only where it changes, so the text stays readable
   box.innerHTML = lines.map((e) => { const t = clock(e.ts), show = t !== lastT ? t : ""; lastT = t;
-    return `<div><span class="t">${show}</span><span class="${e.stream === "err" ? "err" : /^Asking |answered in/.test(e.text.trim()) ? "ask" : ""}">${esc(e.text.trim())}</span></div>`; }).join("") || '<span class="t">Nothing printed yet.</span>';
+    return `<div><span class="t">${show}</span><span class="${e.stream === "err" ? "err" : /^Asking |answered in/.test(e.text.trim()) ? "ask" : ""}">${esc(e.text.trim()).replace("HTTP None", "HTTP None (no reply at all: the connection dropped)")}</span></div>`; }).join("") || '<span class="t">Nothing printed yet.</span>';
   const live = shown && isLive(shown, s);
+  if (live && isLocal(shown)) {
+    const L = localNow(s);
+    box.innerHTML += `<div><span class="t">now</span><span class="ask">LM Studio: ${L.m ? esc(L.m.status) : "no model loaded"}${L.fresh ? ` · ${n(L.g.tokens)} tokens in this answer · ${L.g.perSec.toFixed(1)}/s` : ""}` +
+      ` · RAM ${L.ram == null ? "?" : L.ram.toFixed(1)} GB free${L.card == null ? "" : ` · card ${L.card.toFixed(1)} GB free`}</span></div>`;
+  }
   const quiet = lines.length ? (new Date(s.now) - new Date(lines[lines.length - 1].ts)) / 1000 : 0;
+  if (live && mine.length) box.innerHTML += liveStatus(shown, mine, s);
   $("outwho").textContent = lines.length ? `· ${mine.length ? "this run" : "latest run with output"} · orange = errors and waits` +
-    (live ? ` · last line ${Math.round(quiet)} s ago${quiet > 20 ? " (waiting for the model's answer; a call can take up to about 3 min)" : ""}` : "") : "";
+    (live ? ` · last line ${Math.round(quiet)} s ago · what it's doing now is the last line` : "") : "";
   if (atBottom) box.scrollTop = box.scrollHeight;
 }
 
@@ -217,12 +324,18 @@ function renderFlags(c) {
   <div class="scroll">${leads.map((l) => `<div class="lead"><span class="tag flag">${esc(l.flaw)}</span> <code>${esc(l.id)}</code>${l.confirmed ? ' <span class="tag note">kept by second look</span>' : ""}${l.judge ? ` <span class="tag ${l.judge.real ? "flag" : ""}">${esc(shortModel(l.judge.model))}: ${l.judge.real ? "real" : "doubted"}</span>` : ""}<div>${esc(l.question || "(question no longer exists)")}</div><div class="opts">${(l.options || []).map((o) => (o === l.answer ? `<b>✓ ${esc(o)}</b>` : esc(o))).join(" · ")}</div><div class="muted">${esc(l.note)}${l.judge ? ` · <i>judge: ${esc(l.judge.why)}</i>` : ""}</div></div>`).join("") || '<p class="muted">None open.</p>'}</div>`;
 }
 
+// An exam still running: how many of its questions are answered, and how long a part takes.
+function examProgress(r) {
+  const p = r.events.filter((e) => e.type === "exam_part").pop();
+  return p ? `${n(p.done)}/${n(p.of)}<br><span class="muted">${Math.round(p.secs)} s a part</span>` : "–";
+}
+
 // Every run, reads and exams, newest first, with how it ended: a failure must never be hidden.
 function renderHistory(runs, s) {
   const rows = runs.filter((r) => r.start || (r.end && !r.end.backfilled)).slice(-40).reverse();
   return `<h2>Recent runs <span class="sub muted">· newest first</span></h2><div class="scroll"><table><tr><th>started</th><th>run</th><th class="num">result</th><th>ended</th></tr>
   ${rows.map((r) => { const b = r.events.filter((e) => e.type === "batch").pop(), e = r.end, st = r.start || {}, exam = isExam(r), usd = runCost(r);
-    const result = (isJudge(r) ? (e ? `${e.judged} judged · ${e.real} real` : "–") : exam ? (e ? `${e.caught}/${e.of} · ${e.falseAlarms} false` : "–") : `${n(e ? e.done : b?.done || 0)} done${flagWord(r) ? ` · ${n(e ? e.flagged : b?.totalFlagged || 0)} ${flagWord(r)}` : ""}`) + (usd ? `<br><span class="muted">$${usd.toFixed(3)}</span>` : "");
+    const result = (isJudge(r) ? (e ? `${e.judged} judged · ${e.real} real` : "–") : exam ? (e ? `${e.caught}/${e.of} · ${e.falseAlarms} false` : examProgress(r)) : `${n(e ? e.done : b?.done || 0)} done${flagWord(r) ? ` · ${n(e ? e.flagged : b?.totalFlagged || 0)} ${flagWord(r)}` : ""}`) + (usd ? `<br><span class="muted">$${usd.toFixed(3)}</span>` : "");
     const ended = r.problem ? `<span class="tag flag" title="${esc(r.problem.message || r.problem.reason)}" style="cursor:help">${r.problem.type === "error" ? "failed" : esc(r.problem.kind || "stopped")} ⓘ</span>`
       : e ? '<span class="tag note">done</span>' : isLive(r, s) ? '<span class="tag note">running</span>' : '<span class="tag">no summary</span> <span class="muted">stopped by hand or crashed</span>';
     return `<tr><td class="muted" style="white-space:nowrap">${st.ts ? when(st.ts, s.now) : "?"}</td><td style="white-space:nowrap">${kindOf(r)} · ${esc(shortModel(st.model || e?.model))}</td><td class="num">${result}</td><td class="nowrap">${ended}</td></tr>`; }).join("") || '<tr><td colspan="4" class="muted">None yet.</td></tr>'}</table></div>`;
@@ -355,6 +468,7 @@ async function tick() {
     $("flags").innerHTML = s.coverage.leads?.length || s.coverage.error ? renderFlags(s.coverage) : "";
     $("history").innerHTML = renderHistory(runs, s);
     $("usage").innerHTML = renderUsage(s.usage, s);
+    $("timers").innerHTML = renderTimers(runs, s);
     if (s.history && !s.history.error) { $("checks").innerHTML = renderChecks(s.history.checks); renderTimeline(s.history.days, s.events, s); }
     else $("checks").innerHTML = `<h2>Checks so far</h2><p class="muted">${esc(s.history?.error || "loading")}</p>`;
     $("exams").innerHTML = renderExams(s.events);

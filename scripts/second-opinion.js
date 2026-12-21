@@ -99,17 +99,20 @@ function useProvider(name, model, { loose = false } = {}) {
   // Groq's free plan (no payment method on the account): 100 calls a day per model and only
   // 8,000 tokens a minute, so keep batches small (--batch=20 or so).
   else if (name === "groq") { if (!model) throw new Error("--model=<id> is required for groq"); provider = { name, model, loose }; }
+  // nvidia: NVIDIA's free API catalogue (build.nvidia.com), about 40 calls a minute, no published day limit.
+  // It rejects fields it doesn't know, so no thinking setting is sent.
+  else if (name === "nvidia") { if (!model) throw new Error("--model=<id> is required for nvidia"); provider = { name, model, loose }; }
   // lmstudio: a model running on this PC. Nothing leaves it, so it may see unpushed text too (vet-draft.js).
   // One local model at a time, so run lmstudio jobs one after another.
   else if (name === "lmstudio") { if (!model) throw new Error("--model=<id> is required for lmstudio"); provider = { name, model, loose }; }
-  // claude: the Claude API through the free-agent runner, paid from the plan's monthly API credit,
-  // capped by the runner ($2 a day, $50 a month). claude-cli: the Claude Code command line, which
+  // claude: the Claude API through the free-agent runner, paid from the plan's monthly
+  // API credit. claude-cli: the Claude Code command line, which
   // spends the plan's session allowance instead.
   else if (name === "claude") provider = { name, model: model || "claude-haiku-5-5" };
   else if (name === "claude-cli") provider = { name, model: model || "claude-haiku-5-5" };
-  else throw new Error(`unknown provider ${name}: codex, gemini, openrouter, groq, lmstudio, claude or claude-cli`);
+  else throw new Error(`unknown provider ${name}: codex, gemini, openrouter, groq, nvidia, lmstudio, claude or claude-cli`);
 }
-const currentProvider = () => ({ ...provider });
+const currentProvider = () => ({ ...provider, timeoutS: TIMEOUT_MS / 1000 }); // timeoutS: the dashboard shows the time left on a call
 const askOnce = (prompt, opts = {}) =>
   (provider.name === "codex" ? askCodex(prompt, opts) : provider.name === "claude-cli" ? askClaude(prompt, opts) : askFreeAgent(prompt, opts));
 // A per-minute limit (Groq reports "try again in 2s" as a quota error) or one malformed
@@ -178,7 +181,7 @@ function askFreeAgent(prompt, { schema = SCHEMA, effort = "medium", onUsage = ()
   // pull it out of the text. The callers' own checks (every n answered, the canary caught) still apply.
   if (provider.loose) prompt += `\n\nAnswer with only one JSON object that matches this JSON Schema, and no other text:\n${JSON.stringify(schema)}`;
   const args = [freeAgentScript(), "ask", "--provider", provider.name, "--model", provider.model, ...(provider.loose ? [] : ["--schema", path.join(dir, "schema.json")]),
-    "--timeout", String(TIMEOUT_MS / 1000 - 10), ...(provider.model.startsWith("gemma") ? [] : ["--thinking", thinkingFor(effort)]), // Gemma has no thinking setting
+    "--timeout", String(TIMEOUT_MS / 1000 - 10), ...((provider.name === "gemini" && provider.model.startsWith("gemma")) || provider.name === "nvidia" ? [] : ["--thinking", thinkingFor(effort)]), // hosted Gemma and NVIDIA take no thinking setting; on lmstudio --effort=none turns reasoning off
     // Groq counts the requested maximum output against Qwen's 1,000 output tokens a minute.
     ...(provider.name === "groq" && provider.model.startsWith("qwen/") ? ["--max-output", "950"] : [])];
   return new Promise((resolve, reject) => {
@@ -403,6 +406,7 @@ async function factExam() {
       const byN = new Map(results.map((r) => [r.n, r]));
       batch.forEach((q, j) => verdicts.set(q.id, compare(q, byN.get(j + 1))));
       console.log(`    answered in ${((Date.now() - t0) / 1000).toFixed(0)} s`);
+      logEvent("exam_part", { done: verdicts.size, of: all.length, secs: (Date.now() - t0) / 1000 });
     }
   }
   const flagged = (v) => !!v && (v.kind === "mismatch" || v.kind === "also-correct");
@@ -511,4 +515,4 @@ async function main() {
 
 if (require.main === module) main().catch((e) => { console.error(e.message); process.exit(1); });
 
-module.exports = { FACT_JUDGE, FACT_JUDGE_SCHEMA, STATE_FILE, MODEL, askModel, useProvider, currentProvider, freeAgentScript, loadState, checkedAsIs, loadQuestions, hashesAt, onlyPublic, changedQuestions, idsFrom, sha, today, buildPrompt, compare, shownOptions, contentHash };
+module.exports = { SKIPPED_CATEGORIES, FACT_JUDGE, FACT_JUDGE_SCHEMA, STATE_FILE, MODEL, askModel, useProvider, currentProvider, freeAgentScript, loadState, checkedAsIs, loadQuestions, hashesAt, onlyPublic, changedQuestions, idsFrom, sha, today, buildPrompt, compare, shownOptions, contentHash };

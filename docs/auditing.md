@@ -245,13 +245,25 @@ read, 6 and 34 after its second look), so leave the second look to a strong mode
 first reads caught 39 of 50 with 13 false alarms (Helium alone: 35 and 1); Flash-Lite 3.1 #1 + 3.5 #2:
 35 and 6.
 
+**A second read** (`run --reread [--first-reader=<model>]`): a different model reads questions
+already read once; the stamp goes to `state.reread`, so the first reader stays on record, and its
+flags join the open ones (an open flag from the first read is kept). Free models take Haiku's first
+reads (`--first-reader=claude-haiku-5-5`); Haiku takes the rest. The dashboard has a row for it.
+
+**NVIDIA's free tier** (`--provider=nvidia --model=<id>`, no `--thinking` sent): no daily limit
+published, about 40 calls a minute. Answers are slow in its queue: Nemotron 3.5 Super VL took 204 s
+for 20 questions and timed out on the next at 290 s, so use `ASK_TIMEOUT_S=600`; Qwen 4 35B gave no
+answer within 290 s even at 20 (the quality exam's smallest batch). Nemotron's quality exam, first read: 34 of 50, 1 false alarm
+(its second look never came back: use `--no-second-look` and `judge`). Its first 400 questions that Haiku had
+passed took 39 minutes and gave 8 flags; Sonnet called 5 real, and 7 were worth a fix. Ids: `free_agent.py models --provider nvidia`.
+
 **Watching a run:** `npm run dashboard`, then open http://localhost:8795. It shows the run in progress
 (per batch: flags, seconds, tokens, speed, time left), calls left per model, the exam scoreboard,
 the open flags, "Checks so far" (every check's coverage of today's bank, flags and real ones, built from
 the audit files by `scripts/check-history.js`, so a new check needs a row there) and the bank's size by
 day from git. Every runner logs `run_start` with `tool` (or `check: "fact"`) so the page can name it. `npm run dashboard-watch` checks the page and the log every 20 s and prints
 one line per problem (page errors, NaN/undefined on the page, failed or stopped runs, a run quiet for 4 min),
-for Claude Code's Monitor tool to watch. `quality-read.js` logs its events to `~/.offline-trivia/runs.jsonl`
+for Claude Code's Monitor tool to watch. "Waiting to retry" lists models whose run stopped busy (503, 429) or out of its daily allowance in the last 24 h, with a countdown (busy: a suggested hour; a daily limit: the provider's reset); a row clears when that model next works. A local (LM Studio) run shows the loaded model, tokens and speed of the answer being written, and free RAM and card memory, in its card and the Output. `quality-read.js` logs its events to `~/.offline-trivia/runs.jsonl`
 (`scripts/run-log.js`); exam scores before 2026-12-21 were added to it from these notes.
 
 **Gemini instead of Codex:** add `--provider=gemini` (to `run`, `confirm` or `exam`). It
@@ -274,8 +286,7 @@ First real Helium run, 2026-12-20: 1,800 read in 15 calls, 20 flagged, 14 left a
 look, all real (0.8% of those read; Codex found 2%). Half were "as of" pins, the rest giveaways and
 one repeated option.
 `--provider=claude [--model=claude-haiku-5-5]` calls the Claude API through the free-agent runner, paid
-from the plan's monthly API credit (capped by the runner at $2 a day, $50 a month; health-api's voice
-parsing shares that credit). `--provider=claude-cli` calls Claude through the Claude Code command line
+from the plan's monthly API credit (the runner's caps were lifted by 2026-12-21; the dashboard shows the spend). `--provider=claude-cli` calls Claude through the Claude Code command line
 (`claude -p`, no tools, from an empty folder, no saved session): it uses the plan's session allowance, about 75 s and 100K tokens (mostly thinking) per exam. `--provider=openrouter --model=<id>:free` uses OpenRouter's free models instead: 50 calls a day across
 all of them (UTC day), 80 questions a batch by default; "medium" effort is sent as "high", which
 GLM and Intellect need. First exam tries (2026-12-21 UTC): GLM 5.3 and Intellect 4 got "provider busy" (429 upstream), Nemotron 3.5
@@ -450,6 +461,14 @@ minutes and 200K thinking tokens; quality exam 7 of 50, too few. Gemma 26B
 (split between card and RAM) ran the PC out of memory while loading, and the
 session's background jobs were stopped: run it only while someone is at the PC,
 with nothing else heavy open.
+**Parked, 2026-12-21: the free tiers do more, so local models wait.** What a retry
+needs: Gemma 4 26B reasons at length by default (3,000 tokens for 10 questions, past
+600 s); `--effort=none` turns it off (the runner sends `reasoning_effort: "none"`,
+LM Studio only) and a 10-question fact part then takes about 60 s. Loaded with
+`lms load ... --gpu 0.35 --context-length 8192`, it takes about 13 GB of Windows'
+*commit* (RAM + page file, 38.7 GB here), leaving 1.3 GB: that, not free RAM, is
+what crashes programs. Watch commit headroom (`FreeVirtualMemory`), not free RAM,
+and enlarge the page file before running it again.
 
 Gemma 31B and 26B returned HTTP 503 (busy) on 2026-12-20; try again another
 day. Gemma 31B also ran out of time with 80 questions per call.

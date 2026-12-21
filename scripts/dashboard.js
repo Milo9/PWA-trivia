@@ -49,6 +49,33 @@ const codexUsage = () => new Promise((resolve) => {
   });
 });
 
+// This PC: what LM Studio has loaded (lms ps --json), free RAM, and the card's memory (nvidia-smi).
+// Either tool missing just leaves its part out.
+// The answer being written now: LM Studio's server log prints "n_gen = <tokens>, tg = <speed> t/s"
+// every 3 s during a call. Only the newest log's last 64 KB is read.
+function lastGeneration() {
+  try {
+    const root = path.join(os.homedir(), ".lmstudio", "server-logs");
+    const month = fs.readdirSync(root).sort().pop(), dir = path.join(root, month), file = path.join(dir, fs.readdirSync(dir).sort().pop());
+    const size = fs.statSync(file).size, fd = fs.openSync(file, "r"), buf = Buffer.alloc(Math.min(size, 65536));
+    fs.readSync(fd, buf, 0, buf.length, size - buf.length); fs.closeSync(fd);
+    const lines = buf.toString("utf8").split("\n").filter((l) => /n_gen =/.test(l));
+    const m = (lines.pop() || "").match(/^\[([\d-]+ [\d:]+)\].*n_gen =\s*(\d+), tg =\s*([\d.]+) t\/s/);
+    return m ? { at: new Date(m[1].replace(" ", "T")).toISOString(), tokens: Number(m[2]), perSec: Number(m[3]) } : null;
+  } catch (e) { return null; }
+}
+
+const run = (cmd, args) => new Promise((resolve) => execFile(cmd, args, { timeout: 10000 }, (err, out) => resolve(err ? null : out)));
+async function localState() {
+  const lms = fs.existsSync(path.join(os.homedir(), ".lmstudio", "bin", "lms.exe")) ? path.join(os.homedir(), ".lmstudio", "bin", "lms.exe") : "lms";
+  const [ps, gpu] = await Promise.all([run(lms, ["ps", "--json"]), run("nvidia-smi", ["--query-gpu=name,memory.total,memory.used", "--format=csv,noheader,nounits"])]);
+  let models = null;
+  try { models = JSON.parse(ps).map((m) => ({ id: m.identifier, status: m.status, context: m.contextLength, gb: m.sizeBytes / 1e9, queued: m.queued })); } catch (e) {}
+  const card = gpu && gpu.trim().split(",").map((x) => x.trim());
+  return { models, gen: lastGeneration(), ramFreeGb: os.freemem() / 2 ** 30, ramTotalGb: os.totalmem() / 2 ** 30,
+    gpu: card && card.length === 3 ? { name: card[0], totalGb: Number(card[1]) / 1024, usedGb: Number(card[2]) / 1024 } : null };
+}
+
 function coverage() {
   const stamp = fs.statSync(STATE_FILE).mtimeMs;
   if (cache.cov && cache.cov.stamp === stamp) return cache.cov.value;
@@ -85,7 +112,7 @@ async function snapshot() {
   const all = readEvents(50000), outs = all.filter((e) => e.type === "out").slice(-400);
   const events = [...all.filter((e) => e.type !== "out"), ...outs].sort((a, b) => (a.ts < b.ts ? -1 : a.ts > b.ts ? 1 : 0));
   const pids = [...new Set(events.filter((e) => e.type === "run_start" || e.type === "exam_start").map((e) => e.pid))];
-  const [gemini, openrouter, groq, claude, codex] = await Promise.all([cached("gemini", 30000, () => usage("gemini")), cached("openrouter", 30000, () => usage("openrouter")), cached("groq", 30000, () => usage("groq")),
+  const [local, gemini, openrouter, groq, claude, codex] = await Promise.all([cached("local", 5000, localState), cached("gemini", 30000, () => usage("gemini")), cached("openrouter", 30000, () => usage("openrouter")), cached("groq", 30000, () => usage("groq")),
     cached("claude", 30000, () => usage("claude")), cached("codex", 120000, codexUsage)]);
   let cov;
   try { cov = coverage(); } catch (e) { cov = { error: e.message }; }
@@ -95,7 +122,7 @@ async function snapshot() {
     // Windows reuses process ids: a run silent for over 45 min (longer than any call's time limit) is gone.
     const last = events.filter((e) => e.pid === p).pop();
     return [p, alive(p) && !!last && Date.now() - new Date(last.ts) < 45 * 60 * 1000];
-  })), usage: { gemini, openrouter, groq, claude, codex }, coverage: cov, history: hist };
+  })), usage: { local, gemini, openrouter, groq, claude, codex }, coverage: cov, history: hist };
 }
 
 const server = http.createServer(async (req, res) => {
