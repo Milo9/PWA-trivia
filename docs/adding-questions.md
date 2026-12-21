@@ -18,7 +18,8 @@ tokens and re-auditing shouldn't:
    [templates/](../templates/README.md) — each prompt is already
    category-specific and has the agent stamp a `category` field on every
    entry, so you don't need to state which category the file is for when
-   handing its output back to Claude — just hand it over. The prompts ask
+   handing its output back to Claude — save it in `questions_inbox/` (git
+   ignores it) and say so. The prompts ask
    for web search and a `source` link per question; that beats drafting from
    memory in a bank this size, where the remembered facts are the ones
    already in it.
@@ -133,6 +134,7 @@ tokens and re-auditing shouldn't:
    word for word as vetted, so the ship reminder only asks for the ones edited
    during the merge. The new questions are public now, so the free models
    (difficulty grading, and a second fact check if wanted) can run on them.
+   Then move the draft and its `.vet.json` to `questions_inbox/processed/`.
 
 ## Finding what to draft next
 

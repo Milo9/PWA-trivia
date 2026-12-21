@@ -2,8 +2,8 @@
 
 Pick the file for the category you want more questions in, copy the whole code
 block, and paste it as-is to an AI agent with web search (a fresh chat in any
-assistant; it needs no access to this repo). Save its answer as a `.js` file and
-hand that to Claude in this repo. Every entry carries its own `category` and a
+assistant; it needs no access to this repo). Save its answer as a `.js` file in
+`questions_inbox/` (git ignores that folder) and tell Claude in this repo. Every entry carries its own `category` and a
 `source` link, so there is nothing else to say about it.
 
 Claude then vets the draft before anything is merged: `npm run vet-draft --
