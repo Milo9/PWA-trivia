@@ -357,3 +357,38 @@ the worst. `run` stops at 500 questions unless given `--limit`.
 
 After rewording a stem,
 grep for the new wording: the rewrite can duplicate an existing question.
+
+### A second fact check with free models (December 2026)
+
+The same script can run another model over the bank, keeping that model's own
+record in `audit/fact-recheck/<model>.json` so the first check's record stays.
+Sonnet then judges every lead before anyone looks at it.
+
+```
+node scripts/second-opinion.js exam --provider=gemini --model=<m> --batch=40   # audit/fact-exam.json
+node scripts/second-opinion.js run --recheck --provider=gemini --model=<m> --batch=25 --limit=2000
+node scripts/second-opinion.js judge --provider=claude --model=claude-sonnet-5-5
+node scripts/second-opinion.js recheck-leads                 # judged real first
+node scripts/second-opinion.js recheck-resolve <real|false> <id> ...
+```
+
+The fact exam is 120 questions that the first check caught (60 wrong answers,
+60 second correct options), each with its fixed version, taken from git
+history. Results go to `audit/fact-exam-verdicts.jsonl` and the dashboard.
+
+| Model | Caught of 120 | False alarms of 120 |
+|---|---|---|
+| Flash-Lite 3.1 | 57 | 5 |
+| Flash-Lite 3.5 | 55 | 8 |
+| Both (either flags) | 72 | 10 |
+
+Gemma 31B and 26B returned HTTP 503 (busy) on 2026-12-20; try again another
+day. Gemma 31B also ran out of time with 80 questions per call.
+
+Trial on 2,000 questions (same sample for both, sitcoms left out): Flash-Lite
+3.5 flagged 41 and 3.1 flagged 15 (plus 13 notes), about 55 distinct
+questions. Sonnet called 2 real ($0.035), and reading all 55 by hand found 3
+worth a fix (space-astronomy-1146, history-264, arts-literature-1131): about
+1 in 700. The exam overstates what they will find, because everything in it was
+an error the first check *did* catch. Flash-Lite 3.1 needs 25 per call; at 40 one
+call ran out of time.

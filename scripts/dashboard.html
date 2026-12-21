@@ -251,10 +251,17 @@ function renderCoverage(c) {
   <p class="muted" style="margin-bottom:0">${n(c.resolved)} flags settled so far. A question edited after it was read counts as unread again.</p>`;
 }
 
-// One row per model; each run is a dot on a 0-50 track, so the spread between runs shows.
+// One board per check; one row per model; each run is a dot on a track, so the spread between runs shows.
 function renderExams(events) {
+  const ends = events.filter((x) => x.type === "exam_end");
+  return renderBoard(ends.filter((e) => e.check === "fact"), "Fact-check exam", "120 past fact errors (60 wrong answers, 60 second correct options), 120 fixed versions", true)
+    + renderBoard(ends.filter((e) => e.check !== "fact"), "Quality-read exam", "50 real past flaws, 49 repaired versions", false);
+}
+function renderBoard(ends, title, what, hideEmpty) {
+  if (hideEmpty && !ends.length) return "";
+  const of = ends[0]?.of || 50, good = ends[0]?.good || 49;
   const by = new Map();
-  for (const e of events.filter((x) => x.type === "exam_end")) {
+  for (const e of ends) {
     const key = `${e.model}|${e.name}`;
     if (!by.has(key)) by.set(key, { model: e.model, name: e.name, runs: [] });
     by.get(key).runs.push(e);
@@ -262,8 +269,8 @@ function renderExams(events) {
   const mid = (xs) => { const a = [...xs].sort((p, q) => p - q), m = a.length >> 1; return a.length % 2 ? a[m] : (a[m - 1] + a[m]) / 2; };
   const rows = [...by.values()].map((g) => ({ ...g, mid: mid(g.runs.map((r) => r.caught)), fa: mid(g.runs.map((r) => r.falseAlarms)) }))
     .sort((a, b) => b.mid - a.mid || a.fa - b.fa);
-  return `<h2>Exam scoreboard <span class="sub muted">· 50 real past flaws, 49 repaired versions · each dot is one run (hollow = from notes) · sorted by the middle run · one run is noisy</span></h2>
-  <table><tr><th>model</th><th class="num">runs</th><th style="width:36%"><div class="axis"><span>0</span><span>caught of 50</span><span>50</span></div></th><th class="num">caught, each run</th><th class="num">false alarms of 49</th></tr>
+  return `<h2>${title} <span class="sub muted">· ${what} · each dot is one run (hollow = from notes) · sorted by the middle run · one run is noisy</span></h2>
+  <table><tr><th>model</th><th class="num">runs</th><th style="width:36%"><div class="axis"><span>0</span><span>caught of ${of}</span><span>${of}</span></div></th><th class="num">caught, each run</th><th class="num">false alarms of ${good}</th></tr>
   ${rows.map((g) => `<tr><td>${esc(shortModel(g.model))} <span class="muted">${esc(g.name)}</span></td><td class="num">${g.runs.length}</td>
     <td><div class="track">${g.runs.map((r) => `<i class="${r.backfilled ? "old" : ""}" style="left:${(100 * r.caught) / r.of}%" title="${r.caught}/${r.of}, ${r.falseAlarms} false alarms"></i>`).join("")}</div></td>
     <td class="num">${g.runs.map((r) => r.caught).join(", ")}</td><td class="num">${g.runs.map((r) => r.falseAlarms).join(", ")}</td></tr>`).join("") || '<tr><td colspan="5" class="muted">No exams logged yet.</td></tr>'}

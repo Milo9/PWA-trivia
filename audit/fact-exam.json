@@ -1,0 +1,3617 @@
+[
+ {
+  "id": "world-cultures-1508",
+  "commit": "d5e7403",
+  "category": "world-cultures",
+  "kind": "mismatch",
+  "bad": {
+   "question": "Which language has 14 grammatical cases including partitive and essive?",
+   "options": [
+    "Finnish similar",
+    "Estonian",
+    "Basque",
+    "Hungarian"
+   ],
+   "answer": "Estonian"
+  },
+  "good": {
+   "question": "Which language has 14 grammatical cases including partitive and essive?",
+   "options": [
+    "Turkish",
+    "Estonian",
+    "Basque",
+    "Hungarian"
+   ],
+   "answer": "Estonian"
+  },
+  "note": "Finnish has 14 cases; Estonian is commonly analyzed as having 14 as well.",
+  "picked": "Finnish similar",
+  "also": []
+ },
+ {
+  "id": "civics-law-economics-1251",
+  "commit": "d5e7403",
+  "category": "civics-law-economics",
+  "kind": "mismatch",
+  "bad": {
+   "question": "In tort law, what is the term for an activity that is so inherently dangerous that a person engaging in it is held strictly liable for any resulting harm?",
+   "options": [
+    "Ultrahazardous activity",
+    "Attractive nuisance",
+    "Abnormally dangerous activity",
+    "Negligence per se"
+   ],
+   "answer": "Ultrahazardous activity"
+  },
+  "good": {
+   "question": "In tort law, what is the term for an activity that is so inherently dangerous that a person engaging in it is held strictly liable for any resulting harm?",
+   "options": [
+    "Ultrahazardous activity",
+    "Attractive nuisance",
+    "Contributory negligence",
+    "Negligence per se"
+   ],
+   "answer": "Ultrahazardous activity"
+  },
+  "note": "",
+  "picked": "Abnormally dangerous activity",
+  "also": []
+ },
+ {
+  "id": "world-cultures-095",
+  "commit": "4ea3ce8",
+  "category": "world-cultures",
+  "kind": "mismatch",
+  "bad": {
+   "question": "In traditional Tlingit society, what is the rule regarding marriage between the two main moieties?",
+   "options": [
+    "Eagles must marry Eagles",
+    "Ravens must marry Wolves",
+    "Any clan may marry any other clan",
+    "Eagles must marry Ravens"
+   ],
+   "answer": "Eagles must marry Ravens"
+  },
+  "good": {
+   "question": "In traditional Tlingit society, what is the rule regarding marriage between the two main moieties?",
+   "options": [
+    "Eagles must marry Eagles",
+    "Ravens must marry Ravens",
+    "Any clan may marry any other clan",
+    "Eagles must marry Ravens"
+   ],
+   "answer": "Eagles must marry Ravens"
+  },
+  "note": "",
+  "picked": "Ravens must marry Wolves",
+  "also": []
+ },
+ {
+  "id": "friends-619",
+  "commit": "243afa6",
+  "category": "friends",
+  "kind": "mismatch",
+  "bad": {
+   "question": "Who initially teaches the group to play poker, assuming the men will easily beat the women?",
+   "options": [
+    "Ross",
+    "Chandler",
+    "Joey",
+    "Rachel"
+   ],
+   "answer": "Ross"
+  },
+  "good": {
+   "question": "Which of Monica's relatives coaches the women at poker after they lose to the men?",
+   "options": [
+    "Her cousin Cassie",
+    "Her mother Judy",
+    "Her aunt Iris",
+    "Her aunt Lillian"
+   ],
+   "answer": "Her aunt Iris"
+  },
+  "note": "",
+  "picked": "Chandler",
+  "also": []
+ },
+ {
+  "id": "big-bang-theory-989",
+  "commit": "4ea3ce8",
+  "category": "big-bang-theory",
+  "kind": "mismatch",
+  "bad": {
+   "question": "What does Sheldon keep his enemies list in?",
+   "options": [
+    "Whiteboard",
+    "Diary with a lock",
+    "Laptop file",
+    "Lightsaber handle"
+   ],
+   "answer": "Diary with a lock"
+  },
+  "good": {
+   "question": "What does Sheldon store his list of mortal enemies on?",
+   "options": [
+    "A whiteboard",
+    "A floppy disk",
+    "A laptop",
+    "A locked diary"
+   ],
+   "answer": "A floppy disk"
+  },
+  "note": "",
+  "picked": "Whiteboard",
+  "also": []
+ },
+ {
+  "id": "general-3248",
+  "commit": "d5e7403",
+  "category": "general",
+  "kind": "mismatch",
+  "bad": {
+   "question": "In standard Battleship, which ship is three spaces long?",
+   "options": [
+    "Submarine",
+    "Destroyer",
+    "Battleship",
+    "Carrier"
+   ],
+   "answer": "Submarine"
+  },
+  "good": {
+   "question": "In standard Battleship, which ship is three spaces long?",
+   "options": [
+    "Submarine",
+    "Patrol Boat",
+    "Battleship",
+    "Carrier"
+   ],
+   "answer": "Submarine"
+  },
+  "note": "",
+  "picked": "Destroyer",
+  "also": []
+ },
+ {
+  "id": "big-bang-theory-1010",
+  "commit": "4ea3ce8",
+  "category": "big-bang-theory",
+  "kind": "mismatch",
+  "bad": {
+   "question": "What is Leonard's mother's book title that criticizes him?",
+   "options": [
+    "The Disappointing Child",
+    "Needy Baby Greedy Baby",
+    "Parenting and Disappointment",
+    "A Study in Disappointment"
+   ],
+   "answer": "The Disappointing Child"
+  },
+  "good": {
+   "question": "Which book by Leonard's mother, full of stories from his childhood, is on the reading list for Penny's psychology class?",
+   "options": [
+    "The Disappointing Child",
+    "The Underachieving Son",
+    "Parenting and Disappointment",
+    "A Study in Disappointment"
+   ],
+   "answer": "The Disappointing Child"
+  },
+  "note": "",
+  "picked": "Needy Baby Greedy Baby",
+  "also": []
+ },
+ {
+  "id": "business-brands-670",
+  "commit": "d587a7b",
+  "category": "business-brands",
+  "kind": "mismatch",
+  "bad": {
+   "question": "What argument inspired the creation of Trivial Pursuit?",
+   "options": [
+    "Rules of Scrabble",
+    "Rules of Monopoly",
+    "Rules of Clue",
+    "Rules of Risk"
+   ],
+   "answer": "Rules of Scrabble"
+  },
+  "good": {
+   "question": "The creators of Trivial Pursuit came up with it in 1979 after finding pieces missing from which other game?",
+   "options": [
+    "Scrabble",
+    "Monopoly",
+    "Clue",
+    "Risk"
+   ],
+   "answer": "Scrabble"
+  },
+  "note": "",
+  "picked": "Rules of Clue",
+  "also": []
+ },
+ {
+  "id": "business-brands-1247",
+  "commit": "4ea3ce8",
+  "category": "business-brands",
+  "kind": "mismatch",
+  "bad": {
+   "question": "Which company's 1971 drive-thru was at Sierra Vista, Arizona near Fort Huachuca for soldiers?",
+   "options": [
+    "Wendy's",
+    "Taco Bell",
+    "Burger King",
+    "McDonald's"
+   ],
+   "answer": "Wendy's"
+  },
+  "good": {
+   "question": "Which fast-food chain opened its first drive-thru in 1975 in Sierra Vista, Arizona, to serve soldiers from Fort Huachuca?",
+   "options": [
+    "Wendy's",
+    "Taco Bell",
+    "Burger King",
+    "McDonald's"
+   ],
+   "answer": "McDonald's"
+  },
+  "note": "Likely Taco Bell, but wording may conflate the 1971 site with its later recognition.",
+  "picked": "Taco Bell",
+  "also": []
+ },
+ {
+  "id": "business-brands-528",
+  "commit": "d587a7b",
+  "category": "business-brands",
+  "kind": "mismatch",
+  "bad": {
+   "question": "The massive 1980s doll craze known as Cabbage Patch Kids originated from 'needle molding' soft sculptures created by which American artist?",
+   "options": [
+    "Xavier Roberts",
+    "Martha Nelson Thomas",
+    "Roger Schlaifer",
+    "Coleco Industries"
+   ],
+   "answer": "Xavier Roberts"
+  },
+  "good": {
+   "question": "The massive 1980s doll craze known as Cabbage Patch Kids originated from 'needle molding' soft sculptures created by which American artist?",
+   "options": [
+    "Xavier Roberts",
+    "Ruth Handler",
+    "Roger Schlaifer",
+    "Coleco Industries"
+   ],
+   "answer": "Xavier Roberts"
+  },
+  "note": "",
+  "picked": "Martha Nelson Thomas",
+  "also": []
+ },
+ {
+  "id": "geography-1171",
+  "commit": "4ea3ce8",
+  "category": "geography",
+  "kind": "mismatch",
+  "bad": {
+   "question": "Barbeau Peak, the highest peak in eastern North America, lies within which range on Ellesmere Island?",
+   "options": [
+    "British Empire Range",
+    "Arctic Cordillera",
+    "Rocky Mountains",
+    "Innuitian Mountains"
+   ],
+   "answer": "British Empire Range"
+  },
+  "good": {
+   "question": "Barbeau Peak, the highest peak in eastern North America, lies within which range on Ellesmere Island?",
+   "options": [
+    "British Empire Range",
+    "United States Range",
+    "Torngat Mountains",
+    "Brooks Range"
+   ],
+   "answer": "British Empire Range"
+  },
+  "note": "",
+  "picked": "Arctic Cordillera",
+  "also": []
+ },
+ {
+  "id": "business-brands-396",
+  "commit": "4ea3ce8",
+  "category": "business-brands",
+  "kind": "mismatch",
+  "bad": {
+   "question": "Before becoming 7-Eleven, the chain was founded in 1927 as an ice house storefront in Dallas, Texas, under what name?",
+   "options": [
+    "Tote'm Stores",
+    "Quick Stop",
+    "Night Owl",
+    "Southland Ice Company"
+   ],
+   "answer": "Tote'm Stores"
+  },
+  "good": {
+   "question": "Under what name did 7-Eleven's stores operate before being renamed in 1946?",
+   "options": [
+    "Tote'm Stores",
+    "Quick Stop",
+    "Night Owl",
+    "Corner Pantry"
+   ],
+   "answer": "Tote'm Stores"
+  },
+  "note": "Tote'm Stores began in 1928; the 1927 founding as an ice house is faulty.",
+  "picked": "Southland Ice Company",
+  "also": []
+ },
+ {
+  "id": "animals-nature-721",
+  "commit": "fffb35f",
+  "category": "animals-nature",
+  "kind": "mismatch",
+  "bad": {
+   "question": "Which insect makes the longest migration of any insect, an estimated 7,000 km multi-generational journey?",
+   "options": [
+    "Globe skimmer",
+    "Monarch butterfly",
+    "Desert locust",
+    "Painted lady"
+   ],
+   "answer": "Globe skimmer"
+  },
+  "good": {
+   "question": "Which insect is known for migrating across the Indian Ocean between India and Africa?",
+   "options": [
+    "Globe skimmer",
+    "Monarch butterfly",
+    "Luna moth",
+    "Periodical cicada"
+   ],
+   "answer": "Globe skimmer"
+  },
+  "note": "",
+  "picked": "Painted lady",
+  "also": []
+ },
+ {
+  "id": "business-brands-251",
+  "commit": "4ea3ce8",
+  "category": "business-brands",
+  "kind": "mismatch",
+  "bad": {
+   "question": "James Dyson famously built how many prototypes over five years before launching his bagless vacuum?",
+   "options": [
+    "5,126",
+    "512",
+    "1,027",
+    "12,000"
+   ],
+   "answer": "5,126"
+  },
+  "good": {
+   "question": "James Dyson famously built how many prototypes over five years before launching his bagless vacuum?",
+   "options": [
+    "5,127",
+    "512",
+    "1,027",
+    "12,000"
+   ],
+   "answer": "5,127"
+  },
+  "note": "",
+  "picked": "1,027",
+  "also": []
+ },
+ {
+  "id": "film-tv-855",
+  "commit": "d587a7b",
+  "category": "film-tv",
+  "kind": "mismatch",
+  "bad": {
+   "question": "In 'The Mandalorian,' what is the name of the covert group of Mandalorians that Din Djarin belongs to?",
+   "options": [
+    "The Children of the Watch",
+    "The Foundlings",
+    "The Armorer",
+    "The Tribe"
+   ],
+   "answer": "The Tribe"
+  },
+  "good": {
+   "question": "In 'The Mandalorian,' what is the name of the covert group of Mandalorians that Din Djarin belongs to?",
+   "options": [
+    "The Nite Owls",
+    "The Foundlings",
+    "The Armorer",
+    "The Tribe"
+   ],
+   "answer": "The Tribe"
+  },
+  "note": "The covert is also called the Tribe.",
+  "picked": "The Children of the Watch",
+  "also": []
+ },
+ {
+  "id": "music-320",
+  "commit": "4ea3ce8",
+  "category": "music",
+  "kind": "mismatch",
+  "bad": {
+   "question": "In what year did EMI Recording Studios legally change its name to Abbey Road Studios?",
+   "options": [
+    "1969",
+    "1990",
+    "1970",
+    "1975"
+   ],
+   "answer": "1970"
+  },
+  "good": {
+   "question": "What was Abbey Road Studios called when the Beatles recorded there?",
+   "options": [
+    "Decca Studios",
+    "Trident Studios",
+    "EMI Studios",
+    "Olympic Studios"
+   ],
+   "answer": "EMI Studios"
+  },
+  "note": "",
+  "picked": "1969",
+  "also": []
+ },
+ {
+  "id": "general-4466",
+  "commit": "d587a7b",
+  "category": "general",
+  "kind": "mismatch",
+  "bad": {
+   "question": "How many distinct symbols are there in total in a Dobble deck of 55 cards?",
+   "options": [
+    "49 symbols",
+    "55 symbols",
+    "50 symbols",
+    "57 symbols"
+   ],
+   "answer": "50 symbols"
+  },
+  "good": {
+   "question": "How many distinct symbols are there in total in a Dobble deck of 55 cards?",
+   "options": [
+    "49 symbols",
+    "55 symbols",
+    "50 symbols",
+    "57 symbols"
+   ],
+   "answer": "57 symbols"
+  },
+  "note": "",
+  "picked": "57 symbols",
+  "also": []
+ },
+ {
+  "id": "science-technology-797",
+  "commit": "d587a7b",
+  "category": "science-technology",
+  "kind": "mismatch",
+  "bad": {
+   "question": "Approximately how many naturally occurring elements exist on Earth as of 2026?",
+   "options": [
+    "92",
+    "118",
+    "94",
+    "108"
+   ],
+   "answer": "94"
+  },
+  "good": {
+   "question": "Approximately how many naturally occurring elements exist on Earth as of 2026?",
+   "options": [
+    "74",
+    "118",
+    "94",
+    "108"
+   ],
+   "answer": "94"
+  },
+  "note": "Counts vary by definition: 92 are naturally occurring; 94 occur naturally in trace amounts.",
+  "picked": "92",
+  "also": []
+ },
+ {
+  "id": "geography-653",
+  "commit": "d587a7b",
+  "category": "geography",
+  "kind": "mismatch",
+  "bad": {
+   "question": "Which reef system is the second-largest after the Great Barrier Reef?",
+   "options": [
+    "Florida Reef",
+    "New Caledonia Reef",
+    "Belize Barrier Reef",
+    "Andros Barrier Reef"
+   ],
+   "answer": "Belize Barrier Reef"
+  },
+  "good": {
+   "question": "Which reef system is the second-largest after the Great Barrier Reef?",
+   "options": [
+    "Florida Reef",
+    "Tubbataha Reef",
+    "Belize Barrier Reef",
+    "Andros Barrier Reef"
+   ],
+   "answer": "Belize Barrier Reef"
+  },
+  "note": "",
+  "picked": "New Caledonia Reef",
+  "also": []
+ },
+ {
+  "id": "general-2432",
+  "commit": "f2a1f0c",
+  "category": "history",
+  "kind": "mismatch",
+  "bad": {
+   "question": "Which revolution in 1917 led to the establishment of the Soviet Union?",
+   "options": [
+    "The Russian Revolution",
+    "The Bolshevik Uprising",
+    "The October Manifesto",
+    "The February Coup"
+   ],
+   "answer": "The Russian Revolution"
+  },
+  "good": {
+   "question": "Which revolution in 1917 led to the establishment of the Soviet Union?",
+   "options": [
+    "The Russian Revolution",
+    "The Decembrist Revolt",
+    "The October Manifesto",
+    "The Xinhai Revolution"
+   ],
+   "answer": "The Russian Revolution"
+  },
+  "note": "The Russian Revolution began in February; the October Bolshevik uprising brought Soviet power.",
+  "picked": "The Bolshevik Uprising",
+  "also": []
+ },
+ {
+  "id": "business-brands-1933",
+  "commit": "d587a7b",
+  "category": "business-brands",
+  "kind": "mismatch",
+  "bad": {
+   "question": "Ethan Allen furniture's founders first entered the furniture business in 1932 by purchasing what kind of bankrupt facility?",
+   "options": [
+    "A shipyard",
+    "A textile factory",
+    "A furniture showroom",
+    "A sawmill"
+   ],
+   "answer": "A sawmill"
+  },
+  "good": {
+   "question": "In 1936, the founders of Ethan Allen moved into making furniture by buying a bankrupt factory in which US state?",
+   "options": [
+    "North Carolina",
+    "Vermont",
+    "Michigan",
+    "Maine"
+   ],
+   "answer": "Vermont"
+  },
+  "note": "Likely faulty: founders bought a bankrupt furniture factory, not a showroom.",
+  "picked": "A furniture showroom",
+  "also": []
+ },
+ {
+  "id": "music-878",
+  "commit": "7292e38",
+  "category": "music",
+  "kind": "mismatch",
+  "bad": {
+   "question": "Which Beatles song was the final track on Abbey Road, essentially a medley ending?",
+   "options": [
+    "The End",
+    "Her Majesty",
+    "Carry That Weight",
+    "Golden Slumbers"
+   ],
+   "answer": "The End"
+  },
+  "good": {
+   "question": "Which short Beatles song is the hidden final track on Abbey Road?",
+   "options": [
+    "The End",
+    "Her Majesty",
+    "Carry That Weight",
+    "Golden Slumbers"
+   ],
+   "answer": "Her Majesty"
+  },
+  "note": "",
+  "picked": "Her Majesty",
+  "also": []
+ },
+ {
+  "id": "general-2444",
+  "commit": "6105f10",
+  "category": "geography",
+  "kind": "mismatch",
+  "bad": {
+   "question": "What is the name of the deep trench between Africa and Arabia that is slowly splitting apart?",
+   "options": [
+    "The Great Rift Valley",
+    "The Afar Depression",
+    "The Danakil Depression",
+    "The Red Sea Rift"
+   ],
+   "answer": "The Great Rift Valley"
+  },
+  "good": {
+   "question": "Which rift marks where the African and Arabian plates are slowly pulling apart?",
+   "options": [
+    "Mid-Atlantic Ridge",
+    "Red Sea Rift",
+    "Baikal Rift",
+    "Rio Grande Rift"
+   ],
+   "answer": "Red Sea Rift"
+  },
+  "note": "The wording is ambiguous: the Red Sea Rift lies within the broader Afar Depression.",
+  "picked": "The Red Sea Rift",
+  "also": [
+   "The Afar Depression"
+  ]
+ },
+ {
+  "id": "civics-law-economics-1217",
+  "commit": "7292e38",
+  "category": "civics-law-economics",
+  "kind": "mismatch",
+  "bad": {
+   "question": "What is the financial term for the maximum amount of money a bank can create for every unit of money it holds in reserves?",
+   "options": [
+    "Deposit multiplier",
+    "Money multiplier",
+    "Fiscal multiplier",
+    "Expenditure multiplier"
+   ],
+   "answer": "Deposit multiplier"
+  },
+  "good": {
+   "question": "What is the financial term for the maximum amount of money a bank can create for every unit of money it holds in reserves?",
+   "options": [
+    "Deposit multiplier",
+    "Tax multiplier",
+    "Fiscal multiplier",
+    "Expenditure multiplier"
+   ],
+   "answer": "Deposit multiplier"
+  },
+  "note": "",
+  "picked": "Money multiplier",
+  "also": []
+ },
+ {
+  "id": "business-brands-564",
+  "commit": "7292e38",
+  "category": "business-brands",
+  "kind": "mismatch",
+  "bad": {
+   "question": "Why was the '@' symbol chosen for email addresses?",
+   "options": [
+    "It means 'at'",
+    "It wasn't used in usernames",
+    "It looks like an envelope",
+    "It was the only key left"
+   ],
+   "answer": "It wasn't used in usernames"
+  },
+  "good": {
+   "question": "What is one reason Ray Tomlinson chose the '@' symbol for email addresses?",
+   "options": [
+    "It was the fastest key to type",
+    "It wasn't used in usernames",
+    "It looks like an envelope",
+    "It was the only key left"
+   ],
+   "answer": "It wasn't used in usernames"
+  },
+  "note": "",
+  "picked": "It means 'at'",
+  "also": []
+ },
+ {
+  "id": "music-195",
+  "commit": "6105f10",
+  "category": "music",
+  "kind": "mismatch",
+  "bad": {
+   "question": "Who was Nirvana's drummer on their debut album Bleach?",
+   "options": [
+    "Dale Crover",
+    "Dave Grohl",
+    "Krist Novoselic",
+    "Chad Channing"
+   ],
+   "answer": "Chad Channing"
+  },
+  "good": {
+   "question": "Who was Nirvana's drummer on their debut album Bleach?",
+   "options": [
+    "Dan Peters",
+    "Dave Grohl",
+    "Krist Novoselic",
+    "Chad Channing"
+   ],
+   "answer": "Chad Channing"
+  },
+  "note": "",
+  "picked": "Dale Crover",
+  "also": []
+ },
+ {
+  "id": "animals-nature-274",
+  "commit": "6105f10",
+  "category": "animals-nature",
+  "kind": "mismatch",
+  "bad": {
+   "question": "Among fishes, the manta ray is notable for possessing what?",
+   "options": [
+    "The largest brain-to-body ratio of any fish",
+    "The longest migration route",
+    "The ability to change color",
+    "Two sets of jaws"
+   ],
+   "answer": "The largest brain-to-body ratio of any fish"
+  },
+  "good": {
+   "question": "Among fishes, the manta ray is notable for possessing what?",
+   "options": [
+    "The largest brain of any fish",
+    "The longest migration route",
+    "The ability to change color",
+    "Two sets of jaws"
+   ],
+   "answer": "The largest brain of any fish"
+  },
+  "note": "",
+  "picked": "Two sets of jaws",
+  "also": []
+ },
+ {
+  "id": "music-338",
+  "commit": "e808ef3",
+  "category": "music",
+  "kind": "mismatch",
+  "bad": {
+   "question": "What shared stage surname did Joey, Johnny, Dee Dee and Tommy all use?",
+   "options": [
+    "Ramone",
+    "Ramones",
+    "Ramon",
+    "Ramirez"
+   ],
+   "answer": "Ramone"
+  },
+  "good": {
+   "question": "What shared stage surname did Joey, Johnny, Dee Dee and Tommy all use?",
+   "options": [
+    "Ramone",
+    "Rotten",
+    "Ramon",
+    "Ramirez"
+   ],
+   "answer": "Ramone"
+  },
+  "note": "",
+  "picked": "Ramones",
+  "also": []
+ },
+ {
+  "id": "general-4428",
+  "commit": "6105f10",
+  "category": "general",
+  "kind": "mismatch",
+  "bad": {
+   "question": "The typographic term orphan refers to what?",
+   "options": [
+    "Extra indent",
+    "Single word at top",
+    "Lone letter",
+    "Single line at bottom of page"
+   ],
+   "answer": "Single line at bottom of page"
+  },
+  "good": {
+   "question": "The typographic term orphan refers to what?",
+   "options": [
+    "Extra indent",
+    "Wide outer margin",
+    "Lone letter",
+    "Single line at bottom of page"
+   ],
+   "answer": "Single line at bottom of page"
+  },
+  "note": "Typographic usage varies; an orphan can be a short final line at page top.",
+  "picked": "Single word at top",
+  "also": []
+ },
+ {
+  "id": "film-tv-111",
+  "commit": "6105f10",
+  "category": "film-tv",
+  "kind": "mismatch",
+  "bad": {
+   "question": "In 'E.T. the Extra-Terrestrial', the raspy voice of E.T. was primarily provided by Pat Welsh, a woman who smoked two packs of cigarettes a day. What was her actual profession?",
+   "options": [
+    "A Foley artist",
+    "A housewife",
+    "A radio DJ",
+    "A voice actress"
+   ],
+   "answer": "A housewife"
+  },
+  "good": {
+   "question": "Where did sound designer Ben Burtt come across Pat Welsh, whose raspy voice he used for E.T.?",
+   "options": [
+    "At a bus stop",
+    "In a camera store",
+    "At a bowling alley",
+    "In a hospital waiting room"
+   ],
+   "answer": "In a camera store"
+  },
+  "note": "",
+  "picked": "A voice actress",
+  "also": []
+ },
+ {
+  "id": "friends-455",
+  "commit": "c6b1efd",
+  "category": "friends",
+  "kind": "mismatch",
+  "bad": {
+   "question": "What is the title of the very first episode of Friends, as it originally aired?",
+   "options": [
+    "The One Where Monica Gets a Roommate",
+    "The One with the Sonogram at the End",
+    "The Pilot",
+    "The One with the East German Laundry Detergent"
+   ],
+   "answer": "The One Where Monica Gets a Roommate"
+  },
+  "good": {
+   "question": "What is the title of the very first episode of Friends, as it originally aired?",
+   "options": [
+    "The One Where Monica Gets a Roommate",
+    "The One with the Sonogram at the End",
+    "The One with the Thumb",
+    "The One with the East German Laundry Detergent"
+   ],
+   "answer": "The One Where Monica Gets a Roommate"
+  },
+  "note": "Original title was “The One Where Monica Gets a Roommate”; episode listings also call it “The Pilot.”",
+  "picked": "The One with the Sonogram at the End",
+  "also": [
+   "The Pilot"
+  ]
+ },
+ {
+  "id": "general-1807",
+  "commit": "6105f10",
+  "category": "geography",
+  "kind": "mismatch",
+  "bad": {
+   "question": "Which country has the second-most time zones in the world, spanning eleven?",
+   "options": [
+    "Russia",
+    "United States",
+    "China",
+    "Australia"
+   ],
+   "answer": "Russia"
+  },
+  "good": {
+   "question": "Which country has the second-most time zones in the world, spanning eleven?",
+   "options": [
+    "Russia",
+    "Canada",
+    "China",
+    "Australia"
+   ],
+   "answer": "Russia"
+  },
+  "note": "",
+  "picked": "United States",
+  "also": []
+ },
+ {
+  "id": "animals-nature-201",
+  "commit": "29e9cf6",
+  "category": "animals-nature",
+  "kind": "mismatch",
+  "bad": {
+   "question": "Firefly bioluminescence converts chemical energy to light with an efficiency of approximately what?",
+   "options": [
+    "Roughly 75%",
+    "Nearly 100%",
+    "About 50%",
+    "Around 25%"
+   ],
+   "answer": "Nearly 100%"
+  },
+  "good": {
+   "question": "Why is the light made by fireflies often called 'cold light'?",
+   "options": [
+    "It gives off almost no heat",
+    "It only works on cold nights",
+    "It is always blue",
+    "It freezes their prey"
+   ],
+   "answer": "It gives off almost no heat"
+  },
+  "note": "Estimates vary; firefly light efficiency is commonly cited at roughly 90%, not 75%.",
+  "picked": "Roughly 75%",
+  "also": []
+ },
+ {
+  "id": "business-brands-388",
+  "commit": "7a227aa",
+  "category": "business-brands",
+  "kind": "mismatch",
+  "bad": {
+   "question": "Taco Bell was founded by Glen Bell. Before creating Taco Bell, what type of fast-food establishment did he successfully operate?",
+   "options": [
+    "A hot dog stand",
+    "A hamburger stand",
+    "A pizza parlor",
+    "An ice cream shop"
+   ],
+   "answer": "A hot dog stand"
+  },
+  "good": {
+   "question": "What kind of food stand did Glen Bell open in 1948, years before founding Taco Bell?",
+   "options": [
+    "A hot dog stand",
+    "A donut stand",
+    "A lemonade stand",
+    "An ice cream stand"
+   ],
+   "answer": "A hot dog stand"
+  },
+  "note": "",
+  "picked": "A hamburger stand",
+  "also": []
+ },
+ {
+  "id": "civics-law-economics-892",
+  "commit": "29e9cf6",
+  "category": "civics-law-economics",
+  "kind": "mismatch",
+  "bad": {
+   "question": "What dilemma occurs when individuals acting rationally fail to cooperate for common benefit?",
+   "options": [
+    "Tragedy of commons",
+    "Prisoner's dilemma",
+    "Collective action problem",
+    "Free rider problem"
+   ],
+   "answer": "Collective action problem"
+  },
+  "good": {
+   "question": "What dilemma occurs when individuals acting rationally fail to cooperate for common benefit?",
+   "options": [
+    "Moral hazard",
+    "Adverse selection",
+    "Collective action problem",
+    "Principal-agent problem"
+   ],
+   "answer": "Collective action problem"
+  },
+  "note": "Collective action problem also broadly fits this description.",
+  "picked": "Prisoner's dilemma",
+  "also": []
+ },
+ {
+  "id": "friends-614",
+  "commit": "c6b1efd",
+  "category": "friends",
+  "kind": "mismatch",
+  "bad": {
+   "question": "Who are the first two friends to figure out that Monica and Chandler are secretly dating?",
+   "options": [
+    "Phoebe and Rachel",
+    "Ross and Joey",
+    "Joey alone",
+    "Ross alone"
+   ],
+   "answer": "Phoebe and Rachel"
+  },
+  "good": {
+   "question": "Who is the first of the friends to find out that Monica and Chandler are secretly dating?",
+   "options": [
+    "Rachel",
+    "Phoebe",
+    "Ross",
+    "Joey"
+   ],
+   "answer": "Joey"
+  },
+  "note": "",
+  "picked": "Joey alone",
+  "also": []
+ },
+ {
+  "id": "big-bang-theory-174",
+  "commit": "5a6462b",
+  "category": "big-bang-theory",
+  "kind": "mismatch",
+  "bad": {
+   "question": "What food allergy does Leonard Hofstadter have?",
+   "options": [
+    "Shellfish",
+    "Gluten",
+    "Dairy",
+    "Peanuts"
+   ],
+   "answer": "Peanuts"
+  },
+  "good": {
+   "question": "Which of the main characters has a peanut allergy?",
+   "options": [
+    "Leonard",
+    "Howard",
+    "Raj",
+    "Sheldon"
+   ],
+   "answer": "Howard"
+  },
+  "note": "",
+  "picked": "Dairy",
+  "also": []
+ },
+ {
+  "id": "general-4098",
+  "commit": "6105f10",
+  "category": "general",
+  "kind": "mismatch",
+  "bad": {
+   "question": "What is the figure of speech where a single word applies to two others in different senses, like 'She broke his car and his heart'?",
+   "options": [
+    "Syllepsis",
+    "Hendiadys",
+    "Catachresis",
+    "Zeugma"
+   ],
+   "answer": "Zeugma"
+  },
+  "good": {
+   "question": "What is the figure of speech where a single word applies to two others in different senses, like 'She broke his car and his heart'?",
+   "options": [
+    "Litotes",
+    "Hendiadys",
+    "Catachresis",
+    "Zeugma"
+   ],
+   "answer": "Zeugma"
+  },
+  "note": "",
+  "picked": "Syllepsis",
+  "also": []
+ },
+ {
+  "id": "world-cultures-1484",
+  "commit": "e808ef3",
+  "category": "world-cultures",
+  "kind": "mismatch",
+  "bad": {
+   "question": "What insulated Inuit outer garment, traditionally made from caribou skin, is called?",
+   "options": [
+    "Kamik",
+    "Amauti",
+    "Parka",
+    "Atigi"
+   ],
+   "answer": "Parka"
+  },
+  "good": {
+   "question": "What is the hooded, insulated Inuit outer garment traditionally made from caribou skin called?",
+   "options": [
+    "Kamik",
+    "Umiak",
+    "Parka",
+    "Ulu"
+   ],
+   "answer": "Parka"
+  },
+  "note": "Atigi refers broadly to traditional Inuit clothing; exact garment terms vary.",
+  "picked": "Atigi",
+  "also": []
+ },
+ {
+  "id": "business-brands-554",
+  "commit": "e808ef3",
+  "category": "business-brands",
+  "kind": "mismatch",
+  "bad": {
+   "question": "What religious group is the Quaker Oats mascot affiliated with?",
+   "options": [
+    "The Quakers",
+    "The Amish",
+    "The Shakers",
+    "None"
+   ],
+   "answer": "None"
+  },
+  "good": {
+   "question": "What formal connection does the Quaker Oats brand have to the Quaker religious movement?",
+   "options": [
+    "It was founded by Quaker elders",
+    "It is owned by a Quaker trust",
+    "It has no formal connection",
+    "It pays the Quakers royalties"
+   ],
+   "answer": "It has no formal connection"
+  },
+  "note": "",
+  "picked": "The Quakers",
+  "also": []
+ },
+ {
+  "id": "film-tv-727",
+  "commit": "29e9cf6",
+  "category": "film-tv",
+  "kind": "mismatch",
+  "bad": {
+   "question": "In the classic medical drama 'ER', what is the name of the Chicago hospital where the staff works?",
+   "options": [
+    "Cook County",
+    "County General Hospital",
+    "Seattle Grace",
+    "Sacred Heart"
+   ],
+   "answer": "County General Hospital"
+  },
+  "good": {
+   "question": "In the classic medical drama 'ER', what is the name of the Chicago hospital where the staff works?",
+   "options": [
+    "Princeton-Plainsboro",
+    "County General Hospital",
+    "Seattle Grace",
+    "Sacred Heart"
+   ],
+   "answer": "County General Hospital"
+  },
+  "note": "",
+  "picked": "Cook County",
+  "also": []
+ },
+ {
+  "id": "general-4152",
+  "commit": "29e9cf6",
+  "category": "general",
+  "kind": "mismatch",
+  "bad": {
+   "question": "What is the term for a deceptive or dipping movement, often used in football?",
+   "options": [
+    "Juke",
+    "Stutter step",
+    "Zigzag",
+    "Dipsy-doodle"
+   ],
+   "answer": "Dipsy-doodle"
+  },
+  "good": {
+   "question": "What is the term for a deceptive or dipping movement, often used in football?",
+   "options": [
+    "Hail Mary",
+    "Buttonhook",
+    "Blitz",
+    "Dipsy-doodle"
+   ],
+   "answer": "Dipsy-doodle"
+  },
+  "note": "",
+  "picked": "Juke",
+  "also": []
+ },
+ {
+  "id": "big-bang-theory-134",
+  "commit": "5a6462b",
+  "category": "big-bang-theory",
+  "kind": "mismatch",
+  "bad": {
+   "question": "What decade is Young Sheldon primarily set in?",
+   "options": [
+    "The 1970s",
+    "The 1990s",
+    "The late 1980s",
+    "The early 2000s"
+   ],
+   "answer": "The late 1980s"
+  },
+  "good": {
+   "question": "In what year does the story of Young Sheldon begin?",
+   "options": [
+    "1985",
+    "1989",
+    "1993",
+    "1997"
+   ],
+   "answer": "1989"
+  },
+  "note": "",
+  "picked": "The 1990s",
+  "also": []
+ },
+ {
+  "id": "civics-law-economics-1210",
+  "commit": "6105f10",
+  "category": "civics-law-economics",
+  "kind": "mismatch",
+  "bad": {
+   "question": "What is the economic theory arguing that resources flow from a 'periphery' of poor states to a 'core' of wealthy states, enriching the latter at the expense of the former?",
+   "options": [
+    "Dependency theory",
+    "Modernization theory",
+    "World-systems theory",
+    "Rostow's stages of growth"
+   ],
+   "answer": "Dependency theory"
+  },
+  "good": {
+   "question": "What is the economic theory arguing that resources flow from a 'periphery' of poor states to a 'core' of wealthy states, enriching the latter at the expense of the former?",
+   "options": [
+    "Dependency theory",
+    "Modernization theory",
+    "Comparative advantage",
+    "Rostow's stages of growth"
+   ],
+   "answer": "Dependency theory"
+  },
+  "note": "",
+  "picked": "World-systems theory",
+  "also": []
+ },
+ {
+  "id": "business-brands-814",
+  "commit": "e808ef3",
+  "category": "business-brands",
+  "kind": "mismatch",
+  "bad": {
+   "question": "Who founded Kentucky Fried Chicken at age 65 after his Corbin, Kentucky restaurant was bypassed by an interstate?",
+   "options": [
+    "Dave Thomas",
+    "Colonel Sanders",
+    "Ray Kroc",
+    "Harland Sanders"
+   ],
+   "answer": "Harland Sanders"
+  },
+  "good": {
+   "question": "Who founded Kentucky Fried Chicken at age 65 after his Corbin, Kentucky restaurant was bypassed by an interstate?",
+   "options": [
+    "Dave Thomas",
+    "Glen Bell",
+    "Ray Kroc",
+    "Harland Sanders"
+   ],
+   "answer": "Harland Sanders"
+  },
+  "note": "Colonel Sanders and Harland Sanders are the same person.",
+  "picked": "Colonel Sanders",
+  "also": []
+ },
+ {
+  "id": "catchphrases-776",
+  "commit": "3c3b253",
+  "category": "catchphrases",
+  "kind": "mismatch",
+  "bad": {
+   "question": "Which Simpsons action-movie hero's catchphrase is 'Up and at them!'?",
+   "options": [
+    "Radioactive Man",
+    "Drederick Tatum",
+    "McBain",
+    "Troy McClure"
+   ],
+   "answer": "McBain"
+  },
+  "good": {
+   "question": "Which superhero in The Simpsons has the catchphrase 'Up and atom!'?",
+   "options": [
+    "Radioactive Man",
+    "Drederick Tatum",
+    "McBain",
+    "Troy McClure"
+   ],
+   "answer": "Radioactive Man"
+  },
+  "note": "",
+  "picked": "Radioactive Man",
+  "also": []
+ },
+ {
+  "id": "general-3686",
+  "commit": "6105f10",
+  "category": "general",
+  "kind": "mismatch",
+  "bad": {
+   "question": "A 'hogshead' is a large cask whose volume varies, but in the US for tobacco it was standardized to about what?",
+   "options": [
+    "Exactly 500 pounds",
+    "Large cask of about 63-140 gallons",
+    "Exactly 1 ton",
+    "Exactly 42 gallons"
+   ],
+   "answer": "Large cask of about 63-140 gallons"
+  },
+  "good": {
+   "question": "What is a 'hogshead', once used to ship tobacco and wine?",
+   "options": [
+    "A small cart",
+    "A large cask",
+    "A canvas sack",
+    "A clay jar"
+   ],
+   "answer": "A large cask"
+  },
+  "note": "Faulty: tobacco hogshead capacity varied; no single standard of exactly 500 pounds.",
+  "picked": "Exactly 500 pounds",
+  "also": []
+ },
+ {
+  "id": "film-tv-853",
+  "commit": "0564561",
+  "category": "film-tv",
+  "kind": "mismatch",
+  "bad": {
+   "question": "In 'The Mandalorian,' what is the name of Din Djarin's heavily modified N-1 starfighter replacement ship?",
+   "options": [
+    "Ghost",
+    "Slave I",
+    "Razor Crest",
+    "N-1 Starfighter"
+   ],
+   "answer": "Razor Crest"
+  },
+  "good": {
+   "question": "In 'The Mandalorian,' what is the name of the gunship Din Djarin flies in the first two seasons?",
+   "options": [
+    "Ghost",
+    "Slave I",
+    "Razor Crest",
+    "Outland TIE"
+   ],
+   "answer": "Razor Crest"
+  },
+  "note": "",
+  "picked": "N-1 Starfighter",
+  "also": []
+ },
+ {
+  "id": "space-astronomy-489",
+  "commit": "0564561",
+  "category": "space-astronomy",
+  "kind": "mismatch",
+  "bad": {
+   "question": "What is the name of the dwarf planet discovered in 2005 that is roughly two-thirds the diameter of Pluto and has a highly inclined orbit of 29 degrees?",
+   "options": [
+    "136108 Haumea",
+    "136472 Makemake",
+    "90482 Orcus",
+    "225088 Gonggong"
+   ],
+   "answer": "136472 Makemake"
+  },
+  "good": {
+   "question": "What is the name of the dwarf planet discovered in 2005 that is roughly two-thirds the diameter of Pluto and has a highly inclined orbit of 29 degrees?",
+   "options": [
+    "50000 Quaoar",
+    "136472 Makemake",
+    "90482 Orcus",
+    "225088 Gonggong"
+   ],
+   "answer": "136472 Makemake"
+  },
+  "note": "",
+  "picked": "136108 Haumea",
+  "also": []
+ },
+ {
+  "id": "film-tv-269",
+  "commit": "9b5d6af",
+  "category": "film-tv",
+  "kind": "mismatch",
+  "bad": {
+   "question": "In the TV series 'The Office' (US), what is the name of the company that competes with Dunder Mifflin?",
+   "options": [
+    "Staples",
+    "Office Depot",
+    "Wernham Hogg",
+    "Prince Family Paper"
+   ],
+   "answer": "Staples"
+  },
+  "good": {
+   "question": "In The Office (US), which real-life office supply chain does Dwight briefly work for after leaving Dunder Mifflin?",
+   "options": [
+    "Staples",
+    "Office Depot",
+    "Wernham Hogg",
+    "OfficeMax"
+   ],
+   "answer": "Staples"
+  },
+  "note": "",
+  "picked": "Prince Family Paper",
+  "also": []
+ },
+ {
+  "id": "space-astronomy-106",
+  "commit": "e808ef3",
+  "category": "space-astronomy",
+  "kind": "mismatch",
+  "bad": {
+   "question": "Which planet has the thickest atmosphere?",
+   "options": [
+    "Jupiter",
+    "Saturn",
+    "Venus",
+    "Earth"
+   ],
+   "answer": "Venus"
+  },
+  "good": {
+   "question": "Which rocky planet has the thickest atmosphere?",
+   "options": [
+    "Mars",
+    "Mercury",
+    "Venus",
+    "Earth"
+   ],
+   "answer": "Venus"
+  },
+  "note": "Jupiter has the thickest atmosphere by depth/mass; Venus has the highest surface pressure among the options.",
+  "picked": "Jupiter",
+  "also": []
+ },
+ {
+  "id": "music-261",
+  "commit": "9b5d6af",
+  "category": "music",
+  "kind": "mismatch",
+  "bad": {
+   "question": "Which genre originating in Louisiana blends French, African, and Spanish influences and uses accordion?",
+   "options": [
+    "Cajun",
+    "Zydeco",
+    "Gumbo",
+    "Bluegrass"
+   ],
+   "answer": "Zydeco"
+  },
+  "good": {
+   "question": "Which genre originating in Louisiana blends French, African, and Spanish influences and uses accordion?",
+   "options": [
+    "Ragtime",
+    "Zydeco",
+    "Gumbo",
+    "Bluegrass"
+   ],
+   "answer": "Zydeco"
+  },
+  "note": "",
+  "picked": "Cajun",
+  "also": []
+ },
+ {
+  "id": "business-brands-865",
+  "commit": "0564561",
+  "category": "business-brands",
+  "kind": "mismatch",
+  "bad": {
+   "question": "Bic's 1989 perfume flop that smelled like its lighters was called what?",
+   "options": [
+    "Bic Parfum",
+    "Parfum Bic",
+    "Bic Scent",
+    "Bic Fragrance"
+   ],
+   "answer": "Parfum Bic"
+  },
+  "good": {
+   "question": "Bic's 1989 perfume flop that smelled like its lighters was called what?",
+   "options": [
+    "Bic Cologne",
+    "Parfum Bic",
+    "Bic Scent",
+    "Bic Fragrance"
+   ],
+   "answer": "Parfum Bic"
+  },
+  "note": "",
+  "picked": "Bic Parfum",
+  "also": []
+ },
+ {
+  "id": "geography-153",
+  "commit": "0564561",
+  "category": "geography",
+  "kind": "mismatch",
+  "bad": {
+   "question": "As of 2026, which volcano is considered the highest active volcano in the world (about 6,893 m)?",
+   "options": [
+    "Ojos del Salado",
+    "Llullaillaco",
+    "Nevado Ojos del Salado",
+    "Cerro Tipas"
+   ],
+   "answer": "Ojos del Salado"
+  },
+  "good": {
+   "question": "As of 2026, which volcano is considered the highest active volcano in the world (about 6,893 m)?",
+   "options": [
+    "Ojos del Salado",
+    "Llullaillaco",
+    "Cotopaxi",
+    "Cerro Tipas"
+   ],
+   "answer": "Ojos del Salado"
+  },
+  "note": "A and D name the same volcano.",
+  "picked": "Nevado Ojos del Salado",
+  "also": []
+ },
+ {
+  "id": "animals-nature-161",
+  "commit": "9b5d6af",
+  "category": "animals-nature",
+  "kind": "mismatch",
+  "bad": {
+   "question": "As of 2026, the giant squid holds the record for having the largest eyes in the animal kingdom. Roughly how big are they?",
+   "options": [
+    "The size of a grapefruit",
+    "The size of a bowling ball",
+    "The size of a human fist",
+    "The size of a dinner plate"
+   ],
+   "answer": "The size of a dinner plate"
+  },
+  "good": {
+   "question": "The giant squid has some of the largest eyes in the animal kingdom. Roughly how big are they?",
+   "options": [
+    "The size of a grapefruit",
+    "The size of a truck tire",
+    "The size of a human fist",
+    "The size of a dinner plate"
+   ],
+   "answer": "The size of a dinner plate"
+  },
+  "note": "",
+  "picked": "The size of a bowling ball",
+  "also": []
+ },
+ {
+  "id": "general-2535",
+  "commit": "0564561",
+  "category": "history",
+  "kind": "mismatch",
+  "bad": {
+   "question": "Which Native American leader led the resistance at the Battle of Little Bighorn?",
+   "options": [
+    "Sitting Bull",
+    "Geronimo",
+    "Crazy Horse",
+    "Red Cloud"
+   ],
+   "answer": "Sitting Bull"
+  },
+  "good": {
+   "question": "Which Native American leader led the resistance at the Battle of Little Bighorn?",
+   "options": [
+    "Sitting Bull",
+    "Geronimo",
+    "Chief Joseph",
+    "Red Cloud"
+   ],
+   "answer": "Sitting Bull"
+  },
+  "note": "Sitting Bull helped lead resistance; Crazy Horse led Lakota forces in the battle.",
+  "picked": "Crazy Horse",
+  "also": []
+ },
+ {
+  "id": "business-brands-034",
+  "commit": "0564561",
+  "category": "business-brands",
+  "kind": "mismatch",
+  "bad": {
+   "question": "What was the name of the Pepsi marketing campaign in 1992 that offered a Harrier jet for 7 million points, resulting in a lawsuit?",
+   "options": [
+    "Pepsi Points",
+    "Pepsi Rewards",
+    "Pepsi Cash",
+    "Pepsi Stuff"
+   ],
+   "answer": "Pepsi Stuff"
+  },
+  "good": {
+   "question": "Which 1996 Pepsi promotion led to a lawsuit after its ad jokingly offered a Harrier jet for 7 million points?",
+   "options": [
+    "Pepsi Perks",
+    "Pepsi Rewards",
+    "Pepsi Cash",
+    "Pepsi Stuff"
+   ],
+   "answer": "Pepsi Stuff"
+  },
+  "note": "The 1992 event was the Pepsi Points promotion; the lawsuit followed a 1995 ad.",
+  "picked": "Pepsi Points",
+  "also": []
+ },
+ {
+  "id": "animals-nature-1083",
+  "commit": "9b5d6af",
+  "category": "animals-nature",
+  "kind": "mismatch",
+  "bad": {
+   "question": "Which bird cools its legs by urinating on them, a behavior called urohidrosis?",
+   "options": [
+    "Eagle",
+    "Ostrich",
+    "Flamingo",
+    "Stork"
+   ],
+   "answer": "Stork"
+  },
+  "good": {
+   "question": "Which bird cools its legs by urinating on them, a behavior called urohidrosis?",
+   "options": [
+    "Eagle",
+    "Ostrich",
+    "Penguin",
+    "Stork"
+   ],
+   "answer": "Stork"
+  },
+  "note": "",
+  "picked": "Flamingo",
+  "also": []
+ },
+ {
+  "id": "geography-536",
+  "commit": "9b5d6af",
+  "category": "geography",
+  "kind": "mismatch",
+  "bad": {
+   "question": "Which country is the world's largest producer of rice?",
+   "options": [
+    "China",
+    "India",
+    "Indonesia",
+    "Bangladesh"
+   ],
+   "answer": "China"
+  },
+  "good": {
+   "question": "As of 2026, which country is the world's largest producer of rice?",
+   "options": [
+    "China",
+    "India",
+    "Indonesia",
+    "Bangladesh"
+   ],
+   "answer": "India"
+  },
+  "note": "India and China have alternated as top producer depending on year and measure.",
+  "picked": "India",
+  "also": []
+ },
+ {
+  "id": "friends-976",
+  "commit": "c6b1efd",
+  "category": "friends",
+  "kind": "mismatch",
+  "bad": {
+   "question": "Which episode does Charlie first appear in?",
+   "options": [
+    "The One with the Proposal",
+    "The One with the Birth",
+    "The One with the Pediatrician",
+    "The One with Ross's Tan"
+   ],
+   "answer": "The One with the Pediatrician"
+  },
+  "good": {
+   "question": "In which episode does Charlie Wheeler first appear?",
+   "options": [
+    "The One with the Proposal",
+    "The One with the Birth",
+    "The One with the Soap Opera Party",
+    "The One with Ross's Tan"
+   ],
+   "answer": "The One with the Soap Opera Party"
+  },
+  "note": "",
+  "picked": "The One with Ross's Tan",
+  "also": []
+ },
+ {
+  "id": "arts-literature-1205",
+  "commit": "f2a1f0c",
+  "category": "arts-literature",
+  "kind": "also-correct",
+  "bad": {
+   "question": "In A.A. Milne's 'Winnie-the-Pooh' 1926, what does Pooh love to eat?",
+   "options": [
+    "Honey",
+    "Marmalade",
+    "Condensed milk",
+    "Thistles"
+   ],
+   "answer": "Honey"
+  },
+  "good": {
+   "question": "In A.A. Milne's 'Winnie-the-Pooh' 1926, what does Pooh love to eat?",
+   "options": [
+    "Honey",
+    "Marmalade",
+    "Radishes",
+    "Thistles"
+   ],
+   "answer": "Honey"
+  },
+  "note": "",
+  "picked": "Honey",
+  "also": [
+   "Condensed milk"
+  ]
+ },
+ {
+  "id": "general-243",
+  "commit": "f2a1f0c",
+  "category": "music",
+  "kind": "also-correct",
+  "bad": {
+   "question": "Which musical instrument has both black and white keys?",
+   "options": [
+    "Organ",
+    "Accordion",
+    "Piano",
+    "Harpsichord"
+   ],
+   "answer": "Piano"
+  },
+  "good": {
+   "question": "Which of these musical instruments has black and white keys?",
+   "options": [
+    "Trumpet",
+    "Piano",
+    "Violin",
+    "Flute"
+   ],
+   "answer": "Piano"
+  },
+  "note": "",
+  "picked": "Piano",
+  "also": [
+   "Harpsichord",
+   "Organ"
+  ]
+ },
+ {
+  "id": "geography-135",
+  "commit": "4ea3ce8",
+  "category": "geography",
+  "kind": "also-correct",
+  "bad": {
+   "question": "What is the longest river in Mexico?",
+   "options": [
+    "Colorado River",
+    "Lerma River",
+    "Balsas River",
+    "Rio Grande"
+   ],
+   "answer": "Rio Grande"
+  },
+  "good": {
+   "question": "What is the longest river in Mexico?",
+   "options": [
+    "Colorado River",
+    "Grijalva River",
+    "Balsas River",
+    "Rio Grande"
+   ],
+   "answer": "Rio Grande"
+  },
+  "note": "Ambiguous: Rio Grande is longest overall; Lerma is often cited as longest wholly within Mexico.",
+  "picked": "Rio Grande",
+  "also": [
+   "Lerma River"
+  ]
+ },
+ {
+  "id": "geography-594",
+  "commit": "d5e7403",
+  "category": "geography",
+  "kind": "also-correct",
+  "bad": {
+   "question": "Which country borders both Norway and Finland?",
+   "options": [
+    "Sweden",
+    "Denmark",
+    "Russia",
+    "Estonia"
+   ],
+   "answer": "Sweden"
+  },
+  "good": {
+   "question": "Which country borders both Norway and Finland?",
+   "options": [
+    "Sweden",
+    "Denmark",
+    "Latvia",
+    "Estonia"
+   ],
+   "answer": "Sweden"
+  },
+  "note": "",
+  "picked": "Sweden",
+  "also": [
+   "Russia"
+  ]
+ },
+ {
+  "id": "food-drink-690",
+  "commit": "d5e7403",
+  "category": "food-drink",
+  "kind": "also-correct",
+  "bad": {
+   "question": "What type of pepper is traditionally used to make the Mexican dish chiles rellenos?",
+   "options": [
+    "Poblano peppers",
+    "Jalapeños",
+    "Anaheims",
+    "Serranos"
+   ],
+   "answer": "Poblano peppers"
+  },
+  "good": {
+   "question": "What type of pepper is traditionally used to make the Mexican dish chiles rellenos?",
+   "options": [
+    "Poblano peppers",
+    "Jalapeños",
+    "Habaneros",
+    "Serranos"
+   ],
+   "answer": "Poblano peppers"
+  },
+  "note": "Chiles rellenos are also commonly made with Anaheim peppers.",
+  "picked": "Poblano peppers",
+  "also": [
+   "Anaheims"
+  ]
+ },
+ {
+  "id": "general-4056",
+  "commit": "f2a1f0c",
+  "category": "general",
+  "kind": "also-correct",
+  "bad": {
+   "question": "In gold purity, what percentage of pure gold is represented by 24 carats?",
+   "options": [
+    "99.9%",
+    "96.5%",
+    "75%",
+    "100%"
+   ],
+   "answer": "100%"
+  },
+  "good": {
+   "question": "In gold purity, what percentage of pure gold is represented by 24 carats?",
+   "options": [
+    "87.5%",
+    "96.5%",
+    "75%",
+    "100%"
+   ],
+   "answer": "100%"
+  },
+  "note": "",
+  "picked": "100%",
+  "also": [
+   "99.9%"
+  ]
+ },
+ {
+  "id": "general-1837",
+  "commit": "f2a1f0c",
+  "category": "geography",
+  "kind": "also-correct",
+  "bad": {
+   "question": "Which channel of water separates the United Kingdom from France?",
+   "options": [
+    "English Channel",
+    "Irish Sea",
+    "North Sea",
+    "Strait of Dover"
+   ],
+   "answer": "English Channel"
+  },
+  "good": {
+   "question": "Which channel of water separates the United Kingdom from France?",
+   "options": [
+    "English Channel",
+    "Irish Sea",
+    "North Sea",
+    "Bristol Channel"
+   ],
+   "answer": "English Channel"
+  },
+  "note": "",
+  "picked": "English Channel",
+  "also": [
+   "Strait of Dover"
+  ]
+ },
+ {
+  "id": "big-bang-theory-991",
+  "commit": "243afa6",
+  "category": "big-bang-theory",
+  "kind": "also-correct",
+  "bad": {
+   "question": "What is Howard's mother's first name?",
+   "options": [
+    "Deborah",
+    "Debbie",
+    "Estelle",
+    "Doris"
+   ],
+   "answer": "Debbie"
+  },
+  "good": {
+   "question": "What is Howard's mother's first name?",
+   "options": [
+    "Barbara",
+    "Debbie",
+    "Estelle",
+    "Doris"
+   ],
+   "answer": "Debbie"
+  },
+  "note": "Debbie is commonly short for Deborah; the show uses Debbie.",
+  "picked": "Debbie",
+  "also": [
+   "Deborah"
+  ]
+ },
+ {
+  "id": "space-astronomy-159",
+  "commit": "d587a7b",
+  "category": "space-astronomy",
+  "kind": "also-correct",
+  "bad": {
+   "question": "Which mission studied the cosmic microwave background in detail?",
+   "options": [
+    "COBE",
+    "Hubble",
+    "Planck",
+    "WMAP"
+   ],
+   "answer": "Planck"
+  },
+  "good": {
+   "question": "Which ESA spacecraft, launched in 2009, mapped the cosmic microwave background in detail?",
+   "options": [
+    "Gaia",
+    "Rosetta",
+    "Planck",
+    "Herschel"
+   ],
+   "answer": "Planck"
+  },
+  "note": "",
+  "picked": "Planck",
+  "also": [
+   "COBE",
+   "WMAP"
+  ]
+ },
+ {
+  "id": "science-technology-516",
+  "commit": "4ea3ce8",
+  "category": "science-technology",
+  "kind": "also-correct",
+  "bad": {
+   "question": "What is the term for a secure communication method that uses quantum mechanical properties to distribute cryptographic keys?",
+   "options": [
+    "Quantum cryptography",
+    "Quantum key distribution",
+    "Post-quantum cryptography",
+    "Quantum teleportation"
+   ],
+   "answer": "Quantum key distribution"
+  },
+  "good": {
+   "question": "What is the term for a secure communication method that uses quantum mechanical properties to distribute cryptographic keys?",
+   "options": [
+    "Quantum error correction",
+    "Quantum key distribution",
+    "Post-quantum cryptography",
+    "Quantum teleportation"
+   ],
+   "answer": "Quantum key distribution"
+  },
+  "note": "",
+  "picked": "Quantum key distribution",
+  "also": [
+   "Quantum cryptography"
+  ]
+ },
+ {
+  "id": "space-astronomy-632",
+  "commit": "4ea3ce8",
+  "category": "space-astronomy",
+  "kind": "also-correct",
+  "bad": {
+   "question": "Which exoplanet is known for its extremely low density and puffy atmosphere?",
+   "options": [
+    "Kepler-7b",
+    "WASP-12b",
+    "HAT-P-32b",
+    "WASP-17b"
+   ],
+   "answer": "WASP-17b"
+  },
+  "good": {
+   "question": "Which exoplanet is known for its extremely low density and puffy atmosphere?",
+   "options": [
+    "Kepler-10b",
+    "55 Cancri e",
+    "CoRoT-7b",
+    "WASP-17b"
+   ],
+   "answer": "WASP-17b"
+  },
+  "note": "Both WASP-17b and Kepler-7b are notably low-density exoplanets.",
+  "picked": "WASP-17b",
+  "also": [
+   "Kepler-7b"
+  ]
+ },
+ {
+  "id": "science-technology-963",
+  "commit": "4ea3ce8",
+  "category": "science-technology",
+  "kind": "also-correct",
+  "bad": {
+   "question": "The Kroll process is the primary industrial method for extracting which metal from its ore?",
+   "options": [
+    "Magnesium",
+    "Titanium",
+    "Zirconium",
+    "Chromium"
+   ],
+   "answer": "Titanium"
+  },
+  "good": {
+   "question": "The Kroll process is the primary industrial method for extracting which metal from its ore?",
+   "options": [
+    "Magnesium",
+    "Titanium",
+    "Aluminum",
+    "Chromium"
+   ],
+   "answer": "Titanium"
+  },
+  "note": "The Kroll process is used to extract both titanium and zirconium.",
+  "picked": "Titanium",
+  "also": [
+   "Zirconium"
+  ]
+ },
+ {
+  "id": "space-astronomy-1019",
+  "commit": "d587a7b",
+  "category": "space-astronomy",
+  "kind": "also-correct",
+  "bad": {
+   "question": "Pluto avoids collision with Neptune because it is in what mean-motion resonance with Neptune?",
+   "options": [
+    "1:1",
+    "3:2",
+    "2:3",
+    "4:3"
+   ],
+   "answer": "3:2"
+  },
+  "good": {
+   "question": "Pluto avoids collision with Neptune because it is in what mean-motion resonance with Neptune?",
+   "options": [
+    "1:1",
+    "3:2",
+    "5:2",
+    "4:3"
+   ],
+   "answer": "3:2"
+  },
+  "note": "The 3:2 and 2:3 ratios express the same resonance from opposite orbital-period perspectives.",
+  "picked": "3:2",
+  "also": [
+   "2:3"
+  ]
+ },
+ {
+  "id": "music-293",
+  "commit": "f2a1f0c",
+  "category": "music",
+  "kind": "also-correct",
+  "bad": {
+   "question": "Which scale has no sharps or flats in its key signature?",
+   "options": [
+    "A minor",
+    "C major",
+    "F major",
+    "G major"
+   ],
+   "answer": "C major"
+  },
+  "good": {
+   "question": "Which major scale has no sharps or flats in its key signature?",
+   "options": [
+    "D major",
+    "C major",
+    "F major",
+    "G major"
+   ],
+   "answer": "C major"
+  },
+  "note": "",
+  "picked": "C major",
+  "also": [
+   "A minor"
+  ]
+ },
+ {
+  "id": "film-tv-198",
+  "commit": "6105f10",
+  "category": "film-tv",
+  "kind": "also-correct",
+  "bad": {
+   "question": "Which actor physically portrayed Darth Vader in the original 'Star Wars' trilogy (inside the suit)?",
+   "options": [
+    "David Prowse",
+    "James Earl Jones",
+    "Sebastian Shaw",
+    "Bob Anderson"
+   ],
+   "answer": "David Prowse"
+  },
+  "good": {
+   "question": "Which actor physically portrayed Darth Vader in the original 'Star Wars' trilogy (inside the suit)?",
+   "options": [
+    "David Prowse",
+    "James Earl Jones",
+    "Sebastian Shaw",
+    "Peter Mayhew"
+   ],
+   "answer": "David Prowse"
+  },
+  "note": "",
+  "picked": "David Prowse",
+  "also": [
+   "Bob Anderson"
+  ]
+ },
+ {
+  "id": "science-technology-432",
+  "commit": "6105f10",
+  "category": "science-technology",
+  "kind": "also-correct",
+  "bad": {
+   "question": "What is the formal name of the gold foil experiment that led to the discovery of the atomic nucleus?",
+   "options": [
+    "Rutherford gold foil experiment",
+    "Geiger–Marsden experiment",
+    "Bohr–Rutherford experiment",
+    "Thomson–Rutherford experiment"
+   ],
+   "answer": "Geiger–Marsden experiment"
+  },
+  "good": {
+   "question": "What is the formal name of the gold foil experiment that led to the discovery of the atomic nucleus?",
+   "options": [
+    "Davisson–Germer experiment",
+    "Geiger–Marsden experiment",
+    "Michelson–Morley experiment",
+    "Stern–Gerlach experiment"
+   ],
+   "answer": "Geiger–Marsden experiment"
+  },
+  "note": "",
+  "picked": "Geiger–Marsden experiment",
+  "also": [
+   "Rutherford gold foil experiment"
+  ]
+ },
+ {
+  "id": "world-cultures-1534",
+  "commit": "f2a1f0c",
+  "category": "world-cultures",
+  "kind": "also-correct",
+  "bad": {
+   "question": "In Ethiopia, what is the traditional white cotton shoulder cloth worn by men and women called?",
+   "options": [
+    "Netela",
+    "Shamma",
+    "Kuta",
+    "Gabi"
+   ],
+   "answer": "Netela"
+  },
+  "good": {
+   "question": "In Ethiopia, what is the traditional white cotton shoulder cloth worn by men and women called?",
+   "options": [
+    "Netela",
+    "Dashiki",
+    "Kuta",
+    "Gabi"
+   ],
+   "answer": "Netela"
+  },
+  "note": "Netela and shamma can both describe Ethiopian cotton shoulder cloths.",
+  "picked": "Netela",
+  "also": [
+   "Shamma"
+  ]
+ },
+ {
+  "id": "general-2509",
+  "commit": "7292e38",
+  "category": "food-drink",
+  "kind": "also-correct",
+  "bad": {
+   "question": "Which country is famous for the dish ceviche, made from raw fish cured in citrus juice?",
+   "options": [
+    "Peru",
+    "Mexico",
+    "Chile",
+    "Ecuador"
+   ],
+   "answer": "Peru"
+  },
+  "good": {
+   "question": "Ceviche, raw fish cured in citrus juice, is the national dish of which country?",
+   "options": [
+    "Peru",
+    "Brazil",
+    "Uruguay",
+    "Argentina"
+   ],
+   "answer": "Peru"
+  },
+  "note": "",
+  "picked": "Peru",
+  "also": [
+   "Ecuador",
+   "Chile",
+   "Mexico"
+  ]
+ },
+ {
+  "id": "science-technology-460",
+  "commit": "6105f10",
+  "category": "science-technology",
+  "kind": "also-correct",
+  "bad": {
+   "question": "What was the name of the first commercially successful typewriter, which introduced the QWERTY keyboard layout?",
+   "options": [
+    "Sholes and Glidden Typewriter",
+    "Remington No. 1",
+    "Underwood No. 1",
+    "Oliver Typewriter"
+   ],
+   "answer": "Sholes and Glidden Typewriter"
+  },
+  "good": {
+   "question": "What was the name of the first commercially successful typewriter, which introduced the QWERTY keyboard layout?",
+   "options": [
+    "Sholes and Glidden Typewriter",
+    "Blickensderfer No. 5",
+    "Underwood No. 1",
+    "Oliver Typewriter"
+   ],
+   "answer": "Sholes and Glidden Typewriter"
+  },
+  "note": "The Sholes and Glidden was the first commercially successful typewriter, marketed as the Remington No. 1.",
+  "picked": "Sholes and Glidden Typewriter",
+  "also": [
+   "Remington No. 1"
+  ]
+ },
+ {
+  "id": "general-4149",
+  "commit": "7292e38",
+  "category": "general",
+  "kind": "also-correct",
+  "bad": {
+   "question": "What is the term for spending time aimlessly or dawdling?",
+   "options": [
+    "Bloviate",
+    "Shilly-shally",
+    "Loiter",
+    "Lollygag"
+   ],
+   "answer": "Lollygag"
+  },
+  "good": {
+   "question": "What is the term for spending time aimlessly or dawdling?",
+   "options": [
+    "Bloviate",
+    "Skedaddle",
+    "Hornswoggle",
+    "Lollygag"
+   ],
+   "answer": "Lollygag"
+  },
+  "note": "",
+  "picked": "Lollygag",
+  "also": [
+   "Shilly-shally",
+   "Loiter"
+  ]
+ },
+ {
+  "id": "arts-literature-093",
+  "commit": "7292e38",
+  "category": "arts-literature",
+  "kind": "also-correct",
+  "bad": {
+   "question": "Caravaggio is particularly associated with which dramatic lighting technique?",
+   "options": [
+    "Tenebrism",
+    "Chiaroscuro",
+    "Sfumato",
+    "Pointillism"
+   ],
+   "answer": "Tenebrism"
+  },
+  "good": {
+   "question": "Caravaggio is particularly associated with which dramatic lighting technique?",
+   "options": [
+    "Tenebrism",
+    "Contre-jour",
+    "Sfumato",
+    "Pointillism"
+   ],
+   "answer": "Tenebrism"
+  },
+  "note": "Caravaggio is linked to both tenebrism and chiaroscuro.",
+  "picked": "Tenebrism",
+  "also": [
+   "Chiaroscuro"
+  ]
+ },
+ {
+  "id": "music-123",
+  "commit": "f2a1f0c",
+  "category": "music",
+  "kind": "also-correct",
+  "bad": {
+   "question": "Under standard numbering, which number is Schubert's B minor 'Unfinished' Symphony?",
+   "options": [
+    "Symphony No. 8",
+    "Symphony No. 5",
+    "Symphony No. 9",
+    "Symphony No. 7"
+   ],
+   "answer": "Symphony No. 8"
+  },
+  "good": {
+   "question": "Under standard numbering, which number is Schubert's B minor 'Unfinished' Symphony?",
+   "options": [
+    "Symphony No. 8",
+    "Symphony No. 5",
+    "Symphony No. 9",
+    "Symphony No. 3"
+   ],
+   "answer": "Symphony No. 8"
+  },
+  "note": "Numbering varies: commonly No. 8 or No. 7.",
+  "picked": "Symphony No. 8",
+  "also": [
+   "Symphony No. 7"
+  ]
+ },
+ {
+  "id": "business-brands-381",
+  "commit": "f2a1f0c",
+  "category": "business-brands",
+  "kind": "also-correct",
+  "bad": {
+   "question": "The restaurant chain TGI Friday's originated the acronym in its name. What does 'TGI' officially stand for?",
+   "options": [
+    "Thank God It's",
+    "To Get It",
+    "Thank Goodness It's",
+    "This Great Institution"
+   ],
+   "answer": "Thank God It's"
+  },
+  "good": {
+   "question": "The restaurant chain TGI Friday's originated the acronym in its name. What does 'TGI' officially stand for?",
+   "options": [
+    "Thank God It's",
+    "To Get It",
+    "The Great International",
+    "This Great Institution"
+   ],
+   "answer": "Thank God It's"
+  },
+  "note": "Both expansions are used; official wording varies by source.",
+  "picked": "Thank God It's",
+  "also": [
+   "Thank Goodness It's"
+  ]
+ },
+ {
+  "id": "space-astronomy-060",
+  "commit": "7292e38",
+  "category": "space-astronomy",
+  "kind": "also-correct",
+  "bad": {
+   "question": "What phenomenon occurs when a moon or planet passes between a larger body and an observer, blocking the light?",
+   "options": [
+    "Eclipse",
+    "Occultation",
+    "Transit",
+    "Syzygy"
+   ],
+   "answer": "Occultation"
+  },
+  "good": {
+   "question": "What is it called when a nearer celestial body completely hides a more distant one, such as the Moon passing in front of a star?",
+   "options": [
+    "Parallax",
+    "Occultation",
+    "Transit",
+    "Syzygy"
+   ],
+   "answer": "Occultation"
+  },
+  "note": "A transit is the specific case when the nearer body appears smaller.",
+  "picked": "Occultation",
+  "also": [
+   "Eclipse"
+  ]
+ },
+ {
+  "id": "science-technology-543",
+  "commit": "6105f10",
+  "category": "science-technology",
+  "kind": "also-correct",
+  "bad": {
+   "question": "Which plant hormone is primarily responsible for promoting stem elongation and root growth?",
+   "options": [
+    "Gibberellin",
+    "Auxin",
+    "Cytokinin",
+    "Ethylene"
+   ],
+   "answer": "Auxin"
+  },
+  "good": {
+   "question": "Which plant hormone is primarily responsible for promoting stem elongation and root growth?",
+   "options": [
+    "Abscisic acid",
+    "Auxin",
+    "Cytokinin",
+    "Ethylene"
+   ],
+   "answer": "Auxin"
+  },
+  "note": "Both auxins and gibberellins promote stem elongation; wording admits both.",
+  "picked": "Auxin",
+  "also": [
+   "Gibberellin"
+  ]
+ },
+ {
+  "id": "film-tv-1053",
+  "commit": "e808ef3",
+  "category": "film-tv",
+  "kind": "also-correct",
+  "bad": {
+   "question": "In Scream (1996), what is one of the rules Randy says you must not break to survive a horror movie?",
+   "options": [
+    "Never have sex",
+    "Never say 'I'll be back'",
+    "Never watch TV",
+    "Never split up"
+   ],
+   "answer": "Never have sex"
+  },
+  "good": {
+   "question": "In Scream (1996), what is one of the rules Randy says you must not break to survive a horror movie?",
+   "options": [
+    "Never have sex",
+    "Never drive at night",
+    "Never watch TV",
+    "Never own a pet"
+   ],
+   "answer": "Never have sex"
+  },
+  "note": "",
+  "picked": "Never have sex",
+  "also": [
+   "Never split up"
+  ]
+ },
+ {
+  "id": "history-279",
+  "commit": "e808ef3",
+  "category": "history",
+  "kind": "also-correct",
+  "bad": {
+   "question": "Which military and political leader played a central role in South America's successful struggle for independence from Spain?",
+   "options": [
+    "José de San Martín",
+    "Bernardo O'Higgins",
+    "Simón Bolívar",
+    "Antonio José de Sucre"
+   ],
+   "answer": "Simón Bolívar"
+  },
+  "good": {
+   "question": "Which military and political leader played a central role in South America's successful struggle for independence from Spain?",
+   "options": [
+    "Hernán Cortés",
+    "Emiliano Zapata",
+    "Simón Bolívar",
+    "Fidel Castro"
+   ],
+   "answer": "Simón Bolívar"
+  },
+  "note": "Several listed leaders played central roles in independence.",
+  "picked": "Simón Bolívar",
+  "also": [
+   "José de San Martín",
+   "Antonio José de Sucre"
+  ]
+ },
+ {
+  "id": "mythology-religion-301",
+  "commit": "e808ef3",
+  "category": "mythology-religion",
+  "kind": "also-correct",
+  "bad": {
+   "question": "What is Ganesha's rodent vahana called?",
+   "options": [
+    "Krouncha",
+    "Shvan",
+    "Nakula",
+    "Mushika"
+   ],
+   "answer": "Mushika"
+  },
+  "good": {
+   "question": "What is Ganesha's rodent vahana called?",
+   "options": [
+    "Nandi",
+    "Shvan",
+    "Nakula",
+    "Mushika"
+   ],
+   "answer": "Mushika"
+  },
+  "note": "Krouncha is also a name associated with Mushika in some traditions.",
+  "picked": "Mushika",
+  "also": [
+   "Krouncha"
+  ]
+ },
+ {
+  "id": "space-astronomy-132",
+  "commit": "29e9cf6",
+  "category": "space-astronomy",
+  "kind": "also-correct",
+  "bad": {
+   "question": "Which star system is a binary with a white dwarf companion?",
+   "options": [
+    "Procyon",
+    "Alpha Centauri",
+    "Sirius",
+    "Vega"
+   ],
+   "answer": "Sirius"
+  },
+  "good": {
+   "question": "Which star system is a binary with a white dwarf companion?",
+   "options": [
+    "Polaris",
+    "Alpha Centauri",
+    "Sirius",
+    "Vega"
+   ],
+   "answer": "Sirius"
+  },
+  "note": "Both Sirius and Procyon are binary systems with white dwarf companions.",
+  "picked": "Sirius",
+  "also": [
+   "Procyon"
+  ]
+ },
+ {
+  "id": "civics-law-economics-1182",
+  "commit": "29e9cf6",
+  "category": "civics-law-economics",
+  "kind": "also-correct",
+  "bad": {
+   "question": "What is the behavioral economics concept of using positive reinforcement and indirect suggestions to influence decision-making without restricting choice?",
+   "options": [
+    "Nudge theory",
+    "Bounded rationality",
+    "Choice architecture",
+    "Libertarian paternalism"
+   ],
+   "answer": "Nudge theory"
+  },
+  "good": {
+   "question": "What is the behavioral economics concept of using positive reinforcement and indirect suggestions to influence decision-making without restricting choice?",
+   "options": [
+    "Nudge theory",
+    "Bounded rationality",
+    "Loss aversion",
+    "Sunk cost fallacy"
+   ],
+   "answer": "Nudge theory"
+  },
+  "note": "",
+  "picked": "Nudge theory",
+  "also": [
+   "Libertarian paternalism",
+   "Choice architecture"
+  ]
+ },
+ {
+  "id": "science-technology-438",
+  "commit": "29e9cf6",
+  "category": "science-technology",
+  "kind": "also-correct",
+  "bad": {
+   "question": "What is the functional filtering unit of the kidney called?",
+   "options": [
+    "Nephron",
+    "Neuron",
+    "Alveolus",
+    "Glomerulus"
+   ],
+   "answer": "Nephron"
+  },
+  "good": {
+   "question": "What is the functional filtering unit of the kidney called?",
+   "options": [
+    "Nephron",
+    "Neuron",
+    "Alveolus",
+    "Ureter"
+   ],
+   "answer": "Nephron"
+  },
+  "note": "“Nephron” is the functional unit; the glomerulus is its filtering component.",
+  "picked": "Nephron",
+  "also": [
+   "Glomerulus"
+  ]
+ },
+ {
+  "id": "animals-nature-755",
+  "commit": "29e9cf6",
+  "category": "animals-nature",
+  "kind": "also-correct",
+  "bad": {
+   "question": "Which aquatic plant is the smallest flowering plant on Earth?",
+   "options": [
+    "Watermeal Wolffia",
+    "Water lily",
+    "Lotus",
+    "Duckweed"
+   ],
+   "answer": "Watermeal Wolffia"
+  },
+  "good": {
+   "question": "Which aquatic plant is the smallest flowering plant on Earth?",
+   "options": [
+    "Watermeal Wolffia",
+    "Water lily",
+    "Lotus",
+    "Water lettuce"
+   ],
+   "answer": "Watermeal Wolffia"
+  },
+  "note": "“Duckweed” can refer to Wolffia, the smallest flowering plants.",
+  "picked": "Watermeal Wolffia",
+  "also": [
+   "Duckweed"
+  ]
+ },
+ {
+  "id": "food-drink-001",
+  "commit": "29e9cf6",
+  "category": "food-drink",
+  "kind": "also-correct",
+  "bad": {
+   "question": "Which type of beans are traditionally used to make authentic Italian minestrone soup?",
+   "options": [
+    "Borlotti beans",
+    "Kidney beans",
+    "Cannellini beans",
+    "Pinto beans"
+   ],
+   "answer": "Borlotti beans"
+  },
+  "good": {
+   "question": "Which type of beans are traditionally used to make authentic Italian minestrone soup?",
+   "options": [
+    "Borlotti beans",
+    "Mung beans",
+    "Black beans",
+    "Pinto beans"
+   ],
+   "answer": "Borlotti beans"
+  },
+  "note": "",
+  "picked": "Borlotti beans",
+  "also": [
+   "Cannellini beans"
+  ]
+ },
+ {
+  "id": "civics-law-economics-1036",
+  "commit": "e808ef3",
+  "category": "civics-law-economics",
+  "kind": "also-correct",
+  "bad": {
+   "question": "What is the term for a state that is completely dependent on another state for its existence and acts on the instructions of the controlling state?",
+   "options": [
+    "Puppet state",
+    "Satellite state",
+    "Buffer state",
+    "Tributary state"
+   ],
+   "answer": "Puppet state"
+  },
+  "good": {
+   "question": "What is the term for a state that is completely dependent on another state for its existence and acts on the instructions of the controlling state?",
+   "options": [
+    "Puppet state",
+    "City-state",
+    "Buffer state",
+    "Tributary state"
+   ],
+   "answer": "Puppet state"
+  },
+  "note": "Both terms can describe a state controlled by another; “puppet state” fits the stated definition most directly.",
+  "picked": "Puppet state",
+  "also": [
+   "Satellite state"
+  ]
+ },
+ {
+  "id": "geography-388",
+  "commit": "29e9cf6",
+  "category": "geography",
+  "kind": "also-correct",
+  "bad": {
+   "question": "Which river forms much of the border between Uruguay and Argentina before emptying into the Atlantic?",
+   "options": [
+    "Parana River",
+    "Uruguay River",
+    "Rio de la Plata",
+    "Colorado River"
+   ],
+   "answer": "Uruguay River"
+  },
+  "good": {
+   "question": "Which river forms much of the border between Uruguay and Argentina before emptying into the Río de la Plata?",
+   "options": [
+    "Parana River",
+    "Uruguay River",
+    "Paraguay River",
+    "Colorado River"
+   ],
+   "answer": "Uruguay River"
+  },
+  "note": "Both rivers form parts of the Argentina–Uruguay boundary; wording is ambiguous.",
+  "picked": "Uruguay River",
+  "also": [
+   "Rio de la Plata"
+  ]
+ },
+ {
+  "id": "business-brands-538",
+  "commit": "29e9cf6",
+  "category": "business-brands",
+  "kind": "also-correct",
+  "bad": {
+   "question": "The outdoor retailer L.L. Bean was founded in 1912 by Leon Leonwood Bean to sell his invention, which was a combination of leather uppers and rubber bottoms known as the what?",
+   "options": [
+    "Maine Hunting Shoe",
+    "Duck Boot",
+    "Woodsman",
+    "Freeport Walker"
+   ],
+   "answer": "Maine Hunting Shoe"
+  },
+  "good": {
+   "question": "The outdoor retailer L.L. Bean was founded in 1912 by Leon Leonwood Bean to sell his invention, which was a combination of leather uppers and rubber bottoms known as the what?",
+   "options": [
+    "Maine Hunting Shoe",
+    "Allagash Boot",
+    "Woodsman",
+    "Freeport Walker"
+   ],
+   "answer": "Maine Hunting Shoe"
+  },
+  "note": "",
+  "picked": "Maine Hunting Shoe",
+  "also": [
+   "Duck Boot"
+  ]
+ },
+ {
+  "id": "civics-law-economics-884",
+  "commit": "6105f10",
+  "category": "civics-law-economics",
+  "kind": "also-correct",
+  "bad": {
+   "question": "What trilemma states a country cannot simultaneously have fixed exchange rate, free capital movement, and independent monetary policy?",
+   "options": [
+    "Monetary trilemma",
+    "Impossible trinity",
+    "Mundell-Fleming trilemma",
+    "Policy trilemma"
+   ],
+   "answer": "Impossible trinity"
+  },
+  "good": {
+   "question": "What name is given to the idea that a country cannot simultaneously have a fixed exchange rate, free capital movement, and independent monetary policy?",
+   "options": [
+    "Triffin dilemma",
+    "Impossible trinity",
+    "J-curve effect",
+    "Phillips curve"
+   ],
+   "answer": "Impossible trinity"
+  },
+  "note": "",
+  "picked": "Impossible trinity",
+  "also": [
+   "Mundell-Fleming trilemma",
+   "Monetary trilemma"
+  ]
+ },
+ {
+  "id": "general-4091",
+  "commit": "6105f10",
+  "category": "general",
+  "kind": "also-correct",
+  "bad": {
+   "question": "What is the term for an error in which two idioms are blended, like 'we'll burn that bridge when we come to it'?",
+   "options": [
+    "Mondegreen",
+    "Mixed metaphor",
+    "Idiom blend",
+    "Malaphor"
+   ],
+   "answer": "Malaphor"
+  },
+  "good": {
+   "question": "What is the term for an error in which two idioms are blended, like 'we'll burn that bridge when we come to it'?",
+   "options": [
+    "Mondegreen",
+    "Spoonerism",
+    "Tautology",
+    "Malaphor"
+   ],
+   "answer": "Malaphor"
+  },
+  "note": "",
+  "picked": "Malaphor",
+  "also": [
+   "Mixed metaphor"
+  ]
+ },
+ {
+  "id": "world-cultures-438",
+  "commit": "29e9cf6",
+  "category": "world-cultures",
+  "kind": "also-correct",
+  "bad": {
+   "question": "What is notable about the 58-letter Welsh village name officially rendered as 'Llanfairpwllgwyngyllgogerychwyrndrobwllllantysiliogogogoch'?",
+   "options": [
+    "One of the longest place names in Europe",
+    "The shortest place name in Wales",
+    "A translation of 'Red Dragon Hill'",
+    "A 19th-century railway marketing invention that became official"
+   ],
+   "answer": "One of the longest place names in Europe"
+  },
+  "good": {
+   "question": "What is notable about the 58-letter Welsh village name officially rendered as 'Llanfairpwllgwyngyllgogerychwyrndrobwllllantysiliogogogoch'?",
+   "options": [
+    "One of the longest place names in Europe",
+    "The shortest place name in Wales",
+    "A translation of 'Red Dragon Hill'",
+    "A name invented for a fantasy novel"
+   ],
+   "answer": "One of the longest place names in Europe"
+  },
+  "note": "C is also commonly reported, though the exact origins of the name are disputed.",
+  "picked": "One of the longest place names in Europe",
+  "also": [
+   "A 19th-century railway marketing invention that became official"
+  ]
+ },
+ {
+  "id": "science-technology-727",
+  "commit": "29e9cf6",
+  "category": "science-technology",
+  "kind": "also-correct",
+  "bad": {
+   "question": "Who is recognized for developing the first practical wireless telegraphy system in 1895-1896?",
+   "options": [
+    "Heinrich Hertz",
+    "Guglielmo Marconi",
+    "James Clerk Maxwell",
+    "Alexander Popov"
+   ],
+   "answer": "Guglielmo Marconi"
+  },
+  "good": {
+   "question": "Who is recognized for developing the first practical wireless telegraphy system in 1895-1896?",
+   "options": [
+    "Heinrich Hertz",
+    "Guglielmo Marconi",
+    "James Clerk Maxwell",
+    "Samuel Morse"
+   ],
+   "answer": "Guglielmo Marconi"
+  },
+  "note": "Priority is disputed: Popov and Marconi both demonstrated wireless telegraphy in 1895–96.",
+  "picked": "Guglielmo Marconi",
+  "also": [
+   "Alexander Popov"
+  ]
+ },
+ {
+  "id": "general-4421",
+  "commit": "29e9cf6",
+  "category": "general",
+  "kind": "also-correct",
+  "bad": {
+   "question": "A phrase that sounds like another phrase, like ice cream and I scream, is called what?",
+   "options": [
+    "Holorime",
+    "Orphan phrase",
+    "Homophone",
+    "Oronym"
+   ],
+   "answer": "Oronym"
+  },
+  "good": {
+   "question": "A phrase that sounds like another phrase, like ice cream and I scream, is called what?",
+   "options": [
+    "Spoonerism",
+    "Orphan phrase",
+    "Homophone",
+    "Oronym"
+   ],
+   "answer": "Oronym"
+  },
+  "note": "",
+  "picked": "Oronym",
+  "also": [
+   "Holorime"
+  ]
+ },
+ {
+  "id": "food-drink-862",
+  "commit": "3c3b253",
+  "category": "food-drink",
+  "kind": "also-correct",
+  "bad": {
+   "question": "Why do Cornish pasties have a thick crimped edge on one side?",
+   "options": [
+    "To keep filling inside",
+    "So miners could hold it with dirty hands",
+    "To indicate meat side",
+    "For decoration"
+   ],
+   "answer": "So miners could hold it with dirty hands"
+  },
+  "good": {
+   "question": "According to popular tradition, why do Cornish pasties have a thick crimped edge on one side?",
+   "options": [
+    "To show who baked it",
+    "So miners could hold it with dirty hands",
+    "To indicate meat side",
+    "For decoration"
+   ],
+   "answer": "So miners could hold it with dirty hands"
+  },
+  "note": "",
+  "picked": "So miners could hold it with dirty hands",
+  "also": [
+   "To keep filling inside"
+  ]
+ },
+ {
+  "id": "general-3948",
+  "commit": "3c3b253",
+  "category": "general",
+  "kind": "also-correct",
+  "bad": {
+   "question": "Saying 'nice wheels' to mean nice car is an example of what?",
+   "options": [
+    "metonymy",
+    "epizeuxis",
+    "kenning",
+    "synecdoche"
+   ],
+   "answer": "synecdoche"
+  },
+  "good": {
+   "question": "Saying 'nice wheels' to mean nice car is an example of what?",
+   "options": [
+    "litotes",
+    "epizeuxis",
+    "kenning",
+    "synecdoche"
+   ],
+   "answer": "synecdoche"
+  },
+  "note": "",
+  "picked": "synecdoche",
+  "also": [
+   "metonymy"
+  ]
+ },
+ {
+  "id": "general-3306",
+  "commit": "3c3b253",
+  "category": "general",
+  "kind": "also-correct",
+  "bad": {
+   "question": "Which pair illustrates a heteronym?",
+   "options": [
+    "lead to guide vs lead metal",
+    "Polish vs polish",
+    "brunch vs breakfast",
+    "i dot vs j dot"
+   ],
+   "answer": "lead to guide vs lead metal"
+  },
+  "good": {
+   "question": "Which pair illustrates a heteronym?",
+   "options": [
+    "lead to guide vs lead metal",
+    "there vs their",
+    "brunch vs breakfast",
+    "i dot vs j dot"
+   ],
+   "answer": "lead to guide vs lead metal"
+  },
+  "note": "",
+  "picked": "lead to guide vs lead metal",
+  "also": [
+   "Polish vs polish"
+  ]
+ },
+ {
+  "id": "film-tv-788",
+  "commit": "3c3b253",
+  "category": "film-tv",
+  "kind": "also-correct",
+  "bad": {
+   "question": "In 'The Chronicles of Narnia,' what is the title of the primary antagonist who plunges Narnia into eternal winter?",
+   "options": [
+    "The White Witch",
+    "The Green Witch",
+    "The Lady of the Green Kirtle",
+    "Queen Jadis"
+   ],
+   "answer": "The White Witch"
+  },
+  "good": {
+   "question": "In 'The Chronicles of Narnia,' what is the title of the primary antagonist who plunges Narnia into eternal winter?",
+   "options": [
+    "The White Witch",
+    "The Green Witch",
+    "The Lady of the Green Kirtle",
+    "The Snow Queen"
+   ],
+   "answer": "The White Witch"
+  },
+  "note": "Jadis is the White Witch.",
+  "picked": "The White Witch",
+  "also": [
+   "Queen Jadis"
+  ]
+ },
+ {
+  "id": "civics-law-economics-863",
+  "commit": "6105f10",
+  "category": "civics-law-economics",
+  "kind": "also-correct",
+  "bad": {
+   "question": "What principle provides that newly independent states inherit the colonial administrative boundaries?",
+   "options": [
+    "Self-determination",
+    "Terra nullius",
+    "Uti possidetis",
+    "Uti possidetis juris"
+   ],
+   "answer": "Uti possidetis juris"
+  },
+  "good": {
+   "question": "What principle provides that newly independent states inherit the colonial administrative boundaries?",
+   "options": [
+    "Self-determination",
+    "Terra nullius",
+    "Rebus sic stantibus",
+    "Uti possidetis juris"
+   ],
+   "answer": "Uti possidetis juris"
+  },
+  "note": "",
+  "picked": "Uti possidetis juris",
+  "also": [
+   "Uti possidetis"
+  ]
+ },
+ {
+  "id": "mythology-religion-674",
+  "commit": "3c3b253",
+  "category": "mythology-religion",
+  "kind": "also-correct",
+  "bad": {
+   "question": "In Arthurian legend, which mystical figure presents King Arthur with his sword from beneath the water?",
+   "options": [
+    "The Lady of the Lake",
+    "The Green Knight",
+    "Nimue the Enchantress",
+    "Morgan le Fay"
+   ],
+   "answer": "The Lady of the Lake"
+  },
+  "good": {
+   "question": "In Arthurian legend, which mystical figure presents King Arthur with his sword from beneath the water?",
+   "options": [
+    "The Lady of the Lake",
+    "The Green Knight",
+    "Guinevere",
+    "Morgan le Fay"
+   ],
+   "answer": "The Lady of the Lake"
+  },
+  "note": "",
+  "picked": "The Lady of the Lake",
+  "also": [
+   "Nimue the Enchantress"
+  ]
+ },
+ {
+  "id": "science-technology-066",
+  "commit": "6105f10",
+  "category": "science-technology",
+  "kind": "also-correct",
+  "bad": {
+   "question": "Which element is used in most pencils?",
+   "options": [
+    "Lead",
+    "Graphite",
+    "Charcoal",
+    "Carbon"
+   ],
+   "answer": "Graphite"
+  },
+  "good": {
+   "question": "The \"lead\" in most pencils is mainly a form of which element?",
+   "options": [
+    "Lead",
+    "Silicon",
+    "Tin",
+    "Carbon"
+   ],
+   "answer": "Carbon"
+  },
+  "note": "",
+  "picked": "Graphite",
+  "also": [
+   "Carbon"
+  ]
+ },
+ {
+  "id": "general-450",
+  "commit": "e808ef3",
+  "category": "mythology-religion",
+  "kind": "also-correct",
+  "bad": {
+   "question": "What is the name of the Jewish house of worship?",
+   "options": [
+    "Temple",
+    "Synagogue",
+    "Mosque",
+    "Shrine"
+   ],
+   "answer": "Synagogue"
+  },
+  "good": {
+   "question": "What is the name of the Jewish house of worship?",
+   "options": [
+    "Cathedral",
+    "Synagogue",
+    "Mosque",
+    "Shrine"
+   ],
+   "answer": "Synagogue"
+  },
+  "note": "A synagogue is the standard answer; 'temple' can also refer to a Jewish house of worship.",
+  "picked": "Synagogue",
+  "also": [
+   "Temple"
+  ]
+ },
+ {
+  "id": "food-drink-622",
+  "commit": "e808ef3",
+  "category": "food-drink",
+  "kind": "also-correct",
+  "bad": {
+   "question": "What is the name of the traditional Mexican soup made with hominy and meat?",
+   "options": [
+    "Pozole",
+    "Menudo",
+    "Birria",
+    "Caldillo"
+   ],
+   "answer": "Pozole"
+  },
+  "good": {
+   "question": "What is the name of the traditional Mexican soup made with hominy and meat?",
+   "options": [
+    "Pozole",
+    "Sopa de lima",
+    "Birria",
+    "Caldillo"
+   ],
+   "answer": "Pozole"
+  },
+  "note": "Pozole and menudo are both traditional Mexican soups made with hominy and meat.",
+  "picked": "Pozole",
+  "also": [
+   "Menudo"
+  ]
+ },
+ {
+  "id": "food-drink-639",
+  "commit": "3c3b253",
+  "category": "food-drink",
+  "kind": "also-correct",
+  "bad": {
+   "question": "What is the name of the savory French pancake traditionally made with buckwheat flour originating in Brittany?",
+   "options": [
+    "Galette",
+    "Crêpe",
+    "Blini",
+    "Dosa"
+   ],
+   "answer": "Galette"
+  },
+  "good": {
+   "question": "What is the name of the savory French pancake traditionally made with buckwheat flour originating in Brittany?",
+   "options": [
+    "Galette",
+    "Socca",
+    "Blini",
+    "Dosa"
+   ],
+   "answer": "Galette"
+  },
+  "note": "Both galette and crêpe can describe Breton pancakes; galette usually means the savory buckwheat version.",
+  "picked": "Galette",
+  "also": [
+   "Crêpe"
+  ]
+ },
+ {
+  "id": "business-brands-1705",
+  "commit": "e808ef3",
+  "category": "business-brands",
+  "kind": "also-correct",
+  "bad": {
+   "question": "Casper, founded in 2014, helped popularize the mattress industry trend of shipping mattresses compressed in what?",
+   "options": [
+    "A box",
+    "A vacuum bag",
+    "A tube",
+    "A crate"
+   ],
+   "answer": "A box"
+  },
+  "good": {
+   "question": "Casper, founded in 2014, helped popularize the mattress industry trend of shipping mattresses compressed in what?",
+   "options": [
+    "A box",
+    "A barrel",
+    "A tube",
+    "A crate"
+   ],
+   "answer": "A box"
+  },
+  "note": "Casper popularized boxed shipping; mattresses are also compressed in airtight plastic bags.",
+  "picked": "A box",
+  "also": [
+   "A vacuum bag"
+  ]
+ },
+ {
+  "id": "general-3376",
+  "commit": "3c3b253",
+  "category": "general",
+  "kind": "also-correct",
+  "bad": {
+   "question": "In poker Texas Hold'em, what is the fourth community card called?",
+   "options": [
+    "The turn",
+    "The flop",
+    "The river",
+    "The street"
+   ],
+   "answer": "The turn"
+  },
+  "good": {
+   "question": "In poker Texas Hold'em, what is the fourth community card called?",
+   "options": [
+    "The turn",
+    "The flop",
+    "The river",
+    "The blind"
+   ],
+   "answer": "The turn"
+  },
+  "note": "",
+  "picked": "The turn",
+  "also": [
+   "The street"
+  ]
+ },
+ {
+  "id": "arts-literature-265",
+  "commit": "3c3b253",
+  "category": "arts-literature",
+  "kind": "also-correct",
+  "bad": {
+   "question": "Arthur Miller's 1953 play \"The Crucible\" is widely read as an allegory for which contemporaneous U.S. phenomenon?",
+   "options": [
+    "McCarthy-era anti-Communist hearings",
+    "The Hollywood Blacklist trials",
+    "The House Un-American Activities Hearings",
+    "The Rosenbergs' espionage case"
+   ],
+   "answer": "McCarthy-era anti-Communist hearings"
+  },
+  "good": {
+   "question": "Arthur Miller's 1953 play \"The Crucible\" is widely read as an allegory for which contemporaneous U.S. phenomenon?",
+   "options": [
+    "McCarthy-era anti-Communist hearings",
+    "The Montgomery bus boycott",
+    "The Korean War draft",
+    "The Rosenbergs' espionage case"
+   ],
+   "answer": "McCarthy-era anti-Communist hearings"
+  },
+  "note": "",
+  "picked": "McCarthy-era anti-Communist hearings",
+  "also": [
+   "The House Un-American Activities Hearings"
+  ]
+ },
+ {
+  "id": "civics-law-economics-1348",
+  "commit": "0564561",
+  "category": "civics-law-economics",
+  "kind": "also-correct",
+  "bad": {
+   "question": "Which economic theory posits that changes in the money supply directly influence the general price level in the long run?",
+   "options": [
+    "Quantity theory of money",
+    "Keynesian economics",
+    "Monetarism",
+    "Austrian economics"
+   ],
+   "answer": "Quantity theory of money"
+  },
+  "good": {
+   "question": "Which economic theory posits that changes in the money supply directly influence the general price level in the long run?",
+   "options": [
+    "Quantity theory of money",
+    "Keynesian economics",
+    "Supply-side economics",
+    "Austrian economics"
+   ],
+   "answer": "Quantity theory of money"
+  },
+  "note": "Monetarism emphasizes this relationship; the named theory is the quantity theory of money.",
+  "picked": "Quantity theory of money",
+  "also": [
+   "Monetarism"
+  ]
+ },
+ {
+  "id": "science-technology-321",
+  "commit": "3c3b253",
+  "category": "science-technology",
+  "kind": "also-correct",
+  "bad": {
+   "question": "What triangular array of binomial coefficients was studied extensively by Blaise Pascal in 1653?",
+   "options": [
+    "Pascal's triangle",
+    "Sierpinski triangle",
+    "Yang Hui triangle",
+    "Khayyam triangle"
+   ],
+   "answer": "Pascal's triangle"
+  },
+  "good": {
+   "question": "What triangular array of binomial coefficients was studied extensively by Blaise Pascal in 1653?",
+   "options": [
+    "Pascal's triangle",
+    "Sierpinski triangle",
+    "Reuleaux triangle",
+    "Penrose triangle"
+   ],
+   "answer": "Pascal's triangle"
+  },
+  "note": "Also called the Yang Hui triangle and Khayyam triangle in other traditions.",
+  "picked": "Pascal's triangle",
+  "also": [
+   "Yang Hui triangle",
+   "Khayyam triangle"
+  ]
+ },
+ {
+  "id": "music-678",
+  "commit": "3c3b253",
+  "category": "music",
+  "kind": "also-correct",
+  "bad": {
+   "question": "Which producer's soul-sampling 'chipmunk soul' style heavily influenced early 2000s hip hop, heard on Jay-Z's 'The Blueprint'?",
+   "options": [
+    "Kanye West",
+    "Just Blaze",
+    "Timbaland",
+    "The Neptunes"
+   ],
+   "answer": "Kanye West"
+  },
+  "good": {
+   "question": "Which producer's soul-sampling 'chipmunk soul' style heavily influenced early 2000s hip hop, heard on Jay-Z's 'The Blueprint'?",
+   "options": [
+    "Kanye West",
+    "Scott Storch",
+    "Timbaland",
+    "The Neptunes"
+   ],
+   "answer": "Kanye West"
+  },
+  "note": "",
+  "picked": "Kanye West",
+  "also": [
+   "Just Blaze"
+  ]
+ },
+ {
+  "id": "geography-1285",
+  "commit": "0564561",
+  "category": "geography",
+  "kind": "also-correct",
+  "bad": {
+   "question": "Which country has no permanent rivers as of 2026?",
+   "options": [
+    "Maldives",
+    "Monaco",
+    "Vatican City",
+    "San Marino"
+   ],
+   "answer": "Maldives"
+  },
+  "good": {
+   "question": "Which country has no permanent rivers?",
+   "options": [
+    "Maldives",
+    "Luxembourg",
+    "Andorra",
+    "San Marino"
+   ],
+   "answer": "Maldives"
+  },
+  "note": "Vatican City and Monaco also lack permanent rivers.",
+  "picked": "Maldives",
+  "also": [
+   "Vatican City",
+   "Monaco"
+  ]
+ },
+ {
+  "id": "general-2323",
+  "commit": "e808ef3",
+  "category": "history",
+  "kind": "also-correct",
+  "bad": {
+   "question": "Which ancient structure in England is a prehistoric circle of standing stones?",
+   "options": [
+    "Stonehenge",
+    "Avebury",
+    "Newgrange",
+    "Silbury Hill"
+   ],
+   "answer": "Stonehenge"
+  },
+  "good": {
+   "question": "Which ancient structure in England is a prehistoric circle of standing stones?",
+   "options": [
+    "Stonehenge",
+    "Hadrian's Wall",
+    "Newgrange",
+    "Silbury Hill"
+   ],
+   "answer": "Stonehenge"
+  },
+  "note": "",
+  "picked": "Stonehenge",
+  "also": [
+   "Avebury"
+  ]
+ },
+ {
+  "id": "animals-nature-1107",
+  "commit": "3c3b253",
+  "category": "animals-nature",
+  "kind": "also-correct",
+  "bad": {
+   "question": "Which shark species retains eggs inside the body until they hatch, a mode called ovoviviparity?",
+   "options": [
+    "Great white shark",
+    "Whale shark",
+    "Nurse shark",
+    "Hammerhead shark"
+   ],
+   "answer": "Great white shark"
+  },
+  "good": {
+   "question": "Which shark species retains eggs inside the body until they hatch, a mode called ovoviviparity?",
+   "options": [
+    "Great white shark",
+    "Horn shark",
+    "Zebra shark",
+    "Hammerhead shark"
+   ],
+   "answer": "Great white shark"
+  },
+  "note": "Multiple listed shark species can retain eggs until hatching.",
+  "picked": "Great white shark",
+  "also": [
+   "Nurse shark",
+   "Whale shark"
+  ]
+ }
+]

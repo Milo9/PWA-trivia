@@ -26,9 +26,13 @@ const { DIFFICULTIES } = require("../game-logic.js");
 const { spawn, execFileSync } = require("child_process");
 
 const ROOT = path.join(__dirname, "..");
-const STATE_FILE = path.join(ROOT, "audit", "second-opinion.json");
+let STATE_FILE = path.join(ROOT, "audit", "second-opinion.json");
+const RECHECK_DIR = path.join(ROOT, "audit", "fact-recheck");
+const FACT_EXAM = path.join(ROOT, "audit", "fact-exam.json");
+const FACT_VERDICTS = path.join(ROOT, "audit", "fact-exam-verdicts.jsonl");
 const MODEL = "gpt-6-luna";
-const BATCH = 50, PARALLEL = 1, TIMEOUT_MS = 180_000;
+let BATCH = 50;
+const PARALLEL = 1, TIMEOUT_MS = 180_000;
 const SKIPPED_CATEGORIES = ["friends", "big-bang-theory"];
 const LETTERS = ["A", "B", "C", "D"];
 
@@ -260,30 +264,37 @@ async function run(opts) {
   const todo = matching.slice(0, opts.limit);
   const batches = [];
   for (let i = 0; i < todo.length; i += BATCH) batches.push(todo.slice(i, i + BATCH));
-  console.log(`${todo.length} question(s) in ${batches.length} call(s)`);
-  let failed = null, done = 0;
+  console.log(`Asking ${provider.model}: ${todo.length} question(s) in ${batches.length} call(s)`);
+  const { logEvent } = require("./run-log.js");
+  logEvent("run_start", { ...currentProvider(), check: "fact", todo: todo.length });
+  let failed = null, done = 0, flaggedTotal = 0;
+  const started = Date.now();
   async function worker() {
     while (batches.length && !failed) {
       const batch = batches.shift();
       let results;
-      try { results = await askModel(buildPrompt(batch)); }
+      const t0 = Date.now(), used = {};
+      try { results = await askModel(buildPrompt(batch), { onUsage: (u) => { for (const k in u) used[k] = (used[k] || 0) + u[k]; } }); }
       catch (e) { failed = e; return; } // probably out of allowance: stop, keep progress
       const byNumber = new Map(results.map((r) => [r.n, r]));
       let leads = 0, skipped = 0;
       batch.forEach((q, i) => {
         const lead = compare(q, byNumber.get(i + 1));
         if (lead === undefined) { skipped++; return; }
-        state.checked[q.id] = `${contentHash(q)} ${today()} ${MODEL}`;
+        state.checked[q.id] = `${contentHash(q)} ${today()} ${provider.model}`;
         delete state.leads[q.id];
         if (lead) { state.leads[q.id] = lead; leads++; }
       });
       saveState(state);
-      done += batch.length - skipped;
-      console.log(`  ${done} checked; this call: ${leads} lead(s)${skipped ? `, ${skipped} skipped` : ""}`);
+      done += batch.length - skipped; flaggedTotal += leads;
+      const secs = (Date.now() - t0) / 1000, perMin = done / ((Date.now() - started) / 60000);
+      logEvent("batch", { done, todo: todo.length, size: batch.length, secs, tokens: used, model: provider.model, totalFlagged: flaggedTotal, perMin });
+      console.log(`  ${done}/${todo.length} | this call: ${leads} lead(s)${skipped ? `, ${skipped} skipped` : ""} in ${secs.toFixed(0)}s | ${flaggedTotal} so far | ~${Math.ceil((todo.length - done) / perMin)} min left`);
     }
   }
   await Promise.all(Array.from({ length: PARALLEL }, worker));
-  if (failed) { console.error(`Stopped, progress saved: ${failed.message}`); process.exitCode = 1; }
+  if (failed) { console.error(`Stopped, progress saved: ${failed.message}`); logEvent("stop", { reason: failed.message, kind: failed.kind }); process.exitCode = 1; }
+  else logEvent("run_end", { done, flagged: flaggedTotal, left: matching.length - done, mins: +((Date.now() - started) / 60000).toFixed(1), tokens: {} });
   if (done < matching.length) console.log(`${matching.length - done} matching question(s) still unchecked: run again to continue`);
 }
 
@@ -342,10 +353,124 @@ function printHistory(id) {
   }
 }
 
+// audit/fact-exam.json: questions as they were when a blind check found a wrong
+// answer ("mismatch") or a second correct option ("also-correct"), with the
+// fixed versions. A checker should flag the first and leave the second alone.
+// Twins never share a call, so the model can't compare them.
+async function factExam() {
+  const { logEvent } = require("./run-log.js");
+  const items = JSON.parse(fs.readFileSync(FACT_EXAM, "utf8"));
+  const all = ["bad", "good"].flatMap((side) => items.filter((x) => x[side]).map((x) => ({ ...x[side], id: `${x.id}@${x.commit}-${side}`, side, x })));
+  const order = (q) => sha(q.x.id + q.x.commit), half = (q) => (parseInt(order(q)[0], 16) % 2) ^ (q.side === "bad" ? 1 : 0);
+  const verdicts = new Map(), usage = {};
+  console.log(`Fact exam: ${items.length} past fact errors with their fixes. Caught = faulty version flagged; false alarm = fixed version flagged.`);
+  logEvent("exam_start", { ...currentProvider(), check: "fact", questions: all.length });
+  for (const h of [0, 1]) {
+    const qs = all.filter((q) => half(q) === h).sort((a, b) => (order(a) < order(b) ? -1 : 1));
+    for (let i = 0; i < qs.length; i += BATCH) {
+      const batch = qs.slice(i, i + BATCH);
+      console.log(`  Asking ${provider.model}: part ${h + 1} of 2, ${batch.length} questions...`);
+      const t0 = Date.now();
+      let results;
+      try { results = await askModel(buildPrompt(batch), { onUsage: (u) => { for (const k in u) usage[k] = (usage[k] || 0) + u[k]; } }); }
+      catch (e) { logEvent("stop", { reason: e.message, kind: e.kind }); throw e; }
+      const byN = new Map(results.map((r) => [r.n, r]));
+      batch.forEach((q, j) => verdicts.set(q.id, compare(q, byN.get(j + 1))));
+      console.log(`    answered in ${((Date.now() - t0) / 1000).toFixed(0)} s`);
+    }
+  }
+  const flagged = (v) => !!v && (v.kind === "mismatch" || v.kind === "also-correct");
+  const rows = {};
+  for (const x of items) {
+    const row = (rows[x.kind] ??= { caught: 0, bad: 0, falseAlarms: 0, good: 0 });
+    row.bad++; if (flagged(verdicts.get(`${x.id}@${x.commit}-bad`))) row.caught++;
+    if (x.good) { row.good++; if (flagged(verdicts.get(`${x.id}@${x.commit}-good`))) row.falseAlarms++; }
+  }
+  const skipped = [...verdicts.values()].filter((v) => v === undefined).length;
+  console.log(`${provider.model}, fact exam:`);
+  for (const [k, x] of Object.entries(rows)) console.log(`  ${k.padEnd(13)} caught ${x.caught} of ${x.bad} · false alarms ${x.falseAlarms} of ${x.good}`);
+  if (skipped) console.log(`  ${skipped} answers missing or unreadable (counted as not flagged)`);
+  const sum = (k) => Object.values(rows).reduce((n, r) => n + r[k], 0);
+  fs.appendFileSync(FACT_VERDICTS, JSON.stringify({ date: today(), ...currentProvider(), batch: BATCH, verdicts: Object.fromEntries([...verdicts].map(([k, v]) => [k, v ? v.kind : v === null ? "none" : "missing"])) }) + "\n");
+  logEvent("exam_end", { ...currentProvider(), check: "fact", usd: usage.usd || 0, rows, caught: sum("caught"), of: sum("bad"), falseAlarms: sum("falseAlarms"), good: sum("good"), skipped });
+  console.log("tokens", JSON.stringify(usage));
+}
+
+// A second blind check by other models (`run --recheck`) keeps its own record per
+// model in audit/fact-recheck/<model>.json, so the first check's record stays as it was.
+// `judge` has a stronger model weigh every open recheck lead against the stored answer.
+const FACT_JUDGE = `Cheaper models answered these multiple-choice trivia questions blind and disagreed with the stored answer (marked *). Most such disagreements are the cheap model's mistake. For each, decide from your knowledge:
+real = true only if the stored answer is wrong, or another option is also clearly correct, or the question states something false or out of date. real = false if the stored answer is right and the other options are wrong.
+why: under 15 words, naming the fact. Do not run commands or read files. Return every question with its number n.`;
+const FACT_JUDGE_SCHEMA = {
+  type: "object", additionalProperties: false, required: ["results"],
+  properties: { results: { type: "array", items: {
+    type: "object", additionalProperties: false, required: ["n", "why", "real"],
+    properties: { n: { type: "integer" }, why: { type: "string" }, real: { type: "boolean" } },
+  } } },
+};
+const recheckFiles = () => (fs.existsSync(RECHECK_DIR) ? fs.readdirSync(RECHECK_DIR).filter((f) => f.endsWith(".json")).map((f) => path.join(RECHECK_DIR, f)) : []);
+
+async function judgeRecheck() {
+  const { logEvent } = require("./run-log.js");
+  const byId = new Map(loadQuestions().map((q) => [q.id, q]));
+  const files = recheckFiles().map((f) => ({ f, state: JSON.parse(fs.readFileSync(f, "utf8")) }));
+  const claims = new Map(); // id -> what each model said
+  for (const { f, state } of files) for (const l of Object.values(state.leads)) {
+    const q = byId.get(l.id);
+    if (l.kind === "note" || l.judge || !q || !checkedAsIs(state, q)) continue;
+    if (!claims.has(l.id)) claims.set(l.id, { q, says: [] });
+    claims.get(l.id).says.push(l.kind === "mismatch" ? `picked "${l.picked}"` : `also accepted "${l.also.join('", "')}"`);
+  }
+  const todo = [...claims.values()];
+  console.log(`Judging ${todo.length} recheck lead(s) with ${provider.model}`);
+  logEvent("judge_start", { ...currentProvider(), check: "fact", todo: todo.length });
+  const usage = {}, verdicts = new Map();
+  for (let i = 0; i < todo.length; i += 40) {
+    const part = todo.slice(i, i + 40);
+    const lines = part.map(({ q, says }, j) => `${j + 1}. [${q.category}] ${q.question} (${shownOptions(q).map((o) => (o === q.answer ? `*${o}` : o)).join(" | ")}) CHALLENGE: ${[...new Set(says)].join("; ")}`);
+    const res = await askModel([FACT_JUDGE, ...lines].join("\n"), { schema: FACT_JUDGE_SCHEMA, effort: "medium", onUsage: (u) => { for (const k in u) usage[k] = (usage[k] || 0) + u[k]; } });
+    const byN = new Map(res.map((x) => [x.n, x]));
+    part.forEach(({ q }, j) => { const v = byN.get(j + 1); if (v) verdicts.set(q.id, { model: provider.model, real: v.real, why: v.why.trim(), date: today() }); });
+    for (const { f, state } of files) { for (const [id, v] of verdicts) if (state.leads[id] && !state.leads[id].judge) state.leads[id].judge = v; fs.writeFileSync(f, JSON.stringify(state, null, 1) + "\n"); }
+    console.log(`  ${Math.min(i + 40, todo.length)}/${todo.length} judged · ${[...verdicts.values()].filter((v) => v.real).length} real so far · $${(usage.usd || 0).toFixed(3)}`);
+  }
+  const real = [...verdicts.values()].filter((v) => v.real).length;
+  logEvent("judge_end", { ...currentProvider(), check: "fact", judged: verdicts.size, real, doubted: verdicts.size - real, usd: usage.usd || 0 });
+}
+
+function printRecheckLeads() {
+  const byId = new Map(loadQuestions().map((q) => [q.id, q])), seen = new Map();
+  for (const f of recheckFiles()) for (const l of Object.values(JSON.parse(fs.readFileSync(f, "utf8")).leads)) {
+    if (l.kind === "note") continue;
+    const e = seen.get(l.id) || { l, models: [] }; e.models.push(path.basename(f, ".json")); seen.set(l.id, e);
+  }
+  for (const { l, models } of [...seen.values()].sort((a, b) => ((b.l.judge?.real ? 1 : 0) - (a.l.judge?.real ? 1 : 0)) || (a.l.id < b.l.id ? -1 : 1))) {
+    const q = byId.get(l.id); if (!q) continue;
+    console.log(`${l.judge ? (l.judge.real ? "REAL" : "doubt") : "open"} ${l.id} [${q.difficulty}] ${q.question}\n   ${q.options.map((o) => (o === q.answer ? `*${o}` : o)).join(" | ")}\n   ${models.join(", ")}: ${l.kind === "mismatch" ? l.picked : "also " + l.also.join("; ")}${l.judge ? ` || judge: ${l.judge.why}` : ""}`);
+  }
+}
+
 async function main() {
   const [command, ...rest] = process.argv.slice(2);
   const flag = (name) => (rest.find((a) => a.startsWith(`--${name}=`)) || "").split("=")[1];
-  if (command === "run") {
+  if (flag("provider")) { useProvider(flag("provider"), flag("model"), { loose: rest.includes("--loose") }); BATCH = 80; }
+  if (flag("batch")) BATCH = Number(flag("batch"));
+  if (rest.includes("--recheck")) { fs.mkdirSync(RECHECK_DIR, { recursive: true }); STATE_FILE = path.join(RECHECK_DIR, `${provider.model}.json`); }
+  if (["run", "exam", "judge"].includes(command)) require("./run-log.js").teeConsole();
+  if (command === "exam") await factExam();
+  else if (command === "judge") await judgeRecheck();
+  else if (command === "recheck-leads") printRecheckLeads();
+  else if (command === "recheck-resolve") {
+    const [verdict, ...ids] = rest.filter((a) => !a.startsWith("--"));
+    if (!["real", "false"].includes(verdict) || !ids.length) throw new Error("usage: recheck-resolve <real|false> <id> ...");
+    for (const f of recheckFiles()) {
+      const state = JSON.parse(fs.readFileSync(f, "utf8"));
+      for (const id of ids) if (state.leads[id]) { state.resolved.push({ ...state.leads[id], verdict, date: today() }); delete state.leads[id]; }
+      fs.writeFileSync(f, JSON.stringify(state, null, 1) + "\n");
+    }
+  }
+  else if (command === "run") {
     const limit = Number(flag("limit") || 500);
     if (!Number.isInteger(limit) || limit < 1) throw new Error("--limit must be a positive whole number");
     await run({ difficulty: flag("difficulty"), category: flag("category"), ids: idsFrom(flag), limit });
