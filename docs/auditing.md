@@ -442,6 +442,15 @@ Calvados). Nearly all were Qwen picking a plainly wrong option (Nimoy as Kirk),
 so its exam score came from flagging a lot, not from knowing more. Not worth a
 full pass; keep it for exams and as a tie-breaker.
 
+**Local models (LM Studio, `--provider=lmstudio`, 2026-12-21)** run on this PC,
+so they may see unpushed drafts too (`vet-draft --provider=lmstudio`). Slow
+calls need a longer limit: `ASK_TIMEOUT_S=600`. Qwen 3.5 9B (`--effort=low
+--batch=10`): fact exam 63 of 120, 18 false alarms, 9 answers missing, about 30
+minutes and 200K thinking tokens; quality exam 7 of 50, too few. Gemma 26B
+(split between card and RAM) ran the PC out of memory while loading, and the
+session's background jobs were stopped: run it only while someone is at the PC,
+with nothing else heavy open.
+
 Gemma 31B and 26B returned HTTP 503 (busy) on 2026-12-20; try again another
 day. Gemma 31B also ran out of time with 80 questions per call.
 
