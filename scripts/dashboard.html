@@ -164,8 +164,14 @@ function renderOutput(shown, events) {
   const mine = shown ? outs.filter((e) => e.run === shown.id) : [];
   const lines = (mine.length ? mine : outs).slice(-300);
   const box = $("out"), atBottom = box.scrollHeight - box.scrollTop - box.clientHeight < 30;
-  box.innerHTML = lines.map((e) => `<span class="t">${clock(e.ts)}</span> <span class="${e.stream === "err" ? "err" : ""}">${esc(e.text)}</span>`).join("\n") || '<span class="t">Nothing printed yet.</span>';
-  $("outwho").textContent = lines.length ? `· last ${lines.length} lines${mine.length ? "" : " (latest run with output)"} · orange = error stream` : "";
+  // The time only where it changes, so the text stays readable.
+  let last = "";
+  box.innerHTML = lines.map((e) => { const t = clock(e.ts), show = t !== last ? t : ""; last = t;
+    return `<span class="t">${show.padEnd(t.length)}</span>  <span class="${e.stream === "err" ? "err" : ""}">${esc(e.text)}</span>`; }).join("\n") || '<span class="t">Nothing printed yet.</span>';
+  const live = shown && !shown.end && !shown.problem && window.lastState.alive[shown.pid];
+  const quiet = lines.length ? (new Date(window.lastState.now) - new Date(lines[lines.length - 1].ts)) / 1000 : 0;
+  $("outwho").textContent = lines.length ? `· ${mine.length ? "this run" : "latest run with output"} · orange = errors and waits` +
+    (live ? ` · last line ${Math.round(quiet)} s ago${quiet > 20 ? " (waiting for the model's answer; a call can take up to about 3 min)" : ""}` : "") : "";
   if (atBottom) box.scrollTop = box.scrollHeight;
 }
 
@@ -179,6 +185,7 @@ function renderHistory(runs, s) {
 async function tick() {
   try {
     const s = await (await fetch("/api/state")).json();
+    window.lastState = s;
     const runs = groupRuns(s.events);
     const active = runs.filter((r) => r.start && !r.end && !r.problem && s.alive[r.pid]).pop();
     const shown = active || runs.filter((r) => r.start).pop();

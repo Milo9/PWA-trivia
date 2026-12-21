@@ -120,7 +120,7 @@ async function confirm() {
   let kept = 0, dropped = 0;
   for (let i = 0; i < todo.length; i += CONFIRM_BATCH) {
     const part = todo.slice(i, i + CONFIRM_BATCH);
-    const results = await confirmBatch(part.map(([id, l]) => ({ q: byId.get(id), ...l })));
+    const results = await announced("second look at giveaway flags", part.length, () => confirmBatch(part.map(([id, l]) => ({ q: byId.get(id), ...l }))));
     part.forEach(([id, lead], j) => {
       if (results[j].keep) { lead.confirmed = true; kept++; return; }
       state.resolved.push({ id, ...lead, verdict: "dropped", why: results[j].why, date: today() });
@@ -152,6 +152,7 @@ async function run({ limit, category, ids }) {
     let results, model;
     const t0 = Date.now(), used = { input: 0, output: 0, thinking: 0 };
     const onUsage = (u) => { calls++; for (const k in used) used[k] += u[k] || 0; };
+    console.log(`  Asking ${who()}: ${batch.length} questions, ${done} of ${todo.length} done so far...`);
     try { results = await readBatch(batch, { onModel: (m) => { model = m; }, onUsage }); }
     catch (e) {
       // Cut off, blocked, or too slow to answer in time: a smaller batch may go through.
@@ -224,10 +225,22 @@ function scoreExam(exam, flags) {
   return rows;
 }
 
+// Exam scores as plain lines: "giveaway-stem   caught 26 of 32 · false alarms 1 of 32".
+const printScores = (rows) => { for (const [flaw, x] of Object.entries(rows)) console.log(`  ${flaw.padEnd(16)} caught ${x.caught} of ${x.bad} · false alarms ${x.falseAlarms} of ${x.good}`); };
+const who = () => currentProvider().model;
+// Says what is about to be sent and how it went, so a slow model doesn't look stuck.
+async function announced(label, size, call) {
+  console.log(`  Asking ${who()}: ${label} (${size} questions)...`);
+  const t0 = Date.now(), out = await call();
+  console.log(`    answered in ${((Date.now() - t0) / 1000).toFixed(0)} s`);
+  return out;
+}
+
 async function exam() {
   const items = JSON.parse(fs.readFileSync(EXAM_FILE, "utf8"));
-  console.log("Word rules (quality-leads.js; the length rule was tuned on these, so its score flatters it):");
-  console.table(scoreExam(items, (q, x) => qualityLeads({ ...q, id: x.id, category: x.category }).length > 0));
+  console.log(`Exam: ${items.length} real past flaws with their repaired versions. Caught = flaws flagged; false alarm = a repaired version flagged.`);
+  console.log("Free word rules, for comparison (no model; the length rule was tuned on these, so it scores well):");
+  printScores(scoreExam(items, (q, x) => qualityLeads({ ...q, id: x.id, category: x.category }).length > 0));
   // Twins never share a batch, or the model could compare them.
   const all = ["bad", "good"].flatMap((side) => items.filter((x) => x[side]).map((x) => ({ ...x[side], id: `${x.id}@${x.commit}-${side}`, category: x.category, side, x })));
   const order = (q) => sha(q.x.id + q.x.commit), half = (q) => (parseInt(order(q)[0], 16) % 2) ^ (q.side === "bad" ? 1 : 0);
@@ -237,21 +250,23 @@ async function exam() {
     const qs = all.filter((q) => half(q) === h).sort((a, b) => (order(a) < order(b) ? -1 : 1));
     for (let i = 0; i < qs.length; i += BATCH) {
       const batch = qs.slice(i, i + BATCH);
-      const results = await readBatch(batch, { onUsage: (u) => { for (const k in u) usage[k] = (usage[k] || 0) + u[k]; } });
+      const results = await announced(`first read, part ${h + 1} of 2, batch from ${i + 1}`, batch.length,
+        () => readBatch(batch, { onUsage: (u) => { for (const k in u) usage[k] = (usage[k] || 0) + u[k]; } }));
       batch.forEach((q, j) => verdicts.set(q.id, results[j]));
     }
   }
   const verdict = (x, side) => verdicts.get(`${x.id}@${x.commit}-${side}`);
-  const score = () => console.table(scoreExam(items, (q, x) => verdict(x, q === x.bad ? "bad" : "good").flaw !== "none"));
-  console.log(`Checklist v${CHECKLIST_VERSION}:`);
+  const score = () => printScores(scoreExam(items, (q, x) => verdict(x, q === x.bad ? "bad" : "good").flaw !== "none"));
+  console.log(`${who()}, first read (checklist v${CHECKLIST_VERSION}):`);
   score();
   const flagged = all.filter((q) => needsSecondLook(verdicts.get(q.id))).sort((a, b) => (order(a) + a.side < order(b) + b.side ? -1 : 1));
   for (let i = 0; i < flagged.length; i += CONFIRM_BATCH) {
     const part = flagged.slice(i, i + CONFIRM_BATCH);
-    const results = await confirmBatch(part.map((q) => ({ q, ...verdicts.get(q.id) })), { onUsage: (u) => { for (const k in u) usage[k] = (usage[k] || 0) + u[k]; } });
+    const results = await announced("second look at its giveaway flags", part.length,
+      () => confirmBatch(part.map((q) => ({ q, ...verdicts.get(q.id) })), { onUsage: (u) => { for (const k in u) usage[k] = (usage[k] || 0) + u[k]; } }));
     part.forEach((q, j) => { if (!results[j].keep) verdicts.set(q.id, { flaw: "none", note: "" }); });
   }
-  console.log("After the second look:");
+  console.log(`${who()}, final score after the second look:`);
   score();
   const rows = scoreExam(items, (q, x) => verdict(x, q === x.bad ? "bad" : "good").flaw !== "none");
   const judged = Object.entries(rows).filter(([flaw]) => flaw !== "giveaway-length"); // length is the word rules' job
