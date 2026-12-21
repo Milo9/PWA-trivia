@@ -140,13 +140,16 @@ async function run({ limit, category, ids }) {
     .filter((q) => (!ids || ids.includes(q.id)) && (!category || q.category === category) && !readAsIs(state, q))
     .sort((a, b) => (sha(a.id) < sha(b.id) ? -1 : 1));
   const todo = open.slice(0, limit);
-  let done = 0, flagged = 0, skipped = 0;
-  const batches = [];
+  let done = 0, flagged = 0, skipped = 0, calls = 0;
+  const batches = [], tokens = { input: 0, output: 0, thinking: 0 }, kinds = {}, started = Date.now();
   for (let i = 0; i < todo.length; i += BATCH) batches.push(todo.slice(i, i + BATCH));
+  console.log(`Reading ${todo.length} of ${open.length} unread, ${batches.length} batches of up to ${BATCH}`);
   while (batches.length) {
     const batch = batches.shift();
     let results, model;
-    try { results = await readBatch(batch, { onModel: (m) => { model = m; } }); }
+    const t0 = Date.now(), used = { input: 0, output: 0, thinking: 0 };
+    const onUsage = (u) => { calls++; for (const k in used) used[k] += u[k] || 0; };
+    try { results = await readBatch(batch, { onModel: (m) => { model = m; }, onUsage }); }
     catch (e) {
       // Cut off, blocked, or too slow to answer in time: a smaller batch may go through.
       const tooBig = e.kind === "bad_answer" || (e.kind === "unavailable" && /no answer within/.test(e.message));
@@ -164,11 +167,20 @@ async function run({ limit, category, ids }) {
       if (results[j].flaw !== "none") { state.leads[q.id] = results[j]; flagged++; }
     });
     saveState(state);
-    const before = done;
     done += batch.length;
-    if (Math.floor(done / 500) > Math.floor(before / 500)) console.log(`  ${done} read, ${flagged} flagged`);
+    for (const k in used) tokens[k] += used[k];
+    const mine = results.filter((x) => x.flaw !== "none");
+    for (const x of mine) kinds[x.flaw] = (kinds[x.flaw] || 0) + 1;
+    const secs = (Date.now() - t0) / 1000, rate = done / ((Date.now() - started) / 1000), left = todo.length - done - skipped;
+    const kindText = mine.length ? ` (${Object.entries(mine.reduce((m, x) => ({ ...m, [x.flaw]: (m[x.flaw] || 0) + 1 }), {})).map(([k, n]) => `${k} ${n}`).join(", ")})` : "";
+    console.log(`  ${done}/${todo.length} | +${batch.length} in ${secs.toFixed(0)}s, ${mine.length} flagged${kindText} | ` +
+      `tokens in ${used.input} out ${used.output} think ${used.thinking} | ${flagged} flagged so far (${(100 * flagged / done).toFixed(1)}%) | ` +
+      `${(rate * 60).toFixed(0)}/min, ~${Math.ceil(left / rate / 60)} min left | ${model}`);
   }
+  const mins = ((Date.now() - started) / 60000).toFixed(1);
   console.log(`${done} read, ${flagged} flagged, ${skipped ? `${skipped} skipped, ` : ""}${open.length - done} still to go`);
+  console.log(`  ${mins} min, ${calls} answers, tokens in ${tokens.input} out ${tokens.output} think ${tokens.thinking}` +
+    (flagged ? ` | ${Object.entries(kinds).map(([k, n]) => `${k} ${n}`).join(", ")}` : ""));
   if (process.exitCode !== 1) await confirm();
 }
 

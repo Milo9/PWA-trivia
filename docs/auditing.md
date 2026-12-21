@@ -206,7 +206,9 @@ passed (table below; about 6 calls of its 20 a day). `gemma-4-31b-it` (14,400 a 
 leaves out `--thinking` for Gemma) scored 25 and 1: only 11 of 32 giveaways, but 14 of 18
 broken (Helium 9). Flash 3.6 was the same kind: 13 giveaways, 15 broken. `gemini-4-hydrogen` returned 503
 "high demand" in the morning and passed later, but in a real `run` 150 a call never came back within
-170 s: use `--batch=80` (a batch that times out is split in half by itself). Its first 320: 5 flags, all real. `gemini-3.8-flash` never finished: no answer within
+170 s: use `--batch=80` (a batch that times out is split in half by itself). Its first 320: 5 flags, all real.
+Flash 3.6, first 560 read: 24 flags with no second look (the day ran out first), 18 real, 3 of them
+also repeats. Noisier than Helium, as its 5-false-alarm exam row says. `gemini-3.8-flash` never finished: no answer within
 170 s twice, then passed (timeouts look like Google's load, not batch size).
 **One exam run is noisy:** Flash 3.6 caught 28, then 43, on the same prompts (the exam always
 sends two batches of about 80, whatever `--batch` says). Run a model twice before ranking it.
