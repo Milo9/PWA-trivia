@@ -11,7 +11,7 @@
 //   node scripts/quality-read.js resolve <real|false> <id> [<id> ...]   # before fixing
 //   node scripts/quality-read.js exam           # score the checklist and the word rules
 //
-// run, confirm and exam take --provider=gemini|openrouter|claude [--model=<id>] [--batch=150] to
+// run, confirm and exam take --provider=gemini|openrouter|claude [--model=<id>] [--loose] [--batch=150] to
 // use the free Gemini key through the local free-agent runner instead
 // of Codex. Out of allowance: it stops with progress saved; run it again after
 // the reset. An answer that is cut off, blocked or not back in time: the batch is split in half,
@@ -282,7 +282,7 @@ async function exam() {
 async function main() {
   const [command, ...rest] = process.argv.slice(2);
   const flag = (name) => (rest.find((a) => a.startsWith(`--${name}=`)) || "").split("=")[1];
-  if (flag("provider")) { useProvider(flag("provider"), flag("model")); if (flag("provider") === "gemini") BATCH = 150; if (flag("provider") === "openrouter" || flag("provider") === "claude") BATCH = 80; }
+  if (flag("provider")) { useProvider(flag("provider"), flag("model"), { loose: rest.includes("--loose") }); if (flag("provider") === "gemini") BATCH = 150; if (flag("provider") === "openrouter" || flag("provider") === "claude") BATCH = 80; }
   if (flag("batch")) BATCH = Number(flag("batch"));
   if (!Number.isInteger(BATCH) || BATCH < SMALLEST_SPLIT) throw new Error(`--batch must be a whole number, at least ${SMALLEST_SPLIT}`);
   const limit = Number(flag("limit") || (command === "run" ? 500 : 50));

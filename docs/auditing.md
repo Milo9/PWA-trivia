@@ -228,7 +228,9 @@ all of them (UTC day), 80 questions a batch by default; "medium" effort is sent 
 GLM and Intellect need. First exam tries (2026-12-21 UTC): GLM 5.3 and Intellect 4 got "provider busy" (429 upstream), Nemotron 3.5
 timed out; OpenRouter counted only 1 of those calls against the 50. Second try: GLM and Intellect busy
 again; Nemotron at `--batch=30` finished the first read, 39 of 50 with 1 false alarm, then timed out on
-the second look. Tested offline with a fake server: `FREE_AGENT_HOME` and `FREE_AGENT_GEMINI_URL` point the
+the second look. `--loose` (any free-agent provider) leaves out the schema and asks for the JSON in the prompt, for
+models that can't enforce one; tested offline. Nemotron 3.5 Lightning timed out at 80 a batch; Nemotron 3 Ultra
+returned HTTP 400 even on "2+2" (its host, 2026-12-20). Tested offline with a fake server: `FREE_AGENT_HOME` and `FREE_AGENT_GEMINI_URL` point the
 runner at a scratch folder and a local server.
 
 The first 7,000 of the ~21,000 never-read questions were read on 2026-12-20, in random

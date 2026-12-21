@@ -84,11 +84,11 @@ const LOCKDOWN = [
 // onModel gets the model that actually answered, to record with the results.
 // A thrown error's .kind is the free-agent runner's ("quota", "bad_answer"...).
 let provider = { name: "codex", model: MODEL };
-function useProvider(name, model) {
+function useProvider(name, model, { loose = false } = {}) {
   if (name === "codex") provider = { name, model: model || MODEL };
-  else if (name === "gemini") provider = { name, model: model || GEMINI_MODEL };
+  else if (name === "gemini") provider = { name, model: model || GEMINI_MODEL, loose };
   // Free models only (ids ending in :free); the runner refuses any other before sending.
-  else if (name === "openrouter") { if (!model) throw new Error("--model=<id>:free is required for openrouter"); provider = { name, model }; }
+  else if (name === "openrouter") { if (!model) throw new Error("--model=<id>:free is required for openrouter"); provider = { name, model, loose }; }
   // Claude through the Claude Code command line: uses the person's Claude plan, not a free tier.
   else if (name === "claude") provider = { name, model: model || "claude-haiku-5-5" };
   else throw new Error(`unknown provider ${name}: codex, gemini, openrouter or claude`);
@@ -144,7 +144,10 @@ const thinkingFor = (effort) => (provider.name === "openrouter" && effort === "m
 function askFreeAgent(prompt, { schema = SCHEMA, effort = "medium", onUsage = () => {}, onModel = () => {} } = {}) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "free-agent-"));
   fs.writeFileSync(path.join(dir, "schema.json"), JSON.stringify(schema));
-  const args = [freeAgentScript(), "ask", "--provider", provider.name, "--model", provider.model, "--schema", path.join(dir, "schema.json"),
+  // Loose mode, for models that can't be held to a schema: the prompt asks for the JSON and we
+  // pull it out of the text. The callers' own checks (every n answered, the canary caught) still apply.
+  if (provider.loose) prompt += `\n\nAnswer with only one JSON object that matches this JSON Schema, and no other text:\n${JSON.stringify(schema)}`;
+  const args = [freeAgentScript(), "ask", "--provider", provider.name, "--model", provider.model, ...(provider.loose ? [] : ["--schema", path.join(dir, "schema.json")]),
     "--timeout", String(TIMEOUT_MS / 1000 - 10), ...(provider.model.startsWith("gemma") ? [] : ["--thinking", thinkingFor(effort)])]; // Gemma has no thinking setting
   return new Promise((resolve, reject) => {
     const child = spawn(process.env.FREE_AGENT_PYTHON || "python", args, { env: { ...process.env, PYTHONIOENCODING: "utf-8" } });
@@ -163,7 +166,9 @@ function askFreeAgent(prompt, { schema = SCHEMA, effort = "medium", onUsage = ()
       if (!answer.ok) return reject(Object.assign(new Error(`free-agent ${answer.error}: ${answer.message}${answer.resets_at ? `; resets ${answer.resets_at}` : ""}`), { kind: answer.error }));
       if (answer.usage) onUsage(answer.usage);
       onModel(String(answer.model || provider.model).replace(/\s+/g, "-"));
-      const results = answer.json && answer.json.results;
+      let json = answer.json;
+      if (provider.loose) { const t = String(answer.text || ""); try { json = JSON.parse(t.slice(t.indexOf("{"), t.lastIndexOf("}") + 1)); } catch (e) { json = null; } }
+      const results = json && json.results;
       if (!Array.isArray(results)) return reject(Object.assign(new Error("free-agent answer has no results list"), { kind: "bad_answer" }));
       resolve(results);
     });
