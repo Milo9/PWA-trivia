@@ -28,7 +28,7 @@ const fs = require("fs");
 const path = require("path");
 const { askModel, useProvider, currentProvider, loadQuestions, onlyPublic, idsFrom, sha, today, shownOptions, contentHash } = require("./second-opinion.js");
 const { qualityLeads } = require("./quality-leads.js");
-const { logEvent, teeConsole } = require("./run-log.js");
+const { logEvent, teeConsole, readEvents } = require("./run-log.js");
 
 const AUDIT_DIR = path.join(__dirname, "..", "audit");
 const STATE_FILE = path.join(AUDIT_DIR, "quality-read.json");
@@ -116,6 +116,66 @@ async function confirmBatch(flagged, { onUsage, ask = askModel } = {}) {
   throw new Error("bad second look twice");
 }
 
+// A stronger model's opinion on the flags of every kind. It only advises: the
+// verdict is written onto the lead (lead.judge) and nothing is dropped.
+const JUDGE = `A quick first reader flagged these multiple-choice trivia questions. The correct answer is marked with *. Many flags are wrong. For each, decide whether the question really has the flaw named in its complaint, as defined here:
+${CHECKLIST.split("\n").slice(1, 6).join("\n")}
+real = true only if an editor should rewrite the question for this flaw (or for a worse one you name in why). real = false if the question is merely easy, the complaint misreads it, or the problem isn't there.
+why: under 15 words. Do not judge whether the answer is true. Do not run commands or read files. Return every question with its number n.`;
+
+const JUDGE_SCHEMA = {
+  type: "object", additionalProperties: false, required: ["results"],
+  properties: { results: { type: "array", items: {
+    type: "object", additionalProperties: false, required: ["n", "why", "real"],
+    properties: { n: { type: "integer" }, why: { type: "string" }, real: { type: "boolean" } },
+  } } },
+};
+
+// flagged: [{ q, flaw, note }] -> [{ real, why }], in the same order.
+async function judgeBatch(flagged, { onUsage, ask = askModel } = {}) {
+  const lines = flagged.map(({ q, flaw, note }, i) =>
+    `${i + 1}. [${q.category}] ${q.question} (${shownOptions(q).map((o) => (o === q.answer ? `*${o}` : o)).join(" | ")}) COMPLAINT ${flaw}: ${note}`);
+  for (let attempt = 0; attempt < 2; attempt++) {
+    const byN = new Map((await ask([JUDGE, ...lines].join("\n"), { schema: JUDGE_SCHEMA, effort: "medium", onUsage })).map((r) => [r.n, r]));
+    if (byN.size === flagged.length && flagged.every((_, i) => byN.has(i + 1))) return flagged.map((_, i) => ({ real: byN.get(i + 1).real, why: byN.get(i + 1).why.trim() }));
+  }
+  throw new Error("bad judgement twice");
+}
+
+// Another process saving the same state file would lose one side's work. A read
+// keeps saving after it logs run_end (its second look), so it counts as busy
+// for as long as its process is alive, whatever it has logged.
+function otherLiveRun() {
+  const runs = new Map();
+  for (const e of readEvents(20000)) if (e.type === "run_start" || e.type === "judge_start") runs.set(e.run, e);
+  return [...runs.values()].find((e) => { if (e.pid === process.pid) return false; try { process.kill(e.pid, 0); return true; } catch (err) { return err.code === "EPERM"; } });
+}
+
+// The judge's verdict on each open lead it hasn't judged, for leads on questions still as they were read.
+async function judge({ limit }) {
+  const busy = otherLiveRun();
+  if (busy) throw new Error(`a quality read (${busy.model}, pid ${busy.pid}) is still saving to ${path.basename(STATE_FILE)}; judge when it ends`);
+  const state = loadState(), byId = new Map(onlyPublic(loadQuestions()).map((q) => [q.id, q])), model = who();
+  const todo = Object.entries(state.leads).filter(([id, l]) => !(l.judge && l.judge.model === model) && byId.has(id) && readAsIs(state, byId.get(id))).slice(0, limit);
+  const usage = {}, tally = { real: 0, doubted: 0 }, kinds = {};
+  logEvent("judge_start", { ...currentProvider(), todo: todo.length });
+  console.log(`Judging ${todo.length} open flags with ${model}; nothing is dropped, the verdict is written onto each flag.`);
+  for (let i = 0; i < todo.length; i += CONFIRM_BATCH) {
+    const part = todo.slice(i, i + CONFIRM_BATCH);
+    const results = await announced(`judging flags ${i + 1}-${i + part.length} of ${todo.length}`, part.length,
+      () => judgeBatch(part.map(([id, l]) => ({ q: byId.get(id), ...l })), { onUsage: (u) => { for (const k in u) usage[k] = (usage[k] || 0) + u[k]; } }));
+    part.forEach(([, lead], j) => {
+      lead.judge = { model, real: results[j].real, why: results[j].why, date: today() };
+      tally[results[j].real ? "real" : "doubted"]++;
+      const k = (kinds[lead.flaw] ??= { real: 0, doubted: 0 }); k[results[j].real ? "real" : "doubted"]++;
+    });
+    saveState(state);
+    console.log(`  ${i + part.length}/${todo.length} | ${tally.real} real, ${tally.doubted} doubted so far${usage.usd ? ` | $${usage.usd.toFixed(4)} so far` : ""}`);
+  }
+  console.log(`Judged ${todo.length}: ${tally.real} real, ${tally.doubted} doubted. By kind: ${Object.entries(kinds).map(([k, v]) => `${k} ${v.real} real / ${v.doubted} doubted`).join(", ")}`);
+  logEvent("judge_end", { ...currentProvider(), judged: todo.length, ...tally, kinds, usd: usage.usd || 0 });
+}
+
 // Second look at every lead that hasn't had one; dropped leads stay on record.
 async function confirm() {
   const state = loadState(), byId = new Map(onlyPublic(loadQuestions()).map((q) => [q.id, q]));
@@ -200,7 +260,7 @@ function printLeads({ flaw, limit }) {
   const leads = Object.entries(state.leads).filter(([, l]) => !flaw || l.flaw === flaw);
   for (const [id, l] of leads.slice(0, limit)) {
     const q = byId.get(id);
-    console.log(q ? `${id} [${l.flaw}] ${l.note}\n   ${q.question}\n   ${q.options.map((o) => (o === q.answer ? `*${o}` : o)).join(" | ")}` : `${id}: question no longer exists`);
+    console.log(q ? `${id} [${l.flaw}] ${l.note}${l.judge ? `\n   judge ${l.judge.model}: ${l.judge.real ? "REAL" : "doubted"}, ${l.judge.why}` : ""}\n   ${q.question}\n   ${q.options.map((o) => (o === q.answer ? `*${o}` : o)).join(" | ")}` : `${id}: question no longer exists`);
   }
   console.log(`${leads.length} open`);
 }
@@ -287,6 +347,58 @@ async function exam() {
   console.log("tokens", JSON.stringify(usage));
 }
 
+// The exam for the whole chain: a cheap first reader (--first=provider:model),
+// its own second look at giveaway flags, then the judge (--provider/--model)
+// on every flag left. A flag counts only if the judge calls it real.
+async function judgeExam(firstSpec) {
+  const judgeProvider = currentProvider();
+  const [fp, fm] = (firstSpec || "claude:claude-haiku-5-5").split(":");
+  const items = JSON.parse(fs.readFileSync(EXAM_FILE, "utf8"));
+  const all = ["bad", "good"].flatMap((side) => items.filter((x) => x[side]).map((x) => ({ ...x[side], id: `${x.id}@${x.commit}-${side}`, category: x.category, side, x })));
+  const order = (q) => sha(q.x.id + q.x.commit), half = (q) => (parseInt(order(q)[0], 16) % 2) ^ (q.side === "bad" ? 1 : 0);
+  const verdicts = new Map(), usage = {}, onUsage = (u) => { for (const k in u) usage[k] = (usage[k] || 0) + u[k]; };
+  const label = `${fm} → judged by ${judgeProvider.model}`;
+  logEvent("exam_start", { name: "chain", model: label, questions: all.length });
+  useProvider(fp, fm);
+  for (const h of [0, 1]) {
+    const qs = all.filter((q) => half(q) === h).sort((a, b) => (order(a) < order(b) ? -1 : 1));
+    for (let i = 0; i < qs.length; i += BATCH) {
+      const batch = qs.slice(i, i + BATCH);
+      const results = await announced(`first read, part ${h + 1} of 2`, batch.length, () => readBatch(batch, { onUsage }));
+      batch.forEach((q, j) => verdicts.set(q.id, results[j]));
+    }
+  }
+  const verdict = (x, side) => verdicts.get(`${x.id}@${x.commit}-${side}`);
+  const rowsNow = () => scoreExam(items, (q, x) => verdict(x, q === x.bad ? "bad" : "good").flaw !== "none");
+  console.log(`${fm}, first read:`); printScores(rowsNow());
+  const giveaways = all.filter((q) => needsSecondLook(verdicts.get(q.id)));
+  for (let i = 0; i < giveaways.length; i += CONFIRM_BATCH) {
+    const part = giveaways.slice(i, i + CONFIRM_BATCH);
+    const results = await announced("its own second look at giveaway flags", part.length, () => confirmBatch(part.map((q) => ({ q, ...verdicts.get(q.id) })), { onUsage }));
+    part.forEach((q, j) => { if (!results[j].keep) verdicts.set(q.id, { flaw: "none", note: "" }); });
+  }
+  console.log(`${fm}, after its second look:`); printScores(rowsNow());
+  useProvider(judgeProvider.name, judgeProvider.model);
+  const flagged = all.filter((q) => verdicts.get(q.id).flaw !== "none").sort((a, b) => (order(a) + a.side < order(b) + b.side ? -1 : 1));
+  const why = new Map();
+  for (let i = 0; i < flagged.length; i += CONFIRM_BATCH) {
+    const part = flagged.slice(i, i + CONFIRM_BATCH);
+    const results = await announced("judging the flags left", part.length, () => judgeBatch(part.map((q) => ({ q, ...verdicts.get(q.id) })), { onUsage }));
+    part.forEach((q, j) => { why.set(q.id, results[j].why); if (!results[j].real) verdicts.set(q.id, { flaw: "none", note: "", dropped: verdicts.get(q.id) }); });
+  }
+  console.log(`After ${judgeProvider.model} judged ${flagged.length} flags:`); const rows = rowsNow(); printScores(rows);
+  const judged = Object.entries(rows).filter(([flaw]) => flaw !== "giveaway-length");
+  logEvent("exam_end", { name: "chain", model: label, usd: usage.usd || 0, rows, caught: judged.reduce((n, [, r]) => n + r.caught, 0), of: judged.reduce((n, [, r]) => n + r.bad, 0),
+    falseAlarms: judged.reduce((n, [, r]) => n + r.falseAlarms, 0), good: judged.reduce((n, [, r]) => n + r.good, 0) });
+  for (const q of flagged) {
+    const v = verdicts.get(q.id), real = v.flaw !== "none";
+    if (q.x.flaw === "giveaway-length") continue;
+    if (q.side === "bad" && !real) console.log(`judge dropped a real flaw: ${q.x.id} (${q.x.flaw}) [${v.dropped.flaw}: ${v.dropped.note}] judge: ${why.get(q.id)} | ${q.question.slice(0, 110)}`);
+    if (q.side === "good" && real) console.log(`judge kept a false alarm: ${q.x.id} [${v.flaw}: ${v.note}] judge: ${why.get(q.id)} | ${q.question.slice(0, 110)}`);
+  }
+  console.log("tokens", JSON.stringify(usage));
+}
+
 async function main() {
   const [command, ...rest] = process.argv.slice(2);
   const flag = (name) => (rest.find((a) => a.startsWith(`--${name}=`)) || "").split("=")[1];
@@ -297,6 +409,8 @@ async function main() {
   if (!Number.isInteger(limit) || limit < 1) throw new Error("--limit must be a positive whole number");
   if (command === "run") await run({ limit, category: flag("category"), ids: idsFrom(flag) });
   else if (command === "confirm") await confirm();
+  else if (command === "judge") await judge({ limit: Number(flag("limit") || 100000) });
+  else if (command === "judge-exam") await judgeExam(rest.find((x) => x.startsWith("--first="))?.slice(8));
   else if (command === "leads") printLeads({ flaw: flag("flaw"), limit });
   else if (command === "resolve") resolveLeads(rest[0], rest.slice(1));
   else if (command === "exam") await exam();

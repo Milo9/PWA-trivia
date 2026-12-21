@@ -57,9 +57,9 @@ function checkLog(startedAt) {
   for (const e of events) { if (!runs.has(e.run)) runs.set(e.run, []); runs.get(e.run).push(e); }
   const all = readEvents(20000);
   for (const [id, evs] of runs) {
-    const start = evs.find((e) => e.type === "run_start" || e.type === "exam_start");
+    const start = evs.find((e) => ["run_start", "exam_start", "judge_start"].includes(e.type));
     if (!start) continue;
-    const what = `${start.type === "exam_start" ? "exam" : "read"} on ${start.model}`;
+    const what = `${{ exam_start: "exam", judge_start: "judging" }[start.type] || "read"} on ${start.model}`;
     const recent = (e) => new Date(e.ts) >= startedAt;
     if (recent(start)) say(`start:${id}`, `STARTED ${what}${start.todo ? `: ${start.todo} questions` : ""}`);
     for (const e of evs.filter(recent)) {
@@ -69,10 +69,11 @@ function checkLog(startedAt) {
       if (e.type === "split") say(`split:${id}:${e.ts}`, `SPLIT a batch of ${e.size} in ${what}: ${short(e.reason, 100)}`);
       if (e.type === "run_end") say(`end:${id}`, `FINISHED ${what}: ${e.done} read, ${e.flagged} flagged, ${e.left} still unread, ${e.mins} min${e.tokens?.usd ? `, $${e.tokens.usd.toFixed(3)}` : ""}`);
       if (e.type === "exam_end") say(`end:${id}`, `FINISHED ${what}: caught ${e.caught} of ${e.of}, ${e.falseAlarms} false alarms${e.usd ? `, $${e.usd.toFixed(3)}` : ""}`);
+      if (e.type === "judge_end") say(`end:${id}`, `FINISHED judging with ${e.model}: ${e.judged} flags, ${e.real} real, ${e.doubted} doubted${e.usd ? `, $${e.usd.toFixed(3)}` : ""}`);
       if (e.type === "confirm") say(`confirm:${id}`, `SECOND LOOK in ${what}: ${e.kept} kept, ${e.dropped} dropped`);
     }
     // A live run that has printed nothing for a while.
-    const ended = evs.some((e) => ["run_end", "exam_end", "stop", "error"].includes(e.type));
+    const ended = evs.some((e) => ["run_end", "exam_end", "judge_end", "stop", "error"].includes(e.type));
     let alive = false; try { process.kill(start.pid, 0); alive = true; } catch (e) { alive = e.code === "EPERM"; }
     const last = all.filter((e) => e.run === id).pop();
     if (!ended && alive && last && Date.now() - new Date(last.ts) > QUIET_MS) {

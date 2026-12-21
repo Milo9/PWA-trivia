@@ -197,6 +197,16 @@ node scripts/quality-read.js exam                # score the checklist
 Every batch hides one broken question, and a batch that misses it is rejected.
 Giveaway flags get a second look at the end of a `run`.
 
+**A judge on the flags** (`node scripts/quality-read.js judge --provider=claude --model=claude-sonnet-5-5`):
+a stronger model gives its verdict on every open flag, of every kind, and writes it onto the flag
+(`judge: {model, real, why}`). It drops nothing: you still settle each flag. `leads` and the dashboard
+show the verdict, judged-real flags first. It refuses to start while a read's process is alive, since
+both save `quality-read.json` (a read keeps saving after "finished", during its second look).
+`judge-exam --first=claude:claude-haiku-5-5` tests the whole chain on the exam. 2026-12-20: Haiku's
+first read 36/50 with 1 false alarm, after its own second look 34/1, after Sonnet's judgement 34/0
+($0.04): the judge dropped no real flaw and every false alarm. On the bank it judged 272 flags for
+$0.18: 152 real, 120 doubted.
+
 **Combining cheap passes** (`node scripts/exam-combos.js`): every `exam` saves each question's
 verdict to `audit/exam-verdicts.jsonl` (first read as soon as it's done, final after the second look),
 and the script scores single runs, "any of" unions, "2+ of" votes, and "B:broken" (trust B only on broken
@@ -272,6 +282,7 @@ alone. Scores on 2026-12-19, leaving out length flaws:
 | Same, `gemini-3.5-flash-lite`, second run, 2026-12-20 | 11 | 3 |
 | Same, `claude-haiku-5-5` (`--provider=claude-cli`), 2026-12-20 | 42 | 6 |
 | Same, `claude-haiku-5-5` (`--provider=claude`, the API), 2026-12-20, $0.01 | 35 | 1 |
+| Same, `claude-sonnet-5-5` (`--provider=claude`), 2026-12-20, $0.09 | 46 | 8 |
 
 Scores move by 2 or 3 between runs. Don't keep tuning on the exam: judge a change
 on a few hundred fresh questions as well. If the checklist changes, raise
