@@ -41,6 +41,8 @@ For drafting, merging, auditing and fixing questions. The procedures are in
   3. `npm run check-draft -- <draft>`, then the same with `--full-answer-audit`.
      **Read the full-audit output in full**; the default pass alone misses many
      real duplicates.
+     Then `npm run vet-draft -- <draft>` (models: facts, quality, repeats in
+     meaning) and read every flag, the doubted ones too.
   4. **Short-answer pass:** answers under 6 characters bypass every
      answer-matching check. Filter the draft to them, grep the *whole* corpus for
      each normalized answer, and read the stems.
@@ -113,7 +115,7 @@ For drafting, merging, auditing and fixing questions. The procedures are in
   `--full-answer-audit` finds.
 - **Accessibility-constrained drafting** ("accessible, not niche") hits the most
   mined layer and loses about a third of drafts. Pick categories by grepping
-  concrete candidate facts against the full corpus; AVOID lists are incomplete
+  concrete candidate facts against the full corpus; the templates' covered-theme lists are incomplete
   in both directions, so read them to the end anyway. Avoid bare
   "who/what is [major entity]" stems. Research-driven drafting of untouched
   entities beats memory.
@@ -122,14 +124,18 @@ For drafting, merging, auditing and fixing questions. The procedures are in
 
 - `templates/<slug>.md` is a copy-paste-only prompt per category
   (`templates/README.md` is the index). Claude maintains them; the user copies
-  them as-is. Drafts self-declare `category` and carry no `id`.
-- Each template's **AVOID THESE ANGLES** list is the single copy. After reviewing
-  a batch, add the *topic/angle* (not the wording) of each confirmed duplicate,
-  in place. Past ~30–40 entries, prune one-offs or restructure into labeled
-  sections (as science-technology and animals-nature did). Don't front-load
-  prompts with the corpus.
-- **Never write that an angle is "still open" in a template.** It goes stale and
-  drafters aim straight at it.
+  them as-is. Drafts self-declare `category`, carry no `id`, and give a
+  `source` link per entry; remove `source` when merging.
+- Vet every draft with `npm run vet-draft -- <draft>` after `check-draft`
+  (procedure: `docs/adding-questions.md`). A draft isn't public: it goes only to
+  the paid Claude API, never a free model (`vet-draft` refuses others). After
+  the push, `vet-draft -- record <draft>`.
+- Each template's **ALREADY WELL COVERED** list names themes, not single
+  questions, and stays short (about 5–12 lines). After a batch, add the *theme*
+  behind its repeats, or widen an existing line; don't list individual facts.
+  Repeats are caught by the checks, not the list.
+- No dated notes, batch history or "still open" angles in a template: they go
+  stale and drafters aim straight at an "open" angle. History goes in git.
 
 ## Duplicate patterns the automated checks miss
 

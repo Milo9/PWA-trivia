@@ -32,7 +32,8 @@ const FACT_EXAM = path.join(ROOT, "audit", "fact-exam.json");
 const FACT_VERDICTS = path.join(ROOT, "audit", "fact-exam-verdicts.jsonl");
 const MODEL = "gpt-6-luna";
 let BATCH = 50;
-const PARALLEL = 1, TIMEOUT_MS = 180_000;
+let PARALLEL = 1;
+const TIMEOUT_MS = 180_000;
 const SKIPPED_CATEGORIES = ["friends", "big-bang-theory"];
 const LETTERS = ["A", "B", "C", "D"];
 
@@ -241,7 +242,8 @@ const changedQuestions = (questions, before) => questions.filter((q) => before.g
 // The ids a runner was asked for: --ids=a,b, or --since=<commit> for whatever
 // changed since then. Undefined means no particular ones.
 function idsFrom(flag) {
-  if (flag("ids")) return flag("ids").split(",");
+  // --ids=@<file> reads a comma- or line-separated list, for lists too long for a command line.
+  if (flag("ids")) return (flag("ids").startsWith("@") ? fs.readFileSync(flag("ids").slice(1), "utf8") : flag("ids")).split(/[,\s]+/).filter(Boolean);
   if (flag("since")) return changedQuestions(loadQuestions(), hashesAt(flag("since"))).map((q) => q.id);
 }
 
@@ -456,6 +458,7 @@ async function main() {
   const flag = (name) => (rest.find((a) => a.startsWith(`--${name}=`)) || "").split("=")[1];
   if (flag("provider")) { useProvider(flag("provider"), flag("model"), { loose: rest.includes("--loose") }); BATCH = 80; }
   if (flag("batch")) BATCH = Number(flag("batch"));
+  if (flag("parallel")) PARALLEL = Number(flag("parallel")); // the runner allows 2 at once on the Flash-Lites
   if (rest.includes("--recheck")) { fs.mkdirSync(RECHECK_DIR, { recursive: true }); STATE_FILE = path.join(RECHECK_DIR, `${provider.model}.json`); }
   if (["run", "exam", "judge"].includes(command)) require("./run-log.js").teeConsole();
   if (command === "exam") await factExam();
@@ -483,4 +486,4 @@ async function main() {
 
 if (require.main === module) main().catch((e) => { console.error(e.message); process.exit(1); });
 
-module.exports = { MODEL, askModel, useProvider, currentProvider, freeAgentScript, loadState, checkedAsIs, loadQuestions, hashesAt, onlyPublic, changedQuestions, idsFrom, sha, today, buildPrompt, compare, shownOptions, contentHash };
+module.exports = { FACT_JUDGE, FACT_JUDGE_SCHEMA, STATE_FILE, MODEL, askModel, useProvider, currentProvider, freeAgentScript, loadState, checkedAsIs, loadQuestions, hashesAt, onlyPublic, changedQuestions, idsFrom, sha, today, buildPrompt, compare, shownOptions, contentHash };

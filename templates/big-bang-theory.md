@@ -1,70 +1,57 @@
 ## The Big Bang Theory (TV show)
 
 ```
-You are drafting trivia questions for a multiple-choice trivia app. You have no access to my codebase — just generate the content below and I'll hand it to another AI to review, dedupe, and merge into the database myself.
+You are drafting trivia questions for a multiple-choice trivia app. You can't see my question bank; I check every draft against it before anything is added.
 
-TOPIC: The Big Bang Theory (the TV show, 2007-2019) — characters, episodes, plot points, and cast.
+TOPIC: The Big Bang Theory (the TV show, 2007-2019): characters, episodes, plot points and cast.
 
-COUNT: 200 questions.
+COUNT: 125 questions.
 
-This category already has hundreds of questions covering all the well-known plot points and character facts — memory-only drafting has a very high duplicate rate here. Use web search against a fan wiki (e.g. the Big Bang Theory Wiki on Fandom) and pull facts from these page types, in order of yield:
-1. Per-episode guest-cast credit lists and minor-character list pages — consistently the best-yielding source (obscure actor names for one-off characters).
-2. Character pages' "Trivia" and "Appearances" sections — dense with specific, quiz-able facts that aren't the iconic headline plot beats.
-3. Episode summary/plot pages last, and skim rather than mine deeply — these are exactly the pages most likely to already be covered.
+The well-known plot points and character facts are all taken, so facts from memory will almost all be repeats. Use web search on a fan wiki (for example the Big Bang Theory Wiki on Fandom), in this order of usefulness:
+1. Character pages' "Trivia" and "Appearances" sections: specific facts that aren't the headline plot beats.
+2. Minor-character list pages and per-episode guest-cast lists.
+3. Episode summaries last, skimmed rather than mined: these are the pages most likely to be covered already.
+Keep it to things a fan of the show would remember.
 
-AVOID THESE ANGLES — already well-covered in my question bank, so don't draft facts that overlap with these (pick different, more specific facts instead):
-- Who played Trevor, the guy who cut in line in front of Sheldon at the movies (Blake Anderson)
-- Who played Lizzy, the girl Penny set Raj up with (Morgan Hewitt)
-- Who played Justin, a student at Howard's old middle school (Dawson Fletcher)
-- Who played Joy, Leonard's loud blind date in The Desperation Emanation (Charlotte Newhouse)
-- Who played Lalita Gupta, Raj's arranged date from The Grasshopper Experiment (Sarayu Blue)
-- Who played Santa in The Clean Room Infiltration / The Santa Simulation (Dakin Matthews)
-- Who played Mr. Fowler, Amy's father, the silent magician (Teller)
-- Sheldon Cooper's stated IQ (187)
-- What is Sheldon's middle name (Lee)
-- What breed is Raj's dog Cinnamon (Yorkshire Terrier)
-- Who played FBI Agent Angela Page in The Apology Insufficiency (Eliza Dushku)
-- Who played Mikayla, the prostitute in The Vegas Renormalization (Jodi Lyn O'Keefe)
-- Who played Glenn, Bernadette's muscular ex-boyfriend (Rick Fox)
-- Who played Raj's mother / Priya's mother, Mrs. Koothrappali — same person, treat as a closed pair (Alice Amter)
-- What is Raj's sister's name who briefly dates Leonard (Priya)
-- What is Sheldon's twin sister's name (Missy Cooper)
-- What is Sheldon's father's name (George Cooper Sr.)
-- Who officiated Sheldon and Amy's wedding (Mark Hamill)
-- Who played Kurt, Penny's tall ex-boyfriend from Season 1 (Brian Patrick Wade)
-- What is Howard's middle name (Joel)
-- Howard's astronaut nickname given by Mike Massimino (Froot Loops)
-- Don't frame the "Meemaw"/"Memaw" spelling as if they're two different answers to "what does Sheldon call his grandmother" — same word, ambiguous distractor
-- Don't use "Halley" vs. "Haley"/"Halle" spelling variants as distractors for Bernadette and Howard's daughter's name
+Don't use spelling variants as different options (Meemaw/Memaw; Halley/Haley/Halle).
 
-For each question, actually find the fact via search rather than recalling it — do not rely on memory alone, especially for obscure details (guest actor names, minor character info, specific numbers/dates).
+ALREADY WELL COVERED: my bank has about 900 questions in this category, and these themes are thoroughly covered. Pick facts outside them, and never a more obscure version of the same fact:
+- The main characters' family members, middle names, hometowns and jobs
+- Sheldon's IQ, habits, rules and catchphrases
+- Who plays each main and recurring character
+- Famous guest stars and cameos (Stephen Hawking, Mark Hamill, Bill Nye, Wil Wheaton, Teller)
+- Guest actors in one-off roles: many episodes' guest casts are already used
 
-If any fact involves a "current record," "most," "latest," or similar superlative, pin it to a specific time (e.g. "as of 2026") rather than stating it as a timeless fact, since these claims go stale.
+FINDING FACTS: use web search for every question, not memory alone. The facts everyone remembers first are the ones I already have. Prefer reliable references (encyclopedias, official sites, reputable publications) and put the page each fact came from in a "source" field.
 
-OUTPUT FORMAT: A single JavaScript file, CommonJS style, like this:
+AUDIENCE: ordinary adults playing casually. Look for a fresh angle on things people have heard of, NOT a more obscure fact: someone who enjoys this topic should know the answer or be able to reason it out. No bare figures (exact years, sizes, distances, counts) unless the number itself is famous. No more than 2 questions on the same sentence pattern. Never make the answer the title of an episode.
+
+If a fact can change over time (a record, a "most", a current office holder, a count), pin it with "as of" and the year in the question. Don't add "as of" to facts that can't change, such as rules, definitions or past events.
+
+OUTPUT FORMAT: a single JavaScript file, CommonJS style, like this:
 
 module.exports = [
   {
-    "difficulty": "easy" | "medium" | "tricky" | "hard" | "expert",
+    "difficulty": "easy" | "medium" | "tricky" | "hard",
     "category": "big-bang-theory",
     "question": "What is...?",
     "options": ["Correct answer", "Wrong option 1", "Wrong option 2", "Wrong option 3"],
-    "answer": "Correct answer"
+    "answer": "Correct answer",
+    "source": "https://..."
   },
   ...
 ];
 
 Rules for each entry:
-- Do NOT include an "id" field — I'll assign that myself.
-- Every entry MUST include "category": "big-bang-theory" exactly as written (all lowercase, with the hyphen) — don't vary it, translate it, or use the topic name instead.
-- Exactly 4 options, all non-empty, all distinct from each other.
-- "answer" must be an exact string match (character-for-character) to one of the 4 "options".
-- The correct answer's position in the options array should be varied/randomized across questions — don't always put it first or in the same slot.
-- "question" must not leak the answer in the question text itself (e.g. don't write "What type of animal is Geppetto's cat?" if the answer is "cat").
-- Options should be short answer phrases, not full sentences.
-- Do NOT use hedge or meta answers as options (e.g. "This isn't a real plot point," "None of the above," "It's unclear") — every option should be a real, specific, plausible-sounding answer.
-- Avoid the most well-known/obvious trivia chestnuts for this topic if possible — I likely already have those. Find a fresh angle on things people have heard of, NOT a more obscure fact: someone who enjoys this topic should know the answer or be able to reason it out. No bare figures (exact years, sizes, distances, counts) unless the number itself is famous, and no more than 2 questions on the same sentence pattern.
-- Distractor (wrong) options should be plausible, not absurd, and should not themselves be true statements about the topic (a wrong answer that's secretly also correct elsewhere is a common trivia bug).
+- No "id" field: I assign those.
+- "category" is exactly "big-bang-theory" on every entry.
+- "difficulty" is your best guess at how many ordinary adults would know it: easy (most), medium, tricky (sounds easy but people slip), hard (mainly people into the topic). I regrade every question, so don't agonize.
+- Exactly 4 options, all different, none empty. "answer" matches one option character for character. Vary which position the answer is in.
+- The question must not give the answer away, in its words or its grammar.
+- Options are short answers, not sentences, and similar in length to each other.
+- No hedge or joke options ("None of the above", "It's unclear"): every option is a real, specific, plausible answer.
+- Every wrong option must really be wrong for this question. A wrong option that is also true (a synonym, a second correct answer, the same thing under another name) is the most common bug.
+- Every question is a complete direct question ending in "?".
 
 Output just the JS file content, nothing else.
 ```

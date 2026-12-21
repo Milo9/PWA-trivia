@@ -18,7 +18,10 @@ tokens and re-auditing shouldn't:
    [templates/](../templates/README.md) — each prompt is already
    category-specific and has the agent stamp a `category` field on every
    entry, so you don't need to state which category the file is for when
-   handing its output back to Claude — just hand it over.
+   handing its output back to Claude — just hand it over. The prompts ask
+   for web search and a `source` link per question; that beats drafting from
+   memory in a bank this size, where the remembered facts are the ones
+   already in it.
 2. Check the draft *before* merging it into `data/`:
    ```
    npm run check-draft -- <path-to-draft.js>
@@ -56,7 +59,23 @@ tokens and re-auditing shouldn't:
    exists: a batch of generic "who directed/played/composed X for a
    famous film" questions once scored almost entirely below the default
    check's threshold despite ~41% being real duplicates.
-3. Merge the draft into `data/questions/<category>.json`, assigning each
+   Then vet it with models, the same checks the bank gets:
+   ```
+   npm run vet-draft -- <path-to-draft.js>
+   ```
+   It runs `check-draft` again, then on the paid Claude API (Haiku reads,
+   Sonnet judges each flag; a 125-question draft costs a few cents): a blind
+   fact check, the quality read, and a repeat hunt that sends each draft
+   question with every bank and draft question sharing its answer. A draft
+   isn't public, so it never goes to a free model. The report is
+   `<draft>.vet.json` beside the draft (`vet-draft report <draft>` prints it
+   again). Read every flag, both the ones the judge calls real and the ones it
+   doubts, and check each against the entry's `source`. Fix or drop each
+   entry before merging. In a test with planted faults it caught a wrong
+   answer, two broken questions and a reworded repeat, plus a real repeat
+   `check-draft` missed.
+3. Merge the draft into `data/questions/<category>.json`, removing each
+   entry's `source` field and assigning each
    entry a sequential `id` starting one past the current highest number in
    that category, and setting `category` to match. For a category that was
    split out of `general` on 2026-08-01 (see `.claude/rules/questions.md`), the file may
@@ -108,6 +127,12 @@ tokens and re-auditing shouldn't:
 
    Then run `node scripts/repeats.js list` and `clash`, read the new pairs, and
    mark the fine ones with `ok`. They catch repeats that `validate` skips.
+
+   After the push, run `npm run vet-draft -- record <path-to-draft.js>`. It
+   records the vetting's fact check and quality read for every question merged
+   word for word as vetted, so the ship reminder only asks for the ones edited
+   during the merge. The new questions are public now, so the free models
+   (difficulty grading, and a second fact check if wanted) can run on them.
 
 ## Finding what to draft next
 

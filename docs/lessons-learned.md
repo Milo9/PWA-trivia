@@ -251,6 +251,20 @@ binding constraint — that's the exception, not the default.
 
 ## External-agent drafting: avoiding convergent duplicate topics
 
+**2026-12-21 rewrite.** The per-category avoid lists had grown to 40–220
+lines each, mostly single facts plus dated batch notes, and in a bank of
+23,000 questions no list can say what's taken. They were cut to short lists
+of covered *themes*, and the duplicate defence moved to `vet-draft.js`, which
+runs the bank's own model checks (blind fact check, quality read, repeat hunt
+by shared answer, a Sonnet judge) on the draft before merging. Drafts now give
+a source link per question, which makes a flagged fact quick to settle, and ask
+for 125 to land about 100. A draft isn't public, so vetting uses the paid
+Claude API; the free models only see the questions after the push. In the
+first test (six questions with planted faults) it caught every plant for
+under a cent and found a real repeat (the 2010 World Cup host) that
+`check-draft` had scored only as a near-duplicate of a different question.
+What follows is the earlier history.
+
 `templates/` holds one fully self-contained, ready-to-copy-paste prompt
 file per category (`templates/<slug>.md`), for handing batch-drafting to
 an AI agent with no context of this repo. **Each category file is

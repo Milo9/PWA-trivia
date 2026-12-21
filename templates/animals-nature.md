@@ -1,82 +1,56 @@
 ## Animals & Nature
 
 ```
-You are drafting trivia questions for a multiple-choice trivia app. You have no access to my codebase — just generate the content below and I'll hand it to another AI to review, dedupe, and merge into the database myself.
+You are drafting trivia questions for a multiple-choice trivia app. You can't see my question bank; I check every draft against it before anything is added.
 
-TOPIC: Animals & Nature — wildlife, plants, ecosystems, animal biology and behavior. Human anatomy/physiology belongs in Science & Technology, not here.
+TOPIC: Animals & Nature: wildlife, plants, fungi, ecosystems, animal biology and behavior. Human anatomy belongs in Science & Technology, not here.
 
-COUNT: 200 questions.
+COUNT: 125 questions.
 
-AVOID THESE ANGLES — already well-covered in my question bank, so don't draft facts that overlap with these (pick different, more specific facts instead). Grouped by sub-domain to make it easier to skim before drafting a batch in that area — a fact can straddle two sections; it's only listed once, under whichever section fit best.
+ALREADY WELL COVERED: my bank has about 1,400 questions in this category, and these themes are thoroughly covered. Pick facts outside them, and never a more obscure version of the same fact:
+- Record holders and famous quirks of well-known animals (largest, fastest, longest-lived; narwhal tusk, platypus, capybara, wombat droppings, octopus hearts and blue blood)
+- Wild cats, beavers, armadillos, wolves and bison: their anatomy and behavior
+- Birds: peregrine falcon speed, flightless birds, penguins, pigeons
+- Reptiles and amphibians: longest and most venomous snakes, Komodo dragon, chameleons, basilisk lizard
+- Insects and spiders: leg and eye counts, bee waggle dance, fireflies, cicadas, beetles' share of species
+- Plants and fungi: largest flowers, mycelium vs. mushroom, gymnosperms vs. angiosperms, carnivorous plants
+- Ecology vocabulary: niche, food web, trophic level, keystone species, biomes, swamp vs. marsh vs. bog
+- Evolution and taxonomy: homologous vs. analogous vs. vestigial structures, convergent evolution
+- Coloration and mimicry terms: aposematism, countershading, crypsis, Batesian and Mullerian mimicry
+- Extinct animals: dodo, quagga, thylacine, passenger pigeon
+- Parasites and disease vectors; IUCN Red List categories
+- Collective nouns for groups of animals
 
-MAMMALS:
-- Narwhal tusk (elongated canine tooth), pangolin scales (keratin, asked twice), wombat cube-shaped droppings, capybara as largest rodent, naked mole rat cancer resistance, fossa as Madagascar's top predator, okapi's closest relative the giraffe, sea otter fur density, giant panda's "thumb" (radial sesamoid, asked twice), slow loris as only venomous primate, sloth digestion time (~a month), hippo "blood sweat" sunscreen, quokka "happiest animal" nickname, aye-aye tapping for grubs, platypus venomous spurs, giraffe neck vertebrae count (seven, asked twice) and tongue length/color, polar bear transparent/hollow fur, cheetah's inability to roar (asked twice), tiger stripes on skin not just fur, bats as only mammal with true flight, kangaroo rat never drinking water, beaver orange incisors, Tasmanian devil bite force, snow leopard tail use, camel hump storing fat, platypus egg-laying, koala fingerprints resembling humans', manatee's six neck vertebrae, binturong smelling like buttered popcorn, star-nosed mole's Eimer's organs, platypus electroreceptors in its bill
-- Beaver anatomy/behavior cluster (lodge construction, dam engineering as habitat creation, castoreum, webbed feet, tail functions, nictitating membrane, diet, kit development, chromosome-count speciation from muskrats) — heavily covered, treat as exhausted
-- Armadillo cluster (nine-banded quadruplets, three-banded rolling ability, giant armadillo claws, osteoderm shell) — heavily covered, treat as exhausted
-- Small wild cat cluster (flat-headed, rusty-spotted, black-footed, sand, caracal, oncilla, ocelot, bobcat, Asian golden, leopard/Bengal cats — each already has its own distinguishing-fact question) — treat as exhausted unless a genuinely new species/fact
-- Bison vs. water buffalo naming confusion, bison wallowing as ecosystem engineering, wolf pack "alpha" myth (real structure is a breeding pair + offspring), coyote range expansion into cities, coywolf hybrid, raccoon urban dexterity, gorilla silverback/knuckle-walking/chest-beating function, orangutan's solitary lifestyle, red panda vs. giant panda relation, skunk spray gland location, grizzly vs. black bear shoulder hump
-- Calico cat X-inactivation and rare infertile XXY males, albinism/leucism/melanism/piebaldism distinctions, polydactyl "Hemingway cats"
+FINDING FACTS: use web search for every question, not memory alone. The facts everyone remembers first are the ones I already have. Prefer reliable references (encyclopedias, official sites, reputable publications) and put the page each fact came from in a "source" field.
 
-BIRDS:
-- Peregrine falcon diving speed (already given a ~240 mph figure — don't reintroduce with a different number), kakapo as only flightless parrot, emperor penguin as largest penguin, hoatzin chick wing claws, hummingbird heart rate (~1,200 bpm), lyrebird mimicry (asked with camera shutters/chainsaws examples), kiwi egg size relative to body, cassowary's dagger claw, crow/New Caledonian crow tool use, flamingo carotenoid coloration and collective noun (a flamboyance), ostrich eye larger than brain, owl head rotation angle, frigatebird and albatross wingspan records, woodpecker tongue/skull cushioning, oilbird echolocation, sword-billed hummingbird's oversized bill, bowerbird courtship structures, penguin family (emperor, Galápagos, rockhopper, little), albatross/petrel tubular nostrils and salt glands, corvid family (crow, raven, Clark's nutcracker), owl/hawk/falcon/eagle raptor cluster, woodpecker cluster (pileated, downy-type drumming), hummingbird cluster, songbird nest-building cluster (cliff swallow mud nests, weaver bird nests, ovenbird), extinct/endangered bird cluster (California condor, ivory-billed woodpecker "Lord God bird")
-- Feral pigeon descent from the rock dove
+AUDIENCE: ordinary adults playing casually. Look for a fresh angle on things people have heard of, NOT a more obscure fact: someone who enjoys this topic should know the answer or be able to reason it out. No bare figures (exact years, sizes, distances, counts) unless the number itself is famous. No more than 2 questions on the same sentence pattern.
 
-REPTILES & AMPHIBIANS:
-- King cobra as longest venomous snake, komodo dragon venom, chameleon tongue length and independent eye movement, basilisk lizard running on water, wood frog freezing survival, poison dart frog captive toxicity loss, surinam toad eggs embedded in back, snake Jacobson's/vomeronasal organ, gecko Van der Waals adhesion, gaboon viper's long fangs, axolotl neoteny (asked twice), python/boa vestigial pelvic spurs, tuatara's parietal (third) eye, temperature-dependent sex determination in turtles/alligators, sea turtle species cluster (leatherback, loggerhead — nesting/migration facts), crocodile vs. alligator snout/tooth-visibility distinction, pit viper infrared-sensing pit organs, flying/gliding lizard (Draco) elongated ribs, tokay gecko name origin, Gila monster as only venomous US lizard, marine iguana salt-sneezing, chameleon color-change mechanism (chromatophores/iridophores, not just camouflage), caecilian's worm/snake-like body
+If a fact can change over time (a record, a "most", a current office holder, a count), pin it with "as of" and the year in the question. Don't add "as of" to facts that can't change, such as rules, definitions or past events.
 
-MARINE LIFE & FISH:
-- Octopus three hearts and copper-based blue blood (hemocyanin) — watch for this mechanism reused on a different mollusk/arthropod (already also asked re: horseshoe crab); giant squid's dinner-plate-sized eyes, immortal jellyfish (Turritopsis dohrnii) reverting to a polyp, mantis shrimp punch force/color vision, cuttlefish W-shaped pupils, starfish whole-body regeneration, electric eel voltage record, pufferfish tetrodotoxin, mimic octopus impersonating other species (already asked with lionfish/sea snakes/jellyfish named), archerfish water-jet hunting (already given a ~5 ft range), anglerfish sexual parasitism and bioluminescent lure bacteria, blobfish decompression appearance, pistol shrimp cavitation bubble temperature, greenland shark lifespan, coelacanth's 1938 rediscovery, manta ray brain-to-body ratio, parrotfish mucus sleeping cocoon, flying fish glide distance, mudskipper breathing out of water, shark ampullae of Lorenzini, seahorse male pregnancy, coral as an animal not a plant/rock, orca ecotype/pod-dialect cluster, whale species cluster (blue, sperm, bowhead, gray — each already has a distinguishing record fact), nautilus buoyancy/eye/argonaut cluster, vampire squid feeding/defense cluster, cephalopod color-change cluster (cuttlefish, octopus chromatophores)
-- Remora sucker-disc attachment, flatfish eye migration during metamorphosis, pipefish/seadragon as seahorse relatives, red tide/harmful algal blooms, ocean dead zones/hypoxia, hagfish slime defense, lamprey parasitic rasping feeding, sea squirt/tunicate notochord, barnacle permanent cementation as an adult (a second, different barnacle fact already exists re: reproductive organ size — don't add a third), estuaries, thermocline, photic/mesopelagic ocean zones, anadromous vs. catadromous fish, osmoregulation, plankton, kelp holdfasts
-
-INSECTS & OTHER INVERTEBRATES:
-- Spider leg count (eight), honeybee waggle dance and eye count, bombardier beetle's boiling spray, firefly luciferin, periodical cicada emergence cycles, leafcutter ant fungus farming, dung beetle celestial (Milky Way) navigation, butterfly taste receptors on feet, monarch migration distance and multi-generational nature, earthworm's five "hearts," leech ganglia, snail radula, sea cucumber organ expulsion, Venus flytrap trigger-hair mechanism, complete vs. incomplete metamorphosis (grasshopper vs. butterfly already both used), zombie ant fungus (Ophiocordyceps), spider silk protein/spinneret, jumping spiders hunting without webs
-- Chitin as arthropod exoskeleton material, beetles (Coleoptera) as ~40% of insect species, orb-weaver dragline silk, termites' closer relation to cockroaches than ants, termite soldier caste, dragonfly aquatic naiad stage, silverfish as wingless insects (not fish), woodlice as the only fully land-adapted crustaceans, slugs as shell-less land snails, octopus "arms" vs. true tentacles (squid)
-
-PLANTS & FUNGI:
-- Rafflesia arnoldii as world's largest flower (already a premise inside an existing question — don't redraft as standalone), Venus flytrap two-touch trigger, bristlecone pine "Methuselah" age, Wood Wide Web mycorrhizal network, Welwitschia's two lifetime leaves, bullhorn acacia ant mutualism, baobab trunk water storage (already implied by an existing "how many liters" question), giant sequoia/coast redwood size records, quaking aspen (Pando) clonal colony, strangler fig epiphyte start, corpse flower (titan arum) smell, carnivorous plant cluster (pitcher plants, sundew, bladderwort/Utricularia — each already has its own trap-mechanism question), mangrove cluster (salt filtration, vivipary, root oxygen uptake — heavily covered, treat as exhausted), fig/fig-wasp obligate mutualism, lichen-reindeer winter diet
-- Mycelium vs. mushroom fruiting body, gymnosperm vs. angiosperm definitions, lichen as fungus+algae/cyanobacteria partnership, yeast fermentation, fern/moss spore reproduction, xylem vs. phloem, auxin/phototropism, photoperiodism, pollination syndromes, self- vs. cross-pollination, deciduous vs. evergreen, tomato/banana fruit classification, Rhizobium root-nodule nitrogen fixation, dendrochronology (tree rings)
-
-ECOLOGY, EVOLUTION, GENETICS & CONSERVATION CONCEPTS (large 2026-09-03 addition — this whole sub-domain went from ~empty to well-covered in one batch; treat every bullet below as exhausted, not just a sample):
-- Core vocabulary: ecological niche, food web vs. food chain, trophic level, biomagnification, carrying capacity, ecological succession, pioneer/keystone/indicator/umbrella/flagship/foundation species (Yellowstone wolves and prairie dogs used as keystone examples — sea otter/kelp forest keystone fact already existed separately), commensalism/mutualism/parasitism, detritivore vs. decomposer, island biogeography, endemic species, ecosystem services, trophic cascade, extirpation
-- Biomes/cycles: chaparral, temperate grassland, swamp vs. marsh vs. bog, water cycle condensation, nitrogen fixation, carbon sequestration, interspecific competition
-- Evolution/taxonomy: homologous vs. analogous vs. vestigial structures (whale pelvis, blind cave fish eyes, ostrich wings each used as a separate example — don't add a fourth), binomial nomenclature, Linnaeus, taxonomic rank ordering, convergent evolution (bat/bird/insect wings; thylacine/wolf), natural selection (Darwin & Wallace), punctuated equilibrium, genetic drift, gene flow, allopatric/sympatric speciation, adaptive radiation (Darwin's finches, Hawaiian honeycreepers), founder effect, population bottleneck, biological species concept, sexual selection, living fossil (as a term, plus Ginkgo biloba as an example — coelacanth/nautilus/horseshoe crab already used for other facts), ring species (Ensatina salamanders), cryptic species
-- Coloration/mimicry concepts: aposematism, countershading, crypsis, disruptive coloration, masquerade, deimatic display, Müllerian mimicry, aggressive mimicry (Photuris fireflies), structural coloration/iridescence, luciferase (paired with the already-used luciferin fact)
-- Genetics: X-chromosome inactivation (calico cats), albinism/leucism/melanism/piebaldism, polydactyly, codominance (roan cattle), incomplete dominance (snapdragons), hybrid vigor, mutation
-- Extinct species & paleontology: quagga, dodo, thylacine, passenger pigeon (Martha), great auk, Irish elk, woolly mammoth (Wrangel Island survival), Xerces blue butterfly, Permian-Triassic "Great Dying," Cretaceous-Paleogene/Chicxulub extinction, La Brea Tar Pits, dire wolf, giant ground sloth, moa, elephant bird egg size, Caribbean monk seal, woolly rhinoceros, amber fossil preservation, permineralization, coprolites, background vs. mass extinction definitions
-- Parasites/vectors: Guinea worm, human botfly, tapeworm proglottids, ticks/Lyme disease, rabies transmission, liver flukes/trematodes, Anopheles mosquitoes as the malaria vector (Plasmodium itself already covered separately)
-- Conservation: IUCN Red List categories (ordering, and "Extinct in the Wild" specifically), CITES, poaching, rewilding, DDT ban/bald eagle recovery, California condor captive-breeding program, zebra mussel/Burmese python/lionfish/cane toad invasive-species stories, black-footed ferret rediscovery, giant panda's 2016 downlisting, International Whaling Commission moratorium, turtle excluder devices, ex situ vs. in situ conservation, Svalbard Global Seed Vault, biodiversity hotspots, flyways, wildlife corridors, habitat fragmentation, ocean acidification, overfishing, bycatch, the 1992 Atlantic cod collapse
-- Animal behavior/senses: imprinting (Konrad Lorenz), dolphin strand feeding, songbird celestial (star) navigation, countercurrent heat exchange, crepuscular/diurnal/nocturnal activity terms, circadian rhythm, ruminant stomach chambers (reticulum/omasum/abomasum), precocial vs. altricial young, whale falls sustaining deep-sea ecosystems for decades
-
-MAINTENANCE NOTE: restructured into sub-domain sections 2026-09-03 after a 202-question batch (mostly ecology/evolution/genetics/conservation concept-and-definition questions, a sub-domain that had been almost entirely untouched despite the corpus's size) pushed the flat list well past the ~30-40 entry guideline for a second time. If a section above grows unwieldy on its own, prune within that section using the existing guidance (drop angles too specific to plausibly recur, keep the ones that show up repeatedly). Before drafting a batch, consider grepping `data/questions/animals-nature.json` (plus `general.json`/`science-technology.json`/etc. for concept-level facts, since `dupeGroup: "general"` means those categories share duplicate-checking with this one) for candidate terms and confirming they never appear as an `"answer"` value — this is often a faster and more reliable signal than scanning this list, especially once a section gets long. This category is deep enough (1,300+ questions as of this note) that memory-only drafting on its well-mined species/quirk-fact angles (MAMMALS/BIRDS/REPTILES/MARINE/INSECTS/PLANTS sections above) is largely exhausted — but concept-level sub-domains (ecology vocabulary, evolutionary biology, genetics, conservation policy, taxonomy) can still yield a large, low-duplication batch, as this one did, precisely because they'd never been drafted before. Before assuming a sub-domain is played out, check whether it's actually been touched at all.
-
-Use web search to verify every fact — do not rely on memory alone. Prefer authoritative sources (reference databases, encyclopedic sources) over guessing. For each question, actually find the fact via search rather than recalling it, especially for obscure details (specific numbers, records, lesser-known species, dates).
-
-If any fact involves a "current record," "most," "latest," or similar superlative, pin it to a specific time (e.g. "as of 2026") rather than stating it as a timeless fact, since these claims go stale.
-
-OUTPUT FORMAT: A single JavaScript file, CommonJS style, like this:
+OUTPUT FORMAT: a single JavaScript file, CommonJS style, like this:
 
 module.exports = [
   {
-    "difficulty": "easy" | "medium" | "tricky" | "hard" | "expert",
+    "difficulty": "easy" | "medium" | "tricky" | "hard",
     "category": "animals-nature",
     "question": "What is...?",
     "options": ["Correct answer", "Wrong option 1", "Wrong option 2", "Wrong option 3"],
-    "answer": "Correct answer"
+    "answer": "Correct answer",
+    "source": "https://..."
   },
   ...
 ];
 
 Rules for each entry:
-- Do NOT include an "id" field — I'll assign that myself.
-- Every entry MUST include "category": "animals-nature" exactly as written (all lowercase, with the hyphen) — don't vary it, translate it, or use the topic name instead.
-- Exactly 4 options, all non-empty, all distinct from each other.
-- "answer" must be an exact string match (character-for-character) to one of the 4 "options".
-- The correct answer's position in the options array should be varied/randomized across questions — don't always put it first or in the same slot.
-- "question" must not leak the answer in the question text itself (e.g. don't write "What type of animal is Geppetto's cat?" if the answer is "cat").
-- Options should be short answer phrases, not full sentences.
-- Do NOT use hedge or meta answers as options (e.g. "This isn't a real plot point," "None of the above," "It's unclear") — every option should be a real, specific, plausible-sounding answer.
-- Avoid the most well-known/obvious trivia chestnuts for this topic if possible — I likely already have those. Find a fresh angle on things people have heard of, NOT a more obscure fact: someone who enjoys this topic should know the answer or be able to reason it out. No bare figures (exact years, sizes, distances, counts) unless the number itself is famous, and no more than 2 questions on the same sentence pattern.
-- Distractor (wrong) options should be plausible, not absurd, and should not themselves be true statements about the topic (a wrong answer that's secretly also correct elsewhere is a common trivia bug).
+- No "id" field: I assign those.
+- "category" is exactly "animals-nature" on every entry.
+- "difficulty" is your best guess at how many ordinary adults would know it: easy (most), medium, tricky (sounds easy but people slip), hard (mainly people into the topic). I regrade every question, so don't agonize.
+- Exactly 4 options, all different, none empty. "answer" matches one option character for character. Vary which position the answer is in.
+- The question must not give the answer away, in its words or its grammar.
+- Options are short answers, not sentences, and similar in length to each other.
+- No hedge or joke options ("None of the above", "It's unclear"): every option is a real, specific, plausible answer.
+- Every wrong option must really be wrong for this question. A wrong option that is also true (a synonym, a second correct answer, the same thing under another name) is the most common bug.
+- Every question is a complete direct question ending in "?".
 
 Output just the JS file content, nothing else.
 ```

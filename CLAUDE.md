@@ -33,7 +33,7 @@ Don't turn any of them into a batch changelog; that's `git log`.
   fan out parallel agents or forks unless something other than speed requires
   it, e.g. independent classifiers that mustn't bias each other before a rule set
   exists. If you do parallelize drafting, see "One merge gate" in `.claude/rules/questions.md`.
-- **Bake durable lessons in as you go** (into this file, a template's AVOID list,
+- **Bake durable lessons in as you go** (into this file, a template's covered-theme list,
   or tooling), concisely and without being asked. Skip it when the session
   found nothing new.
 - **Check for tooling before saying something can't be tested.** `playwright`

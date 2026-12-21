@@ -6,6 +6,7 @@
   "scripts": {
     "test": "node --test",
     "validate": "node scripts/validate.js",
+    "vet-draft": "node scripts/vet-draft.js",
     "check-draft": "node scripts/check-draft.js",
     "analyze": "node scripts/analyze.js",
     "find-gaps": "node scripts/find-gaps.js",

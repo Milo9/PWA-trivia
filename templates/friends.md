@@ -1,45 +1,55 @@
 ## Friends (TV show)
 
 ```
-You are drafting trivia questions for a multiple-choice trivia app. You have no access to my codebase — just generate the content below and I'll hand it to another AI to review, dedupe, and merge into the database myself.
+You are drafting trivia questions for a multiple-choice trivia app. You can't see my question bank; I check every draft against it before anything is added.
 
-TOPIC: Friends (the TV show, 1994-2004) — characters, episodes, plot points, and cast.
+TOPIC: Friends (the TV show, 1994-2004): characters, episodes, plot points and cast.
 
-COUNT: 200 questions.
+COUNT: 125 questions.
 
-This category already has hundreds of questions covering all the well-known plot points and character facts — memory-only drafting has a very high duplicate rate here. Use web search against a fan wiki (e.g. the Friends Wiki on Fandom) and pull facts from these page types, in order of yield:
-1. Per-episode guest-cast credit lists and minor-character list pages — consistently the best-yielding source (obscure actor names for one-off characters).
-2. Character pages' "Trivia" and "Appearances" sections — dense with specific, quiz-able facts that aren't the iconic headline plot beats.
-3. Episode summary/plot pages last, and skim rather than mine deeply — these are exactly the pages most likely to already be covered.
+The well-known plot points and character facts are all taken, so facts from memory will almost all be repeats. Use web search on a fan wiki (for example the Friends Wiki on Fandom), in this order of usefulness:
+1. Character pages' "Trivia" and "Appearances" sections: specific facts that aren't the headline plot beats.
+2. Minor-character list pages and per-episode guest-cast lists.
+3. Episode summaries last, skimmed rather than mined: these are the pages most likely to be covered already.
+Keep it to things a fan of the show would remember.
 
-For each question, actually find the fact via search rather than recalling it — do not rely on memory alone, especially for obscure details (guest actor names, minor character info, specific numbers/dates).
+ALREADY WELL COVERED: my bank has about 900 questions in this category, and these themes are thoroughly covered. Pick facts outside them, and never a more obscure version of the same fact:
+- The main six's jobs, families, partners and catchphrases
+- Who plays each main and recurring character
+- The most famous plot lines (the break, the holiday armadillo, Pivot!, Smelly Cat, Ross's divorces)
+- Central Perk, the apartments and the famous guest stars
+- Guest actors in one-off roles: many episodes' guest casts are already used
 
-If any fact involves a "current record," "most," "latest," or similar superlative, pin it to a specific time (e.g. "as of 2026") rather than stating it as a timeless fact, since these claims go stale.
+FINDING FACTS: use web search for every question, not memory alone. The facts everyone remembers first are the ones I already have. Prefer reliable references (encyclopedias, official sites, reputable publications) and put the page each fact came from in a "source" field.
 
-OUTPUT FORMAT: A single JavaScript file, CommonJS style, like this:
+AUDIENCE: ordinary adults playing casually. Look for a fresh angle on things people have heard of, NOT a more obscure fact: someone who enjoys this topic should know the answer or be able to reason it out. No bare figures (exact years, sizes, distances, counts) unless the number itself is famous. No more than 2 questions on the same sentence pattern. Never make the answer the title of an episode.
+
+If a fact can change over time (a record, a "most", a current office holder, a count), pin it with "as of" and the year in the question. Don't add "as of" to facts that can't change, such as rules, definitions or past events.
+
+OUTPUT FORMAT: a single JavaScript file, CommonJS style, like this:
 
 module.exports = [
   {
-    "difficulty": "easy" | "medium" | "tricky" | "hard" | "expert",
+    "difficulty": "easy" | "medium" | "tricky" | "hard",
     "category": "friends",
     "question": "What is...?",
     "options": ["Correct answer", "Wrong option 1", "Wrong option 2", "Wrong option 3"],
-    "answer": "Correct answer"
+    "answer": "Correct answer",
+    "source": "https://..."
   },
   ...
 ];
 
 Rules for each entry:
-- Do NOT include an "id" field — I'll assign that myself.
-- Every entry MUST include "category": "friends" exactly as written (all lowercase, with the hyphen) — don't vary it, translate it, or use the topic name instead.
-- Exactly 4 options, all non-empty, all distinct from each other.
-- "answer" must be an exact string match (character-for-character) to one of the 4 "options".
-- The correct answer's position in the options array should be varied/randomized across questions — don't always put it first or in the same slot.
-- "question" must not leak the answer in the question text itself (e.g. don't write "What type of animal is Geppetto's cat?" if the answer is "cat").
-- Options should be short answer phrases, not full sentences.
-- Do NOT use hedge or meta answers as options (e.g. "This isn't a real plot point," "None of the above," "It's unclear") — every option should be a real, specific, plausible-sounding answer.
-- Avoid the most well-known/obvious trivia chestnuts for this topic if possible — I likely already have those. Find a fresh angle on things people have heard of, NOT a more obscure fact: someone who enjoys this topic should know the answer or be able to reason it out. No bare figures (exact years, sizes, distances, counts) unless the number itself is famous, and no more than 2 questions on the same sentence pattern.
-- Distractor (wrong) options should be plausible, not absurd, and should not themselves be true statements about the topic (a wrong answer that's secretly also correct elsewhere is a common trivia bug).
+- No "id" field: I assign those.
+- "category" is exactly "friends" on every entry.
+- "difficulty" is your best guess at how many ordinary adults would know it: easy (most), medium, tricky (sounds easy but people slip), hard (mainly people into the topic). I regrade every question, so don't agonize.
+- Exactly 4 options, all different, none empty. "answer" matches one option character for character. Vary which position the answer is in.
+- The question must not give the answer away, in its words or its grammar.
+- Options are short answers, not sentences, and similar in length to each other.
+- No hedge or joke options ("None of the above", "It's unclear"): every option is a real, specific, plausible answer.
+- Every wrong option must really be wrong for this question. A wrong option that is also true (a synonym, a second correct answer, the same thing under another name) is the most common bug.
+- Every question is a complete direct question ending in "?".
 
 Output just the JS file content, nothing else.
 ```

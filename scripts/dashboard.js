@@ -12,6 +12,7 @@ const { execFile } = require("child_process");
 const { readEvents, LOG_FILE } = require("./run-log.js");
 const { loadQuestions, freeAgentScript } = require("./second-opinion.js");
 const { loadState, readAsIs } = require("./quality-read.js");
+const checkHistory = require("./check-history.js");
 
 const PORT = Number(process.argv[2] || 8795);
 const PAGE = path.join(__dirname, "dashboard.html");
@@ -64,6 +65,19 @@ function coverage() {
   return value;
 }
 
+// The cumulative record of checks: rebuilt only when an audit file or the git HEAD changes (it takes a few seconds).
+function history() {
+  const audit = path.join(__dirname, "..", "audit");
+  const files = fs.readdirSync(audit, { recursive: true }).filter((f) => String(f).endsWith(".json"));
+  let head = "";
+  try { head = fs.readFileSync(path.join(__dirname, "..", ".git", "HEAD"), "utf8"); const ref = head.match(/ref: (.*)/); if (ref) head = fs.readFileSync(path.join(__dirname, "..", ".git", ref[1].trim()), "utf8"); } catch (e) { /* no git */ }
+  const stamp = head + files.map((f) => fs.statSync(path.join(audit, f)).mtimeMs).join(",");
+  if (cache.hist && cache.hist.stamp === stamp) return cache.hist.value;
+  const value = { checks: checkHistory.summary(), days: checkHistory.bankHistory() };
+  cache.hist = { stamp, value };
+  return value;
+}
+
 const alive = (pid) => { try { process.kill(pid, 0); return true; } catch (e) { return e.code === "EPERM"; } };
 
 async function snapshot() {
@@ -75,7 +89,9 @@ async function snapshot() {
     cached("claude", 30000, () => usage("claude")), cached("codex", 120000, codexUsage)]);
   let cov;
   try { cov = coverage(); } catch (e) { cov = { error: e.message }; }
-  return { now: new Date().toISOString(), log: LOG_FILE, events, alive: Object.fromEntries(pids.map((p) => [p, alive(p)])), usage: { gemini, openrouter, claude, codex }, coverage: cov };
+  let hist;
+  try { hist = history(); } catch (e) { hist = { error: e.message }; }
+  return { now: new Date().toISOString(), log: LOG_FILE, events, alive: Object.fromEntries(pids.map((p) => [p, alive(p)])), usage: { gemini, openrouter, claude, codex }, coverage: cov, history: hist };
 }
 
 const server = http.createServer(async (req, res) => {

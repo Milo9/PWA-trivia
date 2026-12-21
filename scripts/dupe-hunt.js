@@ -46,7 +46,9 @@ function groups() {
 
 async function run({ batch, limit }) {
   const state = loadState(), ok = JSON.parse(fs.readFileSync(OK_FILE, "utf8"));
-  const todo = groups().filter((g) => state.checked[g.key]?.split(" ")[0] !== g.hash).sort((a, b) => (sha(a.key) < sha(b.key) ? -1 : 1));
+  // Each model keeps its own progress; the first run (Flash-Lite 3.1) used the bare key.
+  const model = currentProvider().model, keyOf = (g) => (model === "gemini-3.1-flash-lite" ? g.key : `${model}|${g.key}`);
+  const todo = groups().filter((g) => state.checked[keyOf(g)]?.split(" ")[0] !== g.hash).sort((a, b) => (sha(a.key) < sha(b.key) ? -1 : 1));
   const calls = [];
   let cur = [], size = 0, total = 0;
   for (const g of todo) {
@@ -76,7 +78,7 @@ async function run({ batch, limit }) {
       state.leads[key] = { ids: key.split(" "), why: p.why.trim(), model: currentProvider().model, date: today() };
       here++; found++;
     }
-    for (const g of call) state.checked[g.key] = `${g.hash} ${today()} ${currentProvider().model}`;
+    for (const g of call) state.checked[keyOf(g)] = `${g.hash} ${today()} ${currentProvider().model}`;
     saveState(state);
     done += call.reduce((n, g) => n + g.qs.length, 0);
     const secs = (Date.now() - t0) / 1000, perMin = done / ((Date.now() - started) / 60000);
@@ -117,5 +119,7 @@ async function main() {
   else if (command === "done") settle(rest);
   else throw new Error("usage: dupe-hunt.js run|leads|done (see the top of this file)");
 }
+
+module.exports = { answerKey, PROMPT, SCHEMA };
 
 if (require.main === module) main().catch((e) => { console.error(e.message); process.exit(1); });

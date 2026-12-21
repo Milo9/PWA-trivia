@@ -420,4 +420,4 @@ async function main() {
 if (require.main === module) teeConsole();
 if (require.main === module) main().catch((e) => { console.error(e.message); logEvent("error", { message: e.message }); process.exit(1); });
 
-module.exports = { buildPrompt, batchProblem, readBatch, confirmBatch, loadState, readAsIs, scoreExam };
+module.exports = { JUDGE, JUDGE_SCHEMA, STATE_FILE, CHECKLIST_VERSION, buildPrompt, batchProblem, readBatch, confirmBatch, loadState, readAsIs, scoreExam };
