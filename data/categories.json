@@ -58,10 +58,10 @@
     "name": "Science & Technology",
     "file": "questions/science-technology.json",
     "dupeGroup": "general",
-    "questionCount": 1559,
+    "questionCount": 1558,
     "difficultyCounts": {
       "easy": 337,
-      "medium": 497,
+      "medium": 496,
       "tricky": 396,
       "hard": 230,
       "expert": 99
@@ -184,11 +184,11 @@
     "name": "World Cultures & Languages",
     "file": "questions/world-cultures.json",
     "dupeGroup": "general",
-    "questionCount": 1450,
+    "questionCount": 1449,
     "difficultyCounts": {
       "easy": 123,
       "medium": 221,
-      "tricky": 335,
+      "tricky": 334,
       "hard": 454,
       "expert": 317
     }
@@ -211,11 +211,11 @@
     "id": "business-brands",
     "name": "Business & Brands",
     "file": "questions/business-brands.json",
-    "questionCount": 1837,
+    "questionCount": 1836,
     "difficultyCounts": {
       "easy": 177,
       "medium": 259,
-      "tricky": 382,
+      "tricky": 381,
       "hard": 514,
       "expert": 505
     }
