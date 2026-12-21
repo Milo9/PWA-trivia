@@ -9,6 +9,7 @@
 // Every finding is a lead to read before merging, never a verdict.
 //
 //   node scripts/vet-draft.js <draft.js> [--model=claude-haiku-5-5] [--judge=claude-sonnet-5-5] [--provider=claude|claude-cli]
+//   node scripts/vet-draft.js report <draft.js>    # print the last report again
 //   node scripts/vet-draft.js record <draft.js>    # after merging and pushing: see below
 //
 // A draft is not public, so it goes only to the paid Claude API (or the Claude
@@ -26,7 +27,7 @@ const { spawnSync } = require("child_process");
 const facts = require("./second-opinion.js");
 const reads = require("./quality-read.js");
 const { answerKey, PROMPT: REPEAT_PROMPT, SCHEMA: REPEAT_SCHEMA } = require("./dupe-hunt.js");
-const { logEvent, teeConsole } = require("./run-log.js");
+const { logEvent, teeConsole, claim } = require("./run-log.js");
 
 const ROOT = path.join(__dirname, "..");
 const FACT_BATCH = 40, READ_BATCH = 50, REPEAT_BATCH = 120, JUDGE_BATCH = 40;
@@ -56,11 +57,11 @@ async function vet(file, { provider, model, judge }) {
   console.log(`\n== check-draft ==`);
   const cd = spawnSync(process.execPath, [path.join(__dirname, "check-draft.js"), file], { stdio: "inherit" });
 
-  const usage = {}, onUsage = (u) => { for (const k in u) usage[k] = (usage[k] || 0) + (typeof u[k] === "number" ? u[k] : 0); };
+  const meter = facts.usageMeter(), usage = meter.total, onUsage = meter.add;
   const todo = ok.length * 3;
   let done = 0, flagged = 0;
   const started = Date.now();
-  const step = (size, found) => { done += size; flagged += found; logEvent("batch", { done, todo, size, secs: 0, tokens: usage, model, totalFlagged: flagged, perMin: done / ((Date.now() - started) / 60000) }); };
+  const step = (size, found) => { done += size; flagged += found; logEvent("batch", { done, todo, size, secs: 0, tokens: meter.take(), model, totalFlagged: flagged, perMin: done / ((Date.now() - started) / 60000) }); };
   facts.useProvider(provider, model);
   logEvent("run_start", { tool: "vet-draft", ...facts.currentProvider(), todo });
 
@@ -130,6 +131,7 @@ async function vet(file, { provider, model, judge }) {
   await judgeAll(factFlags, facts.FACT_JUDGE, facts.FACT_JUDGE_SCHEMA,
     (q, l) => `[${q.category}] ${q.question} (${marked(q)}) CHALLENGE: ${l.kind === "mismatch" ? `picked "${l.picked}"` : `also accepted "${l.also.join('", "')}"`}`);
   await judgeAll(readLeads, reads.JUDGE, reads.JUDGE_SCHEMA, (q, l) => `[${q.category}] ${q.question} (${marked(q)}) COMPLAINT ${l.flaw}: ${l.note}`);
+  step(0, 0); // logs the judge's tokens
 
   const report = {
     draft: path.basename(file), date: facts.today(), provider, model, judge, usd: +(usage.usd || 0).toFixed(4), checkDraftExit: cd.status,
@@ -170,6 +172,7 @@ function record(file) {
   const r = JSON.parse(fs.readFileSync(reportFile(file), "utf8"));
   const vetted = new Map(r.entries.filter((e) => e.hash).map((e) => [e.hash, e]));
   const factFlags = new Set(r.facts.filter((l) => l.kind === "mismatch" || l.kind === "also-correct").map((l) => l.id));
+  claim([facts.STATE_FILE, reads.STATE_FILE]);
   const factState = facts.loadState(), readState = reads.loadState();
   let n = 0;
   for (const q of facts.loadQuestions()) {
@@ -194,7 +197,7 @@ async function main() {
   if (files[0] === "report") return printReport(files[1], JSON.parse(fs.readFileSync(reportFile(files[1]), "utf8")));
   if (!files[0]) throw new Error("usage: vet-draft.js <draft.js> | record <draft.js> | report <draft.js>");
   const provider = flag("provider", "claude");
-  // A draft isn't public: only the paid Claude API, or a model on this PC (lmstudio), may see it.
+  // A draft isn't public: only the paid Claude API, or a model on this PC (lmstudio), may see it. The user's decision, 2026-12-21.
   if (!["claude", "claude-cli", "lmstudio"].includes(provider)) throw new Error("a draft isn't public yet, so it goes only to Claude (--provider=claude or claude-cli) or a local model (--provider=lmstudio)");
   teeConsole();
   await vet(files[0], { provider, model: flag("model", "claude-haiku-5-5"), judge: flag("judge", "claude-sonnet-5-5") });

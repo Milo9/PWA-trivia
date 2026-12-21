@@ -10,6 +10,13 @@
 //   node scripts/second-opinion.js resolve <real|false> <id> [<id> ...]
 //   node scripts/second-opinion.js status                     # coverage of the current questions
 //   node scripts/second-opinion.js history <id>               # every recorded check of one question
+//   node scripts/second-opinion.js exam                       # score a model on past fact errors
+//
+// A second check by another model, recorded apart in audit/fact-recheck/<model>.json:
+//   node scripts/second-opinion.js run --recheck --provider=<p> --model=<m>
+//   node scripts/second-opinion.js judge --provider=<p> --model=<m>   # a stronger model weighs the recheck's leads
+//   node scripts/second-opinion.js recheck-leads
+//   node scripts/second-opinion.js recheck-resolve <real|false> <id> [<id> ...]
 //
 // On the sitcoms most leads are false alarms that need an episode source to
 // settle, so `run` skips them unless named with --category/--ids. Notes are
@@ -24,6 +31,7 @@ const path = require("path");
 const crypto = require("crypto");
 const { DIFFICULTIES } = require("../game-logic.js");
 const { spawn, execFileSync } = require("child_process");
+const { claim, warnSameModel } = require("./run-log.js");
 
 const ROOT = path.join(__dirname, "..");
 let STATE_FILE = path.join(ROOT, "audit", "second-opinion.json");
@@ -92,7 +100,10 @@ const LOCKDOWN = [
 // A thrown error's .kind is the free-agent runner's ("quota", "bad_answer"...).
 let provider = { name: "codex", model: MODEL };
 function useProvider(name, model, { loose = false } = {}) {
-  if (name === "codex") provider = { name, model: model || MODEL };
+  if (name === "codex") {
+    if (model && !/^[\w.-]+$/.test(model)) throw new Error(`not a Codex model name: ${model}`); // it goes into a shell command
+    provider = { name, model: model || MODEL };
+  }
   else if (name === "gemini") provider = { name, model: model || GEMINI_MODEL, loose };
   // Free models only (ids ending in :free); the runner refuses any other before sending.
   else if (name === "openrouter") { if (!model) throw new Error("--model=<id>:free is required for openrouter"); provider = { name, model, loose }; }
@@ -128,6 +139,23 @@ async function askModel(prompt, opts = {}) {
       await new Promise((r) => setTimeout(r, wait));
     }
   }
+}
+
+// Cut off, blocked, or too slow to answer in time: a smaller batch may go through. Not after a
+// timeout on paid Claude: it is probably billed, but the runner's daily spending cap can't count it,
+// so carrying on could spend past the cap unseen. The run stops instead.
+const tooBig = (e) => e.kind === "bad_answer" || (e.kind === "unavailable" && /no answer within/.test(e.message) && currentProvider().name !== "claude");
+
+// Adds up token use: `total` for the whole run, take() for what came in since the last
+// take(). A "batch" event must log take(), since the dashboard adds the batches up.
+function usageMeter() {
+  const total = {};
+  let seen = {};
+  return {
+    total,
+    add: (u) => { for (const k in u) if (typeof u[k] === "number") total[k] = (total[k] || 0) + u[k]; },
+    take: () => { const since = {}; for (const k in total) since[k] = total[k] - (seen[k] || 0); seen = { ...total }; return since; },
+  };
 }
 
 // `claude -p` with no tools, from an empty folder so no project's files or
@@ -212,13 +240,14 @@ function askFreeAgent(prompt, { schema = SCHEMA, effort = "medium", onUsage = ()
   });
 }
 
+// Every argument is a fixed string, except the model, which useProvider has checked.
+const codexCommand = (model, effort) => `codex exec -m ${model} -c model_reasoning_effort=${effort} ${LOCKDOWN} --skip-git-repo-check --json --output-schema schema.json -o out.json -`;
 function askCodex(prompt, { schema = SCHEMA, effort = "medium", onUsage = () => {}, onModel = () => {} } = {}) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "second-opinion-"));
   fs.writeFileSync(path.join(dir, "schema.json"), JSON.stringify(schema));
-  // shell: codex is a .cmd on Windows. Every argument is a fixed string.
-  const command = `codex exec -m ${MODEL} -c model_reasoning_effort=${effort} ${LOCKDOWN} --skip-git-repo-check --json --output-schema schema.json -o out.json -`;
+  const model = provider.model;
   return new Promise((resolve, reject) => {
-    const child = spawn(command, { cwd: dir, shell: true });
+    const child = spawn(codexCommand(model, effort), { cwd: dir, shell: true }); // shell: codex is a .cmd on Windows
     let log = "";
     child.stdout.on("data", (d) => { log += d; });
     child.stderr.on("data", (d) => { log += d; });
@@ -233,7 +262,7 @@ function askCodex(prompt, { schema = SCHEMA, effort = "medium", onUsage = () => 
         const usage = [...log.matchAll(/"usage":(\{[^{}]*\})/g)].pop();
         if (usage) onUsage(JSON.parse(usage[1]));
         if (code !== 0) throw new Error(`codex exited ${code}: ${log.slice(-600)}`);
-        onModel(MODEL);
+        onModel(model);
         resolve(JSON.parse(fs.readFileSync(path.join(dir, "out.json"), "utf8")).results);
       } catch (e) { reject(e); }
       finally { try { fs.rmSync(dir, { recursive: true, force: true }); } catch (e) { /* temp folder */ } }
@@ -283,6 +312,8 @@ function onlyPublic(questions, pushed = hashesAt("origin/main")) {
 }
 
 async function run(opts) {
+  claim([STATE_FILE]);
+  warnSameModel(provider);
   const state = loadState();
   // Hash order is a stable random sample, so a partial run isn't skewed to one category.
   const matching = onlyPublic(loadQuestions())
@@ -338,6 +369,7 @@ function printLeads(showNotes) {
 
 function resolveLeads(verdict, ids) {
   if (!["real", "false"].includes(verdict) || !ids.length) throw new Error("usage: resolve <real|false> <id> [<id> ...]");
+  claim([STATE_FILE]);
   const state = loadState();
   for (const id of ids) {
     if (!state.leads[id]) throw new Error(`no lead for ${id}`);
@@ -443,6 +475,7 @@ const recheckFiles = () => (fs.existsSync(RECHECK_DIR) ? fs.readdirSync(RECHECK_
 
 async function judgeRecheck() {
   const { logEvent } = require("./run-log.js");
+  claim(recheckFiles());
   const byId = new Map(loadQuestions().map((q) => [q.id, q]));
   const files = recheckFiles().map((f) => ({ f, state: JSON.parse(fs.readFileSync(f, "utf8")) }));
   const claims = new Map(); // id -> what each model said
@@ -496,6 +529,7 @@ async function main() {
   else if (command === "recheck-resolve") {
     const [verdict, ...ids] = rest.filter((a) => !a.startsWith("--"));
     if (!["real", "false"].includes(verdict) || !ids.length) throw new Error("usage: recheck-resolve <real|false> <id> ...");
+    claim(recheckFiles());
     for (const f of recheckFiles()) {
       const state = JSON.parse(fs.readFileSync(f, "utf8"));
       for (const id of ids) if (state.leads[id]) { state.resolved.push({ ...state.leads[id], verdict, date: today() }); delete state.leads[id]; }
@@ -510,9 +544,9 @@ async function main() {
   else if (command === "resolve") resolveLeads(rest[0], rest.slice(1));
   else if (command === "status") { printStatus(); printCoverage(); }
   else if (command === "history") printHistory(rest[0]);
-  else throw new Error("usage: second-opinion.js run|leads|resolve|status|history (see the top of this file)");
+  else throw new Error("usage: second-opinion.js run|leads|resolve|status|history|exam|judge|recheck-leads|recheck-resolve (see the top of this file)");
 }
 
 if (require.main === module) main().catch((e) => { console.error(e.message); process.exit(1); });
 
-module.exports = { SKIPPED_CATEGORIES, FACT_JUDGE, FACT_JUDGE_SCHEMA, STATE_FILE, MODEL, askModel, useProvider, currentProvider, freeAgentScript, loadState, checkedAsIs, loadQuestions, hashesAt, onlyPublic, changedQuestions, idsFrom, sha, today, buildPrompt, compare, shownOptions, contentHash };
+module.exports = { SKIPPED_CATEGORIES, FACT_JUDGE, FACT_JUDGE_SCHEMA, STATE_FILE, MODEL, askModel, tooBig, usageMeter, codexCommand, useProvider, currentProvider, freeAgentScript, loadState, checkedAsIs, loadQuestions, hashesAt, onlyPublic, changedQuestions, idsFrom, sha, today, buildPrompt, compare, shownOptions, contentHash };

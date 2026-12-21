@@ -11,6 +11,7 @@ Read the one doc for your topic before its first step:
 | An audit pass (`audit.js`, chunks, passes, orphans), or improving the audit process (log what you try there) | `docs/auditing.md` |
 | Player feedback (outbox, Firebase setup, reviewing reports) | `docs/feedback.md` |
 | Overview, layout, question schema, a new category, local testing, deploy | `README.md` |
+| Anything, if you are the runner or a runner session is open: who does what, who may ship | `docs/agent-roles.md` |
 | Why a rule exists | `docs/lessons-learned.md` (grep it; it isn't loaded) |
 
 The two `.claude/rules/` files load by themselves at the first Read, Edit or
@@ -41,6 +42,7 @@ Don't turn any of them into a batch changelog; that's `git log`.
 
 ## Always ship after making changes — once per unit of work
 
+- **With a runner session open, only the runner ships, on the lead's "go"** (`docs/agent-roles.md`).
 - Run `npm run ship -- "message"` once at the end of a logical unit (a batch
   merge, an audit session), not after each edit or chunk. Never run
   `git add`/`commit`/`push` yourself, and don't leave changes uncommitted at the

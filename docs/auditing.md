@@ -219,6 +219,11 @@ node scripts/quality-read.js exam                # score the checklist
 Every batch hides one broken question, and a batch that misses it is rejected.
 Giveaway flags get a second look at the end of a `run`.
 
+Two runs can go side by side if they save different files and use different models. Every command that
+saves a shared `audit/` file refuses while another live run is saving it (`claim` in `run-log.js`; a new
+script that saves one must call it). On the same model the runner makes them take turns, so the second
+mostly times out; a run warns about that when it starts.
+
 **A judge on the flags** (`node scripts/quality-read.js judge --provider=claude --model=claude-sonnet-5-5`):
 a stronger model gives its verdict on every open flag, of every kind, and writes it onto the flag
 (`judge: {model, real, why}`). It drops nothing: you still settle each flag. `leads` and the dashboard
@@ -262,7 +267,7 @@ passed took 39 minutes and gave 8 flags; Sonnet called 5 real, and 7 were worth 
 the open flags, "Checks so far" (every check's coverage of today's bank, flags and real ones, built from
 the audit files by `scripts/check-history.js`, so a new check needs a row there) and the bank's size by
 day from git. Every runner logs `run_start` with `tool` (or `check: "fact"`) so the page can name it. `npm run dashboard-watch` checks the page and the log every 20 s and prints
-one line per problem (page errors, NaN/undefined on the page, failed or stopped runs, a run quiet for 4 min),
+one line per problem (page errors, NaN/undefined on the page, failed or stopped runs, a run quiet for longer than its call limit),
 for Claude Code's Monitor tool to watch. "Waiting to retry" lists models whose run stopped busy (503, 429) or out of its daily allowance in the last 24 h, with a countdown (busy: a suggested hour; a daily limit: the provider's reset); a row clears when that model next works. A local (LM Studio) run shows the loaded model, tokens and speed of the answer being written, and free RAM and card memory, in its card and the Output. `quality-read.js` logs its events to `~/.offline-trivia/runs.jsonl`
 (`scripts/run-log.js`); exam scores before 2026-12-21 were added to it from these notes.
 

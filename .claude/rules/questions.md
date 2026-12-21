@@ -127,8 +127,9 @@ For drafting, merging, auditing and fixing questions. The procedures are in
   them as-is. Drafts self-declare `category`, carry no `id`, and give a
   `source` link per entry; remove `source` when merging.
 - Vet every draft with `npm run vet-draft -- <draft>` after `check-draft`
-  (procedure: `docs/adding-questions.md`). A draft isn't public: it goes only to
-  the paid Claude API, never a free model (`vet-draft` refuses others). After
+  (procedure: `docs/adding-questions.md`). A draft isn't public: it may go to
+  the paid Claude API (the user's decision, 2026-12-21) or a model on this PC,
+  never a free model (`vet-draft` refuses others). After
   the push, `vet-draft -- record <draft>`.
 - Each template's **ALREADY WELL COVERED** list names themes, not single
   questions, and stays short (about 5–12 lines). After a batch, add the *theme*

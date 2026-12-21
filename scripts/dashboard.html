@@ -6,7 +6,7 @@
 <title>Offline Trivia: checking runs</title>
 <style>
   /* Blue and orange only, always with a text label: readable without telling red from green. */
-  :root { --bg: #0f1419; --panel: #1a2129; --line: #2b3540; --text: #e6edf3; --dim: #8b98a5; --blue: #4c9aff; --orange: #ffa94d; }
+  :root { color-scheme: dark; --bg: #0f1419; --panel: #1a2129; --line: #2b3540; --text: #e6edf3; --dim: #8b98a5; --blue: #4c9aff; --orange: #ffa94d; }
   * { box-sizing: border-box; }
   body { margin: 0; background: var(--bg); color: var(--text); font: 14px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; }
   header { display: flex; align-items: center; gap: 14px; padding: 12px 22px; border-bottom: 1px solid var(--line); }
@@ -14,19 +14,24 @@
   h2 { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--dim); margin: 0 0 10px; font-weight: 600; }
   h2 .sub { text-transform: none; letter-spacing: 0; font-weight: 400; }
   main { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; padding: 14px 22px 40px; }
-  /* Calls and coverage share one column on wide screens, and are two cells otherwise. */
-  /* Wide screens: the output is a tall column on the right, beside the run and the lists. */
-  /* Wide screens: the output is a column on the right that stays in view while the
-     left two columns scroll; everything else packs into those two columns. */
-  @media (min-width: 1800px) {
-    main { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 0.9fr);
-      grid-template-areas: "kpi kpi out" "run run out" "flags flags out" "checks checks out" "time time out" "hist usage out" "exams exams out"; align-items: start; }
-    #kpis { grid-area: kpi; } #run { grid-area: run; } #flags { grid-area: flags; } #checks { grid-area: checks; } #timeline { grid-area: time; }
+  /* Wide screens: the output is a column on the right that stays in view while the left two
+     columns scroll. What needs acting on comes first, the record of past checks below it. A new
+     section needs an area here, or it drops to the bottom of the page. */
+  @media (min-width: 1400px) {
+    main { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) clamp(400px, 29vw, 680px);
+      grid-template-areas: "kpi kpi out" "run run out" "wait wait out" "flags flags out" "hist hist out" "usage usage out" "checks checks out" "exams exams out" "time time out"; align-items: start; }
+    #kpis { grid-area: kpi; } #run { grid-area: run; } #timers { grid-area: wait; } #flags { grid-area: flags; } #checks { grid-area: checks; } #timeline { grid-area: time; }
     #history { grid-area: hist; } #usage { grid-area: usage; } #exams { grid-area: exams; }
-    #outsec { grid-area: out; grid-row: 1 / -1; display: flex; flex-direction: column; position: sticky; top: 14px; height: calc(100vh - 28px); }
-    #outsec pre#out { flex: 1 1 auto; height: 0; }
-    #history .scroll { max-height: 520px; }
+    #outsec { grid-area: out; grid-row: 1 / -1; position: sticky; top: 14px; height: calc(100vh - 78px); } /* the page header is 64px tall */
+    #outsec #outwrap { flex: 1 1 0; } #outsec pre#out { height: 100%; }
   }
+  /* Wider still, Recent runs sits beside Calls and spend and is as tall; its list scrolls inside. */
+  @media (min-width: 2100px) {
+    main { grid-template-areas: "kpi kpi out" "run run out" "wait wait out" "flags flags out" "hist usage out" "checks checks out" "exams exams out" "time time out"; }
+    #history { align-self: stretch; display: flex; flex-direction: column; } #history .scroll { flex: 1 1 0; min-height: 320px; max-height: none; } #history .item { white-space: normal; }
+  }
+  @media (max-width: 1399px) { #history, #usage { grid-column: 1 / -1; } }
+  @media (min-width: 1400px) { .chk td:not([colspan]):first-child, .chk td:last-child:not([colspan]) { min-width: 150px; } }
   #flags:empty { display: none; }
   .boards { display: grid; grid-template-columns: repeat(auto-fit, minmax(560px, 1fr)); gap: 22px; }
   .chk td { vertical-align: middle; } .chk .what { color: var(--dim); font-size: 12px; }
@@ -41,7 +46,7 @@
   .status.live::before { content: "●"; margin-right: 6px; animation: pulse 1.2s infinite; }
   @keyframes pulse { 50% { opacity: .25; } }
   .muted { color: var(--dim); }
-  .kpis { display: grid; grid-template-columns: 2fr repeat(4, 1fr); gap: 14px; }
+  .kpis { display: grid; grid-template-columns: 1.6fr 1.3fr 1fr 1.2fr; gap: 14px; }
   .kpi { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; }
   .kpi b { display: block; font-size: 24px; font-variant-numeric: tabular-nums; line-height: 1.25; }
   .kpi b small { font-size: 14px; font-weight: 400; color: var(--dim); }
@@ -66,12 +71,27 @@
   .lead:last-child { border: 0; }
   .opts { color: var(--dim); font-size: 13px; }
   .opts b { color: var(--text); font-weight: 600; }
-  .scroll { max-height: 460px; overflow: auto; }
+  .scroll { max-height: 460px; overflow: auto; scrollbar-width: thin; scrollbar-color: var(--line) transparent; }
+  .item { display: inline-block; white-space: nowrap; }
   code { font-size: 12px; color: var(--dim); }
-  pre#out { margin: 0; height: 230px; overflow: auto; background: #0a0d10; border: 1px solid var(--line); border-radius: 6px; padding: 8px 10px;
+  /* The output has no scrollbar: it follows the newest line, the wheel scrolls back, and a button returns. */
+  #outsec { display: flex; flex-direction: column; }
+  #outwrap { position: relative; min-height: 0; }
+  #tolast { position: absolute; right: 12px; bottom: 12px; padding: 5px 12px; border-radius: 99px; border: 1px solid var(--blue); background: var(--panel); color: var(--blue); font: inherit; font-size: 12px; cursor: pointer; }
+  #outnow:empty { display: none; }
+  #outnow { margin-top: 10px; background: var(--bg); border: 1px solid var(--line); border-radius: 6px; padding: 10px 12px; }
+  #outnow .state { font-size: 15px; font-weight: 600; font-variant-numeric: tabular-nums; margin-bottom: 8px; }
+  #outnow .state.warn { color: var(--orange); }
+  #outnow .more { color: var(--dim); font-size: 12px; margin-top: 6px; font-variant-numeric: tabular-nums; }
+  pre#out { margin: 0; height: 230px; overflow: auto; scrollbar-width: none; background: #0a0d10; border: 1px solid var(--line); border-radius: 6px; padding: 8px 10px;
     font: 12px/1.45 Consolas, "Cascadia Mono", monospace; white-space: pre-wrap; overflow-wrap: anywhere; }
-  pre#out div { display: flex; gap: 1.5ch; }
-  pre#out .t { flex: none; width: 13ch; }
+  /* Newest at the bottom, next to the live panel, even when there are few lines. */
+  pre#out { display: flex; flex-direction: column; } pre#out > :first-child { margin-top: auto; }
+  pre#out div { display: flex; flex: none; gap: 1.5ch; }
+  pre#out .t { flex: none; width: 8ch; white-space: nowrap; }
+  .who { color: var(--blue); } #outnow .who { font-size: 12px; }
+  #outnow .now + .now { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--line); }
+  pre#out .hit { color: var(--orange); }
   pre#out .err { color: var(--orange); }
   pre#out .t, pre#out .ask { color: #5c6773; }
   .run + .run { border-top: 1px solid var(--line); margin-top: 14px; padding-top: 14px; }
@@ -82,7 +102,6 @@
   .track i { position: absolute; top: 3px; width: 10px; height: 10px; margin-left: -5px; border-radius: 50%; background: var(--blue); }
   .track i.old { background: var(--panel); border: 2px solid var(--blue); }
   .axis { display: flex; justify-content: space-between; color: var(--dim); font-size: 11px; font-weight: 400; }
-.status-line { margin-top: 6px; padding-top: 6px; border-top: 1px dashed #30363d; color: #e3b341; }
 </style>
 </head>
 <body>
@@ -94,14 +113,15 @@
 <main>
   <div class="wide kpis" id="kpis"></div>
   <section class="wide" id="run"></section>
-  <section class="wide" id="outsec"><h2>Output <span class="sub muted" id="outwho"></span></h2><pre id="out"></pre></section>
+  <section class="wide" id="outsec"><h2>Output <span class="sub muted" id="outwho"></span></h2>
+    <div id="outwrap"><pre id="out" tabindex="0" aria-label="Output of the run"></pre><button id="tolast" type="button" hidden>↓ newest</button></div><div id="outnow"></div></section>
   <section class="wide" id="timers"></section>
-  <section id="flags"></section>
-  <section class="wide" id="checks"></section>
-  <section class="wide" id="timeline"></section>
+  <section class="wide" id="flags"></section>
   <section id="history"></section>
   <section id="usage"></section>
+  <section class="wide" id="checks"></section>
   <section class="wide" id="exams"></section>
+  <section class="wide" id="timeline"></section>
 </main>
 <script>
 const $ = (id) => document.getElementById(id);
@@ -183,27 +203,32 @@ function renderTimers(runs, s) {
   if (!waits.length && !retrying.length) return `<h2>Waiting to retry <span class="sub muted">· nothing: no model is busy or out of its allowance</span></h2>`;
   const rows = [
     ...retrying.map((w) => `<tr><td>${esc(shortModel(w.model))}</td><td><span class="tag note">retrying by itself</span></td><td class="muted">${esc(w.text)}</td><td class="num">${countdown(new Date(new Date(w.at).getTime() + w.secs * 1000).toISOString(), s.now)}</td></tr>`),
-    ...waits.map((w) => { const ready = new Date(w.until) <= new Date(s.now);
-      return `<tr><td>${esc(shortModel(w.model))} <span class="muted">${esc(w.name || "")}</span></td><td><span class="tag ${ready ? "note" : "flag"}">${esc(w.why)}</span></td>` +
-        `<td class="muted" title="${esc(w.text)}">stopped ${when(w.at, s.now)}${w.why === "busy" ? ` · retry suggested after ${BUSY_WAIT_MIN} min` : ""}</td>` +
-        `<td class="num">${ready ? '<b>ready to retry</b>' : `${countdown(w.until, s.now)} <span class="muted">(${clock(w.until)})</span>`}</td></tr>`; }),
+    ...waits.filter((w) => new Date(w.until) > new Date(s.now)).map((w) => `<tr><td>${esc(shortModel(w.model))} <span class="muted">${esc(w.name || "")}</span></td><td><span class="tag flag">${esc(w.why)}</span></td>` +
+      `<td class="muted" title="${esc(w.text)}">stopped ${when(w.at, s.now)}${w.why === "busy" ? ` · retry suggested after ${BUSY_WAIT_MIN} min` : ""}</td>` +
+      `<td class="num">${countdown(w.until, s.now)} <span class="muted">(${clock(w.until)})</span></td></tr>`),
   ];
+  const ready = waits.filter((w) => new Date(w.until) <= new Date(s.now));
+  const readyLine = ready.length ? `<p style="margin:${rows.length ? "10px" : "0"} 0 0"><b>Ready to retry:</b> ${ready.map((w) => `<span class="item" title="${esc(`${w.why}, stopped ${when(w.at, s.now)}: ${w.text}`)}">${esc(shortModel(w.model))} <span class="muted">${esc(w.name || "")}</span></span>`).join(" · ")}</p>` : "";
   return `<h2>Waiting to retry <span class="sub muted">· runs that stopped on a busy model or a used-up allowance; a row clears when that model next works · hover for the message</span></h2>
-  <table><tr><th>model</th><th>why</th><th></th><th class="num">retry in</th></tr>${rows.join("")}</table>`;
+  ${rows.length ? `<table><tr><th>model</th><th>why</th><th></th><th class="num">retry in</th></tr>${rows.join("")}</table>` : ""}${readyLine}`;
 }
 
-// The five numbers to see at a glance.
-function renderKpis(s, live) {
-  const c = s.coverage, u = s.usage, k = [];
-  k.push(c.error ? `<div class="kpi"><b>–</b><span>${esc(c.error)}</span></div>`
-    : `<div class="kpi"><div style="display:flex;justify-content:space-between"><span class="muted" style="font-size:12px">quality read</span><span class="muted" style="font-size:12px">${((100 * c.read) / c.total).toFixed(1)}% read</span></div>
-      <b>${n(c.total - c.read)} <small>of ${n(c.total)} still unread</small></b>${bar(c.read / c.total)}</div>`);
-  k.push(`<div class="kpi"><b>${c.error ? "–" : n(c.leads.length)}</b><span>open flags to look at</span></div>`);
-  k.push(`<div class="kpi"><b>${live.length}</b><span>run${live.length === 1 ? "" : "s"} live now</span></div>`);
-  const sp = u.claude?.spend;
-  k.push(`<div class="kpi"><b>${sp ? "$" + sp.usd_today.toFixed(2) : "–"}</b><span>Claude API today${sp ? ` · $${sp.usd_month.toFixed(2)} this month` : ""}</span></div>`);
-  const acct = u.openrouter?.account;
-  k.push(`<div class="kpi"><b>${acct ? `${n(acct.left)} <small>/ ${n(acct.limit_per_day)}</small>` : "–"}</b><span>OpenRouter calls left today</span></div>`);
+// Four figures: how far the second read is, what edits have left to recheck, what needs a decision,
+// and the only thing that costs money. Live runs are in the header; free allowances in Calls and spend.
+function renderKpis(s) {
+  const h = s.history, row = (name) => h?.checks?.rows?.find((r) => r.check === name);
+  const tile = (big, label) => `<div class="kpi"><b>${big}</b><span>${label}</span></div>`;
+  const quality = row("Quality read"), second = row("Quality read, second"), fact = row("Blind answer"), again = row("Blind answer, again"), pairs = row("Same meaning");
+  if (!quality || !fact) return tile("–", esc(h?.error || "loading"));
+  const k = [], sec = second?.covered || 0;
+  k.push(`<div class="kpi"><div style="display:flex;justify-content:space-between"><span>quality read by a second model</span><span>${((100 * sec) / quality.of).toFixed(1)}%</span></div>
+    <b>${n(sec)} <small>of ${n(quality.of)}</small></b>${bar(sec / quality.of)}</div>`);
+  k.push(tile(`${n(fact.of - fact.covered)} <small>fact</small> · ${n(quality.of - quality.covered)} <small>quality</small>`, "to recheck: new or edited since that check"));
+  const open = [[quality.open, "quality"], [fact.open + (again?.open || 0), "fact"], [pairs?.open || 0, "repeats"]].filter(([c]) => c);
+  k.push(tile(n(open.reduce((a, [c]) => a + c, 0)), `open flags${open.length ? ` · ${open.map(([c, w]) => `${n(c)} ${w}`).join(" · ")}` : ""}`));
+  // The runner's day is a UTC day, so here it starts in the evening.
+  const c = s.usage.claude, sp = c?.spend;
+  k.push(tile(sp ? "$" + sp.usd_today.toFixed(2) : "–", `Claude API${sp ? ` since ${when(new Date(new Date(c.resets_at) - 864e5).toISOString(), s.now)} · $${sp.usd_month.toFixed(2)} this month` : ""}`));
   return k.join("");
 }
 
@@ -263,7 +288,7 @@ function renderRun(run, s) {
   ${run.start?.tool || run.start?.check ? "" : `<div class="muted">Flags by kind: ${Object.entries(kinds).sort((a, b) => b[1] - a[1]).map(([k, v]) => `<span class="tag flag">${esc(k)} ${v}</span>`).join(" ") || "none yet"}</div>`}`;
 }
 
-// The last line of a live run's Output: what it is doing right now, with the arithmetic done.
+// The panel under a live run's Output: what it is doing right now, with the arithmetic done.
 // A call in flight starts at its "Asking" line; the runner's retries print "retrying in Ns" (503s,
 // up to 3: 5, 15, 30 s) or "waiting Ns" (busy or rate limits) and nothing more until the answer.
 const dur = (x) => (x < 60 ? `${Math.round(x)} s` : `${Math.floor(x / 60)} m ${String(Math.round(x % 60)).padStart(2, "0")} s`);
@@ -274,45 +299,65 @@ function liveStatus(run, lines, s) {
   const took = [...texts.map((t) => +(t.match(/answered in (\d+) s/) || [])[1]).filter(Boolean),
     ...run.events.filter((e) => e.type === "batch").map((e) => e.secs)];
   const avg = took.length ? took.reduce((a, b) => a + b, 0) / took.length : null;
-  const typical = took.length ? `this run's answers took ${dur(Math.min(...took))}–${dur(Math.max(...took))}, about ${dur(avg)}` : "no answer yet in this run";
-  const callNo = askAt.length, ask = askAt.length ? lines[askAt[askAt.length - 1]] : null;
+  const typical = took.length ? `This run's answers took ${dur(Math.min(...took))}–${dur(Math.max(...took))}, about ${dur(avg)}` : "No answer yet in this run";
+  // Some tools print no "Asking" line per call: there the next call starts when a batch line prints.
+  const batchAt = texts.map((t, i) => (/^\d+\/\d+ \|/.test(t) ? i : -1)).filter((i) => i >= 0), lastBatch = batchAt.length ? batchAt[batchAt.length - 1] : -1;
+  const from = Math.max(askAt.length ? askAt[askAt.length - 1] : -1, lastBatch);
+  const callNo = Math.max(askAt.length, batchAt.length + 1), ask = from >= 0 ? lines[from] : null;
   const limit = run.start?.timeoutS, inFlight = ask ? ago(ask.ts) : null;
-  const left = limit && ask ? `time limit ${dur(limit)}, ${limit - inFlight > 0 ? `${dur(limit - inFlight)} left` : "past it: about to fail"}` : "";
-  const parts = [];
+  const left = limit && ask ? `Time limit ${dur(limit)}, ${limit - inFlight > 0 ? `${dur(limit - inFlight)} left` : "past it: about to fail"}` : "";
+  let state, warn = false;
   const last = lines[lines.length - 1], m = last.text.match(/retrying in (\d+)s|waiting (\d+)s/);
   if (m) {
     const wait = +(m[1] || m[2]), fire = new Date(new Date(last.ts).getTime() + wait * 1000);
-    const tries = lines.slice(askAt.length ? askAt[askAt.length - 1] : 0).filter((e) => /retrying in|waiting \d+s/.test(e.text)).length;
-    parts.push(fire > now ? `⏳ retry ${tries} in ${dur((fire - now) / 1000)} (at ${clock(fire)})` : `↻ retry ${tries} sent at ${clock(fire)} · waiting for its answer ${dur((now - fire) / 1000)}`);
-  } else if (ask && askAt[askAt.length - 1] === lines.length - 1) parts.push(`⏳ call ${callNo} out · waiting for the answer ${dur(inFlight)}`);
-  else parts.push(`working · last line ${dur(ago(last.ts))} ago`);
-  if (ask) parts.push(`call started ${clock(ask.ts)}`);
-  parts.push(typical);
-  if (left) parts.push(left);
-  return `<div class="status-line"><span class="t">now</span><span>${parts.map(esc).join(" · ")}</span></div>`;
+    const tries = lines.slice(Math.max(from, 0)).filter((e) => /retrying in|waiting \d+s/.test(e.text)).length;
+    warn = true; state = (fire > now ? `Retry ${tries} in ${dur((fire - now) / 1000)} (at ${clock(fire)})` : `Retry ${tries} sent at ${clock(fire)} · waiting for its answer ${dur((now - fire) / 1000)}`);
+  } else if (ask && from === lines.length - 1) state = `Call ${callNo}: waiting for the answer, ${dur(inFlight)}`;
+  else state = `Working · last line ${dur(ago(last.ts))} ago`;
+  const local = isLocal(run) ? localNow(s) : null;
+  const more = [ask && `Call started ${clock(ask.ts)}`, left, typical, local && `LM Studio: ${local.m ? local.m.status : "no model loaded"}${local.fresh ? `, ${n(local.g.tokens)} tokens in this answer at ${local.g.perSec.toFixed(1)}/s` : ""}`,
+    local && `RAM ${local.ram == null ? "?" : local.ram.toFixed(1)} GB free${local.card == null ? "" : `, card ${local.card.toFixed(1)} GB free`}`].filter(Boolean);
+  // The bar is the call's time against its limit.
+  return `<div class="state${warn ? " warn" : ""}">${esc(state)}</div>${limit && ask ? bar(Math.min(1, inFlight / limit), inFlight / limit > 0.8) : ""}<div class="more">${more.map((x) => `<span class="item">${esc(x)}</span>`).join(" · ")}</div>`;
 }
 
-// The printed output of the run shown above, or the latest output if it printed none.
-function renderOutput(shown, events, s) {
-  const outs = events.filter((e) => e.type === "out");
-  const mine = shown ? outs.filter((e) => e.run === shown.id) : [];
-  const lines = (mine.length ? mine : outs).slice(-300);
-  const box = $("out"), atBottom = box.scrollHeight - box.scrollTop - box.clientHeight < 30;
-  let lastT = ""; // the time only where it changes, so the text stays readable
-  box.innerHTML = lines.map((e) => { const t = clock(e.ts), show = t !== lastT ? t : ""; lastT = t;
-    return `<div><span class="t">${show}</span><span class="${e.stream === "err" ? "err" : /^Asking |answered in/.test(e.text.trim()) ? "ask" : ""}">${esc(e.text.trim()).replace("HTTP None", "HTTP None (no reply at all: the connection dropped)")}</span></div>`; }).join("") || '<span class="t">Nothing printed yet.</span>';
-  const live = shown && isLive(shown, s);
-  if (live && isLocal(shown)) {
-    const L = localNow(s);
-    box.innerHTML += `<div><span class="t">now</span><span class="ask">LM Studio: ${L.m ? esc(L.m.status) : "no model loaded"}${L.fresh ? ` · ${n(L.g.tokens)} tokens in this answer · ${L.g.perSec.toFixed(1)}/s` : ""}` +
-      ` · RAM ${L.ram == null ? "?" : L.ram.toFixed(1)} GB free${L.card == null ? "" : ` · card ${L.card.toFixed(1)} GB free`}</span></div>`;
+// One line per finished call: the "Asking" line is dropped once answered (the panel below shows the
+// call in flight), and a batch's long summary is cut to what changes from one batch to the next.
+function compact(lines) {
+  const out = [];
+  let asked = null;
+  for (const e of lines) {
+    const t = e.text.trim(), ask = t.match(/^Asking \S+: (.*)\.\.\.$/), took = t.match(/^answered in (\d+) s/);
+    const b = t.match(/^(\d+)\/(\d+) \| \+(\d+) in (\d+)s, (\d+) flagged(?: \(([^)]*)\))?/);
+    const d = t.match(/^(\d+)\/(\d+) \| this call: (\d+) pair\(s\) in (\d+)s/); // the duplicate hunt's
+    if (d) { out.push({ ts: e.ts, cls: "", text: `${n(+d[1])} of ${n(+d[2])} · ${dur(+d[4])}`, hit: +d[3] ? `${d[3]} pair${d[3] === "1" ? "" : "s"}` : "" }); continue; }
+    if (ask) { asked = ask[1]; continue; }
+    if (took) out.push({ ts: e.ts, cls: "", text: `${asked || "answered"} · ${dur(+took[1])}` });
+    else if (b) out.push({ ts: e.ts, cls: "", text: `${n(+b[1])} of ${n(+b[2])} · +${b[3]} in ${dur(+b[4])}`, hit: +b[5] ? `${b[5]} flagged${b[6] ? `: ${b[6]}` : ""}` : "" });
+    else out.push({ ts: e.ts, cls: e.stream === "err" ? "err" : "", text: t.replace("HTTP None", "HTTP None (no reply at all: the connection dropped)") });
   }
-  const quiet = lines.length ? (new Date(s.now) - new Date(lines[lines.length - 1].ts)) / 1000 : 0;
-  if (live && mine.length) box.innerHTML += liveStatus(shown, mine, s);
-  $("outwho").textContent = lines.length ? `· ${mine.length ? "this run" : "latest run with output"} · orange = errors and waits` +
-    (live ? ` · last line ${Math.round(quiet)} s ago · what it's doing now is the last line` : "") : "";
-  if (atBottom) box.scrollTop = box.scrollHeight;
+  return out;
 }
+
+// The printed output of every live run, in time order and named when there is more than one;
+// with none live, the last run's (or the latest output, if it printed none).
+function renderOutput(live, shown, events, s) {
+  const outs = events.filter((e) => e.type === "out"), of = (r) => outs.filter((e) => e.run === r.id);
+  const runs = live.length ? live : shown && of(shown).length ? [shown] : [], many = runs.length > 1;
+  const nameOf = (r) => (runs.filter((x) => kindOf(x) === kindOf(r)).length > 1 ? `${kindOf(r)}, ${shortModel(r.start?.model)}` : kindOf(r));
+  const lines = (runs.length ? runs.flatMap((r) => compact(of(r).slice(-300)).map((l) => ({ ...l, who: many ? nameOf(r) : "" }))) : compact(outs.slice(-300)))
+    .sort((a, b) => new Date(a.ts) - new Date(b.ts));
+  const box = $("out"), atBottom = box.scrollHeight - box.scrollTop - box.clientHeight < 30, was = box.scrollTop;
+  let lastT = ""; // the time only where it changes, so the text stays readable
+  const html = lines.map((e) => { const t = clock(e.ts).replace(/\s*[ap]\.?m\.?$/i, ""), show = t !== lastT ? t : ""; lastT = t;
+    return `<div><span class="t">${show}</span><span class="${e.cls}">${e.who ? `<span class="who">${esc(e.who)}</span> ` : ""}${esc(e.text)}${e.hit ? ` · <span class="hit">${esc(e.hit)}</span>` : ""}</span></div>`; }).join("") || '<span class="t">No finished call yet.</span>';
+  if (html !== box.lastHtml) { box.innerHTML = html; box.lastHtml = html; box.scrollTop = atBottom ? box.scrollHeight : was; } // unchanged text keeps a selection
+  $("outnow").innerHTML = live.filter((r) => of(r).length).map((r) => `<div class="now">${many ? `<div class="who">${esc(nameOf(r))}</div>` : ""}${liveStatus(r, of(r), s)}</div>`).join("");
+  $("outwho").textContent = lines.length ? `· ${many ? `${runs.length} runs` : runs.length ? "this run" : "latest run with output"} · scroll up for earlier lines` : "";
+  if (atBottom) box.scrollTop = box.scrollHeight; // the panel below may have changed the height
+}
+$("out").addEventListener("scroll", () => { const b = $("out"); $("tolast").hidden = b.scrollHeight - b.scrollTop - b.clientHeight < 30; });
+$("tolast").addEventListener("click", () => { $("out").scrollTop = $("out").scrollHeight; });
 
 function renderFlags(c) {
   if (c.error) return `<h2>Open flags</h2><p class="muted">${esc(c.error)}</p>`;
@@ -338,7 +383,7 @@ function renderHistory(runs, s) {
     const result = (isJudge(r) ? (e ? `${e.judged} judged · ${e.real} real` : "–") : exam ? (e ? `${e.caught}/${e.of} · ${e.falseAlarms} false` : examProgress(r)) : `${n(e ? e.done : b?.done || 0)} done${flagWord(r) ? ` · ${n(e ? e.flagged : b?.totalFlagged || 0)} ${flagWord(r)}` : ""}`) + (usd ? `<br><span class="muted">$${usd.toFixed(3)}</span>` : "");
     const ended = r.problem ? `<span class="tag flag" title="${esc(r.problem.message || r.problem.reason)}" style="cursor:help">${r.problem.type === "error" ? "failed" : esc(r.problem.kind || "stopped")} ⓘ</span>`
       : e ? '<span class="tag note">done</span>' : isLive(r, s) ? '<span class="tag note">running</span>' : '<span class="tag">no summary</span> <span class="muted">stopped by hand or crashed</span>';
-    return `<tr><td class="muted" style="white-space:nowrap">${st.ts ? when(st.ts, s.now) : "?"}</td><td style="white-space:nowrap">${kindOf(r)} · ${esc(shortModel(st.model || e?.model))}</td><td class="num">${result}</td><td class="nowrap">${ended}</td></tr>`; }).join("") || '<tr><td colspan="4" class="muted">None yet.</td></tr>'}</table></div>`;
+    return `<tr><td class="muted" style="white-space:nowrap">${st.ts ? when(st.ts, s.now) : "?"}</td><td>${kindOf(r)} · <span class="item">${esc(shortModel(st.model || e?.model))}</span></td><td class="num">${result}</td><td class="nowrap">${ended}</td></tr>`; }).join("") || '<tr><td colspan="4" class="muted">None yet.</td></tr>'}</table></div>`;
 }
 
 // Grouped by provider; models with no calls today fold into one line.
@@ -417,7 +462,7 @@ function renderChecks(h) {
     const head = r.group !== group ? `<tr class="group"><td colspan="7">${esc((group = r.group))}</td></tr>` : "";
     const cov = r.covered == null ? `<span class="muted">by group of shared answers</span>` : `<div class="cov">${bar(r.covered / r.of)}<span class="num nowrap">${n(r.covered)} <span class="muted">· ${Math.round((100 * r.covered) / r.of)}%</span></span></div>`;
     const real = r.real == null ? "–" : `${n(r.real)}${r.flagged ? ` <span class="muted">· ${Math.round((100 * r.real) / r.flagged)}%</span>` : ""}`;
-    return head + `<tr><td><b>${esc(r.check)}</b><div class="what">${esc(r.what)}</div></td><td style="max-width:300px">${esc(r.by)}</td><td style="width:22%">${cov}</td>
+    return head + `<tr><td><b>${esc(r.check)}</b><div class="what">${esc(r.what)}</div></td><td style="max-width:300px">${r.by.split(" · ").map((x) => `<span class="item">${esc(x)}</span>`).join(" · ")}</td><td style="width:22%">${cov}</td>
       <td class="num">${r.flagged == null ? "–" : n(r.flagged)}${r.open ? `<br><span class="tag flag">${r.open} open</span>` : ""}</td><td class="num">${real}</td>
       <td class="muted nowrap">${esc(r.last || "")}</td><td class="muted" style="font-size:12px">${esc(r.note || "")}</td></tr>`;
   }).join("");
@@ -460,11 +505,11 @@ async function tick() {
     $("status").className = "status" + (live.length ? " live" : "");
     $("status").textContent = live.length ? (live.length > 1 ? `LIVE · ${live.length} runs` : "LIVE") : "idle";
     $("updated").textContent = "updated " + clock(s.now);
-    $("kpis").innerHTML = renderKpis(s, live);
+    $("kpis").innerHTML = renderKpis(s);
     // Every live run gets its own panel; when none is live, the last one.
     $("run").innerHTML = `<h2>${live.length ? "Running now" : "Last run"}</h2>` + (shown ? (live.length ? live.slice().reverse() : [shown]).map((r) => `<div class="run">${renderRun(r, s)}</div>`).join("")
       : '<p class="muted">No runs logged yet. Runs appear here as soon as <code>quality-read.js</code> starts.</p>');
-    renderOutput(shown, s.events, s);
+    renderOutput(live, shown, s.events, s);
     $("flags").innerHTML = s.coverage.leads?.length || s.coverage.error ? renderFlags(s.coverage) : "";
     $("history").innerHTML = renderHistory(runs, s);
     $("usage").innerHTML = renderUsage(s.usage, s);

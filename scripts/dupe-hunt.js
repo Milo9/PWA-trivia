@@ -9,11 +9,12 @@
 //
 // Pairs already marked with `repeats.js ok` are skipped. Progress is in
 // audit/dupe-hunt.json; a group is sent again only when one of its questions changes.
+// Only pushed questions are sent. A call that is too slow or cut off is split in two.
 
 const fs = require("fs");
 const path = require("path");
-const { loadQuestions, contentHash, sha, today, useProvider, currentProvider, askModel } = require("./second-opinion.js");
-const { logEvent, teeConsole } = require("./run-log.js");
+const { loadQuestions, onlyPublic, contentHash, sha, today, useProvider, currentProvider, askModel, tooBig, usageMeter } = require("./second-opinion.js");
+const { logEvent, teeConsole, claim, warnSameModel } = require("./run-log.js");
 
 const STATE_FILE = path.join(__dirname, "..", "audit", "dupe-hunt.json");
 const OK_FILE = path.join(__dirname, "..", "audit", "repeats-ok.json");
@@ -38,17 +39,19 @@ const saveState = (s) => fs.writeFileSync(STATE_FILE, JSON.stringify(s, null, 1)
 const groupHash = (qs) => sha(qs.map((q) => q.id + contentHash(q)).sort().join(" ")).slice(0, 12);
 const pairKey = (a, b) => [a, b].sort().join(" ");
 
-function groups() {
+function groups(questions) {
   const by = new Map();
-  for (const q of loadQuestions()) { const k = answerKey(q.answer); if (!by.has(k)) by.set(k, []); by.get(k).push(q); }
+  for (const q of questions) { const k = answerKey(q.answer); if (!by.has(k)) by.set(k, []); by.get(k).push(q); }
   return [...by.entries()].filter(([, qs]) => qs.length > 1).map(([key, qs]) => ({ key, qs, hash: groupHash(qs) }));
 }
 
-async function run({ batch, limit }) {
-  const state = loadState(), ok = JSON.parse(fs.readFileSync(OK_FILE, "utf8"));
+const sizeOf = (call) => call.reduce((n, g) => n + g.qs.length, 0);
+
+// Everything it touches can be passed in, so the tests need no model, state file or git.
+async function hunt({ batch, limit, questions, pushed, state, ok, ask = askModel, save = saveState, log = logEvent }) {
   // Each model keeps its own progress; the first run (Flash-Lite 3.1) used the bare key.
   const model = currentProvider().model, keyOf = (g) => (model === "gemini-3.1-flash-lite" ? g.key : `${model}|${g.key}`);
-  const todo = groups().filter((g) => state.checked[keyOf(g)]?.split(" ")[0] !== g.hash).sort((a, b) => (sha(a.key) < sha(b.key) ? -1 : 1));
+  const todo = groups(onlyPublic(questions, pushed)).filter((g) => state.checked[keyOf(g)]?.split(" ")[0] !== g.hash).sort((a, b) => (sha(a.key) < sha(b.key) ? -1 : 1));
   const calls = [];
   let cur = [], size = 0, total = 0;
   for (const g of todo) {
@@ -57,17 +60,31 @@ async function run({ batch, limit }) {
     cur.push(g); size += g.qs.length; total += g.qs.length;
   }
   if (cur.length) calls.push(cur);
-  console.log(`Asking ${currentProvider().model}: ${total} questions in ${calls.reduce((n, c) => n + c.length, 0)} shared-answer groups, ${calls.length} call(s)`);
-  logEvent("run_start", { tool: "dupe-hunt", ...currentProvider(), todo: total });
-  const started = Date.now(), usage = {};
-  let done = 0, found = 0;
-  for (const call of calls) {
-    const numbered = [];
+  console.log(`Looking for repeats with ${model}: ${total} questions in ${calls.reduce((n, c) => n + c.length, 0)} shared-answer groups, ${calls.length} call(s)`);
+  log("run_start", { tool: "dupe-hunt", ...currentProvider(), todo: total });
+  const started = Date.now(), usage = usageMeter();
+  let done = 0, found = 0, skipped = 0;
+  while (calls.length) {
+    const call = calls.shift(), numbered = [];
     const lines = call.map((g, gi) => [`Group ${gi + 1}:`, ...g.qs.map((q) => { numbered.push(q); return `${numbered.length}. ${q.question} (answer: ${q.answer})`; })].join("\n"));
     const t0 = Date.now();
+    console.log(`  Asking ${model}: ${numbered.length} questions, ${done} of ${total} done so far...`);
     let res;
-    try { res = await askModel([PROMPT, ...lines].join("\n"), { schema: SCHEMA, effort: "medium", onUsage: (u) => { for (const k in u) usage[k] = (usage[k] || 0) + u[k]; } }); }
-    catch (e) { console.error(`Stopped, progress saved: ${e.message}`); logEvent("stop", { reason: e.message, kind: e.kind }); process.exitCode = 1; return; }
+    try { res = await ask([PROMPT, ...lines].join("\n"), { schema: SCHEMA, effort: "medium", onUsage: usage.add }); }
+    catch (e) {
+      if (!tooBig(e)) { console.error(`Stopped, progress saved: ${e.message}`); log("stop", { reason: e.message, kind: e.kind }); process.exitCode = 1; return; }
+      if (call.length > 1) {
+        const half = Math.ceil(call.length / 2);
+        console.error(`  ${e.message}: splitting ${numbered.length} in two`);
+        log("split", { size: numbered.length, reason: e.message });
+        calls.unshift(call.slice(0, half), call.slice(half));
+      } else {
+        console.error(`  ${e.message}: ${numbered.length} left for a later run`);
+        log("skip", { size: numbered.length, reason: e.message });
+        skipped += numbered.length;
+      }
+      continue;
+    }
     let here = 0;
     for (const p of res) {
       const a = numbered[p.a - 1], b = numbered[p.b - 1];
@@ -75,17 +92,23 @@ async function run({ batch, limit }) {
       const key = pairKey(a.id, b.id);
       const hashes = [a, b].sort((x, y) => (x.id < y.id ? -1 : 1)).map(contentHash).join(" ");
       if (ok[key] === hashes || state.leads[key] || state.done.includes(key)) continue;
-      state.leads[key] = { ids: key.split(" "), why: p.why.trim(), model: currentProvider().model, date: today() };
+      state.leads[key] = { ids: key.split(" "), why: p.why.trim(), model, date: today() };
       here++; found++;
     }
-    for (const g of call) state.checked[keyOf(g)] = `${g.hash} ${today()} ${currentProvider().model}`;
-    saveState(state);
-    done += call.reduce((n, g) => n + g.qs.length, 0);
-    const secs = (Date.now() - t0) / 1000, perMin = done / ((Date.now() - started) / 60000);
-    logEvent("batch", { done, todo: total, size: numbered.length, secs, tokens: usage, model: currentProvider().model, totalFlagged: found, perMin });
-    console.log(`  ${done}/${total} | this call: ${here} pair(s) in ${secs.toFixed(0)}s | ${found} so far | ~${Math.ceil((total - done) / perMin)} min left`);
+    for (const g of call) state.checked[keyOf(g)] = `${g.hash} ${today()} ${model}`;
+    save(state);
+    done += sizeOf(call);
+    const secs = (Date.now() - t0) / 1000, perMin = done / (Math.max(1, Date.now() - started) / 60000);
+    log("batch", { done, todo: total, size: numbered.length, secs, tokens: usage.take(), model, totalFlagged: found, perMin });
+    console.log(`  ${done}/${total} | this call: ${here} pair(s) in ${secs.toFixed(0)}s | ${found} so far | ~${Math.ceil((total - done - skipped) / perMin)} min left`);
   }
-  logEvent("run_end", { done, flagged: found, left: 0, mins: +((Date.now() - started) / 60000).toFixed(1), tokens: {} });
+  log("run_end", { done, flagged: found, skipped, left: total - done, mins: +((Date.now() - started) / 60000).toFixed(1), tokens: usage.total });
+}
+
+async function run({ batch, limit }) {
+  claim([STATE_FILE]);
+  warnSameModel(currentProvider());
+  await hunt({ batch, limit, questions: loadQuestions(), state: loadState(), ok: JSON.parse(fs.readFileSync(OK_FILE, "utf8")) });
 }
 
 function leads() {
@@ -98,6 +121,7 @@ function leads() {
 }
 
 function settle(ids) {
+  claim([STATE_FILE]);
   const state = loadState();
   for (let i = 0; i < ids.length; i += 2) {
     const key = pairKey(ids[i], ids[i + 1]);
@@ -120,6 +144,6 @@ async function main() {
   else throw new Error("usage: dupe-hunt.js run|leads|done (see the top of this file)");
 }
 
-module.exports = { answerKey, PROMPT, SCHEMA };
+module.exports = { answerKey, hunt, PROMPT, SCHEMA };
 
 if (require.main === module) main().catch((e) => { console.error(e.message); process.exit(1); });

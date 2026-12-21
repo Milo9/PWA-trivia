@@ -78,7 +78,7 @@ function checkLog(startedAt) {
     const last = all.filter((e) => e.run === id).pop();
     // Windows reuses process ids: a run silent for over 45 min (longer than any call's time limit) is gone.
     if (last && Date.now() - new Date(last.ts) > 45 * 60 * 1000) alive = false;
-    if (!ended && alive && last && Date.now() - new Date(last.ts) > QUIET_MS) {
+    if (!ended && alive && last && Date.now() - new Date(last.ts) > Math.max(QUIET_MS, (start.timeoutS || 0) * 1000 + 60000)) { // a call may use its whole time limit
       say(`quiet:${id}:${last.ts}`, `QUIET: ${what} has logged nothing for ${Math.round((Date.now() - new Date(last.ts)) / 60000)} min (last: ${short(last.text || last.type, 80)})`);
     }
     if (!ended && !alive && recent(start)) say(`vanished:${id}`, `ENDED WITHOUT A SUMMARY: ${what} (its process is gone)`);

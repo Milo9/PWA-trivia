@@ -8,6 +8,9 @@
 //   node scripts/grade-difficulty.js no-idea --remove <id> ... # back to the model's grade, and stays removed
 //   node scripts/grade-difficulty.js status                 # spread by level and category
 //   node scripts/grade-difficulty.js list --level=5 [--category=<id>] [--limit=50]
+//   node scripts/grade-difficulty.js run --recheck --provider=<p> --model=<m>   # a second grader, recorded apart
+//   node scripts/grade-difficulty.js compare --model=<m> [--gap=2]              # where it differs from the app's grades
+//   node scripts/grade-difficulty.js settle --second=<m> --third=<m>            # far apart: take the middle of three
 //
 // Grades are in audit/difficulty.json, as "<content hash> <level> <date>
 // <model> v<rubric version>". A question is graded again only if it was edited, so an interrupted
@@ -16,6 +19,7 @@
 const fs = require("fs");
 const path = require("path");
 const { MODEL, askModel, useProvider, currentProvider, loadQuestions, onlyPublic, idsFrom, sha, today, shownOptions, contentHash } = require("./second-opinion.js");
+const { claim, warnSameModel } = require("./run-log.js");
 
 const MAIN_FILE = path.join(__dirname, "..", "audit", "difficulty.json");
 // `--recheck` grades with another model into audit/difficulty-recheck/<model>.json,
@@ -109,6 +113,8 @@ function printNoIdea() {
 }
 
 async function run(limit, ids) {
+  claim([STATE_FILE]);
+  warnSameModel(currentProvider());
   const state = loadState();
   // Hash order mixes the categories, so batches and partial runs are a fair sample.
   const open = onlyPublic(loadQuestions()).filter((q) => (!ids || ids.includes(q.id)) && !gradeOf(state, q)).sort((a, b) => (sha(a.id) < sha(b.id) ? -1 : 1));
@@ -178,6 +184,7 @@ function compare(model, { gap = 2, show = 40 } = {}) {
 // third grader has also graded: the app's grade becomes the middle of the three.
 // The entry keeps all three as "middle:<app>/<second>/<third>" in its model field.
 function settle(second, third) {
+  claim([MAIN_FILE]);
   const main = JSON.parse(fs.readFileSync(MAIN_FILE, "utf8")), noIdea = loadNoIdea();
   const [A, B] = [second, third].map((m) => JSON.parse(fs.readFileSync(path.join(RECHECK_DIR, `${m.replace(/[\/:]/g, "_")}.json`), "utf8")));
   let changed = 0, same = 0, waiting = 0;
@@ -218,7 +225,7 @@ async function main() {
     else console.log(`${markNoIdea(ids).length} newly marked`);
   } else if (command === "status") printStatus();
   else if (command === "list") printList({ level: Number(flag("level")), category: flag("category"), limit });
-  else throw new Error("usage: grade-difficulty.js run|no-idea|status|list (see the top of this file)");
+  else throw new Error("usage: grade-difficulty.js run|no-idea|status|list|compare|settle (see the top of this file)");
 }
 
 if (require.main === module) main().catch((e) => { console.error(e.message); process.exit(1); });

@@ -63,14 +63,14 @@ function summary() {
   // 2. Blind fact checks: answer without seeing the key; a disagreement is a lead.
   const so = readJson(path.join(AUDIT, "second-opinion.json"), { checked: {}, leads: {}, resolved: [] });
   const soCov = coverage(so.checked, questions, plain), soT = tally(so.resolved.filter((l) => l.kind !== "note"));
-  rows.push({ group: "Facts", check: "Blind answer", what: "wrong key, a second true option", by: Object.keys(soCov.by).map(short).join(", "), covered: soCov.covered, of: total, ...soT, last: soCov.last, open: Object.keys(so.leads).length });
+  rows.push({ group: "Facts", check: "Blind answer", what: "wrong key, a second true option", by: Object.keys(soCov.by).map(short).join(", "), covered: soCov.covered, of: total, ...soT, last: soCov.last, open: questions.filter((q) => so.leads[q.id]).length });
   // The recheck: the same blind answer by a second model, one state file per model; one row.
   const rdir = path.join(AUDIT, "fact-recheck"), rIds = new Set(), rBy = {}, rDates = [];
   let rFlagged = 0, rReal = 0, rOpen = 0;
   for (const f of fs.existsSync(rdir) ? fs.readdirSync(rdir).filter((x) => x.endsWith(".json")) : []) {
     const st = readJson(path.join(rdir, f), { checked: {}, leads: {}, resolved: [] }), cov = coverage(st.checked, questions, plain), t = tally(st.resolved.filter((l) => l.kind !== "note"));
     idsAsIs(st.checked, questions, plain).forEach((id) => rIds.add(id));
-    rBy[short(f.replace(/\.json$/, ""))] = cov.covered; if (cov.last) rDates.push(cov.last);
+    rBy[short(f.replace(/\.json$/, "").replace(/^[^_]+_/, ""))] = cov.covered; if (cov.last) rDates.push(cov.last);
     rFlagged += t.flagged; rReal += t.real; rOpen += Object.values(st.leads).filter((l) => l.kind !== "note").length;
   }
   // The sitcoms are left out by design (most leads there need an episode source), so coverage is of the rest.
@@ -125,7 +125,7 @@ function summary() {
   for (const f of fs.existsSync(gdir) ? fs.readdirSync(gdir).filter((x) => x.endsWith(".json")) : []) {
     const st = readJson(path.join(gdir, f), {}), cov = coverage(st, questions, gParse);
     idsAsIs(st, questions, gParse).forEach((id) => g2Ids.add(id));
-    g2By[short(f.replace(/\.json$/, ""))] = cov.covered; if (cov.last) g2Dates.push(cov.last);
+    g2By[short(f.replace(/\.json$/, "").replace(/^[^_]+_/, ""))] = cov.covered; if (cov.last) g2Dates.push(cov.last);
   }
   if (Object.keys(g2By).length) rows.push({ group: "Difficulty", check: "Second grader", what: "a grade to compare against", by: byText(g2By),
     covered: g2Ids.size, of: total, flagged: null, real: null, last: lastDate(g2Dates), note: "coverage counts a question once, whichever model graded it" });

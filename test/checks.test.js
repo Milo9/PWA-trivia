@@ -1,5 +1,9 @@
+// Before the scripts load: the tests must not write to the real run log.
+process.env.RUN_LOG = require("node:path").join(require("node:os").tmpdir(), `trivia-test-runs-${process.pid}.jsonl`);
 const test = require("node:test");
 const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const path = require("node:path");
 const R = require("../scripts/quality-read.js");
 const H = require("../scripts/health.js");
 const G = require("../scripts/grade-difficulty.js");
@@ -98,4 +102,64 @@ test("repeats are found across wordings, and differing answers are kept apart", 
   const ids = (kind) => groupPairs(findPairs(bank, kind, 0.4)).map((g) => g.map((q) => bank.indexOf(q) + 1).sort().join(" ")).sort();
   assert.deepEqual(ids("list"), ["1 2", "3 4"]);
   assert.deepEqual(ids("clash"), ["3 4 5"]);
+});
+
+test("two runs can't save the same state file, but a reused process id doesn't block one", () => {
+  const { claim } = require("../scripts/run-log.js");
+  const file = (name) => path.join(__dirname, "..", "audit", name);
+  const now = Date.now(), at = (min) => new Date(now - min * 60000).toISOString();
+  const run = (min) => [{ ts: at(min), run: "a", pid: process.ppid, type: "saving", files: ["quality-read.json"] }];
+  const tryIt = (name, events) => () => claim([file(name)], events, now);
+  assert.throws(tryIt("quality-read.json", run(5)), /another run/);
+  assert.throws(tryIt("quality-read.json", [...run(90), { ts: at(5), run: "a", pid: process.ppid, type: "batch" }]), /another run/);
+  assert.doesNotThrow(tryIt("quality-read.json", run(90))); // silent too long: the id is someone else's now
+  assert.doesNotThrow(tryIt("dupe-hunt.json", run(5))); // another file
+  assert.doesNotThrow(tryIt("fact-recheck/quality-read.json", run(5))); // same name, another folder
+});
+
+test("every command that saves a shared state file claims it first", () => {
+  const source = (name) => fs.readFileSync(path.join(__dirname, "..", "scripts", name), "utf8");
+  for (const [name, functions] of [["quality-read.js", ["run", "judge", "resolveLeads"]], ["second-opinion.js", ["run", "resolveLeads", "judgeRecheck"]],
+    ["grade-difficulty.js", ["run", "settle"]], ["dupe-hunt.js", ["run", "settle"]], ["vet-draft.js", ["record"]]]) {
+    for (const f of functions) assert.match(source(name).split(new RegExp(`function ${f}\\(`))[1].split("\n}\n")[0], /\bclaim\(\[?/, `${name} ${f}`);
+  }
+});
+
+test("the duplicate hunt sends only pushed questions, logs each call's own tokens, and splits a slow call", async () => {
+  const { hunt } = require("../scripts/dupe-hunt.js");
+  const questions = [1, 2, 3, 4, 5].map((n) => ({ ...make(n), answer: n < 3 ? "Paris" : "Lyon" }));
+  const pushed = new Map(questions.slice(0, 4).map((q) => [q.id, contentHash(q)])); // Question 5 isn't pushed
+  const prompts = [], events = [], state = { checked: {}, leads: {}, done: [] };
+  const ask = async (prompt, { onUsage }) => {
+    prompts.push(prompt);
+    if (prompts.length === 1) throw Object.assign(new Error("no answer within --timeout"), { kind: "unavailable" });
+    onUsage({ input: 100, output: 10 });
+    return [{ a: 1, b: 2, why: "same" }];
+  };
+  await hunt({ batch: 100, limit: 1e9, questions, pushed, state, ok: {}, ask, save: () => {}, log: (type, f) => events.push({ type, ...f }) });
+  assert.equal(prompts.length, 3); // both groups together, then one each
+  assert.ok(prompts.every((p) => !p.includes("Question 5?")));
+  assert.deepEqual(events.filter((e) => e.type === "batch").map((e) => e.tokens), [{ input: 100, output: 10 }, { input: 100, output: 10 }]);
+  assert.deepEqual(events.find((e) => e.type === "run_end").tokens, { input: 200, output: 20 });
+  assert.equal(Object.keys(state.leads).length, 2);
+});
+
+test("Codex runs the model that was asked for", () => {
+  const { codexCommand, useProvider, currentProvider, MODEL } = require("../scripts/second-opinion.js");
+  useProvider("codex", "other-model");
+  assert.equal(currentProvider().model, "other-model");
+  assert.match(codexCommand("other-model", "low"), /exec -m other-model /);
+  assert.throws(() => useProvider("codex", "x & del"), /not a Codex model/);
+  useProvider("codex");
+  assert.equal(currentProvider().model, MODEL);
+});
+
+test("a timeout splits the batch on a free model, but stops a paid run", () => {
+  const { tooBig, useProvider } = require("../scripts/second-opinion.js");
+  const timeout = Object.assign(new Error("free-agent unavailable: no answer within --timeout (110 s)"), { kind: "unavailable" });
+  useProvider("claude", "claude-haiku-5-5");
+  assert.equal(tooBig(timeout), false);
+  assert.equal(tooBig(Object.assign(new Error("cut off"), { kind: "bad_answer" })), true);
+  useProvider("gemini", "gemini-3.5-flash-lite");
+  assert.equal(tooBig(timeout), true);
 });

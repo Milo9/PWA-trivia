@@ -76,8 +76,12 @@ async function localState() {
     gpu: card && card.length === 3 ? { name: card[0], totalGb: Number(card[1]) / 1024, usedGb: Number(card[2]) / 1024 } : null };
 }
 
+// Changes when any question file does: an edit makes a question unchecked again.
+const QUESTIONS = path.join(__dirname, "..", "data", "questions");
+const questionStamp = () => fs.readdirSync(QUESTIONS).map((f) => fs.statSync(path.join(QUESTIONS, f)).mtimeMs).join(",");
+
 function coverage() {
-  const stamp = fs.statSync(STATE_FILE).mtimeMs;
+  const stamp = `${fs.statSync(STATE_FILE).mtimeMs} ${questionStamp()}`;
   if (cache.cov && cache.cov.stamp === stamp) return cache.cov.value;
   const questions = loadQuestions(), state = loadState(), byId = new Map(questions.map((q) => [q.id, q]));
   const read = questions.filter((q) => readAsIs(state, q));
@@ -92,13 +96,13 @@ function coverage() {
   return value;
 }
 
-// The cumulative record of checks: rebuilt only when an audit file or the git HEAD changes (it takes a few seconds).
+// The cumulative record of checks: rebuilt only when an audit file, a question file or the git HEAD changes (it takes a few seconds).
 function history() {
   const audit = path.join(__dirname, "..", "audit");
   const files = fs.readdirSync(audit, { recursive: true }).filter((f) => String(f).endsWith(".json"));
   let head = "";
   try { head = fs.readFileSync(path.join(__dirname, "..", ".git", "HEAD"), "utf8"); const ref = head.match(/ref: (.*)/); if (ref) head = fs.readFileSync(path.join(__dirname, "..", ".git", ref[1].trim()), "utf8"); } catch (e) { /* no git */ }
-  const stamp = head + files.map((f) => fs.statSync(path.join(audit, f)).mtimeMs).join(",");
+  const stamp = head + questionStamp() + files.map((f) => fs.statSync(path.join(audit, f)).mtimeMs).join(",");
   if (cache.hist && cache.hist.stamp === stamp) return cache.hist.value;
   const value = { checks: checkHistory.summary(), days: checkHistory.bankHistory() };
   cache.hist = { stamp, value };

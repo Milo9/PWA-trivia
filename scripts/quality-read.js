@@ -12,7 +12,9 @@
 //   node scripts/quality-read.js confirm        # second look at new flags; run does this at the end
 //   node scripts/quality-read.js leads [--flaw=<type>] [--limit=50]
 //   node scripts/quality-read.js resolve <real|false> <id> [<id> ...]   # before fixing
+//   node scripts/quality-read.js judge [--provider=claude --model=<id>]   # a stronger model's opinion on each open flag
 //   node scripts/quality-read.js exam           # score the checklist and the word rules
+//   node scripts/quality-read.js judge-exam --first=<provider>:<model>   # score a first reader plus the judge
 //
 // run, confirm and exam take --provider=gemini|openrouter|claude|claude-cli [--model=<id>] [--loose] [--batch=150] to
 // use the free Gemini key through the local free-agent runner instead
@@ -29,9 +31,9 @@
 
 const fs = require("fs");
 const path = require("path");
-const { askModel, useProvider, currentProvider, loadQuestions, onlyPublic, idsFrom, sha, today, shownOptions, contentHash } = require("./second-opinion.js");
+const { askModel, tooBig, useProvider, currentProvider, loadQuestions, onlyPublic, idsFrom, sha, today, shownOptions, contentHash } = require("./second-opinion.js");
 const { qualityLeads } = require("./quality-leads.js");
-const { logEvent, teeConsole, readEvents } = require("./run-log.js");
+const { logEvent, teeConsole, claim, warnSameModel } = require("./run-log.js");
 
 const AUDIT_DIR = path.join(__dirname, "..", "audit");
 const STATE_FILE = path.join(AUDIT_DIR, "quality-read.json");
@@ -147,19 +149,9 @@ async function judgeBatch(flagged, { onUsage, ask = askModel } = {}) {
   throw new Error("bad judgement twice");
 }
 
-// Another process saving the same state file would lose one side's work. A read
-// keeps saving after it logs run_end (its second look), so it counts as busy
-// for as long as its process is alive, whatever it has logged.
-function otherLiveRun() {
-  const runs = new Map();
-  for (const e of readEvents(20000)) if ((e.type === "run_start" && e.tool === "quality-read") || (e.type === "judge_start" && !e.check)) runs.set(e.run, e);
-  return [...runs.values()].find((e) => { if (e.pid === process.pid) return false; try { process.kill(e.pid, 0); return true; } catch (err) { return err.code === "EPERM"; } });
-}
-
 // The judge's verdict on each open lead it hasn't judged, for leads on questions still as they were read.
 async function judge({ limit }) {
-  const busy = otherLiveRun();
-  if (busy) throw new Error(`a quality read (${busy.model}, pid ${busy.pid}) is still saving to ${path.basename(STATE_FILE)}; judge when it ends`);
+  claim([STATE_FILE]);
   const state = loadState(), byId = new Map(onlyPublic(loadQuestions()).map((q) => [q.id, q])), model = who();
   const todo = Object.entries(state.leads).filter(([id, l]) => !(l.judge && l.judge.model === model) && byId.has(id) && readAsIs(state, byId.get(id))).slice(0, limit);
   const usage = {}, tally = { real: 0, doubted: 0 }, kinds = {};
@@ -212,8 +204,8 @@ const wantsRead = (state, q, reread, onlyAfter) =>
     : !readAsIs(state, q);
 
 async function run({ limit, category, ids, reread, onlyAfter }) {
-  const other = otherLiveRun();
-  if (other) throw new Error(`another quality read or judge (pid ${other.pid}, ${other.model}) is saving ${path.basename(STATE_FILE)}: wait for it or stop it`);
+  claim([STATE_FILE]);
+  warnSameModel(currentProvider());
   const state = loadState();
   const open = onlyPublic(loadQuestions())
     .filter((q) => (!ids || ids.includes(q.id)) && (!category || q.category === category) && wantsRead(state, q, reread, onlyAfter))
@@ -232,15 +224,13 @@ async function run({ limit, category, ids, reread, onlyAfter }) {
     console.log(`  Asking ${who()}: ${batch.length} questions, ${done} of ${todo.length} done so far...`);
     try { results = await readBatch(batch, { onModel: (m) => { model = m; }, onUsage }); }
     catch (e) {
-      // Cut off, blocked, or too slow to answer in time: a smaller batch may go through.
-      const tooBig = e.kind === "bad_answer" || (e.kind === "unavailable" && /no answer within/.test(e.message));
-      if (tooBig && batch.length >= SMALLEST_SPLIT * 2) {
+      if (tooBig(e) && batch.length >= SMALLEST_SPLIT * 2) {
         console.error(`  ${e.message}: splitting ${batch.length} in half`);
         logEvent("split", { size: batch.length, reason: e.message });
         batches.unshift(batch.slice(0, batch.length / 2), batch.slice(batch.length / 2));
         continue;
       }
-      if (tooBig) { console.error(`  ${e.message}: ${batch.length} left unread`); logEvent("skip", { size: batch.length, reason: e.message }); skipped += batch.length; continue; }
+      if (tooBig(e)) { console.error(`  ${e.message}: ${batch.length} left unread`); logEvent("skip", { size: batch.length, reason: e.message }); skipped += batch.length; continue; }
       console.error(`Stopped, progress saved: ${e.message}`); logEvent("stop", { reason: e.message, kind: e.kind }); process.exitCode = 1; break;
     }
     batch.forEach((q, j) => {
@@ -288,6 +278,7 @@ function printLeads({ flaw, limit }) {
 
 function resolveLeads(verdict, ids) {
   if (!["real", "false"].includes(verdict) || !ids.length) throw new Error("usage: resolve <real|false> <id> [<id> ...]");
+  claim([STATE_FILE]);
   const state = loadState(), missing = ids.filter((id) => !state.leads[id]);
   if (missing.length) throw new Error(`no lead for ${missing.join(", ")}`);
   for (const id of ids) {
@@ -373,7 +364,8 @@ async function exam() {
 // on every flag left. A flag counts only if the judge calls it real.
 async function judgeExam(firstSpec) {
   const judgeProvider = currentProvider();
-  const [fp, fm] = (firstSpec || "claude:claude-haiku-5-5").split(":");
+  const [, fp, fm] = (firstSpec || "claude:claude-haiku-5-5").match(/^([^:]+):(.+)$/) || []; // a model id can hold a colon too (":free")
+  if (!fm) throw new Error("--first=<provider>:<model>");
   const items = JSON.parse(fs.readFileSync(EXAM_FILE, "utf8"));
   const all = ["bad", "good"].flatMap((side) => items.filter((x) => x[side]).map((x) => ({ ...x[side], id: `${x.id}@${x.commit}-${side}`, category: x.category, side, x })));
   const order = (q) => sha(q.x.id + q.x.commit), half = (q) => (parseInt(order(q)[0], 16) % 2) ^ (q.side === "bad" ? 1 : 0);
@@ -431,16 +423,20 @@ async function main() {
   const limit = Number(flag("limit") || (command === "run" ? 500 : 50));
   if (!Number.isInteger(limit) || limit < 1) throw new Error("--limit must be a positive whole number");
   if (command === "run") await run({ limit, category: flag("category"), ids: idsFrom(flag), reread: rest.includes("--reread") || !!flag("first-reader"), onlyAfter: flag("first-reader") });
-  else if (command === "confirm") await confirm();
+  else if (command === "confirm") { claim([STATE_FILE]); await confirm(); }
   else if (command === "judge") await judge({ limit: Number(flag("limit") || 100000) });
   else if (command === "judge-exam") await judgeExam(rest.find((x) => x.startsWith("--first="))?.slice(8));
   else if (command === "leads") printLeads({ flaw: flag("flaw"), limit });
   else if (command === "resolve") resolveLeads(rest[0], rest.slice(1));
   else if (command === "exam") await exam();
-  else throw new Error("usage: quality-read.js run|confirm|leads|resolve|exam (see the top of this file)");
+  else throw new Error("usage: quality-read.js run|confirm|judge|leads|resolve|exam|judge-exam (see the top of this file)");
 }
 
-if (require.main === module) teeConsole();
-if (require.main === module) main().catch((e) => { console.error(e.message); logEvent("error", { message: e.message }); process.exit(1); });
+// Only commands that ask a model go into the run log: `leads` alone can print hundreds of lines.
+if (require.main === module) {
+  const asks = ["run", "confirm", "judge", "exam", "judge-exam"].includes(process.argv[2]);
+  if (asks) teeConsole();
+  main().catch((e) => { console.error(e.message); if (asks) logEvent("error", { message: e.message }); process.exit(1); });
+}
 
 module.exports = { JUDGE, JUDGE_SCHEMA, STATE_FILE, CHECKLIST_VERSION, buildPrompt, batchProblem, readBatch, confirmBatch, loadState, readAsIs, scoreExam };
