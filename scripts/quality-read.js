@@ -38,7 +38,8 @@ const EXAM_FILE = path.join(AUDIT_DIR, "exam.json");
 const EXAM_VERDICTS = path.join(AUDIT_DIR, "exam-verdicts.jsonl");
 const CHECKLIST_VERSION = 1;
 let BATCH = 100;
-const CONFIRM_BATCH = 40, EFFORT = "low", SMALLEST_SPLIT = 20;
+const CONFIRM_BATCH = 40, SMALLEST_SPLIT = 20;
+let EFFORT = "low"; // --effort=medium: gpt-oss on Groq caught the planted question only sometimes at low
 const FLAWS = ["none", "giveaway", "unclear", "options", "ages", "offensive"];
 
 const CHECKLIST = `Read these multiple-choice trivia questions as a strict editor. The correct answer is marked with *. For each, name its most serious flaw, or "none". Most questions are fine: flag only what you would really send back.
@@ -404,6 +405,7 @@ async function main() {
   const flag = (name) => (rest.find((a) => a.startsWith(`--${name}=`)) || "").split("=")[1];
   if (flag("provider")) { useProvider(flag("provider"), flag("model"), { loose: rest.includes("--loose") }); if (flag("provider") === "gemini") BATCH = 150; if (["openrouter", "claude", "claude-cli"].includes(flag("provider"))) BATCH = 80; }
   if (flag("batch")) BATCH = Number(flag("batch"));
+  if (flag("effort")) EFFORT = flag("effort");
   if (!Number.isInteger(BATCH) || BATCH < SMALLEST_SPLIT) throw new Error(`--batch must be a whole number, at least ${SMALLEST_SPLIT}`);
   const limit = Number(flag("limit") || (command === "run" ? 500 : 50));
   if (!Number.isInteger(limit) || limit < 1) throw new Error("--limit must be a positive whole number");

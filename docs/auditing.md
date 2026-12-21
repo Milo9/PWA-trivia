@@ -419,6 +419,21 @@ history. Results go to `audit/fact-exam-verdicts.jsonl` and the dashboard.
 | Flash-Lite 3.1 | 57 | 5 |
 | Flash-Lite 3.5 | 55 | 8 |
 | Both (either flags) | 72 | 10 |
+| gpt-oss-120b (Groq) | 62 | 13 |
+| Qwen 3.8 27B (Groq) | 65 (27 answers missing) | 21 |
+| Both Flash-Lites + Qwen | 97 | 27 |
+| All four | 103 | 30 |
+
+**Groq (2026-12-21)**, free while the account has no payment method: 100 calls a
+day per model on a rolling day, 8,000 tokens a minute, and for Qwen only 1,000
+*output* tokens a minute, which Groq counts against the requested maximum.
+Settings that work: Qwen `--effort=minimal --batch=10` (the scripts cap its
+output at 950); gpt-oss-120b `--loose --batch=10` (at 20 answers ran out of
+length). Groq enforces the answer schema strictly and rejects a malformed
+answer, and returns per-minute limits as errors; `askModel` retries both. Quality
+read: gpt-oss-120b caught 7 of 50 at medium thinking, too few; Qwen can't fit
+the 20-question minimum batch in 950 tokens; gpt-oss-20b failed every exam
+(malformed or cut-off answers). Use Groq for fact rechecks only, Qwen first.
 
 Gemma 31B and 26B returned HTTP 503 (busy) on 2026-12-20; try again another
 day. Gemma 31B also ran out of time with 80 questions per call.

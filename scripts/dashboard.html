@@ -246,6 +246,15 @@ function renderUsage(u, s) {
     const a = o.account;
     out.push(group(`OpenRouter, free · ${resets(o.resets_at)}`), row("all free models together", n(a.used), `${n(a.left)} / ${n(a.limit_per_day)}`, a.left / a.limit_per_day, a.left / a.limit_per_day < 0.2));
   } else if (o.error) out.push(group("OpenRouter, free"), `<tr><td colspan="4" class="muted">${esc(o.error)}</td></tr>`);
+  const gq = u.groq || {};
+  if (gq.models) {
+    // Groq's own count from its last answer's headers is the truer one; its day rolls (a call back every 14.4 min).
+    out.push(group("Groq, free · rolling day"));
+    Object.entries(gq.models).sort((a, b) => b[1].calls - a[1].calls).forEach(([m, v]) => {
+      const left = v.groq_said?.requests_left ?? v.left, lim = v.groq_said?.requests_per_day ?? v.limit_per_day;
+      out.push(row(esc(m), n(v.calls), lim ? `${n(left)} / ${n(lim)}` : "?", lim ? left / lim : null, lim && left / lim < 0.2));
+    });
+  } else if (gq.error) out.push(group("Groq, free"), `<tr><td colspan="4" class="muted">${esc(gq.error)}</td></tr>`);
   const sp = u.claude?.spend;
   if (sp) {
     const cap = (c, used) => (c ? `$${(c - used).toFixed(2)} / $${c}` : "no cap");

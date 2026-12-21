@@ -33,6 +33,7 @@ const FACT_VERDICTS = path.join(ROOT, "audit", "fact-exam-verdicts.jsonl");
 const MODEL = "gpt-6-luna";
 let BATCH = 50;
 let PARALLEL = 1;
+let EFFORT = "medium"; // --effort=minimal for models with a small output allowance (Qwen on Groq: 1,000 tokens a minute)
 const TIMEOUT_MS = 180_000;
 const SKIPPED_CATEGORIES = ["friends", "big-bang-theory"];
 const LETTERS = ["A", "B", "C", "D"];
@@ -94,16 +95,33 @@ function useProvider(name, model, { loose = false } = {}) {
   else if (name === "gemini") provider = { name, model: model || GEMINI_MODEL, loose };
   // Free models only (ids ending in :free); the runner refuses any other before sending.
   else if (name === "openrouter") { if (!model) throw new Error("--model=<id>:free is required for openrouter"); provider = { name, model, loose }; }
+  // Groq's free plan (no payment method on the account): 100 calls a day per model and only
+  // 8,000 tokens a minute, so keep batches small (--batch=20 or so).
+  else if (name === "groq") { if (!model) throw new Error("--model=<id> is required for groq"); provider = { name, model, loose }; }
   // claude: the Claude API through the free-agent runner, paid from the plan's monthly API credit,
   // capped by the runner ($2 a day, $50 a month). claude-cli: the Claude Code command line, which
   // spends the plan's session allowance instead.
   else if (name === "claude") provider = { name, model: model || "claude-haiku-5-5" };
   else if (name === "claude-cli") provider = { name, model: model || "claude-haiku-5-5" };
-  else throw new Error(`unknown provider ${name}: codex, gemini, openrouter, claude or claude-cli`);
+  else throw new Error(`unknown provider ${name}: codex, gemini, openrouter, groq, claude or claude-cli`);
 }
 const currentProvider = () => ({ ...provider });
-const askModel = (prompt, opts = {}) =>
+const askOnce = (prompt, opts = {}) =>
   (provider.name === "codex" ? askCodex(prompt, opts) : provider.name === "claude-cli" ? askClaude(prompt, opts) : askFreeAgent(prompt, opts));
+// A per-minute limit (Groq reports "try again in 2s" as a quota error) or one malformed
+// answer shouldn't end a run: wait and ask again, twice at most. A daily limit still stops it.
+async function askModel(prompt, opts = {}) {
+  for (let attempt = 0; ; attempt++) {
+    try { return await askOnce(prompt, opts); }
+    catch (e) {
+      const perMinute = /per minute|\b[TR]PM\b|try again in [\d.]+m?s/i.test(e.message), malformed = e.kind === "bad_answer";
+      if (attempt >= 2 || !(perMinute || (malformed && attempt < 1))) throw e;
+      const wait = perMinute ? 20000 : 3000;
+      console.log(`  ${perMinute ? "per-minute limit" : "malformed answer"}: asking again in ${wait / 1000} s`);
+      await new Promise((r) => setTimeout(r, wait));
+    }
+  }
+}
 
 // `claude -p` with no tools, from an empty folder so no project's files or
 // instructions come along, and nothing saved as a session.
@@ -156,7 +174,9 @@ function askFreeAgent(prompt, { schema = SCHEMA, effort = "medium", onUsage = ()
   // pull it out of the text. The callers' own checks (every n answered, the canary caught) still apply.
   if (provider.loose) prompt += `\n\nAnswer with only one JSON object that matches this JSON Schema, and no other text:\n${JSON.stringify(schema)}`;
   const args = [freeAgentScript(), "ask", "--provider", provider.name, "--model", provider.model, ...(provider.loose ? [] : ["--schema", path.join(dir, "schema.json")]),
-    "--timeout", String(TIMEOUT_MS / 1000 - 10), ...(provider.model.startsWith("gemma") ? [] : ["--thinking", thinkingFor(effort)])]; // Gemma has no thinking setting
+    "--timeout", String(TIMEOUT_MS / 1000 - 10), ...(provider.model.startsWith("gemma") ? [] : ["--thinking", thinkingFor(effort)]), // Gemma has no thinking setting
+    // Groq counts the requested maximum output against Qwen's 1,000 output tokens a minute.
+    ...(provider.name === "groq" && provider.model.startsWith("qwen/") ? ["--max-output", "950"] : [])];
   return new Promise((resolve, reject) => {
     const child = spawn(process.env.FREE_AGENT_PYTHON || "python", args, { env: { ...process.env, PYTHONIOENCODING: "utf-8" } });
     let out = "", err = "";
@@ -276,7 +296,7 @@ async function run(opts) {
       const batch = batches.shift();
       let results;
       const t0 = Date.now(), used = {};
-      try { results = await askModel(buildPrompt(batch), { onUsage: (u) => { for (const k in u) used[k] = (used[k] || 0) + u[k]; } }); }
+      try { results = await askModel(buildPrompt(batch), { effort: EFFORT, onUsage: (u) => { for (const k in u) used[k] = (used[k] || 0) + u[k]; } }); }
       catch (e) { failed = e; return; } // probably out of allowance: stop, keep progress
       const byNumber = new Map(results.map((r) => [r.n, r]));
       let leads = 0, skipped = 0;
@@ -374,7 +394,7 @@ async function factExam() {
       console.log(`  Asking ${provider.model}: part ${h + 1} of 2, ${batch.length} questions...`);
       const t0 = Date.now();
       let results;
-      try { results = await askModel(buildPrompt(batch), { onUsage: (u) => { for (const k in u) usage[k] = (usage[k] || 0) + u[k]; } }); }
+      try { results = await askModel(buildPrompt(batch), { effort: EFFORT, onUsage: (u) => { for (const k in u) usage[k] = (usage[k] || 0) + u[k]; } }); }
       catch (e) { logEvent("stop", { reason: e.message, kind: e.kind }); throw e; }
       const byN = new Map(results.map((r) => [r.n, r]));
       batch.forEach((q, j) => verdicts.set(q.id, compare(q, byN.get(j + 1))));
@@ -458,6 +478,7 @@ async function main() {
   const flag = (name) => (rest.find((a) => a.startsWith(`--${name}=`)) || "").split("=")[1];
   if (flag("provider")) { useProvider(flag("provider"), flag("model"), { loose: rest.includes("--loose") }); BATCH = 80; }
   if (flag("batch")) BATCH = Number(flag("batch"));
+  if (flag("effort")) EFFORT = flag("effort");
   if (flag("parallel")) PARALLEL = Number(flag("parallel")); // the runner allows 2 at once on the Flash-Lites
   if (rest.includes("--recheck")) { fs.mkdirSync(RECHECK_DIR, { recursive: true }); STATE_FILE = path.join(RECHECK_DIR, `${provider.model}.json`); }
   if (["run", "exam", "judge"].includes(command)) require("./run-log.js").teeConsole();
