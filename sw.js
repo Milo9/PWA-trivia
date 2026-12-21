@@ -1,7 +1,7 @@
 // Stamped by scripts/stamp-version.js — do not edit by hand.
 // Changes automatically whenever app shell or question data changes,
 // which forces old cached data to be replaced next time we're online.
-const CACHE_VERSION = "v1-f0e37d9b";
+const CACHE_VERSION = "v1-a73f9685";
 
 // Per-file content hashes for everything CACHE_VERSION covers. Lets
 // precache() tell which files actually changed and copy the rest forward
@@ -15,25 +15,25 @@ const FILE_HASHES = {
   "feedback-queue.js": "0f9dff1864cd05b6",
   "app.js": "ee6527935ab18e04",
   "manifest.webmanifest": "0095442db9e18c94",
-  "version.json": "433859a0ef7c0457",
-  "data/categories.json": "9a082c5ded24a77f",
+  "version.json": "68e600d0be6ec330",
+  "data/categories.json": "e34a1fb579fd73f2",
   "data/questions/animals-nature.json": "bcac39179209109e",
-  "data/questions/arts-literature.json": "f5e527a230bf2c08",
+  "data/questions/arts-literature.json": "da6dced5797351a7",
   "data/questions/big-bang-theory.json": "40690dddc9aaf17c",
   "data/questions/business-brands.json": "a177e20577cdc341",
   "data/questions/catchphrases.json": "04349b22e476f743",
-  "data/questions/civics-law-economics.json": "4865a272f4ffc4b0",
+  "data/questions/civics-law-economics.json": "e49a5a00566f3625",
   "data/questions/film-tv.json": "39464481ad1a0af1",
   "data/questions/food-drink.json": "c8e7635af3b03a8e",
-  "data/questions/friends.json": "e6ffc6a53b70ce95",
-  "data/questions/general.json": "2baa72d24713453b",
-  "data/questions/geography.json": "3186d06b6d32dbac",
-  "data/questions/history.json": "85728e88de1c7211",
-  "data/questions/music.json": "e2a9ca696ced1919",
-  "data/questions/mythology-religion.json": "a71bf3fbce0db94b",
-  "data/questions/science-technology.json": "acd7ea9a8d21b72b",
-  "data/questions/space-astronomy.json": "28561e3439173d23",
-  "data/questions/sports.json": "7c1ab27000f55cc7",
+  "data/questions/friends.json": "dd7bbba68f40ee3b",
+  "data/questions/general.json": "7e80c800efade9df",
+  "data/questions/geography.json": "4243ede3e02cb21c",
+  "data/questions/history.json": "814624c2f14f679e",
+  "data/questions/music.json": "e95ec6b41b074d10",
+  "data/questions/mythology-religion.json": "aa1239172254bb07",
+  "data/questions/science-technology.json": "0de0dfaf92b8ddbb",
+  "data/questions/space-astronomy.json": "bc015e85154b3cfc",
+  "data/questions/sports.json": "3b72d8b4b4153dd9",
   "data/questions/tv-catchphrases.json": "d77319e8a08e4d77",
   "data/questions/world-cultures.json": "c37619ce207dcb59"
 };

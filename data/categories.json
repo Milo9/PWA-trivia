@@ -3,11 +3,11 @@
     "id": "friends",
     "name": "Friends",
     "file": "questions/friends.json",
-    "questionCount": 870,
+    "questionCount": 869,
     "difficultyCounts": {
       "easy": 89,
       "medium": 209,
-      "tricky": 317,
+      "tricky": 316,
       "hard": 197,
       "expert": 58
     }
@@ -30,10 +30,10 @@
     "name": "History",
     "file": "questions/history.json",
     "dupeGroup": "general",
-    "questionCount": 1164,
+    "questionCount": 1166,
     "difficultyCounts": {
-      "easy": 181,
-      "medium": 268,
+      "easy": 182,
+      "medium": 269,
       "tricky": 288,
       "hard": 243,
       "expert": 184
@@ -44,12 +44,12 @@
     "name": "Geography",
     "file": "questions/geography.json",
     "dupeGroup": "general",
-    "questionCount": 1346,
+    "questionCount": 1349,
     "difficultyCounts": {
-      "easy": 262,
-      "medium": 371,
+      "easy": 263,
+      "medium": 374,
       "tricky": 380,
-      "hard": 256,
+      "hard": 255,
       "expert": 77
     }
   },
@@ -58,10 +58,10 @@
     "name": "Science & Technology",
     "file": "questions/science-technology.json",
     "dupeGroup": "general",
-    "questionCount": 1552,
+    "questionCount": 1554,
     "difficultyCounts": {
       "easy": 325,
-      "medium": 477,
+      "medium": 479,
       "tricky": 411,
       "hard": 244,
       "expert": 95
@@ -86,10 +86,10 @@
     "name": "Space & Astronomy",
     "file": "questions/space-astronomy.json",
     "dupeGroup": "general",
-    "questionCount": 992,
+    "questionCount": 991,
     "difficultyCounts": {
       "easy": 108,
-      "medium": 195,
+      "medium": 194,
       "tricky": 275,
       "hard": 246,
       "expert": 168
@@ -100,10 +100,10 @@
     "name": "Arts & Literature",
     "file": "questions/arts-literature.json",
     "dupeGroup": "general",
-    "questionCount": 1574,
+    "questionCount": 1578,
     "difficultyCounts": {
-      "easy": 220,
-      "medium": 338,
+      "easy": 221,
+      "medium": 341,
       "tricky": 401,
       "hard": 358,
       "expert": 257
@@ -128,11 +128,11 @@
     "name": "Music",
     "file": "questions/music.json",
     "dupeGroup": "general",
-    "questionCount": 1036,
+    "questionCount": 1039,
     "difficultyCounts": {
-      "easy": 203,
+      "easy": 205,
       "medium": 302,
-      "tricky": 232,
+      "tricky": 233,
       "hard": 200,
       "expert": 99
     }
@@ -142,11 +142,11 @@
     "name": "Sports",
     "file": "questions/sports.json",
     "dupeGroup": "general",
-    "questionCount": 547,
+    "questionCount": 551,
     "difficultyCounts": {
       "easy": 279,
-      "medium": 186,
-      "tricky": 69,
+      "medium": 189,
+      "tricky": 70,
       "hard": 12,
       "expert": 1
     }
@@ -170,10 +170,10 @@
     "name": "Mythology & Religion",
     "file": "questions/mythology-religion.json",
     "dupeGroup": "general",
-    "questionCount": 703,
+    "questionCount": 705,
     "difficultyCounts": {
       "easy": 152,
-      "medium": 153,
+      "medium": 155,
       "tricky": 139,
       "hard": 143,
       "expert": 116
@@ -198,11 +198,11 @@
     "name": "General Knowledge",
     "file": "questions/general.json",
     "dupeGroup": "general",
-    "questionCount": 1796,
+    "questionCount": 1799,
     "difficultyCounts": {
-      "easy": 480,
-      "medium": 398,
-      "tricky": 373,
+      "easy": 481,
+      "medium": 399,
+      "tricky": 374,
       "hard": 349,
       "expert": 196
     }
@@ -225,12 +225,12 @@
     "name": "Civics, Law & Economics",
     "file": "questions/civics-law-economics.json",
     "dupeGroup": "general",
-    "questionCount": 1230,
+    "questionCount": 1229,
     "difficultyCounts": {
       "easy": 41,
       "medium": 170,
       "tricky": 314,
-      "hard": 399,
+      "hard": 398,
       "expert": 306
     }
   },
