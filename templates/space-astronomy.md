@@ -17,6 +17,9 @@ ALREADY WELL COVERED: my bank has about 1,000 questions in this category, and th
 - Famous stars (Sirius, Polaris, Betelgeuse, Proxima Centauri) and the stellar life cycle
 - Cosmology basics (age of the universe, the cosmic microwave background, dark energy and dark matter, the name "Big Bang")
 - Telescopes (Hubble, James Webb, Kepler) and space stations
+- Definitions of basic terms (light-year, event horizon, habitable zone, quasar, solar wind, sunspots, eclipses), in either direction
+- What each planet is made of and looks like (atmospheres, rings, storms, ice, color, tilt), and Mars's two moons
+- What each well-known mission did or visited (Voyager, Cassini, Galileo, Juno, New Horizons, the asteroid sample returns)
 - Meteor showers' parent comets; Halley's Comet; Pluto's reclassification
 
 FINDING FACTS: use web search for every question, not memory alone. The facts everyone remembers first are the ones I already have. Prefer reliable references (encyclopedias, official sites, reputable publications) and put the page each fact came from in a "source" field.
@@ -49,6 +52,7 @@ Rules for each entry:
 - No hedge or joke options ("None of the above", "It's unclear"): every option is a real, specific, plausible answer.
 - Every wrong option must really be wrong for this question. A wrong option that is also true (a synonym, a second correct answer, the same thing under another name) is the most common bug.
 - Every question is a complete direct question ending in "?".
+- Keep questions short: one idea, about 20 words at most. No background facts the player does not need.
 
 Output just the JS file content, nothing else.
 ```

@@ -15,6 +15,9 @@ ALREADY WELL COVERED: my bank has about 1,200 questions in this category, and th
 - World War II code names, battles and turning points
 - Inventors and discoverers (printing press, telephone, penicillin, X-rays, the Web, cotton gin)
 - Ancient civilizations' best-known facts (cuneiform, Hammurabi, the Rosetta Stone, Tutankhamun, Sparta, Carthage, the Terracotta Army)
+- Famous disasters (shipwrecks, floods, fires, air crashes, oil spills, nuclear and chemical accidents)
+- Oddly named or tiny wars (the Emu War, the Pig War, the War of the Bucket)
+- How and where famous landmarks were built
 - Explorers and their voyages (Magellan, da Gama, Cook, Amundsen, Zheng He)
 
 FINDING FACTS: use web search for every question, not memory alone. The facts everyone remembers first are the ones I already have. Prefer reliable references (encyclopedias, official sites, reputable publications) and put the page each fact came from in a "source" field.
@@ -47,6 +50,7 @@ Rules for each entry:
 - No hedge or joke options ("None of the above", "It's unclear"): every option is a real, specific, plausible answer.
 - Every wrong option must really be wrong for this question. A wrong option that is also true (a synonym, a second correct answer, the same thing under another name) is the most common bug.
 - Every question is a complete direct question ending in "?".
+- Keep questions short: one idea, about 20 words at most. No background facts the player does not need.
 
 Output just the JS file content, nothing else.
 ```

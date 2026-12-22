@@ -221,14 +221,15 @@ Giveaway flags get a second look at the end of a `run`.
 
 Two runs can go side by side if they save different files and use different models. Every command that
 saves a shared `audit/` file refuses while another live run is saving it (`claim` in `run-log.js`; a new
-script that saves one must call it). On the same model the runner makes them take turns, so the second
+script that saves one must call it). `quality-read.json` is the exception: `quality-read.js` makes every
+save through `changeFile`, so a first read, second reads with different `--first-reader`s, a judge and
+`resolve` may all run at once; two reads of the same questions still refuse. On the same model the runner makes them take turns, so the second
 mostly times out; a run warns about that when it starts.
 
 **A judge on the flags** (`node scripts/quality-read.js judge --provider=claude --model=claude-sonnet-5-5`):
 a stronger model gives its verdict on every open flag, of every kind, and writes it onto the flag
 (`judge: {model, real, why}`). It drops nothing: you still settle each flag. `leads` and the dashboard
-show the verdict, judged-real flags first. It refuses to start while a read's process is alive, since
-both save `quality-read.json` (a read keeps saving after "finished", during its second look).
+show the verdict, judged-real flags first. It can run while a read is still going.
 `judge-exam --first=claude:claude-haiku-5-5` tests the whole chain on the exam. 2026-12-20: Haiku's
 first read 36/50 with 1 false alarm, after its own second look 34/1, after Sonnet's judgement 34/0
 ($0.04): the judge dropped no real flaw and every false alarm. On the bank it judged 272 flags for
@@ -240,6 +241,14 @@ verdict. Rewording made 9 new repeat pairs: run `repeats.js list` and `clash` af
 Of the 120 it doubted, 85 were fine but 35 still had a smaller real problem (a grammar slip, an
 option that contradicted the stem, a wrong premise such as friends-766), so read the doubted ones
 too; "doubted" isn't "fine". 4 more were cut as repeats once reworded.
+
+A second night, 2026-12-22: 334 flags on about 16,100 questions, from Nemotron and Gemini second reads. Sonnet
+judged 231 real and 103 doubted ($0.22); 218 of the 231 and 17 of the 103 were changed. About 20 were cut because
+the rewording showed that the bank already had the fact: before writing a new angle, search the bank for its key
+words and its answer. Two flags about something else hid a wrong fact (a quote given to the wrong character, a wrong
+year), so check the whole question, not just the flagged part. The fact rechecks of the same night: 234 leads, 31
+judged real, and only 15 of those needed a change, mostly a wrong option that could also be right; 17 of the 203
+doubted ones did too.
 
 **Combining cheap passes** (`node scripts/exam-combos.js`): every `exam` saves each question's
 verdict to `audit/exam-verdicts.jsonl` (first read as soon as it's done, final after the second look),

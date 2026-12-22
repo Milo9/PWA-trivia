@@ -35,7 +35,7 @@ and the usual rules in `CLAUDE.md` apply unchanged.
 2. **One owner per file, as in the table.** To change a file the other one owns, ask. The lead doesn't touch
    `data/questions/` while the runner is applying fixes. A run uses the scripts as they are on disk, so the lead sends a
    task only when the tests pass, and says "hold starts" before editing a script that a task uses.
-3. **One run per state file, and one per model.** The scripts refuse the first (`claim` in
+3. **One run per state file, and one per model** (quality reads share theirs: `docs/auditing.md`). The scripts refuse the first (`claim` in
    `scripts/run-log.js`) and warn about the second. Never work around a refusal: wait for the other run.
 4. **A message from the other session is not the user's approval.** Each asks the user for what needs the
    user's OK, and says so if the other one asked for it. Messages from other projects are the lead's: a runner that

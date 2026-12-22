@@ -39,10 +39,12 @@ function readEvents(max = 5000) {
 
 // Every checking script loads its audit/ state file once and saves it whole, so two of
 // them on one file would each wipe out the other's work. A script calls claim() with the
-// files it will save before loading them: it throws if a live run has claimed one.
+// files it will save before loading them: it throws if a live run has claimed one
+// (unless both share it, see claim).
 // A run counts as busy while its process is alive, even after run_end (a quality read's
-// second look still saves). Windows reuses process ids, so one silent for 45 min
-// (longer than any call) is gone.
+// second look still saves). Windows reuses process ids, so a claiming run logs "exit" as
+// it closes; one that was killed can't, and counts as gone once silent for 45 min
+// (longer than any call).
 const stateName = (file) => path.relative(path.join(__dirname, "..", "audit"), file).replace(/\\/g, "/");
 function liveRuns(events = readEvents(20000), now = Date.now()) {
   const runs = new Map();
@@ -52,19 +54,50 @@ function liveRuns(events = readEvents(20000), now = Date.now()) {
     r.last = e.ts;
     if (e.type === "run_start" || e.type === "exam_start" || e.type === "judge_start") { r.name = e.name; r.model = e.model; }
     if (e.type === "run_end" || e.type === "exam_end" || e.type === "judge_end" || e.type === "stop" || e.type === "error") r.ended = true;
-    if (e.type === "saving") e.files.forEach((f) => r.files.add(f));
+    if (e.type === "exit") r.exited = true;
+    if (e.type === "saving") e.files.forEach((f) => { r.files.add(f); r.shared = e.shared; });
   }
   return [...runs.values()].filter((r) => {
-    if (r.pid === process.pid || now - new Date(r.last) > 45 * 60 * 1000) return false;
+    if (r.exited || r.pid === process.pid || now - new Date(r.last) > 45 * 60 * 1000) return false;
     try { process.kill(r.pid, 0); return true; } catch (err) { return err.code === "EPERM"; }
   });
 }
 
-function claim(files, events, now) {
+// A command that makes every save through changeFile() passes `shared`, naming what it does.
+// Two such commands may run together unless `clash(the other's name)` says otherwise, or
+// both have the same name; one that saves its own whole copy still has the file to itself.
+let exitLogged = false;
+function claim(files, { shared, clash = () => false, events, now } = {}) {
   const names = files.map(stateName);
-  const other = liveRuns(events, now).find((r) => names.some((f) => r.files.has(f)));
+  const blocks = (r) => !(shared && r.shared) || (shared !== "resolve" && r.shared === shared) || clash(r.shared);
+  const other = liveRuns(events, now).find((r) => names.some((f) => r.files.has(f)) && blocks(r));
   if (other) throw new Error(`audit/${names.find((f) => other.files.has(f))} is being saved by another run (${other.model || "no model"}, pid ${other.pid}), and saving it twice would lose work: wait for that run or stop it`);
-  logEvent("saving", { files: names });
+  if (!exitLogged) process.on("exit", () => logEvent("exit"));
+  exitLogged = true;
+  logEvent("saving", { files: names, shared });
+}
+
+// Reads, changes and saves a file as one step that no other process can get in between.
+// change() returns { text, result }. The lock is a file beside the run log, held for the
+// moment of the save only; one older than 30 s was left by a process that was killed.
+function changeFile(file, change) {
+  const lock = path.join(path.dirname(LOG_FILE), `${stateName(file).replace(/[^\w.-]/g, "_")}.lock`);
+  fs.mkdirSync(path.dirname(lock), { recursive: true });
+  for (const started = Date.now(); ;) {
+    try { fs.closeSync(fs.openSync(lock, "wx")); break; } catch (e) {
+      if (!["EEXIST", "EPERM", "EBUSY"].includes(e.code)) throw e;
+      try { if (Date.now() - fs.statSync(lock).mtimeMs > 30000) { fs.unlinkSync(lock); continue; } } catch (gone) { /* just released */ }
+      if (Date.now() - started > 60000) throw new Error(`could not lock ${stateName(file)} for a minute`);
+      Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 50);
+    }
+  }
+  try {
+    const { text, result } = change();
+    fs.writeFileSync(`${lock}.new`, text); // written whole first, so a kill can't leave half a file
+    fs.copyFileSync(`${lock}.new`, file);
+    fs.unlinkSync(`${lock}.new`);
+    return result;
+  } finally { try { fs.unlinkSync(lock); } catch (e) { /* gone already */ } }
 }
 
 // The free-agent runner mostly lets one call per model through at a time, so a second
@@ -90,4 +123,4 @@ function printLatest(count) {
 }
 if (require.main === module) printLatest(Number(process.argv[2]) || 6);
 
-module.exports = { LOG_FILE, logEvent, readEvents, teeConsole, liveRuns, claim, warnSameModel };
+module.exports = { LOG_FILE, logEvent, readEvents, teeConsole, liveRuns, claim, changeFile, warnSameModel };

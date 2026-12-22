@@ -33,7 +33,7 @@ const fs = require("fs");
 const path = require("path");
 const { askModel, tooBig, useProvider, currentProvider, loadQuestions, onlyPublic, idsFrom, sha, today, shownOptions, contentHash } = require("./second-opinion.js");
 const { qualityLeads } = require("./quality-leads.js");
-const { logEvent, teeConsole, claim, warnSameModel } = require("./run-log.js");
+const { logEvent, teeConsole, claim, changeFile, warnSameModel } = require("./run-log.js");
 
 const AUDIT_DIR = path.join(__dirname, "..", "audit");
 const STATE_FILE = path.join(AUDIT_DIR, "quality-read.json");
@@ -151,7 +151,7 @@ async function judgeBatch(flagged, { onUsage, ask = askModel } = {}) {
 
 // The judge's verdict on each open lead it hasn't judged, for leads on questions still as they were read.
 async function judge({ limit }) {
-  claim([STATE_FILE]);
+  claim([STATE_FILE], { shared: "judge" });
   const state = loadState(), byId = new Map(onlyPublic(loadQuestions()).map((q) => [q.id, q])), model = who();
   const todo = Object.entries(state.leads).filter(([id, l]) => !(l.judge && l.judge.model === model) && byId.has(id) && readAsIs(state, byId.get(id))).slice(0, limit);
   const usage = {}, tally = { real: 0, doubted: 0 }, kinds = {};
@@ -161,17 +161,19 @@ async function judge({ limit }) {
     const part = todo.slice(i, i + CONFIRM_BATCH);
     const results = await announced(`judging flags ${i + 1}-${i + part.length} of ${todo.length}`, part.length,
       () => judgeBatch(part.map(([id, l]) => ({ q: byId.get(id), ...l })), { onUsage: (u) => { for (const k in u) usage[k] = (usage[k] || 0) + u[k]; } }));
-    part.forEach(([, lead], j) => {
-      lead.judge = { model, real: results[j].real, why: results[j].why, date: today() };
+    changeState((now) => part.forEach(([id, lead], j) => {
+      // Settled or read again while the judge was thinking: its verdict is about another flag.
+      if (sameLead(now.leads[id], lead)) now.leads[id].judge = { model, real: results[j].real, why: results[j].why, date: today() };
       tally[results[j].real ? "real" : "doubted"]++;
       const k = (kinds[lead.flaw] ??= { real: 0, doubted: 0 }); k[results[j].real ? "real" : "doubted"]++;
-    });
-    saveState(state);
+    }));
     console.log(`  ${i + part.length}/${todo.length} | ${tally.real} real, ${tally.doubted} doubted so far${usage.usd ? ` | $${usage.usd.toFixed(4)} so far` : ""}`);
   }
   console.log(`Judged ${todo.length}: ${tally.real} real, ${tally.doubted} doubted. By kind: ${Object.entries(kinds).map(([k, v]) => `${k} ${v.real} real / ${v.doubted} doubted`).join(", ")}`);
   logEvent("judge_end", { ...currentProvider(), judged: todo.length, ...tally, kinds, usd: usage.usd || 0 });
 }
+
+const sameLead = (a, b) => !!a && a.flaw === b.flaw && a.note === b.note;
 
 // Second look at every lead that hasn't had one; dropped leads stay on record.
 async function confirm() {
@@ -181,19 +183,25 @@ async function confirm() {
   for (let i = 0; i < todo.length; i += CONFIRM_BATCH) {
     const part = todo.slice(i, i + CONFIRM_BATCH);
     const results = await announced("second look at giveaway flags", part.length, () => confirmBatch(part.map(([id, l]) => ({ q: byId.get(id), ...l }))));
-    part.forEach(([id, lead], j) => {
+    changeState((now) => part.forEach(([id, seen], j) => {
+      const lead = now.leads[id];
+      if (!sameLead(lead, seen)) return;
       if (results[j].keep) { lead.confirmed = true; kept++; return; }
-      state.resolved.push({ id, ...lead, verdict: "dropped", why: results[j].why, date: today() });
-      delete state.leads[id]; dropped++;
-    });
-    saveState(state);
+      now.resolved.push({ id, ...lead, verdict: "dropped", why: results[j].why, date: today() });
+      delete now.leads[id]; dropped++;
+    }));
   }
   console.log(`Second look: ${kept} kept, ${dropped} dropped`);
   if (todo.length) logEvent("confirm", { kept, dropped });
 }
 
 const loadState = () => (fs.existsSync(STATE_FILE) ? JSON.parse(fs.readFileSync(STATE_FILE, "utf8")) : { checked: {}, leads: {}, resolved: [] });
-const saveState = (state) => fs.writeFileSync(STATE_FILE, JSON.stringify(state, null, 1) + "\n");
+// Several runs may save this file at once (a read per model, a judge, resolve), so nobody
+// saves a copy loaded earlier: each change is made to the file as it stands at that moment.
+const changeState = (change) => changeFile(STATE_FILE, () => {
+  const state = loadState(), result = change(state);
+  return { text: JSON.stringify(state, null, 1) + "\n", result };
+});
 const readAsIs = (state, q) => (state.checked[q.id] || "").startsWith(`${contentHash(q)} v${CHECKLIST_VERSION} `);
 // A second read (--reread) by a different model, kept apart in state.reread so
 // the first reader stays on record. It skips questions this model read first.
@@ -204,7 +212,9 @@ const wantsRead = (state, q, reread, onlyAfter) =>
     : !readAsIs(state, q);
 
 async function run({ limit, category, ids, reread, onlyAfter }) {
-  claim([STATE_FILE]);
+  // Two runs that could pick the same questions would only repeat each other.
+  claim([STATE_FILE], { shared: reread ? `second read after ${onlyAfter || "any"}` : "first read",
+    clash: (other) => (reread ? other === "second read after any" || (!onlyAfter && other.startsWith("second read")) : false) });
   warnSameModel(currentProvider());
   const state = loadState();
   const open = onlyPublic(loadQuestions())
@@ -233,7 +243,7 @@ async function run({ limit, category, ids, reread, onlyAfter }) {
       if (tooBig(e)) { console.error(`  ${e.message}: ${batch.length} left unread`); logEvent("skip", { size: batch.length, reason: e.message }); skipped += batch.length; continue; }
       console.error(`Stopped, progress saved: ${e.message}`); logEvent("stop", { reason: e.message, kind: e.kind }); process.exitCode = 1; break;
     }
-    batch.forEach((q, j) => {
+    changeState((state) => batch.forEach((q, j) => {
       const stamp = `${contentHash(q)} v${CHECKLIST_VERSION} ${today()} ${model}`;
       if (reread) {
         // Keep an open flag from the first read; the second read only adds.
@@ -244,8 +254,7 @@ async function run({ limit, category, ids, reread, onlyAfter }) {
       state.checked[q.id] = stamp;
       delete state.leads[q.id];
       if (results[j].flaw !== "none") { state.leads[q.id] = results[j]; flagged++; }
-    });
-    saveState(state);
+    }));
     done += batch.length;
     for (const k in used) tokens[k] += used[k];
     const mine = results.filter((x) => x.flaw !== "none");
@@ -278,14 +287,15 @@ function printLeads({ flaw, limit }) {
 
 function resolveLeads(verdict, ids) {
   if (!["real", "false"].includes(verdict) || !ids.length) throw new Error("usage: resolve <real|false> <id> [<id> ...]");
-  claim([STATE_FILE]);
-  const state = loadState(), missing = ids.filter((id) => !state.leads[id]);
-  if (missing.length) throw new Error(`no lead for ${missing.join(", ")}`);
-  for (const id of ids) {
-    state.resolved.push({ id, ...state.leads[id], verdict, date: today() });
-    delete state.leads[id];
-  }
-  saveState(state);
+  claim([STATE_FILE], { shared: "resolve" });
+  changeState((state) => {
+    const missing = ids.filter((id) => !state.leads[id]);
+    if (missing.length) throw new Error(`no lead for ${missing.join(", ")}`);
+    for (const id of ids) {
+      state.resolved.push({ id, ...state.leads[id], verdict, date: today() });
+      delete state.leads[id];
+    }
+  });
 }
 
 // audit/exam.json holds real past flaws ("bad") with their repaired twins
@@ -423,7 +433,7 @@ async function main() {
   const limit = Number(flag("limit") || (command === "run" ? 500 : 50));
   if (!Number.isInteger(limit) || limit < 1) throw new Error("--limit must be a positive whole number");
   if (command === "run") await run({ limit, category: flag("category"), ids: idsFrom(flag), reread: rest.includes("--reread") || !!flag("first-reader"), onlyAfter: flag("first-reader") });
-  else if (command === "confirm") { claim([STATE_FILE]); await confirm(); }
+  else if (command === "confirm") { claim([STATE_FILE], { shared: "confirm" }); await confirm(); }
   else if (command === "judge") await judge({ limit: Number(flag("limit") || 100000) });
   else if (command === "judge-exam") await judgeExam(rest.find((x) => x.startsWith("--first="))?.slice(8));
   else if (command === "leads") printLeads({ flaw: flag("flaw"), limit });

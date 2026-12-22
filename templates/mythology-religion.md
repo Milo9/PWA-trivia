@@ -46,6 +46,7 @@ Rules for each entry:
 - No hedge or joke options ("None of the above", "It's unclear"): every option is a real, specific, plausible answer.
 - Every wrong option must really be wrong for this question. A wrong option that is also true (a synonym, a second correct answer, the same thing under another name) is the most common bug.
 - Every question is a complete direct question ending in "?".
+- Keep questions short: one idea, about 20 words at most. No background facts the player does not need.
 
 Output just the JS file content, nothing else.
 ```

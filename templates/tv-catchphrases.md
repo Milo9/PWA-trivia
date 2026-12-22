@@ -55,6 +55,7 @@ Rules for each entry:
 - No hedge or joke options ("None of the above", "It's unclear"): every option is a real, specific, plausible answer.
 - Every wrong option must really be wrong for this question. A wrong option that is also true (a synonym, a second correct answer, the same thing under another name) is the most common bug.
 - Every question is a complete direct question ending in "?".
+- Keep questions short: one idea, about 20 words at most. No background facts the player does not need.
 - All 4 options are real TV show titles from a similar era and genre as the answer (a 1970s sitcom's wrong options are other 1970s sitcoms; a cartoon's are other cartoons).
 - Never use a spinoff, parent show or show sharing characters with the answer as a wrong option (Cheers/Frasier, Happy Days/Mork & Mindy, Family Guy/American Dad!).
 - Write "…" (one character) rather than three periods for a trailing-off quote.

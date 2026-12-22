@@ -55,6 +55,8 @@ test("rechecks: due a year after the last look, and again at once if edited", ()
   const q = { ...make(1), question: "As of 2026, who holds the record?" }, h = contentHash(q);
   assert.ok(H.isTimeSensitive(q));
   assert.ok(!H.isTimeSensitive({ ...q, question: "As of 2026, which letter is a single dot in Morse code?" }));
+  assert.ok(!H.isTimeSensitive({ ...q, question: "A transformer only works with which kind of electric current?" }));
+  assert.ok(H.isTimeSensitive({ ...q, question: "Who is the current record holder?" }));
   const state = { checked: { [q.id]: `${h} 2026-12-01 m` } };
   assert.equal(H.recheckDue(q, {}, state), "2027-12-01");
   assert.equal(H.recheckDue(q, { [q.id]: `${h} 2027-06-01` }, state), "2028-05-31");
@@ -109,12 +111,44 @@ test("two runs can't save the same state file, but a reused process id doesn't b
   const file = (name) => path.join(__dirname, "..", "audit", name);
   const now = Date.now(), at = (min) => new Date(now - min * 60000).toISOString();
   const run = (min) => [{ ts: at(min), run: "a", pid: process.ppid, type: "saving", files: ["quality-read.json"] }];
-  const tryIt = (name, events) => () => claim([file(name)], events, now);
+  const tryIt = (name, events) => () => claim([file(name)], { events, now });
   assert.throws(tryIt("quality-read.json", run(5)), /another run/);
   assert.throws(tryIt("quality-read.json", [...run(90), { ts: at(5), run: "a", pid: process.ppid, type: "batch" }]), /another run/);
   assert.doesNotThrow(tryIt("quality-read.json", run(90))); // silent too long: the id is someone else's now
+  assert.doesNotThrow(tryIt("quality-read.json", [...run(5), { ts: at(4), run: "a", pid: process.ppid, type: "exit" }])); // closed: the id is someone else's now
   assert.doesNotThrow(tryIt("dupe-hunt.json", run(5))); // another file
   assert.doesNotThrow(tryIt("fact-recheck/quality-read.json", run(5))); // same name, another folder
+});
+
+test("commands that share a state file may run together, but not two doing the same reads", () => {
+  const { claim } = require("../scripts/run-log.js");
+  const file = path.join(__dirname, "..", "audit", "quality-read.json"), now = Date.now();
+  const other = (shared) => [{ ts: new Date(now).toISOString(), run: "a", pid: process.ppid, type: "saving", files: ["quality-read.json"], shared }];
+  const tryIt = (mine, theirs, clash) => () => claim([file], { shared: mine, clash, events: other(theirs), now });
+  assert.doesNotThrow(tryIt("second read after A", "second read after B"));
+  assert.doesNotThrow(tryIt("resolve", "judge"));
+  assert.doesNotThrow(tryIt("resolve", "resolve"));
+  assert.throws(tryIt("second read after A", "second read after A"), /another run/);
+  assert.throws(tryIt("second read after A", "second read after any", (o) => o === "second read after any"), /another run/);
+  assert.throws(tryIt("resolve", undefined), /another run/); // the other saves its own whole copy
+  assert.throws(tryIt(undefined, "judge"), /another run/);
+});
+
+test("many processes changing one file at once lose nothing", async () => {
+  const dir = fs.mkdtempSync(path.join(require("os").tmpdir(), "lock-")), target = path.join(dir, "n.json");
+  fs.writeFileSync(target, "[]");
+  const script = `const {changeFile}=require(${JSON.stringify(path.join(__dirname, "..", "scripts", "run-log.js"))}),fs=require("fs"),f=${JSON.stringify(target)};
+    for(let i=0;i<25;i++)changeFile(f,()=>{const a=JSON.parse(fs.readFileSync(f,"utf8"));a.push(process.pid+"-"+i);return{text:JSON.stringify(a)}})`;
+  await Promise.all(Array.from({ length: 6 }, () => new Promise((resolve, reject) => require("child_process").execFile(process.execPath, ["-e", script],
+    { env: { ...process.env, RUN_LOG: path.join(dir, "runs.jsonl") } }, (e) => (e ? reject(e) : resolve())))));
+  assert.equal(new Set(JSON.parse(fs.readFileSync(target, "utf8"))).size, 150);
+});
+
+test("a run that claimed a file logs its exit, even when it fails", () => {
+  const log = path.join(fs.mkdtempSync(path.join(require("os").tmpdir(), "runlog-")), "runs.jsonl");
+  const script = `require(${JSON.stringify(path.join(__dirname, "..", "scripts", "run-log.js"))}).claim([${JSON.stringify(path.join(__dirname, "..", "audit", "x.json"))}]); process.exit(1)`;
+  require("child_process").spawnSync(process.execPath, ["-e", script], { env: { ...process.env, RUN_LOG: log } });
+  assert.deepEqual(fs.readFileSync(log, "utf8").trim().split("\n").map((l) => JSON.parse(l).type), ["saving", "exit"]);
 });
 
 test("every command that saves a shared state file claims it first", () => {

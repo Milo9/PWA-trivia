@@ -7,6 +7,8 @@ TOPIC: Music: musicians, composers, genres, songs, albums, instruments, and the 
 
 COUNT: 125 questions.
 
+Never quote a lyric or describe a song in a way that contains its title. At most 10 questions may ask which song a lyric is from.
+
 No deep album tracks from niche genres: stick to songs and albums a casual listener has heard of.
 
 ALREADY WELL COVERED: my bank has about 1,000 questions in this category, and these themes are thoroughly covered. Pick facts outside them, and never a more obscure version of the same fact:
@@ -17,6 +19,7 @@ ALREADY WELL COVERED: my bank has about 1,000 questions in this category, and th
 - Instrument counts and inventors (strings on a violin, keys on a piano, trumpet valves, the saxophone)
 - Where a genre was born (reggae, house, heavy metal)
 - Famous producers of landmark albums
+- Which hit contains a famous lyric, for the best-known rock and pop songs
 
 FINDING FACTS: use web search for every question, not memory alone. The facts everyone remembers first are the ones I already have. Prefer reliable references (encyclopedias, official sites, reputable publications) and put the page each fact came from in a "source" field.
 
@@ -48,6 +51,7 @@ Rules for each entry:
 - No hedge or joke options ("None of the above", "It's unclear"): every option is a real, specific, plausible answer.
 - Every wrong option must really be wrong for this question. A wrong option that is also true (a synonym, a second correct answer, the same thing under another name) is the most common bug.
 - Every question is a complete direct question ending in "?".
+- Keep questions short: one idea, about 20 words at most. No background facts the player does not need.
 
 Output just the JS file content, nothing else.
 ```

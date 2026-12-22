@@ -153,6 +153,11 @@ quarter kept, most wrong facts). The usual reason to reject one is dullness, whi
 warnings: an exact quote can still be a wrong fact, because the article is wrong, and the vetting judge
 dismissed a flag that was right.
 
+**Which model** (600 drafts read, 2026-12-22): `qwen/qwen4-35b-a3b` on NVIDIA kept 45%, with no daily limit seen, about a
+minute per subject. `gemma-4-31b-it` kept about half but is often busy. `nvidia/nemotron-3.5-super-vl:free` on OpenRouter kept 30%
+(50 calls a day). `openai/gpt-oss-120b` kept 15%, mostly too obscure: skip it. Familiar everyday subjects (toys, food,
+superstitions, road signs) gave the best questions and almost no repeats. Before a run, check the model's allowance left today.
+
 ## Finding what to draft next
 
 `npm run analyze` reports difficulty balance, correct-answer position bias,

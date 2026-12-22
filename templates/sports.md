@@ -20,6 +20,7 @@ ALREADY WELL COVERED: my bank has about 500 questions in this category, and thes
 - Olympic host cities: nearly every Summer and Winter Games from 1960 on
 - FIFA World Cup winners and hosts, the first World Cup, and other recent world-cup hosts
 - Which sport a famous film is about
+- Olympic ceremonies, traditions, and odd or new events
 - Idioms that come from sports (sticky wicket, below the belt, saved by the bell, throw in the towel, par for the course, out of left field)
 - Famous pop-culture athlete moments (Ali, Jordan's baseball detour, the Tyson ear bite, Kerri Strug, Billie Jean King vs. Bobby Riggs, Jackie Robinson)
 - Famous events and trophies (Boston Marathon, Daytona 500, Le Mans, the Iditarod, the America's Cup, the Masters at Augusta, Wimbledon's white dress code)
@@ -55,6 +56,7 @@ Rules for each entry:
 - No hedge or joke options ("None of the above", "It's unclear"): every option is a real, specific, plausible answer.
 - Every wrong option must really be wrong for this question. A wrong option that is also true (a synonym, a second correct answer, the same thing under another name) is the most common bug.
 - Every question is a complete direct question ending in "?".
+- Keep questions short: one idea, about 20 words at most. No background facts the player does not need.
 
 Output just the JS file content, nothing else.
 ```
