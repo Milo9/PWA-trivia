@@ -142,13 +142,13 @@
     "name": "Sports",
     "file": "questions/sports.json",
     "dupeGroup": "general",
-    "questionCount": 760,
+    "questionCount": 847,
     "difficultyCounts": {
-      "easy": 328,
-      "medium": 286,
-      "tricky": 114,
-      "hard": 27,
-      "expert": 5
+      "easy": 343,
+      "medium": 319,
+      "tricky": 135,
+      "hard": 41,
+      "expert": 9
     }
   },
   {
@@ -172,9 +172,9 @@
     "dupeGroup": "general",
     "questionCount": 945,
     "difficultyCounts": {
-      "easy": 158,
+      "easy": 157,
       "medium": 208,
-      "tricky": 223,
+      "tricky": 224,
       "hard": 215,
       "expert": 141
     }
@@ -211,10 +211,10 @@
     "id": "business-brands",
     "name": "Business & Brands",
     "file": "questions/business-brands.json",
-    "questionCount": 1849,
+    "questionCount": 1850,
     "difficultyCounts": {
       "easy": 157,
-      "medium": 252,
+      "medium": 253,
       "tricky": 436,
       "hard": 538,
       "expert": 466
