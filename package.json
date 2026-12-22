@@ -22,7 +22,9 @@
     "feedback-smoke": "node scripts/feedback-smoke.js",
     "feedback-pull": "node scripts/feedback-pull.js",
     "dashboard": "node scripts/dashboard.js",
-    "dashboard-watch": "node scripts/dashboard-watch.js"
+    "dashboard-watch": "node scripts/dashboard-watch.js",
+    "dashboard-check": "node scripts/dashboard-check.js",
+    "can-run": "node scripts/can-run.js"
   },
   "devDependencies": {
     "playwright": "^1.62.1"

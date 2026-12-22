@@ -283,6 +283,10 @@ one line per problem (page errors, NaN/undefined on the page, failed or stopped 
 for Claude Code's Monitor tool to watch. "Waiting to retry" lists models whose run stopped busy (503, 429) or out of its daily allowance in the last 24 h, with a countdown (busy: a suggested hour; a daily limit: the provider's reset); a row clears when that model next works. A local (LM Studio) run shows the loaded model, tokens and speed of the answer being written, and free RAM and card memory, in its card and the Output. `quality-read.js` logs its events to `~/.offline-trivia/runs.jsonl`
 (`scripts/run-log.js`); exam scores before 2026-12-21 were added to it from these notes.
 
+A run that ended with work left and no summary (stopped by hand, crashed) is listed there too, as "unfinished", for a day or until the same kind of run ends properly.
+After changing the page, run `npm run dashboard-check`: it draws a made-up log with two live runs, a failed one and a dead one, and checks that each shows and that the layout holds at 2560, 1920, 1400 and 430 px.
+`npm run can-run` lists each free model's calls left beside the work that is waiting.
+
 **Gemini instead of Codex:** add `--provider=gemini` (to `run`, `confirm` or `exam`). It
 goes through the local free-agent runner, kept outside this repo (its path is in
 `~/.offline-trivia/free-agent.txt`, its CONTRACT.md beside it; `free_agent.py usage` counts today's calls) with 150 questions a call, and records the model

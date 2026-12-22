@@ -108,4 +108,4 @@ if (require.main === module) {
   try { main(); } catch (e) { console.error(e.message); process.exit(1); }
 }
 
-module.exports = { isTimeSensitive, recheckDue, RECHECK_DAYS };
+module.exports = { isTimeSensitive, recheckDue, RECHECK_DAYS, loadChecks };

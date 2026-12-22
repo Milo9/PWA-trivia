@@ -82,7 +82,7 @@ as a background command: its end wakes you. Do this for every "wait" below.
 | What you see | What to do |
 |---|---|
 | Model busy (503, 429) | Wait an hour, then start it again, unless the lead said "hold starts". After three tries, tell the lead |
-| Daily allowance used up | Leave it until the reset shown on the dashboard |
+| Daily allowance used up | Leave that model until its reset. Run `npm run can-run`: if another free model the lead allowed for this task has calls left, carry on with it. If not, send the lead the list; never offer a paid run in its place |
 | "being saved by another run" | Wait for that run |
 | Timeouts | Check that no other run is using that model, then halve `--batch` once. Then ask |
 | A quiet run | Compare the current call with its time limit before calling it stuck |

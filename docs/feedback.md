@@ -116,6 +116,24 @@ results review, a rejected item not blocking the queue, dedup, and an
 offline launch under the real service worker. Screenshots go to
 `dev-screenshots/feedback/`.
 
+## Outside testers
+
+An outside tester (a person, or another AI) can't see the code, and learns only from what we send back.
+Give them this before each run:
+
+> Play the live app and report what you find. For each finding give:
+> 1. What you did, step by step, and what you expected.
+> 2. The exact words on the screen, copied, never from memory. For a question: its full text, all four options and the marked answer.
+> 3. A screenshot for anything about scoring, streaks, layout or colours.
+> 4. Your device, browser, window size and time zone, and the build number shown in the app.
+> 5. Which parts you saw, and which you are guessing.
+>
+> For a wrong answer, link a source. List what you tried that worked, too.
+
+Handling a report: save it to a file outside the repo first, so a `/clear` can't lose it. Check every finding against
+the code or the question data before fixing. **End with a reply note ready to paste, without being asked:** what was
+fixed, what was wrong and why, and how to test that better next time.
+
 ## Not built in v1
 
 - Anonymous Firebase Auth (Identity Toolkit REST `signUp` plus token

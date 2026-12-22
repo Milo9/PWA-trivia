@@ -111,22 +111,28 @@ function history() {
 
 const alive = (pid) => { try { process.kill(pid, 0); return true; } catch (e) { return e.code === "EPERM"; } };
 
-async function snapshot() {
+// The run log for the page, and which of its processes are still alive.
+function runsNow() {
   // Printed lines are most of the log: keep the newest 400 of them, and every other event.
   const all = readEvents(50000), outs = all.filter((e) => e.type === "out").slice(-400);
   const events = [...all.filter((e) => e.type !== "out"), ...outs].sort((a, b) => (a.ts < b.ts ? -1 : a.ts > b.ts ? 1 : 0));
-  const pids = [...new Set(events.filter((e) => e.type === "run_start" || e.type === "exam_start").map((e) => e.pid))];
-  const [local, gemini, openrouter, groq, claude, codex] = await Promise.all([cached("local", 5000, localState), cached("gemini", 30000, () => usage("gemini")), cached("openrouter", 30000, () => usage("openrouter")), cached("groq", 30000, () => usage("groq")),
+  // Every kind of start: a kind left out here shows as "no summary" while it is still working.
+  const pids = [...new Set(events.filter((e) => /_start$/.test(e.type)).map((e) => e.pid))];
+  return { events, alive: Object.fromEntries(pids.map((p) => {
+    // Windows reuses process ids: a run silent for over 45 min (longer than any call's time limit) is gone.
+    const last = events.filter((e) => e.pid === p).pop();
+    return [p, alive(p) && !!last && Date.now() - new Date(last.ts) < 45 * 60 * 1000];
+  })) };
+}
+
+async function snapshot() {
+  const [local, gemini, openrouter, groq, nvidia, claude, codex] = await Promise.all([cached("local", 5000, localState), cached("gemini", 30000, () => usage("gemini")), cached("openrouter", 30000, () => usage("openrouter")), cached("groq", 30000, () => usage("groq")), cached("nvidia", 30000, () => usage("nvidia")),
     cached("claude", 30000, () => usage("claude")), cached("codex", 120000, codexUsage)]);
   let cov;
   try { cov = coverage(); } catch (e) { cov = { error: e.message }; }
   let hist;
   try { hist = history(); } catch (e) { hist = { error: e.message }; }
-  return { now: new Date().toISOString(), log: LOG_FILE, events, alive: Object.fromEntries(pids.map((p) => {
-    // Windows reuses process ids: a run silent for over 45 min (longer than any call's time limit) is gone.
-    const last = events.filter((e) => e.pid === p).pop();
-    return [p, alive(p) && !!last && Date.now() - new Date(last.ts) < 45 * 60 * 1000];
-  })), usage: { local, gemini, openrouter, groq, claude, codex }, coverage: cov, history: hist };
+  return { now: new Date().toISOString(), log: LOG_FILE, ...runsNow(), usage: { local, gemini, openrouter, groq, nvidia, claude, codex }, coverage: cov, history: hist };
 }
 
 const server = http.createServer(async (req, res) => {
@@ -147,4 +153,4 @@ if (require.main === module) {
   server.listen(PORT, "localhost", () => console.log(`Dashboard: http://localhost:${PORT}  (Ctrl+C to stop)`));
 }
 
-module.exports = { snapshot, server };
+module.exports = { snapshot, runsNow, coverage, history, server };

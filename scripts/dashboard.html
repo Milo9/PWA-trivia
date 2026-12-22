@@ -33,13 +33,16 @@
   @media (max-width: 1399px) { #history, #usage { grid-column: 1 / -1; } }
   @media (min-width: 1400px) { .chk td:not([colspan]):first-child, .chk td:last-child:not([colspan]) { min-width: 150px; } }
   #flags:empty { display: none; }
-  .boards { display: grid; grid-template-columns: repeat(auto-fit, minmax(560px, 1fr)); gap: 22px; }
+  .boards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(560px, 100%), 1fr)); gap: 22px; }
   .chk td { vertical-align: middle; } .chk .what { color: var(--dim); font-size: 12px; }
   .cov { display: flex; align-items: center; gap: 8px; } .cov .bar { flex: 1; min-width: 60px; }
   svg text { fill: var(--dim); font-size: 11px; }
   .nowrap { white-space: nowrap; }
   section { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; min-width: 0; }
   .wide { grid-column: 1 / -1; }
+  /* A wide table scrolls in its own box on a narrower screen. Not on a wide one: a scrolling box counts as
+     0 tall in the grid, and the output column's height then opens an empty band between the others. */
+  @media (max-width: 1899px) { #checks, #exams, #timeline, #usage, #timers { overflow-x: auto; scrollbar-width: thin; scrollbar-color: var(--line) transparent; } }
   @media (max-width: 1000px) { main { grid-template-columns: 1fr; } }
   .status { padding: 3px 10px; border-radius: 99px; font-weight: 600; font-size: 12px; border: 1px solid var(--line); color: var(--dim); }
   .status.live { border-color: var(--blue); color: var(--blue); }
@@ -192,16 +195,24 @@ function retryAt(name, text, ts, daily, s) {
   if (reset) return new Date(reset).toISOString();
   const d = new Date(ts); d.setHours(24, 0, 0, 0); return d.toISOString(); // no reset known: local midnight
 }
+// Runs of the last day that ended without a summary (stopped by hand, crashed, or the PC restarted)
+// with work left. A row clears when a later run of the same kind ends properly.
+const leftOf = (r) => { const b = r.events.filter((e) => e.type === "batch").pop(); return (r.start?.todo || 0) - (b?.done || 0); };
+function unfinished(runs, s) {
+  return runs.filter((r, i) => r.start && !r.end && !r.problem && !isExam(r) && !isLive(r, s) && leftOf(r) > 0 && new Date(s.now) - new Date(r.start.ts) < 24 * 3600000
+    && !runs.slice(i + 1).some((x) => runName(x) === runName(r) && x.end));
+}
 const countdown = (until, now) => { const ms = new Date(until) - new Date(now); if (ms <= 0) return "now"; const m = Math.ceil(ms / 60000); return m < 60 ? `${m} min` : `${Math.floor(m / 60)} h ${m % 60} min`; };
 function renderTimers(runs, s) {
-  const waits = waitingOn(runs, s);
+  const waits = waitingOn(runs, s), dead = unfinished(runs, s);
   // A live run's own short retry, from its last printed line ("runner: HTTP 503, retrying in 30s").
   const retrying = runs.filter((r) => isLive(r, s)).map((r) => {
     const last = r.events.filter((e) => e.type === "out").pop(), m = last && last.text.match(/retrying in (\d+)\s*s/);
     return m ? { model: r.start?.model, at: last.ts, secs: +m[1], text: last.text.trim() } : null;
   }).filter(Boolean);
-  if (!waits.length && !retrying.length) return `<h2>Waiting to retry <span class="sub muted">· nothing: no model is busy or out of its allowance</span></h2>`;
+  if (!waits.length && !retrying.length && !dead.length) return `<h2>Waiting to retry <span class="sub muted">· nothing: no model is busy or out of its allowance</span></h2>`;
   const rows = [
+    ...dead.map((r) => `<tr><td>${esc(shortModel(r.start.model))} <span class="muted">${esc(r.start.name || "")}</span></td><td><span class="tag flag">unfinished</span></td><td class="muted">${kindOf(r)} started ${when(r.start.ts, s.now)} ended without a summary, ${n(leftOf(r))} left</td><td class="num">start it again</td></tr>`),
     ...retrying.map((w) => `<tr><td>${esc(shortModel(w.model))}</td><td><span class="tag note">retrying by itself</span></td><td class="muted">${esc(w.text)}</td><td class="num">${countdown(new Date(new Date(w.at).getTime() + w.secs * 1000).toISOString(), s.now)}</td></tr>`),
     ...waits.filter((w) => new Date(w.until) > new Date(s.now)).map((w) => `<tr><td>${esc(shortModel(w.model))} <span class="muted">${esc(w.name || "")}</span></td><td><span class="tag flag">${esc(w.why)}</span></td>` +
       `<td class="muted" title="${esc(w.text)}">stopped ${when(w.at, s.now)}${w.why === "busy" ? ` · retry suggested after ${BUSY_WAIT_MIN} min` : ""}</td>` +
@@ -209,7 +220,7 @@ function renderTimers(runs, s) {
   ];
   const ready = waits.filter((w) => new Date(w.until) <= new Date(s.now));
   const readyLine = ready.length ? `<p style="margin:${rows.length ? "10px" : "0"} 0 0"><b>Ready to retry:</b> ${ready.map((w) => `<span class="item" title="${esc(`${w.why}, stopped ${when(w.at, s.now)}: ${w.text}`)}">${esc(shortModel(w.model))} <span class="muted">${esc(w.name || "")}</span></span>`).join(" · ")}</p>` : "";
-  return `<h2>Waiting to retry <span class="sub muted">· runs that stopped on a busy model or a used-up allowance; a row clears when that model next works · hover for the message</span></h2>
+  return `<h2>Waiting to retry <span class="sub muted">· runs that stopped on a busy model or a used-up allowance, or ended with work left; a row clears when that model or kind of run next works · hover for the message</span></h2>
   ${rows.length ? `<table><tr><th>model</th><th>why</th><th></th><th class="num">retry in</th></tr>${rows.join("")}</table>` : ""}${readyLine}`;
 }
 
@@ -413,6 +424,11 @@ function renderUsage(u, s) {
       out.push(row(esc(m), n(v.calls), lim ? `${n(left)} / ${n(lim)}` : "?", lim ? left / lim : null, lim && left / lim < 0.2));
     });
   } else if (gq.error) out.push(group("Groq, free"), `<tr><td colspan="4" class="muted">${esc(gq.error)}</td></tr>`);
+  const nv = u.nvidia || {};
+  if (nv.models) {
+    out.push(group("NVIDIA, free · no daily limit published"));
+    Object.entries(nv.models).filter(([, v]) => v.calls > 0).sort((a, b) => b[1].calls - a[1].calls).slice(0, 5).forEach(([m, v]) => out.push(row(esc(shortModel(m)), n(v.calls), `<span class="muted">${n(v.ok)} answered</span>`, null)));
+  } else if (nv.error) out.push(group("NVIDIA, free"), `<tr><td colspan="4" class="muted">${esc(nv.error)}</td></tr>`);
   const sp = u.claude?.spend;
   if (sp) {
     const cap = (c, used) => (c ? `$${(c - used).toFixed(2)} / $${c}` : "no cap");
