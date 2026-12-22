@@ -220,7 +220,7 @@ binding constraint — that's the exception, not the default.
   on quoted lines and titles (`'I am not a crook'`, *Love Actually*) are
   false positives.
 - **`tv-catchphrases` (added 2026-09-23) asks for the show, and it overlaps
-  `catchphrases` on purpose.** The user's wife wanted quote→show matching,
+  `catchphrases` on purpose.** A player wanted quote→show matching,
   which `catchphrases` (mostly quote→character, with the show named in the
   stem) doesn't do. The two categories reuse many of the same famous quotes,
   so `tv-catchphrases` has no `dupeGroup`. Only same-format pairs, where an

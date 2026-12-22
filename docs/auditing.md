@@ -307,7 +307,7 @@ First real Helium run, 2026-12-20: 1,800 read in 15 calls, 20 flagged, 14 left a
 look, all real (0.8% of those read; Codex found 2%). Half were "as of" pins, the rest giveaways and
 one repeated option.
 `--provider=claude [--model=claude-haiku-5-5]` calls the Claude API through the free-agent runner, paid
-from the plan's monthly API credit (the runner's caps were lifted by 2026-12-21; the dashboard shows the spend). `--provider=claude-cli` calls Claude through the Claude Code command line
+from the plan's monthly API credit (the runner stops at $5 a day since 2026-12-21, with no monthly cap; the dashboard shows the spend). `--provider=claude-cli` calls Claude through the Claude Code command line
 (`claude -p`, no tools, from an empty folder, no saved session): it uses the plan's session allowance, about 75 s and 100K tokens (mostly thinking) per exam. `--provider=openrouter --model=<id>:free` uses OpenRouter's free models instead: 50 calls a day across
 all of them (UTC day), 80 questions a batch by default; "medium" effort is sent as "high", which
 GLM and Intellect need. First exam tries (2026-12-21 UTC): GLM 5.3 and Intellect 4 got "provider busy" (429 upstream), Nemotron 3.5
