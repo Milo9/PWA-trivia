@@ -62,8 +62,8 @@
     "difficultyCounts": {
       "easy": 325,
       "medium": 482,
-      "tricky": 424,
-      "hard": 264,
+      "tricky": 423,
+      "hard": 265,
       "expert": 101
     }
   },
@@ -142,11 +142,11 @@
     "name": "Sports",
     "file": "questions/sports.json",
     "dupeGroup": "general",
-    "questionCount": 625,
+    "questionCount": 676,
     "difficultyCounts": {
-      "easy": 294,
-      "medium": 220,
-      "tricky": 88,
+      "easy": 317,
+      "medium": 245,
+      "tricky": 91,
       "hard": 20,
       "expert": 3
     }
@@ -170,13 +170,13 @@
     "name": "Mythology & Religion",
     "file": "questions/mythology-religion.json",
     "dupeGroup": "general",
-    "questionCount": 879,
+    "questionCount": 878,
     "difficultyCounts": {
-      "easy": 173,
-      "medium": 221,
-      "tricky": 189,
-      "hard": 177,
-      "expert": 119
+      "easy": 156,
+      "medium": 198,
+      "tricky": 205,
+      "hard": 193,
+      "expert": 126
     }
   },
   {
