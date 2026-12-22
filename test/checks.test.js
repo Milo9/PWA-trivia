@@ -233,4 +233,5 @@ test("drafting from an article: public questions shown, bad entries dropped, res
 test("every category's template has the parts the drafting script borrows", () => {
   const { templateRules } = require("../scripts/draft-from-article.js");
   for (const c of JSON.parse(fs.readFileSync(path.join(__dirname, "..", "data", "categories.json"), "utf8"))) assert.ok(templateRules(c.id).length > 500, c.id);
+  assert.match(templateRules("sports"), /NO record-holder or stat questions/);
 });

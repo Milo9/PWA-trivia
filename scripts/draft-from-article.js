@@ -77,7 +77,9 @@ function alreadyAsked(words, bank) {
 function templateRules(category) {
   const t = fs.readFileSync(path.join(ROOT, "templates", `${category}.md`), "utf8").replace(/\r/g, "");
   const part = (from, to) => { const a = t.indexOf(from), b = t.indexOf(to, a); if (a < 0 || b < 0) throw new Error(`templates/${category}.md: no "${from}" part`); return t.slice(a, b).trim(); };
-  return [part("AUDIENCE:", "OUTPUT FORMAT"), part("Rules for each entry:", "Output just").split("\n").filter((l) => !/No "id"|"category" is/.test(l)).join("\n")].join("\n\n");
+  // Sports keeps its strictest rule in a part of its own, above the covered themes.
+  const casual = t.includes("CASUAL-AUDIENCE RULE") ? [part("CASUAL-AUDIENCE RULE", "ALREADY WELL COVERED")] : [];
+  return [...casual, part("\nAUDIENCE:", "OUTPUT FORMAT"), part("Rules for each entry:", "Output just").split("\n").filter((l) => !/No "id"|"category" is/.test(l)).join("\n")].join("\n\n");
 }
 
 function buildPrompt({ title, text, category, have, each }) {
