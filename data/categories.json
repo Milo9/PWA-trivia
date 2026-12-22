@@ -144,11 +144,11 @@
     "dupeGroup": "general",
     "questionCount": 847,
     "difficultyCounts": {
-      "easy": 343,
-      "medium": 319,
-      "tricky": 135,
-      "hard": 41,
-      "expert": 9
+      "easy": 319,
+      "medium": 291,
+      "tricky": 166,
+      "hard": 59,
+      "expert": 12
     }
   },
   {
@@ -170,11 +170,11 @@
     "name": "Mythology & Religion",
     "file": "questions/mythology-religion.json",
     "dupeGroup": "general",
-    "questionCount": 945,
+    "questionCount": 1001,
     "difficultyCounts": {
-      "easy": 157,
-      "medium": 208,
-      "tricky": 224,
+      "easy": 176,
+      "medium": 238,
+      "tricky": 231,
       "hard": 215,
       "expert": 141
     }
@@ -214,9 +214,9 @@
     "questionCount": 1850,
     "difficultyCounts": {
       "easy": 157,
-      "medium": 253,
+      "medium": 252,
       "tricky": 436,
-      "hard": 538,
+      "hard": 539,
       "expert": 466
     }
   },
