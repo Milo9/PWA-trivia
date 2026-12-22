@@ -249,6 +249,9 @@ words and its answer. Two flags about something else hid a wrong fact (a quote g
 year), so check the whole question, not just the flagged part. The fact rechecks of the same night: 234 leads, 31
 judged real, and only 15 of those needed a change, mostly a wrong option that could also be right; 17 of the 203
 doubted ones did too.
+The check of what that night shipped (718 new and edited questions, none of it judged by a paid model): 6 quality
+flags, 4 changed; 29 fact leads, 2 changed. Reading the related questions turned up two repeats that no check had
+flagged: a stem that named another question's answer, and the same term asked twice with the answer worded differently.
 
 **Combining cheap passes** (`node scripts/exam-combos.js`): every `exam` saves each question's
 verdict to `audit/exam-verdicts.jsonl` (first read as soon as it's done, final after the second look),

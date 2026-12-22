@@ -35,7 +35,7 @@ function loadChecks() {
   ];
 }
 
-const DATED = /\bas of\b|(?<!\belectric(al)? )\bcurrent(ly)?\b|\bmost recent\b|\blatest\b|\bto date\b/i;
+const DATED = /\bas of\b|(?<!\belectric(al)? )\bcurrent(ly)?\b(?! times)|\bmost recent\b|\blatest\b|\bto date\b/i;
 const isTimeSensitive = (q) => DATED.test(q.question) && !needlessAsOf(q);
 
 // "YYYY-MM-DD" a question is due for another look, or null if never looked up as it stands.

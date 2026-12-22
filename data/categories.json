@@ -20,8 +20,8 @@
     "difficultyCounts": {
       "easy": 34,
       "medium": 177,
-      "tricky": 232,
-      "hard": 242,
+      "tricky": 231,
+      "hard": 243,
       "expert": 194
     }
   },
@@ -32,11 +32,11 @@
     "dupeGroup": "general",
     "questionCount": 1245,
     "difficultyCounts": {
-      "easy": 186,
-      "medium": 300,
-      "tricky": 289,
-      "hard": 286,
-      "expert": 184
+      "easy": 184,
+      "medium": 288,
+      "tricky": 318,
+      "hard": 263,
+      "expert": 192
     }
   },
   {
@@ -46,10 +46,10 @@
     "dupeGroup": "general",
     "questionCount": 1347,
     "difficultyCounts": {
-      "easy": 262,
-      "medium": 370,
-      "tricky": 382,
-      "hard": 256,
+      "easy": 261,
+      "medium": 368,
+      "tricky": 384,
+      "hard": 257,
       "expert": 77
     }
   },
@@ -60,11 +60,11 @@
     "dupeGroup": "general",
     "questionCount": 1590,
     "difficultyCounts": {
-      "easy": 332,
-      "medium": 497,
-      "tricky": 420,
-      "hard": 246,
-      "expert": 95
+      "easy": 325,
+      "medium": 482,
+      "tricky": 422,
+      "hard": 260,
+      "expert": 101
     }
   },
   {
@@ -74,10 +74,10 @@
     "dupeGroup": "general",
     "questionCount": 1435,
     "difficultyCounts": {
-      "easy": 114,
-      "medium": 239,
-      "tricky": 377,
-      "hard": 458,
+      "easy": 113,
+      "medium": 238,
+      "tricky": 382,
+      "hard": 455,
       "expert": 247
     }
   },
@@ -88,11 +88,11 @@
     "dupeGroup": "general",
     "questionCount": 1008,
     "difficultyCounts": {
-      "easy": 112,
-      "medium": 204,
-      "tricky": 275,
-      "hard": 250,
-      "expert": 167
+      "easy": 111,
+      "medium": 201,
+      "tricky": 282,
+      "hard": 248,
+      "expert": 166
     }
   },
   {
@@ -102,11 +102,11 @@
     "dupeGroup": "general",
     "questionCount": 1583,
     "difficultyCounts": {
-      "easy": 222,
-      "medium": 341,
-      "tricky": 405,
-      "hard": 358,
-      "expert": 257
+      "easy": 219,
+      "medium": 339,
+      "tricky": 404,
+      "hard": 363,
+      "expert": 258
     }
   },
   {
@@ -116,11 +116,11 @@
     "dupeGroup": "general",
     "questionCount": 1473,
     "difficultyCounts": {
-      "easy": 557,
-      "medium": 492,
-      "tricky": 261,
-      "hard": 130,
-      "expert": 33
+      "easy": 550,
+      "medium": 489,
+      "tricky": 267,
+      "hard": 132,
+      "expert": 35
     }
   },
   {
@@ -130,11 +130,11 @@
     "dupeGroup": "general",
     "questionCount": 1099,
     "difficultyCounts": {
-      "easy": 221,
-      "medium": 333,
-      "tricky": 236,
+      "easy": 219,
+      "medium": 321,
+      "tricky": 244,
       "hard": 210,
-      "expert": 99
+      "expert": 105
     }
   },
   {
@@ -144,11 +144,11 @@
     "dupeGroup": "general",
     "questionCount": 623,
     "difficultyCounts": {
-      "easy": 298,
-      "medium": 225,
-      "tricky": 73,
-      "hard": 26,
-      "expert": 1
+      "easy": 294,
+      "medium": 220,
+      "tricky": 87,
+      "hard": 19,
+      "expert": 3
     }
   },
   {
@@ -158,11 +158,11 @@
     "dupeGroup": "general",
     "questionCount": 1416,
     "difficultyCounts": {
-      "easy": 206,
-      "medium": 364,
-      "tricky": 366,
-      "hard": 315,
-      "expert": 165
+      "easy": 202,
+      "medium": 358,
+      "tricky": 368,
+      "hard": 320,
+      "expert": 168
     }
   },
   {
@@ -172,10 +172,10 @@
     "dupeGroup": "general",
     "questionCount": 726,
     "difficultyCounts": {
-      "easy": 159,
-      "medium": 163,
-      "tricky": 143,
-      "hard": 144,
+      "easy": 151,
+      "medium": 157,
+      "tricky": 150,
+      "hard": 151,
       "expert": 117
     }
   },
@@ -184,13 +184,13 @@
     "name": "World Cultures & Languages",
     "file": "questions/world-cultures.json",
     "dupeGroup": "general",
-    "questionCount": 1463,
+    "questionCount": 1462,
     "difficultyCounts": {
-      "easy": 127,
-      "medium": 224,
-      "tricky": 366,
-      "hard": 457,
-      "expert": 289
+      "easy": 119,
+      "medium": 215,
+      "tricky": 376,
+      "hard": 464,
+      "expert": 288
     }
   },
   {
@@ -200,11 +200,11 @@
     "dupeGroup": "general",
     "questionCount": 1873,
     "difficultyCounts": {
-      "easy": 494,
-      "medium": 435,
-      "tricky": 392,
-      "hard": 356,
-      "expert": 196
+      "easy": 478,
+      "medium": 408,
+      "tricky": 388,
+      "hard": 379,
+      "expert": 220
     }
   },
   {
@@ -213,10 +213,10 @@
     "file": "questions/business-brands.json",
     "questionCount": 1841,
     "difficultyCounts": {
-      "easy": 162,
-      "medium": 258,
-      "tricky": 431,
-      "hard": 525,
+      "easy": 158,
+      "medium": 250,
+      "tricky": 434,
+      "hard": 534,
       "expert": 465
     }
   },
@@ -227,11 +227,11 @@
     "dupeGroup": "general",
     "questionCount": 1229,
     "difficultyCounts": {
-      "easy": 41,
-      "medium": 170,
-      "tricky": 314,
-      "hard": 398,
-      "expert": 306
+      "easy": 44,
+      "medium": 166,
+      "tricky": 320,
+      "hard": 397,
+      "expert": 302
     }
   },
   {
@@ -242,8 +242,8 @@
     "questionCount": 924,
     "difficultyCounts": {
       "easy": 327,
-      "medium": 379,
-      "tricky": 176,
+      "medium": 378,
+      "tricky": 177,
       "hard": 37,
       "expert": 5
     }
