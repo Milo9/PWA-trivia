@@ -153,6 +153,10 @@ quarter kept, most wrong facts). The usual reason to reject one is dullness, whi
 warnings: an exact quote can still be a wrong fact, because the article is wrong, and the vetting judge
 dismissed a flag that was right.
 
+For a TV show, give a fan-wiki page as the title: `friends.fandom.com/The One With The Embryos | friends`. The model
+then sees the show's own questions closest to the page's text, since episode titles rarely appear in them. The page's
+trivia comes first and its quotes last, because long pages are cut off.
+
 **Which model** (600 drafts read, 2026-12-22): `qwen/qwen4-35b-a3b` on NVIDIA kept 45%, with no daily limit seen, about a
 minute per subject. `gemma-4-31b-it` kept about half but is often busy. `nvidia/nemotron-3.5-super-vl:free` on OpenRouter kept 30%
 (50 calls a day). `openai/gpt-oss-120b` kept 15%, mostly too obscure: skip it. Familiar everyday subjects (toys, food,

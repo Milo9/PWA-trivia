@@ -11,6 +11,8 @@
 //   Article title | category id | extra search words, comma-separated (optional)
 // The words find our own questions on the subject ("Peafowl | animals-nature | peacock, peahen").
 // Check the counts it prints: a subject whose questions weren't found gets repeats.
+// For a TV show, a title like "friends.fandom.com/The One With The Embryos" reads that fan
+// wiki's page instead, and shows the show's own questions closest to the page's text.
 //
 // Progress is in <out>.progress.json: when the model is busy it stops, and the same
 // command carries on. Every entry keeps `source` and `evidence` (the article's own
@@ -50,7 +52,32 @@ async function wiki(params) {
   }
 }
 
+// A fan wiki has no plain-text extracts, so take the page's HTML and keep the prose.
+const FAN_PAGE = /^([a-z0-9-]+)\.fandom\.com\/(.+)$/;
+const FAN_SKIP = /^(cast|main cast|supporting cast|crew|credits|critics|reception|costume notes|goofs|gallery|stills|screenshots|photos|images|videos?|see also|references|external links|episode navigation|navigation)\b/i;
+// Long pages are cut off, so the trivia goes right after the introduction and the quotes last.
+const fanOrder = (part) => (!part.startsWith("== ") ? 0 : /^== (trivia|general|notes)\b/i.test(part) ? 1 : /^== quotes\b/i.test(part) ? 3 : 2);
+const ENTITIES = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", nbsp: " " };
+const entity = (m, e) => (e[0] === "#" ? String.fromCodePoint(e[1].toLowerCase() === "x" ? parseInt(e.slice(2), 16) : Number(e.slice(1))) : ENTITIES[e] ?? m);
+
+function fanText(html) {
+  const text = html.replace(/<(aside|table|style|script|figure|sup)\b[\s\S]*?<\/\1>/g, " ").replace(/<h[1-6][^>]*>([\s\S]*?)<\/h[1-6]>/g, "\n== $1 ==\n")
+    .replace(/<(br|\/p|\/li|\/div|\/dd)\b[^>]*>/g, "\n").replace(/<[^>]+>/g, "").replace(/&(#x?[0-9a-f]+|[a-z]+);/gi, entity);
+  return text.split(/\n(?=== )/).map((part) => part.trim()).filter((part) => !FAN_SKIP.test(part.replace(/^== /, "")))
+    .sort((a, b) => fanOrder(a) - fanOrder(b)).join("\n").replace(/[ \t\u00a0]+/g, " ").replace(/ ?\n[\n ]*/g, "\n").trim();
+}
+
+async function fanPage(site, title) {
+  const r = await fetch(`https://${site}.fandom.com/api.php?format=json&formatversion=2&` + new URLSearchParams({ action: "parse", prop: "text", redirects: 1, disableeditsection: 1, disabletoc: 1, page: title }), { headers: { "user-agent": "trivia-drafting/1.0" } });
+  if (!r.ok) throw new Error(`${site}.fandom.com answered ${r.status}: try again later`);
+  const { parse } = await r.json();
+  if (!parse) throw new Error(`no page called "${title}" on ${site}.fandom.com`);
+  return { title: parse.title, text: fanText(parse.text).slice(0, ARTICLE_LENGTH), source: `https://${site}.fandom.com/wiki/${encodeURIComponent(parse.title.replace(/ /g, "_"))}` };
+}
+
 async function article(title) {
+  const fan = title.match(FAN_PAGE);
+  if (fan) return fanPage(fan[1], fan[2]);
   const page = (await wiki({ action: "query", prop: "extracts", explaintext: 1, redirects: 1, titles: title })).query.pages[0];
   if (!page.extract) throw new Error(`no Wikipedia article called "${title}"`);
   if (/\bmay refer to:/.test(page.extract.slice(0, 300))) throw new Error(`"${title}" is a list of meanings: give the exact article title`);
@@ -61,7 +88,7 @@ function readTopics(text, categories) {
   const topics = text.split(/\r?\n/).map((l) => l.trim()).filter((l) => l && !l.startsWith("#")).map((l) => {
     const [title, category, words = ""] = l.split("|").map((s) => s.trim());
     if (!categories.has(category)) throw new Error(`"${l}": the category must be one of ${[...categories].join(", ")}`);
-    return { title, category, words: [title.replace(/ \(.*\)$/, ""), ...words.split(",").map((w) => w.trim()).filter(Boolean)] };
+    return { title, category, words: [title.replace(FAN_PAGE, "$2").replace(/ \(.*\)$/, ""), ...words.split(",").map((w) => w.trim()).filter(Boolean)] };
   });
   if (new Set(topics.map((t) => t.title)).size < topics.length) throw new Error("a subject is listed twice");
   return topics;
@@ -71,6 +98,15 @@ const mentions = (words) => new RegExp(`\\b(${words.map((w) => esc(plain(w))).jo
 function alreadyAsked(words, bank) {
   const re = mentions(words);
   return bank.filter((q) => re.test(plain(`${q.question} | ${q.answer}`)));
+}
+
+// A show's episode page shares no title with our questions on it, so go by the rare words they share.
+const rareWords = (s) => new Set(flat(s).split(" ").filter((w) => w.length > 3));
+function closest(text, questions, most) {
+  const lists = questions.map((q) => rareWords(`${q.question} ${q.answer}`)), count = new Map(), page = rareWords(text);
+  for (const l of lists) for (const w of l) count.set(w, (count.get(w) || 0) + 1);
+  return questions.map((q, i) => [[...lists[i]].reduce((t, w) => t + (page.has(w) ? Math.log(questions.length / count.get(w)) : 0), 0), q])
+    .filter(([score]) => score > 0).sort((a, b) => b[0] - a[0]).slice(0, most).map(([, q]) => q);
 }
 
 // The audience and entry rules come from the category's own template, so they can't drift apart.
@@ -124,12 +160,14 @@ async function draft({ topics, out, each, bank, state, ask = askModel, fetchArti
   log("run_start", { tool: "draft-from-article", ...currentProvider(), todo: todo.length });
   let done = 0, dropped = 0;
   for (const t of todo) {
-    const t0 = Date.now(), have = alreadyAsked(t.words, bank);
+    const t0 = Date.now(), fan = FAN_PAGE.test(t.title);
+    let have = fan ? [] : alreadyAsked(t.words, bank);
     // The rest of a long list would go unseen, and come back as repeats.
     if (have.length > MOST_SHOWN) console.log(`  ${t.title}: we have ${have.length} questions on it and only ${MOST_SHOWN} are shown; use a narrower subject or fewer words`);
     let page, results;
     try {
       page = await fetchArticle(t.title);
+      if (fan) have = closest(page.text, bank.filter((q) => q.category === t.category), MOST_SHOWN);
       console.log(`  Asking ${model}: ${t.title}, ${have.length} question(s) of ours on it, ${done} of ${todo.length} subjects done so far...`);
       results = await ask(buildPrompt({ ...page, category: t.category, have: have.slice(0, MOST_SHOWN), each }), { schema: SCHEMA, effort: "medium", onUsage: usage.add });
     } catch (e) {
@@ -141,7 +179,7 @@ async function draft({ topics, out, each, bank, state, ask = askModel, fetchArti
       const why = problem(q, page.text);
       if (why) { bad[why] = (bad[why] || 0) + 1; dropped++; continue; }
       questions.push({ category: t.category, difficulty: q.difficulty, question: q.question.trim(), options: shuffled(q), answer: q.answer,
-        source: `https://en.wikipedia.org/wiki/${encodeURIComponent(page.title.replace(/ /g, "_"))}`, evidence: q.evidence });
+        source: page.source || `https://en.wikipedia.org/wiki/${encodeURIComponent(page.title.replace(/ /g, "_"))}`, evidence: q.evidence });
     }
     state[t.title] = { model, date: new Date().toISOString().slice(0, 10), ours: have.length, dropped: bad, questions };
     const total = save(out, state, topics);
@@ -195,6 +233,6 @@ async function main() {
   else throw new Error("usage: draft-from-article.js run|suggest (see the top of this file)");
 }
 
-module.exports = { readTopics, alreadyAsked, templateRules, buildPrompt, problem, draft };
+module.exports = { readTopics, alreadyAsked, closest, fanText, templateRules, buildPrompt, problem, draft };
 
 if (require.main === module) main().catch((e) => { console.error(e.message); process.exit(1); });

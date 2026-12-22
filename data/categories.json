@@ -3,11 +3,11 @@
     "id": "friends",
     "name": "Friends",
     "file": "questions/friends.json",
-    "questionCount": 869,
+    "questionCount": 885,
     "difficultyCounts": {
-      "easy": 89,
-      "medium": 209,
-      "tricky": 316,
+      "easy": 92,
+      "medium": 219,
+      "tricky": 319,
       "hard": 197,
       "expert": 58
     }
@@ -16,11 +16,11 @@
     "id": "big-bang-theory",
     "name": "The Big Bang Theory",
     "file": "questions/big-bang-theory.json",
-    "questionCount": 879,
+    "questionCount": 893,
     "difficultyCounts": {
-      "easy": 34,
-      "medium": 177,
-      "tricky": 231,
+      "easy": 36,
+      "medium": 187,
+      "tricky": 233,
       "hard": 243,
       "expert": 194
     }
@@ -144,11 +144,11 @@
     "dupeGroup": "general",
     "questionCount": 945,
     "difficultyCounts": {
-      "easy": 368,
-      "medium": 336,
-      "tricky": 170,
-      "hard": 59,
-      "expert": 12
+      "easy": 334,
+      "medium": 327,
+      "tricky": 189,
+      "hard": 80,
+      "expert": 15
     }
   },
   {

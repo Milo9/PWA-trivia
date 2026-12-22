@@ -1,7 +1,7 @@
 // Stamped by scripts/stamp-version.js — do not edit by hand.
 // Changes automatically whenever app shell or question data changes,
 // which forces old cached data to be replaced next time we're online.
-const CACHE_VERSION = "v1-f2db50c8";
+const CACHE_VERSION = "v1-1bc3416b";
 
 // Per-file content hashes for everything CACHE_VERSION covers. Lets
 // precache() tell which files actually changed and copy the rest forward
@@ -15,17 +15,17 @@ const FILE_HASHES = {
   "feedback-queue.js": "0f9dff1864cd05b6",
   "app.js": "ee6527935ab18e04",
   "manifest.webmanifest": "0095442db9e18c94",
-  "version.json": "9828dfef2d6eab60",
-  "data/categories.json": "0ced48da0108e522",
+  "version.json": "1bc81ea8338a276f",
+  "data/categories.json": "0b6c2288354b84c2",
   "data/questions/animals-nature.json": "e72b9a6384dba117",
   "data/questions/arts-literature.json": "43b64f40501d33c5",
-  "data/questions/big-bang-theory.json": "bce7dd36cb4576ba",
+  "data/questions/big-bang-theory.json": "0dd4281e9682cea9",
   "data/questions/business-brands.json": "376193437010929b",
   "data/questions/catchphrases.json": "419b22b41b28e8a8",
   "data/questions/civics-law-economics.json": "f5e90f4a5f10702c",
   "data/questions/film-tv.json": "5aebd64b47f390d3",
   "data/questions/food-drink.json": "cc853d80dd9ddcb0",
-  "data/questions/friends.json": "067686e92f1d6418",
+  "data/questions/friends.json": "c9a44771fa7ee2e3",
   "data/questions/general.json": "18c1581344f5a8e9",
   "data/questions/geography.json": "6394a591269a183e",
   "data/questions/history.json": "b2beb94d12b49922",
@@ -33,7 +33,7 @@ const FILE_HASHES = {
   "data/questions/mythology-religion.json": "e0e7de9b85b7a773",
   "data/questions/science-technology.json": "d3473df3882e5f01",
   "data/questions/space-astronomy.json": "e8e52c35e6191c7d",
-  "data/questions/sports.json": "9fcdbd1aef88cd58",
+  "data/questions/sports.json": "d1dcccde42698365",
   "data/questions/tv-catchphrases.json": "d77319e8a08e4d77",
   "data/questions/world-cultures.json": "4886b21053a01197"
 };

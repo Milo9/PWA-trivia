@@ -230,6 +230,23 @@ test("drafting from an article: public questions shown, bad entries dropped, res
   } finally { for (const f of [out, out.replace(/\.js$/, ".progress.json")]) fs.rmSync(f, { force: true }); }
 });
 
+test("drafting from a fan wiki page: prose only, the show's own nearest questions, the page as source", async () => {
+  const D = require("../scripts/draft-from-article.js");
+  const html = "<aside>Box</aside><p>Ross buys a <b>sofa</b> &amp; can&#39;t turn it.</p><h2>Gallery</h2><p>Caption</p><h2>Quotes</h2><p>Pivot!</p><h2><span>Trivia</span></h2><ul><li>The sofa is cut in half.</li></ul>";
+  const text = D.fanText(html);
+  assert.equal(text, "Ross buys a sofa & can't turn it.\n== Trivia ==\nThe sofa is cut in half.\n== Quotes ==\nPivot!");
+  const bank = [["friends", "What does Ross shout while moving a sofa?", "Pivot"], ["friends", "What does Phoebe sing about?", "A cat"], ["general", "Which country invented the sofa?", "Unknown"]].map(([category, question, answer]) => ({ category, question, answer }));
+  assert.deepEqual(D.closest(text, bank.slice(0, 2), 5).map((q) => q.answer), ["Pivot"]);
+  const topics = D.readTopics("friends.fandom.com/The One With The Cop | friends", new Set(["friends"])), prompts = [], state = {};
+  const out = path.join(require("node:os").tmpdir(), `draft-fan-test-${process.pid}.js`), source = "https://friends.fandom.com/wiki/The_One_With_The_Cop";
+  try {
+    await D.draft({ topics, out, each: 5, bank, state, pause: 0, log: () => {}, fetchArticle: async () => ({ title: "The One With The Cop", text, source }),
+      ask: async (p) => { prompts.push(p); return [{ question: "What happens to Ross's new sofa?", options: ["Cut in half", "Stolen", "Burned", "Sold"], answer: "Cut in half", difficulty: "easy", evidence: "The sofa is cut in half." }]; } });
+    assert.ok(prompts[0].includes("(Pivot)") && !prompts[0].includes("invented the sofa"));
+    assert.equal(state[topics[0].title].questions[0].source, source);
+  } finally { for (const f of [out, out.replace(/\.js$/, ".progress.json")]) fs.rmSync(f, { force: true }); }
+});
+
 test("every category's template has the parts the drafting script borrows", () => {
   const { templateRules } = require("../scripts/draft-from-article.js");
   for (const c of JSON.parse(fs.readFileSync(path.join(__dirname, "..", "data", "categories.json"), "utf8"))) assert.ok(templateRules(c.id).length > 500, c.id);
