@@ -48,8 +48,8 @@
     "difficultyCounts": {
       "easy": 261,
       "medium": 368,
-      "tricky": 384,
-      "hard": 257,
+      "tricky": 383,
+      "hard": 258,
       "expert": 77
     }
   },
@@ -170,12 +170,12 @@
     "name": "Mythology & Religion",
     "file": "questions/mythology-religion.json",
     "dupeGroup": "general",
-    "questionCount": 726,
+    "questionCount": 809,
     "difficultyCounts": {
-      "easy": 151,
-      "medium": 157,
-      "tricky": 150,
-      "hard": 151,
+      "easy": 185,
+      "medium": 193,
+      "tricky": 160,
+      "hard": 154,
       "expert": 117
     }
   },
