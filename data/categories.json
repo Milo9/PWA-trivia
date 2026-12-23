@@ -5,11 +5,11 @@
     "file": "questions/friends.json",
     "questionCount": 1000,
     "difficultyCounts": {
-      "easy": 120,
-      "medium": 289,
-      "tricky": 329,
-      "hard": 205,
-      "expert": 57
+      "easy": 90,
+      "medium": 225,
+      "tricky": 395,
+      "hard": 232,
+      "expert": 58
     }
   },
   {
@@ -18,11 +18,11 @@
     "file": "questions/big-bang-theory.json",
     "questionCount": 1010,
     "difficultyCounts": {
-      "easy": 68,
-      "medium": 250,
-      "tricky": 247,
-      "hard": 250,
-      "expert": 195
+      "easy": 34,
+      "medium": 184,
+      "tricky": 278,
+      "hard": 317,
+      "expert": 197
     }
   },
   {
@@ -128,12 +128,12 @@
     "name": "Music",
     "file": "questions/music.json",
     "dupeGroup": "general",
-    "questionCount": 1102,
+    "questionCount": 1125,
     "difficultyCounts": {
-      "easy": 218,
-      "medium": 323,
-      "tricky": 246,
-      "hard": 210,
+      "easy": 227,
+      "medium": 333,
+      "tricky": 249,
+      "hard": 211,
       "expert": 105
     }
   },
@@ -142,13 +142,13 @@
     "name": "Sports",
     "file": "questions/sports.json",
     "dupeGroup": "general",
-    "questionCount": 1015,
+    "questionCount": 1030,
     "difficultyCounts": {
-      "easy": 371,
-      "medium": 370,
-      "tricky": 190,
-      "hard": 71,
-      "expert": 13
+      "easy": 343,
+      "medium": 349,
+      "tricky": 225,
+      "hard": 92,
+      "expert": 21
     }
   },
   {
@@ -172,9 +172,9 @@
     "dupeGroup": "general",
     "questionCount": 1002,
     "difficultyCounts": {
-      "easy": 158,
+      "easy": 157,
       "medium": 215,
-      "tricky": 247,
+      "tricky": 248,
       "hard": 237,
       "expert": 145
     }
@@ -241,10 +241,10 @@
     "dupeGroup": "general",
     "questionCount": 1011,
     "difficultyCounts": {
-      "easy": 327,
-      "medium": 465,
-      "tricky": 177,
-      "hard": 37,
+      "easy": 355,
+      "medium": 415,
+      "tricky": 197,
+      "hard": 39,
       "expert": 5
     }
   },
@@ -252,13 +252,13 @@
     "id": "tv-catchphrases",
     "name": "TV Show Catchphrases",
     "file": "questions/tv-catchphrases.json",
-    "questionCount": 1001,
+    "questionCount": 1030,
     "difficultyCounts": {
-      "easy": 172,
-      "medium": 552,
-      "tricky": 185,
-      "hard": 76,
-      "expert": 16
+      "easy": 212,
+      "medium": 417,
+      "tricky": 267,
+      "hard": 114,
+      "expert": 20
     }
   }
 ]
