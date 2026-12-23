@@ -1,6 +1,7 @@
 node_modules/
 questions_inbox/
 dev-screenshots/
+showcase/
 
 # Never commit credentials (feedback-pull keeps its key in ~/.offline-trivia/)
 *service-account*.json

@@ -1,7 +1,7 @@
 // Stamped by scripts/stamp-version.js — do not edit by hand.
 // Changes automatically whenever app shell or question data changes,
 // which forces old cached data to be replaced next time we're online.
-const CACHE_VERSION = "v1-91962374";
+const CACHE_VERSION = "v1-1a149d72";
 
 // Per-file content hashes for everything CACHE_VERSION covers. Lets
 // precache() tell which files actually changed and copy the rest forward
@@ -15,17 +15,17 @@ const FILE_HASHES = {
   "feedback-queue.js": "0f9dff1864cd05b6",
   "app.js": "ee6527935ab18e04",
   "manifest.webmanifest": "0095442db9e18c94",
-  "version.json": "13011cb6551f0287",
-  "data/categories.json": "3c6a337486ccadb8",
+  "version.json": "adb961c4506b1057",
+  "data/categories.json": "0a1d2b463c29fc00",
   "data/questions/animals-nature.json": "8f2dd1afeba367f5",
   "data/questions/arts-literature.json": "43b64f40501d33c5",
-  "data/questions/big-bang-theory.json": "5ab2169af864a088",
+  "data/questions/big-bang-theory.json": "68129f3679329f72",
   "data/questions/business-brands.json": "376193437010929b",
   "data/questions/catchphrases.json": "529225bd428ff6fb",
   "data/questions/civics-law-economics.json": "f5e90f4a5f10702c",
   "data/questions/film-tv.json": "157fa731d686a511",
   "data/questions/food-drink.json": "e9c39d15922f7753",
-  "data/questions/friends.json": "1b7ab76d18180658",
+  "data/questions/friends.json": "85efffd92e2e7ec3",
   "data/questions/general.json": "17467e3a468e91b1",
   "data/questions/geography.json": "6394a591269a183e",
   "data/questions/history.json": "b2beb94d12b49922",
@@ -33,7 +33,7 @@ const FILE_HASHES = {
   "data/questions/mythology-religion.json": "92dbd37ce572cafe",
   "data/questions/science-technology.json": "d3473df3882e5f01",
   "data/questions/space-astronomy.json": "e8e52c35e6191c7d",
-  "data/questions/sports.json": "23f87aa403b8f807",
+  "data/questions/sports.json": "768e37db48b78275",
   "data/questions/tv-catchphrases.json": "2bd644f1c6973f1e",
   "data/questions/world-cultures.json": "74460f710e9bab58"
 };

@@ -27,6 +27,7 @@ Add a row whenever something is tried, above all when it fails. Details are in
 | Asking the model to spot answers that are too long | Caught 7 of 30; the free length rule caught 30 of 30 | Leave length to the rule |
 | Ignoring "as of 2026" when comparing questions | Showed 10 repeated questions that the date had hidden | Keep, in `validate.js` |
 | Comparing every pair of questions with the same answer (`repeats.js`) | About 1,900 pairs to read; 540 repeats cut, which `validate` had missed because it skips answers shared by more than two questions | Keep; run it after every batch |
+| Comparing show questions with fan-wiki episode pages (December 2026: a free model reads each page beside its 40 closest questions and must quote the sentence that contradicts one) | 476 pages, 54 of about 2,000 Big Bang and Friends questions flagged: 28 had a wrong fact and 7 needed clearer wording, after earlier checks had passed them | Keep, for any category with a detailed source; read each flag against the page |
 | Fixing by hand every question that gives away another's answer | Over 1,200 possible pairs, and new batches add more | Don't; `buildRound` now keeps such pairs out of the same round |
 
 `validate.js` and `check-draft.js` only catch schema problems and
