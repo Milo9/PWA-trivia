@@ -3,12 +3,12 @@
     "id": "friends",
     "name": "Friends",
     "file": "questions/friends.json",
-    "questionCount": 1000,
+    "questionCount": 1077,
     "difficultyCounts": {
-      "easy": 90,
-      "medium": 225,
-      "tricky": 395,
-      "hard": 232,
+      "easy": 129,
+      "medium": 257,
+      "tricky": 400,
+      "hard": 233,
       "expert": 58
     }
   },
@@ -225,12 +225,12 @@
     "name": "Civics, Law & Economics",
     "file": "questions/civics-law-economics.json",
     "dupeGroup": "general",
-    "questionCount": 1229,
+    "questionCount": 1322,
     "difficultyCounts": {
-      "easy": 44,
-      "medium": 166,
-      "tricky": 320,
-      "hard": 397,
+      "easy": 68,
+      "medium": 211,
+      "tricky": 340,
+      "hard": 401,
       "expert": 302
     }
   },
