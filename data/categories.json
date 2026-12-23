@@ -5,10 +5,10 @@
     "file": "questions/friends.json",
     "questionCount": 885,
     "difficultyCounts": {
-      "easy": 92,
-      "medium": 219,
-      "tricky": 319,
-      "hard": 197,
+      "easy": 90,
+      "medium": 213,
+      "tricky": 323,
+      "hard": 201,
       "expert": 58
     }
   },
@@ -18,11 +18,11 @@
     "file": "questions/big-bang-theory.json",
     "questionCount": 893,
     "difficultyCounts": {
-      "easy": 36,
-      "medium": 187,
-      "tricky": 233,
-      "hard": 243,
-      "expert": 194
+      "easy": 34,
+      "medium": 180,
+      "tricky": 235,
+      "hard": 248,
+      "expert": 196
     }
   },
   {
@@ -145,10 +145,10 @@
     "questionCount": 945,
     "difficultyCounts": {
       "easy": 334,
-      "medium": 327,
+      "medium": 326,
       "tricky": 189,
       "hard": 80,
-      "expert": 15
+      "expert": 16
     }
   },
   {
@@ -239,10 +239,10 @@
     "name": "Catchphrases",
     "file": "questions/catchphrases.json",
     "dupeGroup": "general",
-    "questionCount": 924,
+    "questionCount": 1011,
     "difficultyCounts": {
       "easy": 327,
-      "medium": 378,
+      "medium": 465,
       "tricky": 177,
       "hard": 37,
       "expert": 5
