@@ -4,6 +4,7 @@
 // fact. Every pair is a lead to read, never a verdict.
 //
 //   node scripts/dupe-hunt.js run --provider=gemini --model=<m> [--batch=100] [--limit=<questions>]
+//   node scripts/dupe-hunt.js exam --provider=<p> --model=<m>   # score a model on 20 known repeats before trusting it
 //   node scripts/dupe-hunt.js leads           # open pairs, with both questions
 //   node scripts/dupe-hunt.js done <id> <id>  # settled: cut one, or `repeats.js ok` them
 //
@@ -13,6 +14,7 @@
 
 const fs = require("fs");
 const path = require("path");
+const { execFileSync } = require("child_process");
 const { loadQuestions, onlyPublic, contentHash, sha, today, useProvider, currentProvider, askModel, tooBig, usageMeter } = require("./second-opinion.js");
 const { logEvent, teeConsole, claim, warnSameModel } = require("./run-log.js");
 
@@ -111,6 +113,24 @@ async function run({ batch, limit }) {
   await hunt({ batch, limit, questions: loadQuestions(), state: loadState(), ok: JSON.parse(fs.readFileSync(OK_FILE, "utf8")) });
 }
 
+// Scores a model on 20 repeats that this script once found and that were then cut, among about 180
+// questions as they are today. All of it was public before. Saves nothing.
+const EXAM_COMMIT = "fda4f61"; // the bank before the first hunt
+const BLIND = { "gemini-3.5-flash-lite": "it found 1 of the exam's 20 known repeats" };
+async function exam({ batch }) {
+  const git = (...a) => execFileSync("git", a, { cwd: path.join(__dirname, ".."), maxBuffer: 3e8, encoding: "utf8" });
+  const bank = loadQuestions(), now = new Set(bank.map((q) => q.id)), then = new Map();
+  for (const f of git("ls-tree", "--name-only", EXAM_COMMIT, "data/questions/").trim().split("\n")) for (const q of JSON.parse(git("show", `${EXAM_COMMIT}:${f}`))) then.set(q.id, q);
+  const pairs = loadState().done.map((k) => k.split(" ")).filter(([a, b]) => now.has(a) !== now.has(b)).map((p) => p.map((id) => then.get(id)))
+    .filter(([a, b]) => a && b && answerKey(a.answer) === answerKey(b.answer)).slice(0, 20);
+  const planted = new Set(pairs.flat().map((q) => answerKey(q.answer))), want = new Set(pairs.map(([a, b]) => pairKey(a.id, b.id)));
+  const fill = groups(bank).filter((g) => !planted.has(g.key) && g.qs.length < 6).sort((a, b) => (sha(a.key) < sha(b.key) ? -1 : 1)).flatMap((g) => g.qs).slice(0, 160);
+  const questions = [...new Map([...pairs.flat(), ...fill].map((q) => [q.id, q])).values()], state = { checked: {}, leads: {}, done: [] };
+  await hunt({ batch, limit: 1e9, questions, pushed: new Map(questions.map((q) => [q.id, contentHash(q)])), state, ok: {}, save() {}, log() {} });
+  const found = Object.keys(state.leads);
+  console.log(`Exam: ${found.filter((k) => want.has(k)).length} of ${want.size} known repeats found, ${found.filter((k) => !want.has(k)).length} other pair(s)`);
+}
+
 function leads() {
   const byId = new Map(loadQuestions().map((q) => [q.id, q]));
   for (const l of Object.values(loadState().leads)) {
@@ -136,12 +156,16 @@ async function main() {
   const flag = (name) => (rest.find((a) => a.startsWith(`--${name}=`)) || "").split("=")[1];
   if (command === "run") {
     if (!flag("provider")) throw new Error("run needs --provider and --model");
+    if (BLIND[flag("model")]) throw new Error(`not with ${flag("model")}: ${BLIND[flag("model")]}`);
     useProvider(flag("provider"), flag("model"), { loose: rest.includes("--loose") });
     teeConsole();
     await run({ batch: Number(flag("batch") || 100), limit: Number(flag("limit") || 1e9) });
+  } else if (command === "exam") {
+    useProvider(flag("provider"), flag("model"), { loose: rest.includes("--loose") });
+    await exam({ batch: Number(flag("batch") || 100) });
   } else if (command === "leads") leads();
   else if (command === "done") settle(rest);
-  else throw new Error("usage: dupe-hunt.js run|leads|done (see the top of this file)");
+  else throw new Error("usage: dupe-hunt.js run|exam|leads|done (see the top of this file)");
 }
 
 module.exports = { answerKey, hunt, PROMPT, SCHEMA };

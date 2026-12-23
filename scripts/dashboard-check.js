@@ -100,7 +100,8 @@ async function main() {
       check(await tab.locator("#run .run").count() === 2, `${at}both live runs should have a panel`);
       check(running.includes("drafting questions"), `${at}the drafting run isn't under Running now`);
       check(running.includes("judging quality flags"), `${at}the judge run isn't under Running now`);
-      check(output.includes("2 runs") && output.includes("judging"), `${at}the output doesn't cover both runs`);
+      check(output.includes("2 runs"), `${at}the output doesn't cover both runs`);
+      check(await tab.locator("#run .run:has(.now .state)").count() === 2, `${at}each live run should show its call in flight`);
       check(recent.includes("failed"), `${at}the failed run isn't in Recent runs`);
       check(recent.includes("no summary"), `${at}the run that died isn't in Recent runs`);
       check(waiting.includes("gemini-3.8-flash"), `${at}the busy model isn't under Waiting to retry`);

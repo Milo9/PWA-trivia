@@ -81,19 +81,19 @@
   #outsec { display: flex; flex-direction: column; }
   #outwrap { position: relative; min-height: 0; }
   #tolast { position: absolute; right: 12px; bottom: 12px; padding: 5px 12px; border-radius: 99px; border: 1px solid var(--blue); background: var(--panel); color: var(--blue); font: inherit; font-size: 12px; cursor: pointer; }
-  #outnow:empty { display: none; }
-  #outnow { margin-top: 10px; background: var(--bg); border: 1px solid var(--line); border-radius: 6px; padding: 10px 12px; }
-  #outnow .state { font-size: 15px; font-weight: 600; font-variant-numeric: tabular-nums; margin-bottom: 8px; }
-  #outnow .state.warn { color: var(--orange); }
-  #outnow .more { color: var(--dim); font-size: 12px; margin-top: 6px; font-variant-numeric: tabular-nums; }
+  /* The call in flight, at the foot of its run in Running now. */
+  .now { background: var(--bg); border: 1px solid var(--line); border-radius: 6px; padding: 8px 10px; font-variant-numeric: tabular-nums; }
+  .nowhead { display: flex; justify-content: space-between; align-items: baseline; gap: 2px 16px; flex-wrap: wrap; }
+  .nowhead + .bar { margin-top: 6px; }
+  .now .state { font-size: 15px; font-weight: 600; } .now .state.warn { color: var(--orange); }
+  .now .more { color: var(--dim); font-size: 12px; }
   pre#out { margin: 0; height: 230px; overflow: auto; scrollbar-width: none; background: #0a0d10; border: 1px solid var(--line); border-radius: 6px; padding: 8px 10px;
     font: 12px/1.45 Consolas, "Cascadia Mono", monospace; white-space: pre-wrap; overflow-wrap: anywhere; }
-  /* Newest at the bottom, next to the live panel, even when there are few lines. */
+  /* Newest at the bottom, even when there are few lines. */
   pre#out { display: flex; flex-direction: column; } pre#out > :first-child { margin-top: auto; }
   pre#out div { display: flex; flex: none; gap: 1.5ch; }
   pre#out .t { flex: none; width: 8ch; white-space: nowrap; }
-  .who { color: var(--blue); } #outnow .who { font-size: 12px; }
-  #outnow .now + .now { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--line); }
+  .who { color: var(--blue); }
   pre#out .hit { color: var(--orange); }
   pre#out .err { color: var(--orange); }
   pre#out .t, pre#out .ask { color: #5c6773; }
@@ -117,7 +117,7 @@
   <div class="wide kpis" id="kpis"></div>
   <section class="wide" id="run"></section>
   <section class="wide" id="outsec"><h2>Output <span class="sub muted" id="outwho"></span></h2>
-    <div id="outwrap"><pre id="out" tabindex="0" aria-label="Output of the run"></pre><button id="tolast" type="button" hidden>↓ newest</button></div><div id="outnow"></div></section>
+    <div id="outwrap"><pre id="out" tabindex="0" aria-label="Output of the run"></pre><button id="tolast" type="button" hidden>↓ newest</button></div></section>
   <section class="wide" id="timers"></section>
   <section class="wide" id="flags"></section>
   <section id="history"></section>
@@ -275,7 +275,7 @@ function renderRun(run, s) {
   if (exam) {
     const e = run.end;
     return head + (e ? `<div class="tiles"><div class="tile"><b>${e.caught}/${e.of}</b><span>flaws caught</span></div><div class="tile"><b>${e.falseAlarms}/${e.good}</b><span>false alarms</span></div>${e.usd ? `<div class="tile"><b>$${e.usd.toFixed(3)}</b><span>cost</span></div>` : ""}</div>`
-      : (isLocal(run) && live ? localTiles(s) : "") + `<p class="muted" style="margin:8px 0 0">First read in two halves, then a second look at its giveaway flags. The score appears when it ends; the Output below shows each call.</p>`);
+      : (isLocal(run) && live ? localTiles(s) : "") + `<p class="muted" style="margin:8px 0 0">First read in two halves, then a second look at its giveaway flags. The score appears when it ends; the Output shows each call.</p>`);
   }
   const done = last ? last.done : 0, todo = st.todo || (last && last.todo) || 0;
   const tok = batches.reduce((t, b) => { for (const k of ["input", "output", "thinking", "usd"]) t[k] += (b.tokens && b.tokens[k]) || 0; return t; }, { input: 0, output: 0, thinking: 0, usd: 0 });
@@ -299,10 +299,10 @@ function renderRun(run, s) {
   ${run.start?.tool || run.start?.check ? "" : `<div class="muted">Flags by kind: ${Object.entries(kinds).sort((a, b) => b[1] - a[1]).map(([k, v]) => `<span class="tag flag">${esc(k)} ${v}</span>`).join(" ") || "none yet"}</div>`}`;
 }
 
-// The panel under a live run's Output: what it is doing right now, with the arithmetic done.
+// The foot of a live run in Running now: what it is doing right now, with the arithmetic done.
 // A call in flight starts at its "Asking" line; the runner's retries print "retrying in Ns" (503s,
 // up to 3: 5, 15, 30 s) or "waiting Ns" (busy or rate limits) and nothing more until the answer.
-const dur = (x) => (x < 60 ? `${Math.round(x)} s` : `${Math.floor(x / 60)} m ${String(Math.round(x % 60)).padStart(2, "0")} s`);
+const dur = (s) => { const x = Math.round(s); return x < 60 ? `${x} s` : `${Math.floor(x / 60)} m ${String(x % 60).padStart(2, "0")} s`; };
 function liveStatus(run, lines, s) {
   const now = new Date(s.now), ago = (t) => (now - new Date(t)) / 1000;
   const texts = lines.map((e) => e.text.trim());
@@ -329,10 +329,10 @@ function liveStatus(run, lines, s) {
   const more = [ask && `Call started ${clock(ask.ts)}`, left, typical, local && `LM Studio: ${local.m ? local.m.status : "no model loaded"}${local.fresh ? `, ${n(local.g.tokens)} tokens in this answer at ${local.g.perSec.toFixed(1)}/s` : ""}`,
     local && `RAM ${local.ram == null ? "?" : local.ram.toFixed(1)} GB free${local.card == null ? "" : `, card ${local.card.toFixed(1)} GB free`}`].filter(Boolean);
   // The bar is the call's time against its limit.
-  return `<div class="state${warn ? " warn" : ""}">${esc(state)}</div>${limit && ask ? bar(Math.min(1, inFlight / limit), inFlight / limit > 0.8) : ""}<div class="more">${more.map((x) => `<span class="item">${esc(x)}</span>`).join(" · ")}</div>`;
+  return `<div class="now"><div class="nowhead"><span class="state${warn ? " warn" : ""}">${esc(state)}</span><span class="more">${more.map((x) => `<span class="item">${esc(x)}</span>`).join(" · ")}</span></div>${limit && ask ? bar(Math.min(1, inFlight / limit), inFlight / limit > 0.8) : ""}</div>`;
 }
 
-// One line per finished call: the "Asking" line is dropped once answered (the panel below shows the
+// One line per finished call: the "Asking" line is dropped once answered (Running now shows the
 // call in flight), and a batch's long summary is cut to what changes from one batch to the next.
 function compact(lines) {
   const out = [];
@@ -363,9 +363,7 @@ function renderOutput(live, shown, events, s) {
   const html = lines.map((e) => { const t = clock(e.ts).replace(/\s*[ap]\.?m\.?$/i, ""), show = t !== lastT ? t : ""; lastT = t;
     return `<div><span class="t">${show}</span><span class="${e.cls}">${e.who ? `<span class="who">${esc(e.who)}</span> ` : ""}${esc(e.text)}${e.hit ? ` · <span class="hit">${esc(e.hit)}</span>` : ""}</span></div>`; }).join("") || '<span class="t">No finished call yet.</span>';
   if (html !== box.lastHtml) { box.innerHTML = html; box.lastHtml = html; box.scrollTop = atBottom ? box.scrollHeight : was; } // unchanged text keeps a selection
-  $("outnow").innerHTML = live.filter((r) => of(r).length).map((r) => `<div class="now">${many ? `<div class="who">${esc(nameOf(r))}</div>` : ""}${liveStatus(r, of(r), s)}</div>`).join("");
   $("outwho").textContent = lines.length ? `· ${many ? `${runs.length} runs` : runs.length ? "this run" : "latest run with output"} · scroll up for earlier lines` : "";
-  if (atBottom) box.scrollTop = box.scrollHeight; // the panel below may have changed the height
 }
 $("out").addEventListener("scroll", () => { const b = $("out"); $("tolast").hidden = b.scrollHeight - b.scrollTop - b.clientHeight < 30; });
 $("tolast").addEventListener("click", () => { $("out").scrollTop = $("out").scrollHeight; });
@@ -522,8 +520,9 @@ async function tick() {
     $("status").textContent = live.length ? (live.length > 1 ? `LIVE · ${live.length} runs` : "LIVE") : "idle";
     $("updated").textContent = "updated " + clock(s.now);
     $("kpis").innerHTML = renderKpis(s);
-    // Every live run gets its own panel; when none is live, the last one.
-    $("run").innerHTML = `<h2>${live.length ? "Running now" : "Last run"}</h2>` + (shown ? (live.length ? live.slice().reverse() : [shown]).map((r) => `<div class="run">${renderRun(r, s)}</div>`).join("")
+    // Every live run gets its own panel, with its call in flight at the foot; when none is live, the last one.
+    const callNow = (r) => { const o = live.includes(r) ? s.events.filter((e) => e.type === "out" && e.run === r.id) : []; return o.length ? liveStatus(r, o, s) : ""; };
+    $("run").innerHTML = `<h2>${live.length ? "Running now" : "Last run"}</h2>` + (shown ? (live.length ? live.slice().reverse() : [shown]).map((r) => `<div class="run">${renderRun(r, s)}${callNow(r)}</div>`).join("")
       : '<p class="muted">No runs logged yet. Runs appear here as soon as <code>quality-read.js</code> starts.</p>');
     renderOutput(live, shown, s.events, s);
     $("flags").innerHTML = s.coverage.leads?.length || s.coverage.error ? renderFlags(s.coverage) : "";

@@ -193,9 +193,14 @@ group is sent again only when one of its questions changes.
 
 ```
 node scripts/dupe-hunt.js run --provider=gemini --model=gemini-3.1-flash-lite
+node scripts/dupe-hunt.js exam --provider=<p> --model=<m>   # 20 known repeats; before trusting a new model
 node scripts/dupe-hunt.js leads
 node scripts/repeats.js ok <a> <b>; node scripts/dupe-hunt.js done <a> <b>   # different facts
 ```
+
+**Models** (the exam, 2026-12-23): Haiku 5.5 found 19 of 20, Flash-Lite 3.1 17 (it found these pairs in the
+first place), Flash-Lite 3.5 only 1, so `run` refuses it. Its "0 pairs" on 2,935 questions meant nothing: a run
+that finds none needs an exam before it counts as clean.
 
 First run, 2026-12-20, Flash-Lite 3.1: 60 free calls, 74 pairs, 37 real
 repeats cut (Gandhi twice, Venus as hottest twice, Faraday's law twice...).
