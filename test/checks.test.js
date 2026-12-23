@@ -247,6 +247,34 @@ test("drafting from a fan wiki page: prose only, the show's own nearest question
   } finally { for (const f of [out, out.replace(/\.js$/, ".progress.json")]) fs.rmSync(f, { force: true }); }
 });
 
+test("drafting two subjects at once: each is asked once, and a failure keeps the page in hand and starts no more", async () => {
+  const D = require("../scripts/draft-from-article.js");
+  const topics = D.readTopics(["One", "Two", "Three", "Four", "Five"].map((t) => `${t} | general`).join("\n"), new Set(["general"]));
+  const out = path.join(require("node:os").tmpdir(), `draft-parallel-test-${process.pid}.js`), state = {}, asked = [], logged = [];
+  let running = 0, most = 0, failOn = "Three";
+  const ask = async (p) => {
+    const title = p.match(/TOPIC: (.*)/)[1];
+    asked.push(title); most = Math.max(most, ++running);
+    await new Promise((r) => setTimeout(r, title === "Two" ? 60 : 10));
+    running--;
+    if (title === failOn) throw new Error("busy");
+    return [];
+  };
+  const go = () => D.draft({ topics, out, each: 5, parallel: 2, bank: [], state, ask, pause: 0, log: (e) => logged.push(e), fetchArticle: async (title) => ({ title, text: "x" }) });
+  try {
+    await go();
+    process.exitCode = 0;
+    assert.equal(most, 2);
+    assert.deepEqual(asked, ["One", "Two", "Three"]);
+    assert.deepEqual(Object.keys(state).sort(), ["One", "Two"]);
+    assert.ok(logged.includes("stop") && !logged.includes("run_end"));
+    failOn = null;
+    await go();
+    assert.deepEqual(asked.slice(3).sort(), ["Five", "Four", "Three"]);
+    assert.ok(logged.includes("run_end"));
+  } finally { for (const f of [out, out.replace(/\.js$/, ".progress.json")]) fs.rmSync(f, { force: true }); }
+});
+
 test("every category's template has the parts the drafting script borrows", () => {
   const { templateRules } = require("../scripts/draft-from-article.js");
   for (const c of JSON.parse(fs.readFileSync(path.join(__dirname, "..", "data", "categories.json"), "utf8"))) assert.ok(templateRules(c.id).length > 500, c.id);

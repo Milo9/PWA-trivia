@@ -49,7 +49,8 @@ For drafting, merging, auditing and fixing questions. The procedures are in
   5. Grep the corpus for each draft's distinctive terms (names, titles, units,
      game terms). Generic "how many X in a Y" questions are invisible to the
      answer checks.
-  6. Read the whole draft as `index | answer | question`:
+  6. Read the whole draft as `index | answer | question`. Judge the category
+     from the question alone: a subject list drifts (sports got limbo and Houdini).
      `node -e "require('<draft>').forEach((q,i)=>console.log(i,'|',q.answer,'|',q.question))"`.
 - **After merging, and after any rewording fix, rerun `npm run validate`.** It
   prints only warnings missing from `audit/validate-baseline.json`. Read every

@@ -1,7 +1,7 @@
 // Stamped by scripts/stamp-version.js — do not edit by hand.
 // Changes automatically whenever app shell or question data changes,
 // which forces old cached data to be replaced next time we're online.
-const CACHE_VERSION = "v1-803e7f12";
+const CACHE_VERSION = "v1-182e2820";
 
 // Per-file content hashes for everything CACHE_VERSION covers. Lets
 // precache() tell which files actually changed and copy the rest forward
@@ -15,11 +15,11 @@ const FILE_HASHES = {
   "feedback-queue.js": "0f9dff1864cd05b6",
   "app.js": "ee6527935ab18e04",
   "manifest.webmanifest": "0095442db9e18c94",
-  "version.json": "39daee79b1818f51",
-  "data/categories.json": "a58d45b1aedd638d",
+  "version.json": "4347fe259ca654f6",
+  "data/categories.json": "ff5682c5b7f71f47",
   "data/questions/animals-nature.json": "e72b9a6384dba117",
   "data/questions/arts-literature.json": "43b64f40501d33c5",
-  "data/questions/big-bang-theory.json": "d7b29094053b5b30",
+  "data/questions/big-bang-theory.json": "5ab2169af864a088",
   "data/questions/business-brands.json": "376193437010929b",
   "data/questions/catchphrases.json": "529225bd428ff6fb",
   "data/questions/civics-law-economics.json": "f5e90f4a5f10702c",

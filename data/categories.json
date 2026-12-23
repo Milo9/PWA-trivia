@@ -16,12 +16,12 @@
     "id": "big-bang-theory",
     "name": "The Big Bang Theory",
     "file": "questions/big-bang-theory.json",
-    "questionCount": 893,
+    "questionCount": 1013,
     "difficultyCounts": {
-      "easy": 34,
-      "medium": 180,
-      "tricky": 235,
-      "hard": 248,
+      "easy": 68,
+      "medium": 250,
+      "tricky": 248,
+      "hard": 251,
       "expert": 196
     }
   },

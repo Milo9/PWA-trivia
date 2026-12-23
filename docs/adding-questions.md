@@ -162,7 +162,7 @@ Catchphrases are quicker to write from memory, then look up: search each line on
 drop what isn't found unless it is famous. The two categories may share a line only as "who says it" and "which show".
 
 **Which model** (600 drafts read, 2026-12-22): `qwen/qwen4-35b-a3b` on NVIDIA kept 45%, with no daily limit seen, about a
-minute per subject. `gemma-4-31b-it` kept about half but is often busy. `nvidia/nemotron-3.5-super-vl:free` on OpenRouter kept 30%
+minute and a half per subject; add `--parallel=2` for two at once (the user's OK, 2026-12-22). `gemma-4-31b-it` kept about half but is often busy. `nvidia/nemotron-3.5-super-vl:free` on OpenRouter kept 30%
 (50 calls a day), and 20% on sports equipment and films, where most drafts were dull. `openai/gpt-oss-120b` kept 15%, mostly too obscure: skip it. Familiar everyday subjects (toys, food,
 superstitions, road signs) gave the best questions and almost no repeats. Before a run, check the model's allowance left today.
 

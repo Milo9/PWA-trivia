@@ -4,7 +4,7 @@
 //
 //   node scripts/draft-from-article.js suggest [--list=Arts] [--count=40]
 //   node scripts/draft-from-article.js run --topics=<file> --out=<draft.js>
-//        --provider=gemini --model=gemini-3.1-flash-lite [--each=5]
+//        --provider=gemini --model=gemini-3.1-flash-lite [--each=5] [--parallel=2]
 //
 // `suggest` lists well-known subjects (Wikipedia's "vital articles") that our bank
 // mentions three times or less, to pick from by eye. The topics file has one subject a line:
@@ -13,6 +13,9 @@
 // Check the counts it prints: a subject whose questions weren't found gets repeats.
 // For a TV show, a title like "friends.fandom.com/The One With The Embryos" reads that fan
 // wiki's page instead, and shows the show's own questions closest to the page's text.
+//
+// --parallel works on that many subjects at once; more than the model's "parallel" in
+// ~/.free-agents/limits.json gains nothing, since the extra calls wait their turn.
 //
 // Progress is in <out>.progress.json: when the model is busy it stops, and the same
 // command carries on. Every entry keeps `source` and `evidence` (the article's own
@@ -154,12 +157,14 @@ function save(out, state, topics) {
 }
 
 // Everything it reaches for can be passed in, so the tests need no model or network.
-async function draft({ topics, out, each, bank, state, ask = askModel, fetchArticle = article, log = logEvent, pause = 2000 }) {
+async function draft({ topics, out, each, parallel = 1, bank, state, ask = askModel, fetchArticle = article, log = logEvent, pause = 2000 }) {
   const { model } = currentProvider(), todo = topics.filter((t) => !state[t.title]), usage = usageMeter(), started = Date.now();
   console.log(`Drafting with ${model}: ${todo.length} subject(s) to do, ${topics.length - todo.length} done before`);
   log("run_start", { tool: "draft-from-article", ...currentProvider(), todo: todo.length });
-  let done = 0, dropped = 0;
-  for (const t of todo) {
+  const queue = [...todo];
+  let done = 0, dropped = 0, stopped = false;
+  // Once one subject fails, the others finish the page they are on and take no more.
+  async function worker() { for (let t; !stopped && (t = queue.shift());) {
     const t0 = Date.now(), fan = FAN_PAGE.test(t.title);
     let have = fan ? [] : alreadyAsked(t.words, bank);
     // The rest of a long list would go unseen, and come back as repeats.
@@ -172,7 +177,8 @@ async function draft({ topics, out, each, bank, state, ask = askModel, fetchArti
       results = await ask(buildPrompt({ ...page, category: t.category, have: have.slice(0, MOST_SHOWN), each }), { schema: SCHEMA, effort: "medium", onUsage: usage.add });
     } catch (e) {
       console.error(`Stopped at "${t.title}", progress saved: ${e.message}`);
-      log("stop", { reason: e.message, kind: e.kind }); process.exitCode = 1; return;
+      if (!stopped) log("stop", { reason: e.message, kind: e.kind });
+      stopped = true; process.exitCode = 1; return;
     }
     const questions = [], bad = {};
     for (const q of results) {
@@ -187,8 +193,10 @@ async function draft({ topics, out, each, bank, state, ask = askModel, fetchArti
     const why = Object.entries(bad).map(([k, n]) => `${n} ${k}`).join(", ");
     log("batch", { done, todo: todo.length, size: 1, secs: (Date.now() - t0) / 1000, tokens: usage.take(), model, totalFlagged: dropped, perMin: done / (Math.max(1, Date.now() - started) / 60000) });
     console.log(`  ${done}/${todo.length} | ${t.title}: ${questions.length} written${why ? `, dropped ${why}` : ""} | ${total} in the draft`);
-    if (done < todo.length) await sleep(pause);
-  }
+    if (queue.length) await sleep(pause);
+  } }
+  await Promise.all(Array.from({ length: parallel }, worker));
+  if (stopped) return;
   log("run_end", { done, flagged: dropped, left: 0, mins: +((Date.now() - started) / 60000).toFixed(1), tokens: usage.total });
   console.log(`Draft: ${out}\nNext: npm run check-draft -- ${out}, then vet-draft, then read every question.`);
 }
@@ -200,7 +208,7 @@ async function run(flag) {
   if (fs.existsSync(out) && !fs.existsSync(saved)) throw new Error(`${out} exists and isn't this script's: choose another name`);
   claim([saved]);
   warnSameModel(currentProvider());
-  await draft({ topics, out, each: Number(flag("each") || 5), bank: onlyPublic(loadQuestions()), state: fs.existsSync(saved) ? JSON.parse(fs.readFileSync(saved, "utf8")) : {} });
+  await draft({ topics, out, each: Number(flag("each") || 5), parallel: Number(flag("parallel") || 1), bank: onlyPublic(loadQuestions()), state: fs.existsSync(saved) ? JSON.parse(fs.readFileSync(saved, "utf8")) : {} });
 }
 
 async function suggest({ list, count }) {
