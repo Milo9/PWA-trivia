@@ -155,11 +155,15 @@ dismissed a flag that was right.
 
 For a TV show, give a fan-wiki page as the title: `friends.fandom.com/The One With The Embryos | friends`. The model
 then sees the show's own questions closest to the page's text, since episode titles rarely appear in them. The page's
-trivia comes first and its quotes last, because long pages are cut off.
+trivia comes first and its quotes last, because long pages are cut off. Kept: 44% (121 of 276 for Friends, about two
+per page). Reword nearly all of them: the drafts name the episode and give long answers.
+
+Catchphrases are quicker to write from memory, then look up: search each line on Wikiquote and the show's fan wiki, and
+drop what isn't found unless it is famous. The two categories may share a line only as "who says it" and "which show".
 
 **Which model** (600 drafts read, 2026-12-22): `qwen/qwen4-35b-a3b` on NVIDIA kept 45%, with no daily limit seen, about a
 minute per subject. `gemma-4-31b-it` kept about half but is often busy. `nvidia/nemotron-3.5-super-vl:free` on OpenRouter kept 30%
-(50 calls a day). `openai/gpt-oss-120b` kept 15%, mostly too obscure: skip it. Familiar everyday subjects (toys, food,
+(50 calls a day), and 20% on sports equipment and films, where most drafts were dull. `openai/gpt-oss-120b` kept 15%, mostly too obscure: skip it. Familiar everyday subjects (toys, food,
 superstitions, road signs) gave the best questions and almost no repeats. Before a run, check the model's allowance left today.
 
 ## Finding what to draft next
