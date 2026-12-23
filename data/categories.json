@@ -5,10 +5,10 @@
     "file": "questions/friends.json",
     "questionCount": 1077,
     "difficultyCounts": {
-      "easy": 129,
-      "medium": 257,
-      "tricky": 400,
-      "hard": 233,
+      "easy": 90,
+      "medium": 233,
+      "tricky": 444,
+      "hard": 252,
       "expert": 58
     }
   },
@@ -18,11 +18,11 @@
     "file": "questions/big-bang-theory.json",
     "questionCount": 1256,
     "difficultyCounts": {
-      "easy": 39,
-      "medium": 204,
-      "tricky": 400,
-      "hard": 413,
-      "expert": 200
+      "easy": 34,
+      "medium": 199,
+      "tricky": 405,
+      "hard": 416,
+      "expert": 202
     }
   },
   {
@@ -170,12 +170,12 @@
     "name": "Mythology & Religion",
     "file": "questions/mythology-religion.json",
     "dupeGroup": "general",
-    "questionCount": 1002,
+    "questionCount": 1176,
     "difficultyCounts": {
-      "easy": 157,
-      "medium": 215,
-      "tricky": 248,
-      "hard": 237,
+      "easy": 225,
+      "medium": 292,
+      "tricky": 270,
+      "hard": 244,
       "expert": 145
     }
   },
@@ -227,11 +227,11 @@
     "dupeGroup": "general",
     "questionCount": 1322,
     "difficultyCounts": {
-      "easy": 68,
-      "medium": 211,
-      "tricky": 340,
-      "hard": 401,
-      "expert": 302
+      "easy": 50,
+      "medium": 189,
+      "tricky": 346,
+      "hard": 429,
+      "expert": 308
     }
   },
   {
