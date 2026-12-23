@@ -7,7 +7,7 @@ TOPIC: Civics, Law & Economics: concepts and definitions about systems of govern
 
 COUNT: 125 questions.
 
-ALREADY WELL COVERED: my bank has about 1,200 questions in this category, and these themes are thoroughly covered. Pick facts outside them, and never a more obscure version of the same fact:
+ALREADY WELL COVERED: my bank has about 1,300 questions in this category, and these themes are thoroughly covered. Pick facts outside them, and never a more obscure version of the same fact:
 - Forms of government and the -cracies (oligarchy, theocracy, technocracy, kleptocracy, plutocracy...); federation vs. confederation vs. unitary state; kinds of monarchy
 - Parliamentary vs. presidential systems; separation of powers; bicameral and unicameral legislatures; filibuster, quorum, caucus, gerrymandering, impeachment
 - Legal Latin: habeas corpus, mens rea, actus reus, amicus curiae, res judicata, stare decisis, pro bono, caveat emptor
@@ -19,6 +19,7 @@ ALREADY WELL COVERED: my bank has about 1,200 questions in this category, and th
 - Market structures (monopoly, oligopoly, monopsony); externality, opportunity cost, elasticity, deadweight loss
 - Kinds of tax (progressive, regressive, VAT, Pigouvian, tariff) and indicators (GDP, GNP, CPI, Gini coefficient)
 - Where international organizations have their headquarters
+- Everyday public life: police, courts on TV, voting customs, school buses, driving tests, coupons, and White House people and traditions
 
 FINDING FACTS: use web search for every question, not memory alone. The facts everyone remembers first are the ones I already have. Prefer reliable references (encyclopedias, official sites, reputable publications) and put the page each fact came from in a "source" field.
 

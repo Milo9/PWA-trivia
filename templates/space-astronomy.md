@@ -9,7 +9,7 @@ COUNT: 125 questions.
 
 No figures about minor objects (small moons, asteroids, distant stars): nobody knows them.
 
-ALREADY WELL COVERED: my bank has about 1,000 questions in this category, and these themes are thoroughly covered. Pick facts outside them, and never a more obscure version of the same fact:
+ALREADY WELL COVERED: my bank has about 1,200 questions in this category, and these themes are thoroughly covered. Pick facts outside them, and never a more obscure version of the same fact:
 - Planet superlatives (largest, smallest, hottest, most moons, fastest spin, longest year, strongest winds)
 - Famous moons and their features (Europa's ocean, Io's volcanoes, Titan's lakes, Enceladus's geysers, Triton's backward orbit)
 - "First" missions: first to orbit or land on each planet, the Moon or a comet; the rovers and their landing sites
@@ -21,6 +21,7 @@ ALREADY WELL COVERED: my bank has about 1,000 questions in this category, and th
 - What each planet is made of and looks like (atmospheres, rings, storms, ice, color, tilt), and Mars's two moons
 - What each well-known mission did or visited (Voyager, Cassini, Galileo, Juno, New Horizons, the asteroid sample returns)
 - Meteor showers' parent comets; Halley's Comet; Pluto's reclassification
+- The people and stories of spaceflight: astronaut anecdotes, space food, animals in space, things carried on missions
 
 FINDING FACTS: use web search for every question, not memory alone. The facts everyone remembers first are the ones I already have. Prefer reliable references (encyclopedias, official sites, reputable publications) and put the page each fact came from in a "source" field.
 

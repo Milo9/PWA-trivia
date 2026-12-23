@@ -7,7 +7,7 @@ TOPIC: Mythology & Religion: gods, myths and legends from any culture (Greek, Ro
 
 COUNT: 125 questions.
 
-ALREADY WELL COVERED: my bank has about 700 questions in this category, and these themes are thoroughly covered. Pick facts outside them, and never a more obscure version of the same fact:
+ALREADY WELL COVERED: my bank has about 1,200 questions in this category, and these themes are thoroughly covered. Pick facts outside them, and never a more obscure version of the same fact:
 - Bare "who is the god of X" and Greek-to-Roman equivalents: mostly taken
 - The famous Greek myths (Icarus, Sisyphus, Persephone, Heracles' labors, Odysseus, the Trojan War, the Muses)
 - Norse basics (Mjolnir, Sleipnir, Gungnir, Valhalla, Ragnarok, the Norns, Valkyries, Loki)
@@ -15,6 +15,9 @@ ALREADY WELL COVERED: my bank has about 700 questions in this category, and thes
 - Hindu deities and Vishnu's avatars; Buddhism's branches and key terms
 - Aztec, Maya and Inca gods; Celtic, Slavic, Yoruba and Native American figures and tricksters
 - World religions' holidays, holy texts, places of worship and core practices (the Five Pillars, Ramadan, Passover, Diwali, bar mitzvah)
+- Holiday folklore (Santa, Rudolph, Easter eggs, the Befana, hot cross buns), wedding customs and lucky gestures
+- Famous Bible figures (Moses, Samson, Joseph, Jacob, Mary Magdalene, John the Baptist, Pilate), popes and the Vatican
+- Folklore creatures and objects (fairies, dragons, vampires, the cockatrice, the Grim Reaper, ghost ships, wands, crystal balls)
 
 FINDING FACTS: use web search for every question, not memory alone. The facts everyone remembers first are the ones I already have. Prefer reliable references (encyclopedias, official sites, reputable publications) and put the page each fact came from in a "source" field.
 

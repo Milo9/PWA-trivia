@@ -13,12 +13,13 @@ The well-known plot points and character facts are all taken, so facts from memo
 3. Episode summaries last, skimmed rather than mined: these are the pages most likely to be covered already.
 Keep it to things a fan of the show would remember.
 
-ALREADY WELL COVERED: my bank has about 900 questions in this category, and these themes are thoroughly covered. Pick facts outside them, and never a more obscure version of the same fact:
+ALREADY WELL COVERED: my bank has about 1,100 questions in this category, and these themes are thoroughly covered. Pick facts outside them, and never a more obscure version of the same fact:
 - The main six's jobs, families, partners and catchphrases
 - Who plays each main and recurring character
 - The most famous plot lines (the break, the holiday armadillo, Pivot!, Smelly Cat, Ross's divorces)
 - Central Perk, the apartments and the famous guest stars
 - Guest actors in one-off roles: many episodes' guest casts are already used
+- Small gags and props from single episodes, one or two for most of the well-known ones
 
 FINDING FACTS: use web search for every question, not memory alone. The facts everyone remembers first are the ones I already have. Prefer reliable references (encyclopedias, official sites, reputable publications) and put the page each fact came from in a "source" field.
 

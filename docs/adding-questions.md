@@ -166,6 +166,11 @@ minute and a half per subject; add `--parallel=2` for two at once (the user's OK
 (50 calls a day), and 20% on sports equipment and films, where most drafts were dull. `openai/gpt-oss-120b` kept 15%, mostly too obscure: skip it. Familiar everyday subjects (toys, food,
 superstitions, road signs) gave the best questions and almost no repeats. Before a run, check the model's allowance left today.
 
+**Planning a run** (four categories, 2026-12-23): of 1,594 drafts 590 were kept, 31% (Mythology) to 47% (Big Bang Theory), so
+draft about three for each one needed. Grading then turns up to 7% Expert, which the app's count leaves out. A run
+inserts questions in the middle of the draft file: point at a draft by its question text, never its position. The free
+facts and quality checks only read pushed questions, so recheck a rewording after the ship, not before.
+
 ## Finding what to draft next
 
 `npm run analyze` reports difficulty balance, correct-answer position bias,
