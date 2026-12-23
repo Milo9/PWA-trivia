@@ -1,7 +1,7 @@
 // Stamped by scripts/stamp-version.js — do not edit by hand.
 // Changes automatically whenever app shell or question data changes,
 // which forces old cached data to be replaced next time we're online.
-const CACHE_VERSION = "v1-c2bc95f7";
+const CACHE_VERSION = "v1-ed439f3d";
 
 // Per-file content hashes for everything CACHE_VERSION covers. Lets
 // precache() tell which files actually changed and copy the rest forward
@@ -15,8 +15,8 @@ const FILE_HASHES = {
   "feedback-queue.js": "0f9dff1864cd05b6",
   "app.js": "ee6527935ab18e04",
   "manifest.webmanifest": "0095442db9e18c94",
-  "version.json": "eed31f247c8479ed",
-  "data/categories.json": "2694f35b28c5a386",
+  "version.json": "9672b60fd39a9123",
+  "data/categories.json": "b4d7c94f2a213e04",
   "data/questions/animals-nature.json": "e72b9a6384dba117",
   "data/questions/arts-literature.json": "43b64f40501d33c5",
   "data/questions/big-bang-theory.json": "d7b29094053b5b30",
@@ -34,7 +34,7 @@ const FILE_HASHES = {
   "data/questions/science-technology.json": "d3473df3882e5f01",
   "data/questions/space-astronomy.json": "e8e52c35e6191c7d",
   "data/questions/sports.json": "c077d1954664ca41",
-  "data/questions/tv-catchphrases.json": "d77319e8a08e4d77",
+  "data/questions/tv-catchphrases.json": "2bd644f1c6973f1e",
   "data/questions/world-cultures.json": "4886b21053a01197"
 };
 
