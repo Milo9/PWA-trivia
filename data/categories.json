@@ -86,12 +86,12 @@
     "name": "Space & Astronomy",
     "file": "questions/space-astronomy.json",
     "dupeGroup": "general",
-    "questionCount": 1009,
+    "questionCount": 1184,
     "difficultyCounts": {
-      "easy": 111,
-      "medium": 201,
-      "tricky": 282,
-      "hard": 249,
+      "easy": 178,
+      "medium": 283,
+      "tricky": 307,
+      "hard": 250,
       "expert": 166
     }
   },
@@ -130,10 +130,10 @@
     "dupeGroup": "general",
     "questionCount": 1125,
     "difficultyCounts": {
-      "easy": 227,
-      "medium": 333,
+      "easy": 231,
+      "medium": 328,
       "tricky": 249,
-      "hard": 211,
+      "hard": 212,
       "expert": 105
     }
   },
@@ -144,10 +144,10 @@
     "dupeGroup": "general",
     "questionCount": 1030,
     "difficultyCounts": {
-      "easy": 343,
-      "medium": 349,
-      "tricky": 225,
-      "hard": 92,
+      "easy": 347,
+      "medium": 345,
+      "tricky": 226,
+      "hard": 91,
       "expert": 21
     }
   },
@@ -255,9 +255,9 @@
     "questionCount": 1030,
     "difficultyCounts": {
       "easy": 212,
-      "medium": 417,
-      "tricky": 267,
-      "hard": 114,
+      "medium": 410,
+      "tricky": 275,
+      "hard": 113,
       "expert": 20
     }
   }
