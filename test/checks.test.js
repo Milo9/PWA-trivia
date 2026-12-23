@@ -252,3 +252,15 @@ test("every category's template has the parts the drafting script borrows", () =
   for (const c of JSON.parse(fs.readFileSync(path.join(__dirname, "..", "data", "categories.json"), "utf8"))) assert.ok(templateRules(c.id).length > 500, c.id);
   assert.match(templateRules("sports"), /NO record-holder or stat questions/);
 });
+
+test("vet-draft asks the judge again about flags its first answer left out", async () => {
+  const { judgeFlags } = require("../scripts/vet-draft.js");
+  const leads = Array.from({ length: 25 }, (_, i) => ({ id: i }));
+  const sizes = [];
+  await judgeFlags(leads, async (part) => {
+    sizes.push(part.length);
+    return part.slice(0, sizes.length === 1 ? 3 : 20).map((l, j) => ({ n: j + 1, judge: { about: l.id } }));
+  });
+  assert.deepEqual(sizes, [20, 5, 17]);
+  assert.ok(leads.every((l) => l.judge.about === l.id));
+});

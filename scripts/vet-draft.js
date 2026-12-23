@@ -30,7 +30,7 @@ const { answerKey, PROMPT: REPEAT_PROMPT, SCHEMA: REPEAT_SCHEMA } = require("./d
 const { logEvent, teeConsole, claim } = require("./run-log.js");
 
 const ROOT = path.join(__dirname, "..");
-const FACT_BATCH = 40, READ_BATCH = 50, REPEAT_BATCH = 120, JUDGE_BATCH = 40;
+const FACT_BATCH = 40, READ_BATCH = 50, REPEAT_BATCH = 120, JUDGE_BATCH = 20;
 const reportFile = (draft) => draft.replace(/\.js$/, "") + ".vet.json";
 const marked = (q) => facts.shownOptions(q).map((o) => (o === q.answer ? `*${o}` : o)).join(" | ");
 
@@ -47,6 +47,19 @@ function loadDraft(file) {
       : !q.options.includes(q.answer) ? "answer is not one of the options" : null;
     return { ...q, id, n: i + 1, problem };
   });
+}
+
+// Puts a verdict on every flag. A judge's answer can stop short without an error
+// (22 of 64 flags, 2026-12-22), so the ones left out are asked once more.
+async function judgeFlags(leads, ask) {
+  for (let round = 0; round < 2; round++) {
+    const todo = leads.filter((l) => !l.judge);
+    for (let i = 0; i < todo.length; i += JUDGE_BATCH) {
+      const part = todo.slice(i, i + JUDGE_BATCH);
+      const byN = new Map((await ask(part)).map((r) => [r.n, r.judge]));
+      part.forEach((l, j) => { const v = byN.get(j + 1); if (v) l.judge = v; });
+    }
+  }
 }
 
 async function vet(file, { provider, model, judge }) {
@@ -119,14 +132,10 @@ async function vet(file, { provider, model, judge }) {
   facts.useProvider(provider, judge);
   console.log(`== Judging the flags (${judge}) ==`);
   const byId = new Map(ok.map((q) => [q.id, q]));
-  async function judgeAll(leads, prompt, schema, line) {
-    for (let i = 0; i < leads.length; i += JUDGE_BATCH) {
-      const part = leads.slice(i, i + JUDGE_BATCH);
-      const res = await facts.askModel([prompt, ...part.map((l, j) => `${j + 1}. ${line(byId.get(l.id), l)}`)].join("\n"), { schema, effort: "medium", onUsage });
-      const byN = new Map(res.map((r) => [r.n, r]));
-      part.forEach((l, j) => { const v = byN.get(j + 1); if (v) l.judge = { model: judge, real: v.real, why: v.why.trim() }; });
-    }
-  }
+  const judgeAll = (leads, prompt, schema, line) => judgeFlags(leads, async (part) => {
+    const res = await facts.askModel([prompt, ...part.map((l, j) => `${j + 1}. ${line(byId.get(l.id), l)}`)].join("\n"), { schema, effort: "medium", onUsage });
+    return res.map((r) => ({ n: r.n, judge: { model: judge, real: r.real, why: r.why.trim() } }));
+  });
   const factFlags = factLeads.filter((l) => l.kind === "mismatch" || l.kind === "also-correct");
   await judgeAll(factFlags, facts.FACT_JUDGE, facts.FACT_JUDGE_SCHEMA,
     (q, l) => `[${q.category}] ${q.question} (${marked(q)}) CHALLENGE: ${l.kind === "mismatch" ? `picked "${l.picked}"` : `also accepted "${l.also.join('", "')}"`}`);
@@ -147,7 +156,7 @@ async function vet(file, { provider, model, judge }) {
 function printReport(file, r, draft = loadDraft(file)) {
   const byId = new Map([...facts.loadQuestions(), ...draft].map((q) => [q.id, q]));
   const show = (q) => `${q.id.startsWith("draft-") ? `#${q.n}` : q.id} [${q.difficulty}] ${q.question}\n     ${marked(q)}`;
-  const verdict = (l) => (l.judge ? ` || judge: ${l.judge.real ? "REAL" : "doubts it"}, ${l.judge.why}` : "");
+  const verdict = (l) => (l.judge ? ` || judge: ${l.judge.real ? "REAL" : "doubts it"}, ${l.judge.why}` : " || NO VERDICT");
   const sources = (q) => (q.source ? `\n     source: ${q.source}` : "");
   console.log(`\n=== ${r.draft}: ${r.entries.length} questions, vetted ${r.date} by ${r.model}, flags judged by ${r.judge} ($${r.usd}) ===`);
   if (r.checkDraftExit) console.log(`check-draft exited ${r.checkDraftExit}: read its output above.`);
@@ -156,6 +165,8 @@ function printReport(file, r, draft = loadDraft(file)) {
   const fl = r.facts.filter((l) => l.kind === "mismatch" || l.kind === "also-correct");
   console.log(`\n-- Facts: ${fl.length} flagged, ${fl.filter(real).length} judged real --`);
   for (const l of sorted(fl)) { const q = byId.get(l.id); console.log(`${show(q)}\n     ${l.kind === "mismatch" ? `answered ${l.picked}` : `also ${l.also.join(", ")}`}${l.note ? ` (${l.note})` : ""}${verdict(l)}${sources(q)}`); }
+  const unjudged = [...fl, ...r.quality].filter((l) => !l.judge).length;
+  if (unjudged) console.log(`\nWARNING: ${unjudged} flag(s) got no verdict from the judge. Check those yourself; they are not cleared.`);
   const notes = r.facts.filter((l) => l.kind === "note");
   if (notes.length) { console.log(`\n-- Fact notes (weakest leads): ${notes.length} --`); for (const l of notes) console.log(`#${byId.get(l.id).n}: ${l.note}`); }
   const missing = r.facts.filter((l) => l.kind === "unanswered").length;
@@ -204,4 +215,4 @@ async function main() {
 }
 
 if (require.main === module) main().catch((e) => { console.error(e.message); try { logEvent("stop", { reason: e.message, kind: e.kind }); } catch {} process.exit(1); });
-module.exports = { loadDraft, record };
+module.exports = { loadDraft, record, judgeFlags };

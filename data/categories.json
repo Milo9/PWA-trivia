@@ -3,12 +3,12 @@
     "id": "friends",
     "name": "Friends",
     "file": "questions/friends.json",
-    "questionCount": 885,
+    "questionCount": 1006,
     "difficultyCounts": {
-      "easy": 90,
-      "medium": 213,
-      "tricky": 323,
-      "hard": 201,
+      "easy": 120,
+      "medium": 289,
+      "tricky": 332,
+      "hard": 207,
       "expert": 58
     }
   },
