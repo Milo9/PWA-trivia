@@ -23,8 +23,9 @@ For drafting, merging, auditing and fixing questions. The procedures are in
 ## Adding question batches
 
 - Follow the schema (README.md) and the process (`docs/adding-questions.md`). IDs are unique **across the dataset**: use
-  the highest existing number with that prefix, since there are gaps from past
-  cuts.
+  a number above any that prefix has ever had, cut ones included
+  (check: `git log --oneline -S'<id>' -- data/questions` prints nothing). A cut
+  id still has audit records, and players' history, behind it.
 - **`general`-derived categories mix `general-NNNN` ids with their own prefix.**
   New questions use `<category>-NNN`. Ignore `analyze.js`'s `nextId()` suggestion
   (it ignores prefixes).

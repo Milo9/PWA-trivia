@@ -88,11 +88,11 @@
     "dupeGroup": "general",
     "questionCount": 1184,
     "difficultyCounts": {
-      "easy": 178,
-      "medium": 283,
-      "tricky": 307,
-      "hard": 250,
-      "expert": 166
+      "easy": 121,
+      "medium": 243,
+      "tricky": 337,
+      "hard": 304,
+      "expert": 179
     }
   },
   {
@@ -254,8 +254,8 @@
     "file": "questions/tv-catchphrases.json",
     "questionCount": 1030,
     "difficultyCounts": {
-      "easy": 212,
-      "medium": 410,
+      "easy": 211,
+      "medium": 411,
       "tricky": 275,
       "hard": 113,
       "expert": 20
