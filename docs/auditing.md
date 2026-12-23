@@ -438,7 +438,9 @@ every question was checked:
 
 On the sitcoms the model is usually the one that's wrong, but they also had
 the most flaws, mainly scenes that never happened: check the premise against
-an episode source, not just the answer. Elsewhere, leads where the model
+an episode source, not just the answer. A recheck by a second model (2026-12-23)
+gave 204 more leads, 20 of them real: most were settled on the shows' fan wikis
+(the episode page, or the character's). Elsewhere, leads where the model
 picked our answer but named a second correct option were the best, and notes
 the worst. `run` stops at 500 questions unless given `--limit`.
 
