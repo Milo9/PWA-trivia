@@ -16,12 +16,12 @@
     "id": "big-bang-theory",
     "name": "The Big Bang Theory",
     "file": "questions/big-bang-theory.json",
-    "questionCount": 1010,
+    "questionCount": 1256,
     "difficultyCounts": {
-      "easy": 34,
-      "medium": 184,
-      "tricky": 278,
-      "hard": 317,
+      "easy": 152,
+      "medium": 291,
+      "tricky": 297,
+      "hard": 319,
       "expert": 197
     }
   },
@@ -88,10 +88,10 @@
     "dupeGroup": "general",
     "questionCount": 1184,
     "difficultyCounts": {
-      "easy": 121,
-      "medium": 243,
-      "tricky": 337,
-      "hard": 304,
+      "easy": 120,
+      "medium": 241,
+      "tricky": 338,
+      "hard": 306,
       "expert": 179
     }
   },
