@@ -63,7 +63,7 @@ function summary() {
   // 2. Blind fact checks: answer without seeing the key; a disagreement is a lead.
   const so = readJson(path.join(AUDIT, "second-opinion.json"), { checked: {}, leads: {}, resolved: [] });
   const soCov = coverage(so.checked, questions, plain), soT = tally(so.resolved.filter((l) => l.kind !== "note"));
-  rows.push({ group: "Facts", check: "Blind answer", what: "wrong key, a second true option", by: Object.keys(soCov.by).map(short).join(", "), covered: soCov.covered, of: total, ...soT, last: soCov.last, open: questions.filter((q) => so.leads[q.id]).length });
+  rows.push({ group: "Facts", check: "Blind answer", what: "wrong key, a second true option", by: Object.keys(soCov.by).map(short).join(", "), covered: soCov.covered, of: total, ...soT, last: soCov.last, open: questions.filter((q) => so.leads[q.id] && so.leads[q.id].kind !== "note").length });
   // The recheck: the same blind answer by a second model, one state file per model; one row.
   const rdir = path.join(AUDIT, "fact-recheck"), rIds = new Set(), rBy = {}, rDates = [];
   let rFlagged = 0, rReal = 0, rOpen = 0;

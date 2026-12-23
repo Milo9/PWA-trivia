@@ -23,12 +23,13 @@ required.
   question's own category, so mixing categories in a round doesn't lose
   that).
 - **Daily Challenge** (top of the home screen): the same 10 questions for
-  everyone each day, with no server. `GameLogic.dailyRound` derives them
-  from the date: it ranks categories and then questions by
-  `hash(date|id)`, takes the lowest 5 categories × 2 questions, plays
-  them easy → hard, and seeds the option order. Picking by rank rather
-  than a seeded shuffle means a batch merge changes at most a slot or
-  two, so phones on slightly different builds still mostly agree. You get
+  everyone each day, with no server. `data/daily.json` lists them per date,
+  so phones on different builds play the same ones (a date it lacks is
+  picked on the phone). `stamp` keeps the list (`scripts/daily-schedule.js`): from
+  `hash(date|id)` ranks it takes 5 categories × 2 questions, always 3 easy,
+  3 medium, 2 tricky and 2 hard, with no question twice in the listed days
+  and none that gives away another. Played easy → hard, with a seeded
+  option order. You get
   one attempt per day and no 50:50. Quitting after the first answer (✕,
   Back, or Discard at the resume prompt) uses up the day, and the
   unanswered questions count as misses. The streak lives in `stats.daily`,
@@ -57,6 +58,7 @@ manifest.webmanifest, icons/     — home screen install metadata
 data/categories.json             — category manifest (id, name, file, plus
                                     question counts stamped at ship time)
 data/questions/<category>.json   — one array of questions per category
+data/daily.json                  — the Daily Challenge's questions per date (made by stamp)
 scripts/validate.js              — schema + duplicate + quality checks
 audit/validate-baseline.json     — validate warnings already reviewed (not reprinted)
 .github/workflows/check.yml      — CI: unit tests, validate, stamp freshness on push

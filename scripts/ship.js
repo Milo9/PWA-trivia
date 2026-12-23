@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // Bundles the mechanical parts of shipping a change: run the unit tests,
-// validate the data, bump the visible build number (only when a file the
+// validate the data, run the browser suites the change can break (see
+// browserSuites: about a minute, all at once), bump the visible build number (only when a file the
 // phone downloads changed — see shouldBumpBuild), stamp the offline cache
 // version (and the per-category question counts), stage everything, commit,
 // push. Refuses to stamp or commit if the tree changed while the tests and
@@ -21,7 +22,7 @@
 //   node scripts/ship.js --file /path/to/message.txt
 //   npm run ship -- --file /path/to/message.txt
 
-const { execFileSync } = require("child_process");
+const { execFileSync, spawn } = require("child_process");
 const fs = require("fs");
 const os = require("os");
 const path = require("path");
@@ -38,6 +39,7 @@ function isServedPath(p) {
   return (HASHED_FILES.includes(p) && p !== "version.json")
     || p === "sw.js"
     || p === "data/categories.json"
+    || p === "data/daily.json"
     || p.startsWith("data/questions/")
     || p.startsWith("icons/");
 }
@@ -54,6 +56,32 @@ function changedPaths(porcelain) {
 function shouldBumpBuild(porcelain) {
   const paths = changedPaths(porcelain);
   return !paths.includes("version.json") && paths.some(isServedPath);
+}
+
+// The browser suites that must pass before this change goes out: the app's when a
+// phone downloads something new or a suite itself changed, the dashboard's when
+// the dashboard did. GitHub Pages publishes main as soon as it is pushed, so this
+// is the last stop. They stay local: they need Playwright (`npm install`).
+const APP_SUITES = ["visual-check", "reliability-check", "feedback-check"];
+function browserSuites(porcelain) {
+  const paths = changedPaths(porcelain), out = [];
+  if (paths.some((p) => isServedPath(p) || p === "version.json" || p === "scripts/serve.js" || APP_SUITES.some((s) => p === `scripts/${s}.js`))) out.push(...APP_SUITES);
+  if (paths.some((p) => /^scripts\/(dashboard.*|check-history\.js|can-run\.js|run-log\.js)$/.test(p))) out.push("dashboard-check");
+  return out;
+}
+
+// Runs them side by side; resolves to the ones that failed, each with its output.
+function runSuites(names) {
+  return Promise.all(names.map((name) => new Promise((resolve) => {
+    const started = Date.now(), child = spawn(process.execPath, [`scripts/${name}.js`], { cwd: ROOT });
+    let output = "";
+    for (const s of [child.stdout, child.stderr]) s.on("data", (d) => { output += d; });
+    child.on("error", (e) => { output += e.message; });
+    child.on("close", (code) => {
+      console.log(`${name}: ${code === 0 ? "passed" : "FAILED"} in ${Math.round((Date.now() - started) / 1000)} s`);
+      resolve({ name, ok: code === 0, output });
+    });
+  }))).then((results) => results.filter((r) => !r.ok));
 }
 
 function run(cmd, args) {
@@ -104,7 +132,7 @@ const USAGE =
   'Usage: node scripts/ship.js "commit message"\n' +
   "   or: node scripts/ship.js --file <path-to-message-file>  (for multi-line messages)";
 
-function main() {
+async function main() {
   const args = process.argv.slice(2);
   let message;
   const fileFlagIndex = args.indexOf("--file");
@@ -161,6 +189,17 @@ function main() {
     process.exit(1);
   }
 
+  const suites = browserSuites(pendingChanges);
+  if (suites.length) {
+    console.log(`Browser suites, side by side: ${suites.join(", ")}`);
+    const failed = await runSuites(suites);
+    for (const f of failed) console.error(`\n--- ${f.name} ---\n${f.output.trimEnd().split("\n").slice(-40).join("\n")}`);
+    if (failed.length) {
+      console.error(`\nNot shipped: ${failed.map((f) => f.name).join(", ")} failed. Nothing was staged or committed. Run a failed one on its own with "npm run <name>".`);
+      process.exit(1);
+    }
+  }
+
   // A quality read saves audit/*.json after every batch; shipping mid-save would
   // commit half a file, which nothing else parses until the next run breaks.
   for (const f of fs.readdirSync(path.join(ROOT, "audit")).filter((x) => x.endsWith(".json"))) {
@@ -203,5 +242,5 @@ function main() {
   if (missingChecks) console.log(missingChecks);
 }
 
-if (require.main === module) main();
-module.exports = { isServedPath, changedPaths, shouldBumpBuild, treeFingerprint };
+if (require.main === module) main().catch((e) => { console.error(e); process.exit(1); });
+module.exports = { browserSuites, runSuites, isServedPath, changedPaths, shouldBumpBuild, treeFingerprint };

@@ -35,8 +35,8 @@ async function checkPage(page) {
   try {
     await page.goto(URL, { timeout: 15000 });
     await page.waitForTimeout(2500); // first data fetch and render
-    // Question text (open flags) and printed output can contain such words honestly: leave them out.
-    const text = await page.evaluate(() => { const c = document.body.cloneNode(true); c.querySelectorAll("#flags, #out, script, style").forEach((el) => el.remove()); return c.innerText; });
+    // Printed output can contain such words honestly: leave it out.
+    const text = await page.evaluate(() => { const c = document.body.cloneNode(true); c.querySelectorAll("#out, script, style").forEach((el) => el.remove()); return c.innerText; });
     for (const e of errors) say(`pageerr:${e}`, `PAGE ERROR: ${short(e)}`);
     for (const re of BROKEN) {
       const m = text.match(new RegExp(`.{0,60}${re.source}.{0,60}`));

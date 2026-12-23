@@ -53,9 +53,10 @@ Don't turn any of them into a batch changelog; that's `git log`.
   (e.g. the scratchpad) and run `npm run ship -- --file <path>`. On Windows,
   `npm run` passes arguments through cmd.exe, which truncates them at the first
   newline. A message file inside the repo would be swept into the commit.
-- **What ship does:** unit tests → `validate` → bump the build *only if a served
+- **What ship does:** unit tests → `validate` → the browser suites the change can break (side by
+  side, about a minute; any failure stops the ship) → bump the build *only if a served
   file changed* (app shell, `sw.js`, `icons/`, `data/categories.json`,
-  `data/questions/`) → stamp → `git add -A` → commit → push. A docs-, template-,
+  `data/daily.json`, `data/questions/`) → stamp → `git add -A` → commit → push. A docs-, template-,
   tooling- or audit-only ship keeps the build number, so phones see no update.
   If a push failed, rerunning ship pushes the unpushed commit.
 - **Run `git status` before shipping.** `git add -A` sweeps every stray file into

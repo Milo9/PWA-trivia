@@ -42,6 +42,9 @@ and the usual rules in `CLAUDE.md` apply unchanged.
    gets one passes it on.
 5. **The files are the handover, not the chat.** Flags, verdicts and progress are in `audit/`; a decision that
    should last goes in the docs. Either session must be able to restart without losing anything.
+6. **The runner owns the dashboard server (port 8795).** The lead never stops or starts it: it asks the runner for a restart,
+   and tries server changes on another port (`node scripts/dashboard.js 8796`). The runner starts it again as soon as it stops,
+   so two sessions restarting it race for the port. A change to `dashboard.html` alone needs no restart, only a page reload.
 
 ## The runner's job
 
@@ -56,8 +59,8 @@ and the usual rules in `CLAUDE.md` apply unchanged.
   a free model, `feedback-pull -- --resolve`, installing anything, or changing anything outside this repo
 
 **Starting up.** Read `CLAUDE.md`, this file, `.claude/rules/questions.md`, and the doc sections named in the lead's
-task. Run `git status`. Start `npm run dashboard` if
-http://localhost:8795 doesn't answer, and watch `npm run dashboard-watch` with the Monitor tool (it
+task. Run `git status`. Start `npm run dashboard` in the background if
+http://localhost:8795 doesn't answer (you own that server: rule 6), and watch `npm run dashboard-watch` with the Monitor tool (it
 expires after 30 minutes: start it again while a run is live).
 
 **A sweep, start to finish.** The lead's message names the check, model, batch size, limit and the doc sections to read.
@@ -87,7 +90,7 @@ as a background command: its end wakes you. Do this for every "wait" below.
 | Timeouts | Check that no other run is using that model, then halve `--batch` once. Then ask |
 | A quiet run | Compare the current call with its time limit before calling it stuck |
 | A script error, or a number that looks wrong | Stop and send the lead the exact command and output. Don't fix the script |
-| `validate` or a test fails | Don't ship. Send the output |
+| `validate`, a test or a browser suite fails | Don't ship. Send the output |
 | Ship: "Files changed while the tests and validation ran" | A live run is saving, or the lead is editing. Wait for the run to end, or ask; don't loop |
 | Ship: "audit/... doesn't parse" | A run was saving that moment. Try once more, then wait for the run |
 | Ship: the push failed | Run ship again: it pushes the commit it already made |

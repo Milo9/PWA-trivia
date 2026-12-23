@@ -27,6 +27,8 @@
 //
 // Also copies each question's grade into its difficulty label (see labelFor).
 //
+// Then brings the Daily Challenge's schedule up to date (see daily-schedule.js).
+//
 // Note: icons and "./" are part of the cached app shell but aren't in
 // HASHED_FILES, so they have no manifest entry — the service worker
 // always re-fetches those rather than guessing.
@@ -38,6 +40,7 @@ const path = require("path");
 const crypto = require("crypto");
 const { DIFFICULTIES } = require("../game-logic.js");
 const { gradeOf, loadState, loadNoIdea } = require("./grade-difficulty.js");
+const { FILE: DAILY_FILE, updateScheduleFile } = require("./daily-schedule.js");
 
 const ROOT = path.join(__dirname, "..");
 const SW_FILE = path.join(ROOT, "sw.js");
@@ -113,12 +116,12 @@ function stampCategoryCounts() {
   return changed;
 }
 
-// Only the data files the app actually loads: categories.json and each
-// category's question file. Dev-only data (data/topics.json, used by
+// Only the data files the app actually loads: categories.json, the
+// Daily's schedule and each category's question file. Dev-only data (data/topics.json, used by
 // analyze/find-gaps) stays out, so editing it doesn't push an app update.
 function collectDataFiles() {
   const categories = JSON.parse(fs.readFileSync(CATEGORIES_FILE, "utf8"));
-  return [CATEGORIES_FILE, ...categories.map((c) => path.join(ROOT, "data", c.file))].sort();
+  return [CATEGORIES_FILE, DAILY_FILE, ...categories.map((c) => path.join(ROOT, "data", c.file))].sort();
 }
 
 function computeHashes(readBytes) {
@@ -157,6 +160,7 @@ function assertStampCurrent() {
 function main() {
   const changedFiles = stampCategoryCounts();
   if (changedFiles) console.log(`Normalized question files / stamped counts (${changedFiles} file(s) rewritten)`);
+  updateScheduleFile();
 
   const { version, fileHashes } = computeHashes(canonicalFileBytes);
 

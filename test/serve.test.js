@@ -16,7 +16,7 @@ test("static server confines requests to public app files and survives malformed
     }).on("error", reject);
   });
 
-  for (const url of ["/", "/app.js", "/storage-logic.js", "/sw.js", "/data/categories.json", "/data/questions/friends.json", "/icons/icon-32.png"]) {
+  for (const url of ["/", "/app.js", "/storage-logic.js", "/sw.js", "/data/categories.json", "/data/daily.json", "/data/questions/friends.json", "/icons/icon-32.png"]) {
     assert.equal((await request(url)).status, 200, url);
   }
   for (const url of ["/.git/config", "/package.json", "/scripts/ship.js", "/CLAUDE.md", "/scratchpad_local/private.json", "/../Offline%20Trivia-other/private.json", "/data/questions/../../package.json", "/%2e%2e/.git/config"]) {

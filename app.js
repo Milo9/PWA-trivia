@@ -199,6 +199,7 @@ const {
   dailyNumber,
   dailyCategories,
   dailyRound,
+  scheduledDailyRound,
   applyDailyResult,
   currentDailyStreak,
   dailyGridText,
@@ -1897,17 +1898,36 @@ async function startRound(categories, settings) {
 }
 
 // ---- Daily Challenge ---------------------------------------------------
-// The same 10 questions for everyone on a given day, derived from the date
-// alone (GameLogic.dailyRound), so it works fully offline. One attempt per
+// The same 10 questions for everyone on a given day, whatever build their phone
+// has: data/daily.json lists them per date. A date it doesn't have is picked from
+// the date alone (GameLogic.dailyRound). Both work fully offline. One attempt per
 // day; the streak lives in stats.daily, recorded with the game result.
+
+let dailySchedule = null;
+async function loadDailySchedule() {
+  if (!dailySchedule) {
+    try {
+      const res = await fetch("data/daily.json");
+      if (res.ok) dailySchedule = await res.json();
+    } catch (e) {
+      // Not cached and no connection: the date alone decides, and the next try asks again.
+    }
+  }
+  return dailySchedule || {};
+}
 
 async function startDailyRound() {
   const today = dateKey();
   if (loadStats().daily.lastDate === today) return renderDailyCard();
-  const categories = dailyCategories(playableCategories(), today);
+  el.dailyBtn.disabled = true;
+  const scheduled = (await loadDailySchedule())[today];
+  el.dailyBtn.disabled = false;
+  const categories = scheduled
+    ? playableCategories().filter((c) => scheduled.some(([id]) => id === c.id))
+    : dailyCategories(playableCategories(), today);
   if (!categories.length) return;
   await withLoaded(el.dailyBtn, categories, async () => {
-    const questions = dailyRound(categories, today);
+    const questions = scheduledDailyRound(scheduled, categories, today) || dailyRound(categories, today);
     if (!questions.length) return;
     const roundId = newReportId();
     await withStorageLock(`round:${roundId}`, () => {

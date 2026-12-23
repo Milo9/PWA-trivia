@@ -3,13 +3,13 @@
     "id": "friends",
     "name": "Friends",
     "file": "questions/friends.json",
-    "questionCount": 1077,
+    "questionCount": 1076,
     "difficultyCounts": {
-      "easy": 90,
-      "medium": 233,
-      "tricky": 444,
-      "hard": 252,
-      "expert": 58
+      "easy": 89,
+      "medium": 228,
+      "tricky": 443,
+      "hard": 257,
+      "expert": 59
     }
   },
   {
@@ -19,10 +19,10 @@
     "questionCount": 1253,
     "difficultyCounts": {
       "easy": 34,
-      "medium": 198,
-      "tricky": 405,
-      "hard": 416,
-      "expert": 200
+      "medium": 189,
+      "tricky": 408,
+      "hard": 425,
+      "expert": 197
     }
   },
   {
@@ -34,8 +34,8 @@
     "difficultyCounts": {
       "easy": 184,
       "medium": 288,
-      "tricky": 318,
-      "hard": 263,
+      "tricky": 319,
+      "hard": 262,
       "expert": 192
     }
   },
@@ -47,9 +47,9 @@
     "questionCount": 1343,
     "difficultyCounts": {
       "easy": 259,
-      "medium": 367,
-      "tricky": 382,
-      "hard": 258,
+      "medium": 366,
+      "tricky": 384,
+      "hard": 257,
       "expert": 77
     }
   },
@@ -62,9 +62,9 @@
     "difficultyCounts": {
       "easy": 324,
       "medium": 482,
-      "tricky": 423,
-      "hard": 265,
-      "expert": 101
+      "tricky": 424,
+      "hard": 266,
+      "expert": 99
     }
   },
   {
@@ -75,9 +75,9 @@
     "questionCount": 1435,
     "difficultyCounts": {
       "easy": 113,
-      "medium": 238,
+      "medium": 239,
       "tricky": 382,
-      "hard": 456,
+      "hard": 455,
       "expert": 246
     }
   },
@@ -86,13 +86,13 @@
     "name": "Space & Astronomy",
     "file": "questions/space-astronomy.json",
     "dupeGroup": "general",
-    "questionCount": 1183,
+    "questionCount": 1182,
     "difficultyCounts": {
-      "easy": 119,
+      "easy": 117,
       "medium": 241,
-      "tricky": 338,
-      "hard": 306,
-      "expert": 179
+      "tricky": 340,
+      "hard": 307,
+      "expert": 177
     }
   },
   {
@@ -117,8 +117,8 @@
     "questionCount": 1482,
     "difficultyCounts": {
       "easy": 549,
-      "medium": 493,
-      "tricky": 271,
+      "medium": 492,
+      "tricky": 272,
       "hard": 134,
       "expert": 35
     }
@@ -128,13 +128,13 @@
     "name": "Music",
     "file": "questions/music.json",
     "dupeGroup": "general",
-    "questionCount": 1124,
+    "questionCount": 1122,
     "difficultyCounts": {
-      "easy": 230,
+      "easy": 228,
       "medium": 328,
-      "tricky": 249,
-      "hard": 212,
-      "expert": 105
+      "tricky": 248,
+      "hard": 215,
+      "expert": 103
     }
   },
   {
@@ -144,11 +144,11 @@
     "dupeGroup": "general",
     "questionCount": 1030,
     "difficultyCounts": {
-      "easy": 347,
-      "medium": 345,
-      "tricky": 226,
-      "hard": 91,
-      "expert": 21
+      "easy": 341,
+      "medium": 341,
+      "tricky": 236,
+      "hard": 93,
+      "expert": 19
     }
   },
   {
@@ -160,8 +160,8 @@
     "difficultyCounts": {
       "easy": 202,
       "medium": 356,
-      "tricky": 375,
-      "hard": 322,
+      "tricky": 377,
+      "hard": 320,
       "expert": 169
     }
   },
@@ -170,13 +170,13 @@
     "name": "Mythology & Religion",
     "file": "questions/mythology-religion.json",
     "dupeGroup": "general",
-    "questionCount": 1175,
+    "questionCount": 1174,
     "difficultyCounts": {
-      "easy": 174,
-      "medium": 261,
-      "tricky": 303,
-      "hard": 280,
-      "expert": 157
+      "easy": 173,
+      "medium": 264,
+      "tricky": 312,
+      "hard": 275,
+      "expert": 150
     }
   },
   {
@@ -188,8 +188,8 @@
     "difficultyCounts": {
       "easy": 119,
       "medium": 215,
-      "tricky": 378,
-      "hard": 467,
+      "tricky": 379,
+      "hard": 466,
       "expert": 287
     }
   },
@@ -198,13 +198,13 @@
     "name": "General Knowledge",
     "file": "questions/general.json",
     "dupeGroup": "general",
-    "questionCount": 1898,
+    "questionCount": 1897,
     "difficultyCounts": {
       "easy": 478,
-      "medium": 412,
-      "tricky": 396,
-      "hard": 387,
-      "expert": 225
+      "medium": 410,
+      "tricky": 400,
+      "hard": 386,
+      "expert": 223
     }
   },
   {
@@ -215,8 +215,8 @@
     "difficultyCounts": {
       "easy": 157,
       "medium": 252,
-      "tricky": 436,
-      "hard": 539,
+      "tricky": 435,
+      "hard": 540,
       "expert": 466
     }
   },
@@ -228,8 +228,8 @@
     "questionCount": 1322,
     "difficultyCounts": {
       "easy": 50,
-      "medium": 189,
-      "tricky": 346,
+      "medium": 188,
+      "tricky": 347,
       "hard": 429,
       "expert": 308
     }
@@ -241,11 +241,11 @@
     "dupeGroup": "general",
     "questionCount": 1011,
     "difficultyCounts": {
-      "easy": 355,
-      "medium": 415,
-      "tricky": 197,
-      "hard": 39,
-      "expert": 5
+      "easy": 354,
+      "medium": 413,
+      "tricky": 198,
+      "hard": 40,
+      "expert": 6
     }
   },
   {
@@ -254,11 +254,11 @@
     "file": "questions/tv-catchphrases.json",
     "questionCount": 1030,
     "difficultyCounts": {
-      "easy": 211,
-      "medium": 411,
-      "tricky": 275,
-      "hard": 113,
-      "expert": 20
+      "easy": 202,
+      "medium": 405,
+      "tricky": 282,
+      "hard": 123,
+      "expert": 18
     }
   }
 ]

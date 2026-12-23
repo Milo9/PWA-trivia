@@ -14,6 +14,14 @@ const { readEvents, liveRuns } = require("./run-log.js");
 
 const BUSY_MIN = 60, PROVIDERS = ["gemini", "openrouter", "groq", "nvidia"];
 
+// Groq's count is as old as its last answer, and its day rolls: calls come back evenly until
+// full_again_in_s has passed. dashboard.html counts it the same way.
+function groqLeft(g, now) {
+  if (!g.at || !g.full_again_in_s) return g.requests_left;
+  const age = (now - new Date(g.at)) / 1000, gone = g.requests_per_day - g.requests_left;
+  return Math.min(g.requests_per_day, g.requests_left + Math.floor((gone * age) / g.full_again_in_s));
+}
+
 // One row per model that can still be called. `events` tell which are in use or were busy lately.
 function modelsLeft(usage, events, live, now = Date.now()) {
   const last = new Map();
@@ -23,7 +31,7 @@ function modelsLeft(usage, events, live, now = Date.now()) {
   for (const [name, u] of Object.entries(usage)) {
     if (!u || !u.models) { rows.push({ name, model: "?", left: null, note: `no count: ${(u && u.error) || "no answer"}` }); continue; }
     for (const [model, v] of Object.entries(u.models)) {
-      const left = u.account ? u.account.left : (v.groq_said ? v.groq_said.requests_left : v.left);
+      const left = u.account ? u.account.left : (v.groq_said ? groqLeft(v.groq_said, now) : v.left);
       if (left === 0 || (left == null && !v.ok)) continue; // used up, or it has never answered today
       const e = last.get(`${name} ${model}`), age = e && (now - new Date(e.ts)) / 60000, why = e && (e.reason || e.message || "");
       rows.push({ name, model, left: left ?? null, note: live.some((r) => !r.ended && r.name === name && r.model === model) ? "in use now"

@@ -268,6 +268,10 @@ read, 6 and 34 after its second look), so leave the second look to a strong mode
 first reads caught 39 of 50 with 13 false alarms (Helium alone: 35 and 1); Flash-Lite 3.1 #1 + 3.5 #2:
 35 and 6.
 
+The last 3,375 older questions got their second read on 2026-12-23 (Nemotron 3,013 in 169 min, Flash-Lite 3.1 the rest):
+28 flags. Sonnet called 19 real, the lead 25: it wrongly doubted "traditionally 5 oceans" (that was 4) and
+weak options (general-3664, general-3941). So read the doubted ones too.
+
 **A second read** (`run --reread [--first-reader=<model>]`): a different model reads questions
 already read once; the stamp goes to `state.reread`, so the first reader stays on record, and its
 flags join the open ones (an open flag from the first read is kept). Free models take Haiku's first
@@ -280,17 +284,19 @@ answer within 290 s even at 20 (the quality exam's smallest batch). Nemotron's q
 (its second look never came back: use `--no-second-look` and `judge`). Its first 400 questions that Haiku had
 passed took 39 minutes and gave 8 flags; Sonnet called 5 real, and 7 were worth a fix. Ids: `free_agent.py models --provider nvidia`.
 
-**Watching a run:** `npm run dashboard`, then open http://localhost:8795. It shows the run in progress
-(per batch: flags, seconds, tokens, speed, time left), calls left per model, the exam scoreboard,
-the open flags, "Checks so far" (every check's coverage of today's bank, flags and real ones, built from
+**Watching a run:** `npm run dashboard`, then open http://localhost:8795. It shows each run in progress
+(progress, time left, flags, speed, tokens, the call in flight), what waits to be retried, calls and spend per provider,
+the flags as figures (read the flags themselves with each tool's `leads`), recent runs, and the output. "Records", closed until
+clicked, holds the exam scoreboard, "Checks so far" (every check's coverage of today's bank, flags and real ones, built from
 the audit files by `scripts/check-history.js`, so a new check needs a row there) and the bank's size by
 day from git. Every runner logs `run_start` with `tool` (or `check: "fact"`) so the page can name it. `npm run dashboard-watch` checks the page and the log every 20 s and prints
 one line per problem (page errors, NaN/undefined on the page, failed or stopped runs, a run quiet for longer than its call limit),
 for Claude Code's Monitor tool to watch. "Waiting to retry" lists models whose run stopped busy (503, 429) or out of its daily allowance in the last 24 h, with a countdown (busy: a suggested hour; a daily limit: the provider's reset); a row clears when that model next works. A local (LM Studio) run shows the loaded model, tokens and speed of the answer being written, and free RAM and card memory, in its card and the Output. `quality-read.js` logs its events to `~/.offline-trivia/runs.jsonl`
 (`scripts/run-log.js`); exam scores before 2026-12-21 were added to it from these notes.
 
-A run that ended with work left and no summary (stopped by hand, crashed) is listed there too, as "unfinished", for a day or until the same kind of run ends properly.
-After changing the page, run `npm run dashboard-check`: it draws a made-up log with two live runs, a failed one and a dead one, and checks that each shows and that the layout holds at 2560, 1920, 1400 and 430 px.
+A run that ended with work left and no summary (stopped by hand, crashed) is listed there too, as "unfinished", for a day or until the same kind of run ends properly or is going on the same model.
+After changing the page, run `npm run dashboard-check`: it draws a made-up log with two live runs, a failed one and a dead one, and checks that each shows, that the layout holds at six widths, and that Running now, Waiting to retry and Calls and spend need no scrolling at 2194x1073, the page area of the screen it is watched on (`USER_SCREEN` in the script). The header says "on track", or which run is slow (no batch for 3 times its usual) or stuck (4 failed tries in a row, silence past the time limit, or no batch for 1.5 time limits): `healthOf` in the page. `--page=<file>` checks a copy, so the live page stays up while you work on it.
+The output on the right is a read-only console (`?` lists its keys: search, follow, filters, the line as printed, `:grep`, `:runs`). It adds lines and never redraws them, so a selection or a search survives the refresh; older lines come from `/api/output` on request. `dashboard-check` presses every key.
 `npm run can-run` lists each free model's calls left beside the work that is waiting.
 
 **Gemini instead of Codex:** add `--provider=gemini` (to `run`, `confirm` or `exam`). It
@@ -392,8 +398,13 @@ apart. A third grade (Flash-Lite 3.5) on 600 of those sided with 3.1 in 219,
 with Luna in 75, and fell between in 306. Luna's Experts are the biggest group
 it pulls down (97 of 600 to level 3). `settle --second=<m> --third=<m>` sets each
 such question to the middle of its three grades (532 changed on 2026-12-21; the
-other 440 wait for a third grade). Gemma 31B times out or answers 503;
+other 440 wait for a third grade). Qwen 4 35B (NVIDIA) isn't usable as the second grader: on 80
+questions graded by 3.1 (2026-12-23) 30% the same and 85% within one level, and slow. Gemma 31B times out or answers 503;
 Flash-Lite 2.5 is retired (HTTP 404).
+
+The 3,156 questions only 3.1 had graded got the same treatment on 2026-12-23: Haiku graded them all
+($0.055, 10 min; 39% the same), Qwen only the 383 that were 2+ apart, as the tie-breaker. The middle grade changed
+146 (92 harder, 54 easier; 3 into Expert, 21 out). Before `settle`, preview the count without Expert per category.
 
 ## Free second opinion (Codex)
 

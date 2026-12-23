@@ -392,6 +392,10 @@ function main() {
     totalCount += questions.length;
   }
 
+  // The phone falls back to its own pick when a scheduled question is missing, and builds disagree again.
+  const daily = require("./daily-schedule.js"), byCategory = categories.map((c) => ({ id: c.id, questions: allQuestions.filter((q) => q.category === c.id) }));
+  for (const p of daily.scheduleProblems(daily.loadSchedule(), byCategory, daily.localDate())) err(`daily.json: ${p}. Run "npm run stamp", which repairs it`);
+
   findDuplicates(allQuestions);
   findAnswerDuplicates(allQuestions, (catId) => dupeGroupByCategory.get(catId) || catId);
 

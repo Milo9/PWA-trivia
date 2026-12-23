@@ -125,6 +125,12 @@ function runsNow() {
   })) };
 }
 
+// Earlier printed lines of some runs, for the page's console: the newest `max` up to a time.
+function olderOutput(runs, before, max = 400) {
+  const outs = readEvents(200000).filter((e) => e.type === "out" && runs.includes(e.run) && (!before || e.ts <= before));
+  return { lines: outs.slice(-max), more: outs.length > max };
+}
+
 async function snapshot() {
   const [local, gemini, openrouter, groq, nvidia, claude, codex] = await Promise.all([cached("local", 5000, localState), cached("gemini", 30000, () => usage("gemini")), cached("openrouter", 30000, () => usage("openrouter")), cached("groq", 30000, () => usage("groq")), cached("nvidia", 30000, () => usage("nvidia")),
     cached("claude", 30000, () => usage("claude")), cached("codex", 120000, codexUsage)]);
@@ -141,6 +147,11 @@ const server = http.createServer(async (req, res) => {
       res.writeHead(200, { "content-type": "application/json", "cache-control": "no-store" });
       return res.end(JSON.stringify(await snapshot()));
     }
+    if (req.url.startsWith("/api/output?")) {
+      const q = new URL(req.url, "http://localhost").searchParams;
+      res.writeHead(200, { "content-type": "application/json", "cache-control": "no-store" });
+      return res.end(JSON.stringify(olderOutput((q.get("runs") || "").split(","), q.get("before"))));
+    }
     if (req.url === "/" || req.url === "/index.html") {
       res.writeHead(200, { "content-type": "text/html; charset=utf-8", "cache-control": "no-store" });
       return res.end(fs.readFileSync(PAGE));
@@ -153,4 +164,4 @@ if (require.main === module) {
   server.listen(PORT, "localhost", () => console.log(`Dashboard: http://localhost:${PORT}  (Ctrl+C to stop)`));
 }
 
-module.exports = { snapshot, runsNow, coverage, history, server };
+module.exports = { snapshot, runsNow, olderOutput, coverage, history, server };

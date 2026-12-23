@@ -47,6 +47,23 @@ test("can-run lists models that can still be called, and says which are busy or 
     ["open", 9, "free"], ["busy", 8, "stopped 5 min ago: busy"], ["g", 3, "free"], ["works", null, "in use now"], ["?", null, "no count: no counter"]]);
 });
 
+test("the console's earlier lines: only the runs asked for, the newest up to a time, and whether there are more", () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "runs-")), log = path.join(dir, "runs.jsonl");
+  const lines = [5, 4, 3, 2, 1].map((min) => event(min, min === 3 ? "other" : "a", 1, "out", { text: `line ${min}` }));
+  fs.writeFileSync(log, lines.map((e) => JSON.stringify(e)).join("\n") + "\n");
+  const ask = (before, max) => JSON.parse(execFileSync(process.execPath, ["-e", `const r=require(${JSON.stringify(path.join(SCRIPTS, "dashboard.js"))}).olderOutput(["a"],${JSON.stringify(before)},${max});console.log(JSON.stringify([r.lines.map((l)=>l.text),r.more]))`], { env: { ...process.env, RUN_LOG: log } }));
+  assert.deepEqual(ask(null, 2), [["line 2", "line 1"], true]);
+  assert.deepEqual(ask(lines[3].ts, 9), [["line 5", "line 4", "line 2"], false]);
+  fs.rmSync(dir, { recursive: true, force: true });
+});
+
+test("can-run counts Groq calls that have come back since its last answer", () => {
+  const { modelsLeft } = require("../scripts/can-run.js");
+  const said = (hoursAgo) => ({ requests_per_day: 100, requests_left: 0, full_again_in_s: 86400, at: new Date(Date.now() - hoursAgo * 3600000).toISOString() });
+  const left = (h) => modelsLeft({ groq: { models: { g: { left: 100, ok: 0, groq_said: said(h) } } } }, [], []).map((r) => r.left);
+  assert.deepEqual([left(0), left(12), left(48)], [[], [50], [100]]);
+});
+
 test("can-run finds drafts with subjects left", () => {
   const { openDrafts } = require("../scripts/can-run.js");
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "drafts-"));

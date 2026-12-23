@@ -251,13 +251,14 @@ test("drafting two subjects at once: each is asked once, and a failure keeps the
   const D = require("../scripts/draft-from-article.js");
   const topics = D.readTopics(["One", "Two", "Three", "Four", "Five"].map((t) => `${t} | general`).join("\n"), new Set(["general"]));
   const out = path.join(require("node:os").tmpdir(), `draft-parallel-test-${process.pid}.js`), state = {}, asked = [], logged = [];
-  let running = 0, most = 0, failOn = "Three";
+  let running = 0, most = 0, failOn = "Three", release;
+  const failed = new Promise((r) => { release = r; }); // "Two" answers only after "Three" has failed, however busy the PC is
   const ask = async (p) => {
     const title = p.match(/TOPIC: (.*)/)[1];
     asked.push(title); most = Math.max(most, ++running);
-    await new Promise((r) => setTimeout(r, title === "Two" ? 60 : 10));
+    await (title === "Two" ? failed : new Promise((r) => setTimeout(r, 10)));
     running--;
-    if (title === failOn) throw new Error("busy");
+    if (title === failOn) { setTimeout(release, 0); throw new Error("busy"); }
     return [];
   };
   const go = () => D.draft({ topics, out, each: 5, parallel: 2, bank: [], state, ask, pause: 0, log: (e) => logged.push(e), fetchArticle: async (title) => ({ title, text: "x" }) });
@@ -291,4 +292,17 @@ test("vet-draft asks the judge again about flags its first answer left out", asy
   });
   assert.deepEqual(sizes, [20, 5, 17]);
   assert.ok(leads.every((l) => l.judge.about === l.id));
+});
+
+test("a second read skips the model's own first reads, also when it answers under another name", () => {
+  const { useProvider, contentHash } = require("../scripts/second-opinion.js");
+  const q = { id: "a", question: "Q?", options: ["1", "2", "3", "4"], answer: "1" }, asked = "nvidia/nemotron-3.5-super-vl-120b-a12b";
+  const readBy = (model) => ({ checked: { a: `${contentHash(q)} v${R.CHECKLIST_VERSION} 2026-12-23 ${model}` }, reread: {} });
+  try {
+    useProvider("nvidia", asked);
+    assert.equal(R.wantsRead(readBy(R.stampName(asked)), q, true), false);
+    assert.equal(R.wantsRead(readBy("claude-haiku-5-5"), q, true), true);
+    useProvider("gemini", "gemini-3.1-flash-lite");
+    assert.equal(R.wantsRead(readBy(R.stampName(asked)), q, true, asked), true);
+  } finally { useProvider("codex"); }
 });

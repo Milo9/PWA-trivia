@@ -81,6 +81,11 @@
     return tells(a, b) || tells(b, a);
   }
 
+  function clashesWithAny(q, others) {
+    const words = clashWords(q);
+    return others.some((o) => clashes(clashWords(o), words));
+  }
+
   // Builds a round's question list from the selected categories.
   //
   // Balanced across categories: questions are drawn round-robin, one per
@@ -270,13 +275,18 @@
   }
 
   // ---- Daily Challenge -------------------------------------------------
-  // Everyone gets the same 10 questions on a given date, with no server: the
-  // set is derived from the date alone. Picks are made by *rank* (lowest
+  // Everyone gets the same 10 questions on a given date, with no server.
+  // data/daily.json lists them per date (scripts/daily-schedule.js makes it with the
+  // functions below), so phones on different builds agree. For a date it doesn't
+  // have, the phone picks them itself. Picks are made by *rank* (lowest
   // hash(date|id) wins), not by a seeded shuffle, so a ship that adds or cuts
   // questions changes at most a slot or two instead of reshuffling the whole
   // day. Phones on slightly different builds still mostly agree.
   const DAILY_CATEGORY_COUNT = 5;
   const DAILY_PER_CATEGORY = 2;
+  // Every day's mix, easiest first (the user's decision, 2026-12-23: a random draw gave
+  // days with 1 easy and 5 hard). Adds up to the day's 10 questions.
+  const DAILY_MIX = { easy: 3, medium: 3, tricky: 2, hard: 2 };
   const DAILY_EPOCH = "2026-12-09"; // Daily #1
 
   // FNV-1a, 32-bit.
@@ -329,18 +339,43 @@
     return rankBy(categories, date, (c) => c.id).slice(0, DAILY_CATEGORY_COUNT);
   }
 
-  // Today's round, from the (loaded) categories dailyCategories() chose.
+  // A category's questions in the order the daily takes them on that date.
+  function dailyRanked(questions, date) {
+    return rankBy(filterByDifficulty(questions, "any"), date, (q) => q.id);
+  }
+
+  const withDailyOptions = (q, date) => ({ ...q, shuffledOptions: shuffle(q.options, seededRng(hashString(`${date}|options|${q.id}`))) });
+
+  // The scheduled day's round, in the schedule's order, or null if the schedule
+  // doesn't have the date or a question isn't in the (loaded) categories.
+  // `entries` is schedule[date]: [[categoryId, questionId], ...].
+  function scheduledDailyRound(entries, categories, date) {
+    if (!Array.isArray(entries) || !entries.length) return null;
+    const round = entries.map(([cat, id]) => categories.find((c) => c.id === cat)?.questions?.find((q) => q.id === id));
+    return round.every(Boolean) ? round.map((q) => withDailyOptions(q, date)) : null;
+  }
+
+  // A date's round, from the (loaded) categories dailyCategories() chose: the date
+  // deals the mix's levels out over the categories, and each takes its first question
+  // of that level, or its first of any level if it has none. Skips a question that
+  // clashes with one already picked, and those in `used` (other scheduled days).
   // Played easy → hard so the day builds; option order is seeded per question
   // so everyone sees the same A/B/C/D.
-  function dailyRound(categories, date) {
+  function dailyRound(categories, date, used = new Set()) {
     const picked = [];
+    const levels = shuffle(Object.entries(DAILY_MIX).flatMap(([level, n]) => Array(n).fill(level)), seededRng(hashString(`${date}|levels`)));
     for (const cat of categories) {
-      picked.push(...rankBy(filterByDifficulty(cat.questions, "any"), date, (q) => q.id).slice(0, DAILY_PER_CATEGORY));
+      const ranked = dailyRanked(cat.questions, date);
+      for (const level of levels.splice(0, DAILY_PER_CATEGORY)) {
+        const free = (x) => !picked.includes(x), fits = (x) => free(x) && !used.has(x.id) && !clashesWithAny(x, picked);
+        const q = ranked.find((x) => x.difficulty === level && fits(x)) || ranked.find(fits) || ranked.find(free);
+        if (q) picked.push(q);
+      }
     }
     return picked
       .map((q) => ({ q, rank: hashString(`${date}|order|${q.id}`) }))
       .sort((a, b) => DIFFICULTIES.indexOf(a.q.difficulty) - DIFFICULTIES.indexOf(b.q.difficulty) || a.rank - b.rank)
-      .map(({ q }) => ({ ...q, shuffledOptions: shuffle(q.options, seededRng(hashString(`${date}|options|${q.id}`))) }));
+      .map(({ q }) => withDailyOptions(q, date));
   }
 
   function defaultDaily() {
@@ -395,12 +430,16 @@
   return {
     DAILY_CATEGORY_COUNT,
     DAILY_PER_CATEGORY,
+    DAILY_MIX,
+    clashesWithAny,
     hashString,
     seededRng,
     shiftDate,
     dailyNumber,
     dailyCategories,
+    dailyRanked,
     dailyRound,
+    scheduledDailyRound,
     defaultDaily,
     applyDailyResult,
     currentDailyStreak,

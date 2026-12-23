@@ -24661,7 +24661,7 @@
   "sports-844": "898840d06ff2 2026-12-22 gemini-3.1-flash-lite",
   "sports-865": "1d5a8b8980d7 2026-12-22 gemini-3.1-flash-lite",
   "sports-839": "dbd54db8420a 2026-12-22 gemini-3.1-flash-lite",
-  "sports-901": "82e0f32ccb55 2026-12-22 gemini-3.1-flash-lite",
+  "sports-901": "d9c15fbe3456 2026-12-23 gemini-3.5-flash-lite",
   "sports-902": "1d3d86ccd9a2 2026-12-22 gemini-3.1-flash-lite",
   "sports-912": "f686ca555c6e 2026-12-22 gemini-3.1-flash-lite",
   "sports-882": "7ae08c9863d4 2026-12-22 gemini-3.1-flash-lite",
@@ -24705,7 +24705,7 @@
   "sports-952": "c9f2e25089d4 2026-12-22 gemini-3.1-flash-lite",
   "sports-942": "49ac4f2664a6 2026-12-22 gemini-3.1-flash-lite",
   "sports-988": "83ed171df786 2026-12-22 gemini-3.1-flash-lite",
-  "sports-925": "c7eb462b5889 2026-12-22 gemini-3.1-flash-lite",
+  "sports-925": "b245d9cc0d17 2026-12-23 gemini-3.5-flash-lite",
   "sports-993": "79681babcfe5 2026-12-22 gemini-3.1-flash-lite",
   "sports-973": "c5318abed4cc 2026-12-22 gemini-3.1-flash-lite",
   "sports-962": "9be5a0974988 2026-12-22 gemini-3.1-flash-lite",
@@ -24858,7 +24858,7 @@
   "sports-1082": "b1257dd0a6de 2026-12-22 gemini-3.1-flash-lite",
   "sports-1015": "82178fd54239 2026-12-22 gemini-3.1-flash-lite",
   "sports-1009": "0c9413d64adb 2026-12-22 gemini-3.1-flash-lite",
-  "sports-1091": "75740e7897b9 2026-12-22 gemini-3.1-flash-lite",
+  "sports-1091": "c6fbe1abc80c 2026-12-23 gemini-3.5-flash-lite",
   "sports-1030": "b7c3c481572f 2026-12-22 gemini-3.1-flash-lite",
   "sports-1033": "06c186f9e9ec 2026-12-22 gemini-3.1-flash-lite",
   "sports-1040": "b76fa477b31a 2026-12-22 gemini-3.1-flash-lite",
@@ -25777,7 +25777,7 @@
   "space-astronomy-1270": "b306cf6e7bfe 2026-12-23 claude-haiku-5-5",
   "space-astronomy-1271": "e071a1004400 2026-12-23 claude-haiku-5-5",
   "space-astronomy-1272": "043734d21bdb 2026-12-23 claude-haiku-5-5",
-  "space-astronomy-1273": "d3c1e72eb7cf 2026-12-23 claude-haiku-5-5",
+  "space-astronomy-1273": "ef6d6a5a7be6 2026-12-23 gemini-3.5-flash-lite",
   "space-astronomy-1274": "bdcabc0a3dde 2026-12-23 claude-haiku-5-5",
   "space-astronomy-1275": "e8f7d06ce8b6 2026-12-23 claude-haiku-5-5",
   "space-astronomy-1276": "99af06d9a2c6 2026-12-23 claude-haiku-5-5",
@@ -25877,7 +25877,7 @@
   "space-astronomy-1195": "e743005dc1d5 2026-12-23 claude-haiku-5-5",
   "space-astronomy-1337": "42be0af9dbdd 2026-12-23 gemini-3.1-flash-lite",
   "space-astronomy-1218": "036ba1767df5 2026-12-23 gemini-3.5-flash-lite",
-  "space-astronomy-1340": "1bc335b96341 2026-12-23 gemini-3.1-flash-lite",
+  "space-astronomy-1340": "78961089ab38 2026-12-23 gemini-3.5-flash-lite",
   "big-bang-theory-1286": "185094eb1fb7 2026-12-23 claude-haiku-5-5",
   "big-bang-theory-1287": "8b5b2a42fea6 2026-12-23 claude-haiku-5-5",
   "big-bang-theory-1288": "e05133c11cbf 2026-12-23 gemini-3.5-flash-lite",
@@ -26268,7 +26268,7 @@
   "friends-1327": "f4063f8da7f7 2026-12-23 claude-haiku-5-5",
   "friends-1328": "5da1004b2709 2026-12-23 claude-haiku-5-5",
   "friends-1329": "78adee961943 2026-12-23 claude-haiku-5-5",
-  "friends-1330": "89bbb96a2cc0 2026-12-23 claude-haiku-5-5",
+  "friends-1330": "193480485a79 2026-12-23 gemini-3.5-flash-lite",
   "friends-1331": "e6e839105064 2026-12-23 claude-haiku-5-5",
   "friends-1332": "52c8ce9ea881 2026-12-23 claude-haiku-5-5",
   "friends-1333": "f06ba45a4bec 2026-12-23 claude-haiku-5-5",
@@ -26469,56 +26469,7 @@
   "mythology-religion-1069": "9f3700caa4eb 2026-12-23 gemini-3.1-flash-lite",
   "mythology-religion-1065": "145dce45df92 2026-12-23 gemini-3.1-flash-lite"
  },
- "leads": {
-  "sports-1133": {
-   "id": "sports-1133",
-   "kind": "note",
-   "picked": "Cheating",
-   "also": [],
-   "confidence": "medium",
-   "note": "While often just seen as cheating, views can vary by region."
-  },
-  "friends-1186": {
-   "id": "friends-1186",
-   "kind": "note",
-   "picked": "Emily's",
-   "also": [],
-   "confidence": "medium",
-   "note": "The show is ambiguous as to the owner beyond shop stock"
-  },
-  "big-bang-theory-1366": {
-   "id": "big-bang-theory-1366",
-   "kind": "mismatch",
-   "picked": "Minecraft",
-   "also": [],
-   "confidence": "medium",
-   "note": ""
-  },
-  "big-bang-theory-1442": {
-   "id": "big-bang-theory-1442",
-   "kind": "mismatch",
-   "picked": "A strawberry margarita",
-   "also": [],
-   "confidence": "high",
-   "note": ""
-  },
-  "big-bang-theory-1393": {
-   "id": "big-bang-theory-1393",
-   "kind": "mismatch",
-   "picked": "Gets stuck in the bin",
-   "also": [],
-   "confidence": "high",
-   "note": ""
-  },
-  "big-bang-theory-1379": {
-   "id": "big-bang-theory-1379",
-   "kind": "mismatch",
-   "picked": "It is only a clock",
-   "also": [],
-   "confidence": "high",
-   "note": ""
-  }
- },
+ "leads": {},
  "resolved": [
   {
    "id": "business-brands-1247",
@@ -47435,6 +47386,66 @@
    "verdict": "false",
    "date": "2026-12-23",
    "note": "vet-draft flag, kept as vetted"
+  },
+  {
+   "id": "big-bang-theory-1366",
+   "kind": "mismatch",
+   "picked": "Minecraft",
+   "also": [],
+   "confidence": "medium",
+   "note": "",
+   "verdict": "false",
+   "date": "2026-12-23"
+  },
+  {
+   "id": "big-bang-theory-1379",
+   "kind": "mismatch",
+   "picked": "It is only a clock",
+   "also": [],
+   "confidence": "high",
+   "note": "",
+   "verdict": "false",
+   "date": "2026-12-23"
+  },
+  {
+   "id": "big-bang-theory-1393",
+   "kind": "mismatch",
+   "picked": "Gets stuck in the bin",
+   "also": [],
+   "confidence": "high",
+   "note": "",
+   "verdict": "false",
+   "date": "2026-12-23"
+  },
+  {
+   "id": "big-bang-theory-1442",
+   "kind": "mismatch",
+   "picked": "A strawberry margarita",
+   "also": [],
+   "confidence": "high",
+   "note": "",
+   "verdict": "false",
+   "date": "2026-12-23"
+  },
+  {
+   "id": "friends-1186",
+   "kind": "note",
+   "picked": "Emily's",
+   "also": [],
+   "confidence": "medium",
+   "note": "The show is ambiguous as to the owner beyond shop stock",
+   "verdict": "false",
+   "date": "2026-12-23"
+  },
+  {
+   "id": "sports-1133",
+   "kind": "note",
+   "picked": "Cheating",
+   "also": [],
+   "confidence": "medium",
+   "note": "While often just seen as cheating, views can vary by region.",
+   "verdict": "false",
+   "date": "2026-12-23"
   }
  ]
 }

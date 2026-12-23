@@ -237,6 +237,15 @@ function dailyFixture(extra = 0) {
   return cats;
 }
 
+test("daily: no question that gives away another, and none twice in the scheduled days", () => {
+  const { refreshSchedule } = require("../scripts/daily-schedule.js"), cats = dailyFixture(100);
+  const ids = Object.values(refreshSchedule({}, cats, "2026-12-24").schedule).flat().map((e) => e[1]);
+  assert.equal(new Set(ids).size, ids.length);
+  // Half of each category has one and the same answer: at most one of those a day.
+  for (const c of cats) c.questions.forEach((q, i) => { if (i % 2) { q.options = ["Paris", "B", "C", "D"]; q.answer = "Paris"; } });
+  for (let i = 0; i < 30; i++) { const d = L.shiftDate("2026-12-24", i); assert.ok(L.dailyRound(L.dailyCategories(cats, d), d).filter((q) => q.answer === "Paris").length <= 1, d); }
+});
+
 test("daily round is deterministic per date, 10 questions from 5 categories, easy to hard", () => {
   const cats = dailyFixture();
   const pick = (date) => L.dailyRound(L.dailyCategories(cats, date), date);
@@ -260,6 +269,56 @@ test("daily round barely changes when the corpus grows (ranked, not shuffled)", 
   assert.ok(kept >= 8, `only ${kept}/10 survived a corpus change`); // a seeded reshuffle keeps ~0
   // Adding questions can only displace a pick, never reorder survivors' categories.
   assert.deepEqual(L.dailyCategories(grown, date).map((c) => c.id), L.dailyCategories(dailyFixture(), date).map((c) => c.id));
+});
+
+test("daily mix: every day 3 easy, 3 medium, 2 tricky, 2 hard, two per category; a replaced question keeps it", () => {
+  const { refreshSchedule } = require("../scripts/daily-schedule.js");
+  const cats = dailyFixture(300); for (const c of cats) c.questions.forEach((q, i) => { q.difficulty = ["hard", "expert", "hard", "tricky", "medium", "easy"][i % 6]; });
+  const level = (id) => cats.flatMap((c) => c.questions).find((q) => q.id === id).difficulty;
+  const mix = (ids) => ids.map(level).sort().join(), want = Object.entries(L.DAILY_MIX).flatMap(([l, n]) => Array(n).fill(l)).sort().join();
+  const { schedule } = refreshSchedule({}, cats, "2026-12-24");
+  for (const day of Object.values(schedule)) {
+    assert.equal(mix(day.map((e) => e[1])), want);
+    assert.ok(Object.values(Object.groupBy(day, (e) => e[0])).every((g) => g.length === L.DAILY_PER_CATEGORY));
+  }
+  const cut = schedule["2027-01-05"][0][1];
+  for (const c of cats) c.questions = c.questions.filter((q) => q.id !== cut);
+  assert.equal(mix(refreshSchedule(schedule, cats, "2026-12-24").schedule["2027-01-05"].map((e) => e[1])), want);
+});
+
+test("scheduled daily: every build plays the listed questions, in order, with the same A/B/C/D", () => {
+  const { refreshSchedule } = require("../scripts/daily-schedule.js");
+  const date = "2026-12-24", { schedule, added } = refreshSchedule({}, dailyFixture(), date);
+  assert.equal(added, 62); // yesterday (for phones west of here) to 60 days ahead
+  const old = L.scheduledDailyRound(schedule[date], dailyFixture(), date), grown = L.scheduledDailyRound(schedule[date], dailyFixture(40), date);
+  assert.deepEqual(old, L.dailyRound(L.dailyCategories(dailyFixture(), date), date)); // the picking rule itself is unchanged
+  assert.deepEqual(grown, old);
+  assert.notDeepEqual(L.dailyRound(L.dailyCategories(dailyFixture(40), date), date), old); // what phones did before
+  assert.equal(L.scheduledDailyRound(undefined, dailyFixture(), date), null);
+  assert.equal(L.scheduledDailyRound([...schedule[date].slice(1), ["cat1", "cat1-999"]], dailyFixture(), date), null);
+});
+
+test("daily schedule: days never change, except a question that is gone or Expert", () => {
+  const { refreshSchedule, scheduleProblems, formatSchedule } = require("../scripts/daily-schedule.js");
+  const today = "2026-12-24", { schedule } = refreshSchedule({}, dailyFixture(), today);
+  // More questions, next day: nothing changes, so no app update either.
+  const same = refreshSchedule(schedule, dailyFixture(9), "2026-12-25");
+  assert.equal(formatSchedule(same.schedule), formatSchedule(schedule)); assert.equal(same.added, 0);
+  // One cut, one Expert.
+  const day = "2027-01-05", [[catA, cut], [catB, expert]] = schedule[day], cats = dailyFixture();
+  for (const c of cats) { c.questions = c.questions.filter((q) => q.id !== cut); for (const q of c.questions) if (q.id === expert) q.difficulty = "expert"; }
+  assert.ok(scheduleProblems(schedule, cats, today).some((p) => p.includes(cut)));
+  const fixed = refreshSchedule(schedule, cats, today);
+  assert.deepEqual(scheduleProblems(fixed.schedule, cats, today), []);
+  assert.deepEqual(fixed.schedule[day].slice(2), schedule[day].slice(2)); assert.deepEqual(fixed.schedule[day].slice(0, 2).map((e) => e[0]), [catA, catB]);
+  assert.ok(fixed.replaced.some((r) => r.date === day && r.id === cut));
+  // A played day keeps what it had.
+  const later = refreshSchedule(schedule, cats, "2027-01-20"); assert.deepEqual(later.schedule[day], schedule[day]); assert.equal(later.added, 0);
+  // Fewer than 20 days left: new days at the end, old ones as they were, long-past ones dropped.
+  const more = refreshSchedule(schedule, dailyFixture(9), "2027-02-05");
+  assert.equal(Object.keys(more.schedule).sort().pop(), "2027-04-06"); assert.deepEqual(more.schedule["2027-02-20"], schedule["2027-02-20"]); assert.ok(!more.schedule["2027-01-05"] && more.schedule["2027-01-30"]);
+  // Nobody shipped for months: start again from yesterday.
+  const late = refreshSchedule(schedule, dailyFixture(), "2027-08-01"); assert.equal(Object.keys(late.schedule).sort()[0], "2027-07-31");
 });
 
 test("daily streak: consecutive days extend, a gap restarts, a replayed date changes nothing", () => {

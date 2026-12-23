@@ -65,9 +65,14 @@ are in CLAUDE.md.
 - **`buildRound` skips a question that clashes with one already in the round**
   (same answer, or one prints the other's answer). It stays unseen for later and
   is still used when nothing better is near, so no round comes up short.
-- **Daily Challenge rules live in `game-logic.js`.** Changing the hash,
-  ranking, `DAILY_*` counts or `DAILY_EPOCH` changes every player's daily and
-  its numbering. A daily is a standard round carrying `daily: <date>`, never
+- **Daily Challenge rules live in `game-logic.js`; `data/daily.json` lists each
+  day's questions,** so phones on different builds play the same ones. `stamp` keeps
+  it (`scripts/daily-schedule.js`): it adds days only when fewer than 20 are left, and changes
+  a listed day only for a question that was cut or became Expert. Every day has the same mix,
+  3 easy, 3 medium, 2 tricky, 2 hard (`DAILY_MIX`, the user's decision). Never edit or
+  rebuild listed days: older builds keep the old ones. Changing the hash,
+  ranking or `DAILY_*` counts affects only days added later; `DAILY_EPOCH` changes
+  the numbering. A daily is a standard round carrying `daily: <date>`, never
   a settings mode. Every exit path must record it (quit = forfeit).
 - **Right/wrong is blue/orange plus a ✓/✗, never green/red,** so
   colorblind players can tell them apart. Use `--correct`/`--incorrect`, and never

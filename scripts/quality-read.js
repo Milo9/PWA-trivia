@@ -206,9 +206,12 @@ const readAsIs = (state, q) => (state.checked[q.id] || "").startsWith(`${content
 // A second read (--reread) by a different model, kept apart in state.reread so
 // the first reader stays on record. It skips questions this model read first.
 const rereadAsIs = (state, q) => ((state.reread || {})[q.id] || "").startsWith(`${contentHash(q)} v${CHECKLIST_VERSION} `);
+// A stamp holds the name a model answers with, which isn't always the one it is asked by.
+const ANSWERS_AS = { "nvidia/nemotron-3.5-super-vl-120b-a12b": "private/nvidia/nemotron-3.5-super-120b-a12b" };
+const stampName = (model) => ANSWERS_AS[model] || model;
 const firstReader = (state, q) => (state.checked[q.id] || "").split(" ")[3];
 const wantsRead = (state, q, reread, onlyAfter) =>
-  reread ? readAsIs(state, q) && !rereadAsIs(state, q) && firstReader(state, q) !== currentProvider().model && (!onlyAfter || firstReader(state, q) === onlyAfter)
+  reread ? readAsIs(state, q) && !rereadAsIs(state, q) && firstReader(state, q) !== stampName(currentProvider().model) && (!onlyAfter || firstReader(state, q) === stampName(onlyAfter))
     : !readAsIs(state, q);
 
 async function run({ limit, category, ids, reread, onlyAfter }) {
@@ -243,6 +246,7 @@ async function run({ limit, category, ids, reread, onlyAfter }) {
       if (tooBig(e)) { console.error(`  ${e.message}: ${batch.length} left unread`); logEvent("skip", { size: batch.length, reason: e.message }); skipped += batch.length; continue; }
       console.error(`Stopped, progress saved: ${e.message}`); logEvent("stop", { reason: e.message, kind: e.kind }); process.exitCode = 1; break;
     }
+    if (!done && model !== stampName(who())) console.error(`  ${who()} answers as ${model}: add it to ANSWERS_AS, or --reread will not know its own first reads`);
     changeState((state) => batch.forEach((q, j) => {
       const stamp = `${contentHash(q)} v${CHECKLIST_VERSION} ${today()} ${model}`;
       if (reread) {
@@ -449,4 +453,4 @@ if (require.main === module) {
   main().catch((e) => { console.error(e.message); if (asks) logEvent("error", { message: e.message }); process.exit(1); });
 }
 
-module.exports = { JUDGE, JUDGE_SCHEMA, STATE_FILE, CHECKLIST_VERSION, buildPrompt, batchProblem, readBatch, confirmBatch, loadState, readAsIs, rereadAsIs, scoreExam };
+module.exports = { JUDGE, JUDGE_SCHEMA, STATE_FILE, CHECKLIST_VERSION, buildPrompt, batchProblem, readBatch, confirmBatch, loadState, readAsIs, rereadAsIs, wantsRead, stampName, scoreExam };

@@ -348,6 +348,30 @@ async function main() {
     assert.equal(await games(), 4);
     await idbCtx.close();
 
+    console.log("[5e] The Daily is the scheduled one, also on a build with other questions, and without the schedule it still plays");
+    {
+      const play = async (route) => {
+        const ctx = await context(); if (route) await route(ctx);
+        const page = await open(ctx);
+        await page.locator("#daily-btn").click();
+        await page.waitForFunction(() => state.daily && state.roundQuestions.length === 10 && currentScreen === "quiz" && document.getElementById("question-text").textContent === state.roundQuestions[0].question);
+        const got = await page.evaluate(() => ({ date: state.daily, ids: state.roundQuestions.map((q) => q.id), options: state.roundQuestions.map((q) => q.shuffledOptions) }));
+        await ctx.close();
+        return got;
+      };
+      // Another build: each question file has 3,000 more questions, which would win places if the phone picked.
+      const otherBank = (ctx) => ctx.route("**/data/questions/*.json", async (route) => {
+        const list = await (await route.fetch()).json(), id = new URL(route.request().url()).pathname.split("/").pop().replace(".json", "");
+        await route.fulfill({ json: list.concat(Array.from({ length: 3000 }, (_, i) => ({ ...list[0], id: `${id}-${90000 + i}`, difficulty: "easy" }))) });
+      });
+      const schedule = JSON.parse(fs.readFileSync(path.join(__dirname, "..", "data", "daily.json"), "utf8"));
+      const [here, other, without] = await Promise.all([play(), play(otherBank), play(async (ctx) => { await otherBank(ctx); await ctx.route("**/data/daily.json", (r) => r.abort()); })]);
+      assert.deepEqual(here.ids, schedule[here.date].map((e) => e[1]), "the Daily isn't the scheduled one");
+      assert.deepEqual(other, here, "two builds play different Dailies");
+      assert.equal(without.ids.length, 10);
+      assert.notDeepEqual(without.ids, here.ids, "the made-up questions changed nothing, so this check proves nothing");
+    }
+
     console.log("[6] Offline install failure, retry, cache repair, and failed/successful updates");
     failAsset = "/data/questions/friends.json";
     const offlineCtx = await browser.newContext();
