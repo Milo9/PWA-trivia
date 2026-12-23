@@ -49,6 +49,15 @@ test("ship's tree fingerprint changes on any edit git add -A would commit, and l
     fs.writeFileSync(path.join(dir, "a.txt"), "two\n");
     const edited = treeFingerprint(dir);
     assert.notEqual(edited, clean);
+    // An edit of the same length in the same instant as the commit: git only notices by
+    // comparing the file's time with the index's, so the copied index must keep its time.
+    git("config", "core.trustctime", "false");
+    const at = Math.floor(Date.now() / 1000) - 60, stampAll = () => { for (const f of ["a.txt", ".git/index"]) fs.utimesSync(path.join(dir, f), at, at); };
+    fs.utimesSync(path.join(dir, "a.txt"), at, at); git("add", "a.txt"); stampAll();
+    const staged = treeFingerprint(dir);
+    fs.writeFileSync(path.join(dir, "a.txt"), "six\n"); stampAll();
+    assert.notEqual(treeFingerprint(dir), staged, "a same-length edit in the same instant counts");
+    git("reset", "-q"); fs.writeFileSync(path.join(dir, "a.txt"), "two\n");
     fs.writeFileSync(path.join(dir, "new.txt"), "untracked\n");
     assert.notEqual(treeFingerprint(dir), edited, "untracked files count");
     assert.equal(git("status", "--porcelain"), " M a.txt\n?? new.txt", "real index untouched");

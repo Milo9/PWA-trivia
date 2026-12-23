@@ -3699,7 +3699,7 @@
   "history-095": "dcbe16b453b6 2026-12-19 gpt-6-luna",
   "food-drink-256": "66a8ba74c6a6 2026-12-19 gpt-6-luna",
   "film-tv-127": "07cff4a935f1 2026-12-19 gpt-6-luna",
-  "catchphrases-457": "a94547da7570 2026-12-23 gemini-3.5-flash-lite",
+  "catchphrases-457": "16d2466ea21d 2026-12-23 gemini-3.5-flash-lite",
   "mythology-religion-389": "1133423b0f9c 2026-12-19 gpt-6-luna",
   "general-3633": "5f1c1858cf83 2026-12-19 gpt-6-luna",
   "film-tv-3101": "a7a241f9ff34 2026-12-19 gpt-6-luna",
@@ -8241,7 +8241,7 @@
   "business-brands-195": "e67e41520c77 2026-12-19 gpt-6-luna",
   "world-cultures-907": "dc441cc64de7 2026-12-19 gpt-6-luna",
   "general-4191": "4cac77686c52 2026-12-19 gpt-6-luna",
-  "film-tv-082": "82ab9aef3cbc 2026-12-23 gemini-3.5-flash-lite",
+  "film-tv-082": "54152e4addfd 2026-12-23 gemini-3.5-flash-lite",
   "food-drink-041": "8706347faa53 2026-12-20 gpt-6-luna",
   "arts-literature-1317": "f7417ac0a3f9 2026-12-19 gpt-6-luna",
   "world-cultures-1044": "b7f0883d3017 2026-12-19 gpt-6-luna",
@@ -9216,7 +9216,7 @@
   "space-astronomy-980": "6e3207b1507c 2026-12-19 gpt-6-luna",
   "space-astronomy-1162": "5e4219573336 2026-12-22 gemini-3.1-flash-lite",
   "general-3917": "71ea1038001b 2026-12-19 gpt-6-luna",
-  "business-brands-685": "73bbfdab34e5 2026-12-23 gemini-3.5-flash-lite",
+  "business-brands-685": "3a79edb38810 2026-12-23 gemini-3.5-flash-lite",
   "animals-nature-1378": "346f761a2564 2026-12-19 gpt-6-luna",
   "film-tv-476": "bad725c6f6c7 2026-12-19 gpt-6-luna",
   "tv-catchphrases-235": "6e813272ee42 2026-12-19 gpt-6-luna",
@@ -12391,7 +12391,7 @@
   "history-752": "779af23853a8 2026-12-19 gpt-6-luna",
   "mythology-religion-708": "b27142a4b594 2026-12-19 gpt-6-luna",
   "geography-1020": "b4ab63e6dfec 2026-12-19 gpt-6-luna",
-  "animals-nature-1129": "abfc68e469d8 2026-12-23 gemini-3.5-flash-lite",
+  "animals-nature-1129": "793d21fc8b63 2026-12-23 gemini-3.5-flash-lite",
   "tv-catchphrases-615": "cee12837ec61 2026-12-19 gpt-6-luna",
   "tv-catchphrases-358": "0a283a655b4c 2026-12-19 gpt-6-luna",
   "food-drink-282": "9ec1eab77149 2026-12-19 gpt-6-luna",
@@ -26469,16 +26469,7 @@
   "mythology-religion-1069": "9f3700caa4eb 2026-12-23 gemini-3.1-flash-lite",
   "mythology-religion-1065": "145dce45df92 2026-12-23 gemini-3.1-flash-lite"
  },
- "leads": {
-  "catchphrases-457": {
-   "id": "catchphrases-457",
-   "kind": "note",
-   "picked": "The Treasure of the Sierra Madre",
-   "also": [],
-   "confidence": "medium",
-   "note": "Line is famously misattributed; Treasure of the Sierra Madre actually says stinking badges."
-  }
- },
+ "leads": {},
  "resolved": [
   {
    "id": "business-brands-1247",

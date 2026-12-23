@@ -102,7 +102,14 @@ function treeFingerprint(cwd = ROOT) {
   const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), "ship-index-"));
   const tmpIndex = path.join(tmpDir, "index");
   const realIndex = path.resolve(cwd, execFileSync("git", ["rev-parse", "--git-path", "index"], { cwd }).toString().trim());
-  if (fs.existsSync(realIndex)) fs.copyFileSync(realIndex, tmpIndex);
+  if (fs.existsSync(realIndex)) {
+    fs.copyFileSync(realIndex, tmpIndex);
+    // Git re-reads a file only if its size or time changed, or if it is no older than the
+    // index. A copy with a newer time (Linux; Windows keeps it) hides an edit made right
+    // after the last commit: the GitHub check failed on that now and then.
+    const at = Math.floor(fs.statSync(realIndex).mtimeMs / 1000);
+    fs.utimesSync(tmpIndex, at, at);
+  }
   const env = { ...process.env, GIT_INDEX_FILE: tmpIndex };
   try {
     execFileSync("git", ["add", "-A"], { cwd, env, stdio: "ignore" });
