@@ -34,11 +34,13 @@ Don't turn any of them into a batch changelog; that's `git log`.
   fan out parallel agents or forks unless something other than speed requires
   it, e.g. independent classifiers that mustn't bias each other before a rule set
   exists. If you do parallelize drafting, see "One merge gate" in `.claude/rules/questions.md`.
-- **Bake durable lessons in as you go** (into this file, a template's covered-theme list,
-  or tooling), concisely and without being asked. Skip it when the session
+- **Bake durable lessons in as you go** (in tooling if it can be checked there, else where
+  the paragraph above says, or a template's covered-theme list), concisely and without being asked. Skip it when the session
   found nothing new.
 - **Check for tooling before saying something can't be tested.** `playwright`
   and a cached Chromium are installed (see "Verifying app changes").
+- **State doc and "Needs the user" list:** both are the `project_state.md` note in
+  auto-memory, not a file in this public repo. Current state only. The lead keeps it.
 
 ## Always ship after making changes — once per unit of work
 

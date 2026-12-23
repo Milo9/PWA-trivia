@@ -15,7 +15,7 @@ paths:
   - "scripts/find-gaps.js"
 ---
 
-# Offline Trivia: question data (moved from CLAUDE.md)
+# Offline Trivia: question data
 
 For drafting, merging, auditing and fixing questions. The procedures are in
 `docs/adding-questions.md` and `docs/auditing.md`; these are the rules.
@@ -101,9 +101,8 @@ For drafting, merging, auditing and fixing questions. The procedures are in
   by exact answer (`node -e` map of answer → ids), cut true repeats, and keep the
   most distinctive survivor. A shared city is a duplicate only for the same
   organization.
-- **general:** the everyday-object vocabulary axis (garment/house/tool parts,
-  UK/US pairs, phobias…) was open as of 2026-09-24. Before merging a
-  vocabulary/etymology batch, flag stems containing a 4+-letter prefix of an
+- **general:** before merging a vocabulary/etymology batch, flag stems
+  containing a 4+-letter prefix of an
   answer word or matching `named after|takes its name|comes from`, and read each
   hit.
 - **Deep categories** (friends, big-bang-theory, general,
@@ -157,8 +156,8 @@ from 3% to 48%. Look for:
 - an answer shared by 3+ questions, which `validate` skips
   (`MAX_ANSWER_GROUP_SIZE = 2`). On any confirmed duplicate, grep the whole corpus
   for the entity, since triplicates happen
-- cross-dupeGroup straddles (film-tv vs friends/big-bang-theory, mythology),
-  checked by hand
+- cross-dupeGroup straddles (film-tv vs friends/big-bang-theory,
+  business-brands vs any other category), checked by hand
 
 Budget for a residual ~5% that only a side-by-side read finds.
 
@@ -212,7 +211,7 @@ use judgment for the obviously fine.
   with no overlap floor; `GENERIC_ANSWER_KEYS` excluded).
   `--full-answer-audit` lists every corpus match for each draft answer across
   the whole corpus, ignoring dupeGroup, above the 6-character floor.
-- `validate` carries ~390 reviewed warnings in its baseline (`--all` prints
+- `validate` keeps its reviewed warnings in a baseline (`--all` prints
   them). A reworded question's warnings come back as new, which is intended.
 - **Shortening an answer can expose a duplicate** that the old long answer hid
   from the same-answer checks. After trimming answers, rerun validate and group
@@ -242,8 +241,7 @@ use judgment for the obviously fine.
 - **Structural gaps in the audit passes:** orphans are ids added after a pass
   started. `audit.js status` shows current counts (don't trust numbers written
   down). `new-pass` folds them in automatically; `append-orphans` pulls them in
-  early. `friends-411`–`538` had double the fabrication rate, so budget extra
-  WebSearch there. The 12 categories split from `general` have no `topics.json`
+  early. The 12 categories split from `general` have no `topics.json`
   entries.
 - **Badly made questions** (`audit.js quality`, see `docs/auditing.md`): fix the
   options or stem first, cut second, and mark the fine ones `quality-ok`. Add "as of" only to facts that
@@ -275,6 +273,5 @@ Settled: genuinely different facts despite high similarity.
 `general-492`/`general-1857` (largest vs. second-largest country by land
 area), `general-1375`/`general-2046` (rugby union vs. rugby league try value),
 `friends-184`/`friends-627` (Ross's marriage count vs. divorce count, a running
-joke), `big-bang-theory-122`/`big-bang-theory-532` (young vs. adult Mary Cooper
-actors), `general-3660` (biological tautonym, "Gorilla gorilla") vs.
+joke), `general-3660` (biological tautonym, "Gorilla gorilla") vs.
 `general-3963` (linguistic tautonym, "bonbon"; verified 2026-08-13).

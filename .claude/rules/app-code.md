@@ -16,10 +16,10 @@ paths:
   - "scripts/*-check.js"
 ---
 
-# Offline Trivia: app code (moved from CLAUDE.md)
+# Offline Trivia: app code
 
-CLAUDE.md keeps "no build step", the version.json/counts line, and reviewing
-player feedback.
+"No build step", the version.json/counts line, and reviewing player feedback
+are in CLAUDE.md.
 
 ## App code: where the rules live
 
