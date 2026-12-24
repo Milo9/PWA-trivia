@@ -177,9 +177,13 @@ function checkSchema(q, i) {
   return problems;
 }
 
+// Hardly anyone remembers a Big Bang episode by its title; the Friends ones ("The One With...") describe the episode.
+const TITLE_ASK = /\b(which|what) (\w+ ){0,3}episodes?\b(?! title begin)|\btitle of (the|which|what)\b[^?]*\b(episode|finale|pilot|premiere)\b|\bepisode'?s? (title|name)\?/i;
+
 function checkHedges(q, i) {
   const problems = [];
   const where = `draft[${i}]`;
+  if (q.category === "big-bang-theory" && TITLE_ASK.test(q.question || "")) problems.push(`${where}: asks for an episode title; ask what happened instead: "${q.question}"`);
   const texts = [q.question || "", ...(Array.isArray(q.options) ? q.options : [])];
   for (const option of Array.isArray(q.options) ? q.options : []) {
     if (isPositionalOption(option)) problems.push(`${where}: option refers to the other options, but options are shuffled: "${option}"`);

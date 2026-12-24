@@ -28,6 +28,7 @@ Add a row whenever something is tried, above all when it fails. Details are in
 | Ignoring "as of 2026" when comparing questions | Showed 10 repeated questions that the date had hidden | Keep, in `validate.js` |
 | Comparing every pair of questions with the same answer (`repeats.js`) | About 1,900 pairs to read; 540 repeats cut, which `validate` had missed because it skips answers shared by more than two questions | Keep; run it after every batch |
 | Comparing show questions with fan-wiki episode pages (December 2026: a free model reads each page beside its 40 closest questions and must quote the sentence that contradicts one) | 476 pages, 54 of about 2,000 Big Bang and Friends questions flagged: 28 had a wrong fact and 7 needed clearer wording, after earlier checks had passed them | Keep, for any category with a detailed source; read each flag against the page |
+| Looking for the fan-wiki sentence that backs up each show question (`fan-wiki.js`, December 2026) | All 2,292 Friends and Big Bang questions read in one evening, free: 326 to look at, 48 changed and 21 cut, after every earlier check had passed them | Keep; run it on new and changed show questions. How, and which models: "Fan wiki check" below |
 | Fixing by hand every question that gives away another's answer | Over 1,200 possible pairs, and new batches add more | Don't; `buildRound` now keeps such pairs out of the same round |
 
 `validate.js` and `check-draft.js` only catch schema problems and
@@ -362,6 +363,51 @@ alone. Scores on 2026-12-19, leaving out length flaws:
 Scores move by 2 or 3 between runs. Don't keep tuning on the exam: judge a change
 on a few hundred fresh questions as well. If the checklist changes, raise
 `CHECKLIST_VERSION`, which makes every question unread again.
+
+## Fan wiki check (scenes that never happened)
+
+`node scripts/fan-wiki.js` (`fetch`, `run`, `compare`, `list`) asks for the wiki sentence that answers each Friends and
+Big Bang question. It finds what a blind second opinion can't: invented scenes, because models "remember" those too.
+
+**How it works, and why:**
+- This PC finds the 8 best passages for each question; the model only reads those. So the wiki is no limit on a model.
+- The model must copy the sentence before it answers. When it gave a verdict first, it made the evidence fit.
+- It never sees our answer. Shown it, the model "supported" scenes that never happened. A second, small call compares
+  what it found with our answer.
+- Test a model or a changed prompt on known bad and good questions first. The exam here was 14 questions already proved
+  wrong or invented and 49 good ones, in their old wording (`--bank=` takes a saved copy).
+
+**Models on that exam, 2026-12-23** (wrong ones caught of 14, false alarms of 49; the compare step by Groq's gpt-oss-120b):
+
+| Model | Caught | False alarms | Batch and speed |
+|---|---|---|---|
+| Gemini 3.8 Flash | 14 | 0 | 24 to 34 a call; 544 questions in 6 min. The best |
+| Gemini 4 Hydrogen | 14 | 0 | 24 to 30 a call, about 1 min each |
+| Gemini Helium | 14 | 0 | 16 a call; timed out once at 24, slow |
+| Gemini 3.6 Flash | 13 | 0 | 24 to 28 a call |
+| Gemini 3.5 Flash-Lite | 13 | 0 | 10 a call, two at once |
+| Gemini 3.1 Flash-Lite | 13 | 1 of 14 tried, and that question was badly worded | 18 a call, two at once; 240 in 2 min |
+| Nemotron 3.5 Super VL (NVIDIA) | 13 | 0 | 6 a call; 3 to 9 a minute, slower when busy. No daily limit |
+| gpt-oss-120b (Groq) | 12 of 13 tried | 1 of 34 tried | 5 a call, 5 passages, `--tpm=7000`; best kept for `compare` (40 a call) |
+| Gemma 4 26B | 11 | 0 of 46 tried | 4 a call, `--tpm=15000`. Not good enough |
+| Gemma 4 31B, Qwen 4 35B (NVIDIA) | not finished | | "Busy" and timeouts; half done or less in 9 min |
+
+**Count the text a model may read, not just its calls.** Gemma has 14,400 calls a day but 16,000 input tokens a minute, so
+big batches stop it. The Flash models have 20 calls a day but 250,000 tokens a minute, so 20 calls at 24 to 34 questions
+beat thousands of small ones. A "busy" reply (503) uses up a call too: expect 8 to 19 good calls out of 20.
+
+**Reading what it flags** (1 flag in 5 was worth a change):
+- "Not found" is mostly fine: the search missed the passage, or the wiki says it in other words. Look the fact up on the
+  episode's page before changing anything. Kept drafts have the page (`source`) and the sentence (`evidence`), which settled
+  the late Big Bang ones in a minute. Read the sentence yourself: one draft had taken "she" for the wrong woman.
+- Real ones fall in four groups: a scene that never happened (Bamboozled as Ross's Thanksgiving game), the right scene with
+  the wrong person (Monica, not Ross, is the sore loser), a true answer with a false detail in the question, and two answers
+  that are both right (Joey and Chandler were both best man).
+- Don't pass a flag from memory. The lead once passed big-bang-theory-436 as right; this check then showed that it had the
+  two boys the wrong way round.
+
+**Titles as answers.** The Big Bang template bans episode titles as answers, but older questions had them (24 cut, 5
+reworded). `check-draft.js` now refuses them for that show. Friends titles are fine: they describe the episode.
 
 ## Health, rechecks and the ship reminder
 

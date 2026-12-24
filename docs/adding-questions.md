@@ -156,7 +156,8 @@ dismissed a flag that was right.
 For a TV show, give a fan-wiki page as the title: `friends.fandom.com/The One With The Embryos | friends`. The model
 then sees the show's own questions closest to the page's text, since episode titles rarely appear in them. The page's
 trivia comes first and its quotes last, because long pages are cut off. Kept: 44% (121 of 276 for Friends, about two
-per page). Reword nearly all of them: the drafts name the episode and give long answers.
+per page). Reword nearly all of them: the drafts name the episode and give long answers. Once the batch is live, run
+`node scripts/fan-wiki.js run` and `compare` on it (see "Fan wiki check" in `docs/auditing.md`).
 
 Catchphrases are quicker to write from memory, then look up: search each line on Wikiquote and the show's fan wiki, and
 drop what isn't found unless it is famous. The two categories may share a line only as "who says it" and "which show".
