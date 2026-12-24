@@ -999,7 +999,7 @@
   "business-brands-1589": "03c91a203461 2026-12-20 gemini-3.1-flash-lite",
   "general-1716": "df8b20d705ba 2026-12-20 gemini-3.1-flash-lite",
   "tv-catchphrases-261": "7cc3f0da1bf4 2026-12-20 gemini-3.1-flash-lite",
-  "space-astronomy-156": "aebdf4ea273f 2026-12-23 gemini-3.1-flash-lite",
+  "space-astronomy-156": "75602403b636 2026-12-23 gemini-3.1-flash-lite",
   "food-drink-489": "2ad9bbeb3c29 2026-12-20 gemini-3.1-flash-lite",
   "world-cultures-739": "8595ccb90807 2026-12-20 gemini-3.1-flash-lite",
   "music-307": "a3c12768d6fa 2026-12-20 gemini-3.1-flash-lite",
@@ -21485,10 +21485,18 @@
   "general-5049": "adee0677dfa1 2026-12-23 gemini-3.1-flash-lite",
   "friends-1235": "53a2ca680ebe 2026-12-23 gemini-3.1-flash-lite",
   "friends-1330": "193480485a79 2026-12-23 gemini-3.1-flash-lite",
-  "catchphrases-1030": "7edfebc65d13 2026-12-23 gemini-3.1-flash-lite",
+  "catchphrases-1030": "ffbe961d9310 2026-12-23 gemini-3.1-flash-lite",
   "space-astronomy-1340": "78961089ab38 2026-12-23 gemini-3.1-flash-lite",
   "friends-078": "5a67de126066 2026-12-23 gemini-3.1-flash-lite",
-  "tv-catchphrases-938": "b5cf4bb41631 2026-12-23 gemini-3.1-flash-lite"
+  "tv-catchphrases-938": "b5cf4bb41631 2026-12-23 gemini-3.1-flash-lite",
+  "friends-578": "57c71adad1e6 2026-12-23 gemini-3.1-flash-lite",
+  "big-bang-theory-748": "516dc87ed14c 2026-12-23 gemini-3.1-flash-lite",
+  "big-bang-theory-815": "63e7e6adeffa 2026-12-23 gemini-3.1-flash-lite",
+  "big-bang-theory-803": "a20b2b333d5e 2026-12-23 gemini-3.1-flash-lite",
+  "big-bang-theory-357": "b442fec807d8 2026-12-23 gemini-3.1-flash-lite",
+  "big-bang-theory-405": "ca8ea2a64a6a 2026-12-23 gemini-3.1-flash-lite",
+  "friends-504": "1f0d5f908f81 2026-12-23 gemini-3.1-flash-lite",
+  "friends-753": "b701b88377d5 2026-12-23 gemini-3.1-flash-lite"
  },
  "leads": {
   "food-drink-593": {
@@ -26259,6 +26267,26 @@
    "id": "tv-catchphrases-703",
    "kind": "mismatch",
    "picked": "Drake & Josh",
+   "also": [],
+   "confidence": "high",
+   "note": "",
+   "verdict": "false",
+   "date": "2026-12-23"
+  },
+  {
+   "id": "big-bang-theory-748",
+   "kind": "mismatch",
+   "picked": "Stephen Merchant",
+   "also": [],
+   "confidence": "high",
+   "note": "",
+   "verdict": "false",
+   "date": "2026-12-23"
+  },
+  {
+   "id": "big-bang-theory-815",
+   "kind": "mismatch",
+   "picked": "Tiffany Dupont",
    "also": [],
    "confidence": "high",
    "note": "",
