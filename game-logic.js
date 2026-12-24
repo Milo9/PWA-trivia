@@ -107,7 +107,7 @@
     for (const cat of categories) nextSeen[cat.id] = new Set(seenByCat[cat.id] || []);
 
     // Pool order is shuffled: with more categories selected than questions
-    // requested (Select All = 19 categories, 10 questions), a fixed order
+    // requested (Select All = 20 categories, 10 questions), a fixed order
     // meant the last categories in categories.json were never drawn at all.
     const pools = shuffle(categories, rng).map((cat) => {
       const filtered = filterByDifficulty(cat.questions, settings.difficulty);

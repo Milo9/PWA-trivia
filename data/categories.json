@@ -30,11 +30,11 @@
     "name": "History",
     "file": "questions/history.json",
     "dupeGroup": "general",
-    "questionCount": 1245,
+    "questionCount": 1244,
     "difficultyCounts": {
       "easy": 184,
       "medium": 288,
-      "tricky": 319,
+      "tricky": 318,
       "hard": 262,
       "expert": 192
     }
@@ -58,12 +58,12 @@
     "name": "Science & Technology",
     "file": "questions/science-technology.json",
     "dupeGroup": "general",
-    "questionCount": 1595,
+    "questionCount": 1589,
     "difficultyCounts": {
-      "easy": 324,
-      "medium": 481,
-      "tricky": 425,
-      "hard": 266,
+      "easy": 323,
+      "medium": 478,
+      "tricky": 424,
+      "hard": 265,
       "expert": 99
     }
   },
@@ -142,13 +142,13 @@
     "name": "Sports",
     "file": "questions/sports.json",
     "dupeGroup": "general",
-    "questionCount": 1030,
+    "questionCount": 1020,
     "difficultyCounts": {
-      "easy": 341,
-      "medium": 341,
-      "tricky": 236,
-      "hard": 93,
-      "expert": 19
+      "easy": 339,
+      "medium": 339,
+      "tricky": 233,
+      "hard": 91,
+      "expert": 18
     }
   },
   {
@@ -184,11 +184,11 @@
     "name": "World Cultures & Languages",
     "file": "questions/world-cultures.json",
     "dupeGroup": "general",
-    "questionCount": 1466,
+    "questionCount": 1464,
     "difficultyCounts": {
       "easy": 119,
-      "medium": 214,
-      "tricky": 379,
+      "medium": 213,
+      "tricky": 378,
       "hard": 467,
       "expert": 287
     }
@@ -198,26 +198,26 @@
     "name": "General Knowledge",
     "file": "questions/general.json",
     "dupeGroup": "general",
-    "questionCount": 1805,
+    "questionCount": 1434,
     "difficultyCounts": {
-      "easy": 473,
-      "medium": 399,
-      "tricky": 377,
-      "hard": 352,
-      "expert": 204
+      "easy": 363,
+      "medium": 294,
+      "tricky": 287,
+      "hard": 303,
+      "expert": 187
     }
   },
   {
     "id": "business-brands",
     "name": "Business & Brands",
     "file": "questions/business-brands.json",
-    "questionCount": 1845,
+    "questionCount": 1747,
     "difficultyCounts": {
-      "easy": 157,
-      "medium": 250,
-      "tricky": 435,
-      "hard": 537,
-      "expert": 466
+      "easy": 152,
+      "medium": 235,
+      "tricky": 404,
+      "hard": 509,
+      "expert": 447
     }
   },
   {
@@ -259,6 +259,20 @@
       "tricky": 285,
       "hard": 119,
       "expert": 18
+    }
+  },
+  {
+    "id": "games-toys",
+    "name": "Games & Toys",
+    "file": "questions/games-toys.json",
+    "dupeGroup": "general",
+    "questionCount": 1110,
+    "difficultyCounts": {
+      "easy": 385,
+      "medium": 389,
+      "tricky": 201,
+      "hard": 98,
+      "expert": 37
     }
   }
 ]

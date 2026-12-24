@@ -262,6 +262,7 @@ const CATEGORY_ICONS = {
   "civics-law-economics": "⚖️",
   catchphrases: "💬",
   "tv-catchphrases": "📺",
+  "games-toys": "🎲",
 };
 const DEFAULT_CATEGORY_ICON = "🎯";
 
@@ -292,6 +293,7 @@ const CATEGORY_COLORS = {
   "civics-law-economics": "--card-1",
   catchphrases: "--card-2",
   "tv-catchphrases": "--card-3",
+  "games-toys": "--card-4",
 };
 
 function categoryAccentVar(id) {
