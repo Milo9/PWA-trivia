@@ -112,6 +112,9 @@ function closest(text, questions, most) {
     .filter(([score]) => score > 0).sort((a, b) => b[0] - a[0]).slice(0, most).map(([, q]) => q);
 }
 
+// Every category has a template, and a planned one has it before it is in the app.
+const templateCategories = () => new Set(fs.readdirSync(path.join(ROOT, "templates")).filter((f) => f.endsWith(".md") && f !== "README.md").map((f) => f.slice(0, -3)));
+
 // The audience and entry rules come from the category's own template, so they can't drift apart.
 function templateRules(category) {
   const t = fs.readFileSync(path.join(ROOT, "templates", `${category}.md`), "utf8").replace(/\r/g, "");
@@ -202,7 +205,7 @@ async function draft({ topics, out, each, parallel = 1, bank, state, ask = askMo
 }
 
 async function run(flag) {
-  const out = flag("out"), categories = new Set(JSON.parse(fs.readFileSync(path.join(ROOT, "data", "categories.json"), "utf8")).map((c) => c.id));
+  const out = flag("out"), categories = templateCategories();
   if (!out?.endsWith(".js") || !flag("topics") || !flag("provider")) throw new Error("run needs --topics=<file> --out=<draft.js> --provider and --model");
   const topics = readTopics(fs.readFileSync(flag("topics"), "utf8"), categories), saved = progressFile(out);
   if (fs.existsSync(out) && !fs.existsSync(saved)) throw new Error(`${out} exists and isn't this script's: choose another name`);
@@ -241,6 +244,6 @@ async function main() {
   else throw new Error("usage: draft-from-article.js run|suggest (see the top of this file)");
 }
 
-module.exports = { readTopics, alreadyAsked, closest, fanText, templateRules, buildPrompt, problem, draft };
+module.exports = { templateCategories, readTopics, alreadyAsked, closest, fanText, templateRules, buildPrompt, problem, draft };
 
 if (require.main === module) main().catch((e) => { console.error(e.message); process.exit(1); });

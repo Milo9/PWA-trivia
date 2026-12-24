@@ -198,26 +198,26 @@
     "name": "General Knowledge",
     "file": "questions/general.json",
     "dupeGroup": "general",
-    "questionCount": 1897,
+    "questionCount": 1805,
     "difficultyCounts": {
-      "easy": 478,
-      "medium": 409,
-      "tricky": 400,
-      "hard": 387,
-      "expert": 223
+      "easy": 473,
+      "medium": 399,
+      "tricky": 377,
+      "hard": 352,
+      "expert": 204
     }
   },
   {
     "id": "business-brands",
     "name": "Business & Brands",
     "file": "questions/business-brands.json",
-    "questionCount": 1850,
+    "questionCount": 1845,
     "difficultyCounts": {
       "easy": 157,
-      "medium": 252,
-      "tricky": 436,
-      "hard": 538,
-      "expert": 467
+      "medium": 250,
+      "tricky": 435,
+      "hard": 537,
+      "expert": 466
     }
   },
   {

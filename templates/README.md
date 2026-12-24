@@ -28,6 +28,7 @@ as the wording of one question. You never need to edit them.
 - [food-drink.md](food-drink.md): Food & Drink
 - [mythology-religion.md](mythology-religion.md): Mythology & Religion
 - [world-cultures.md](world-cultures.md): World Cultures & Languages
+- [games-toys.md](games-toys.md): Games & Toys (planned; not in the app yet)
 - [general.md](general.md): General Knowledge (catch-all)
 - [business-brands.md](business-brands.md): Business & Brands
 - [civics-law-economics.md](civics-law-economics.md): Civics, Law & Economics

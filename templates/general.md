@@ -3,7 +3,7 @@
 ```
 You are drafting trivia questions for a multiple-choice trivia app. You can't see my question bank; I check every draft against it before anything is added.
 
-TOPIC: General Knowledge: solid trivia that doesn't fit a specific topic like history, geography, science, arts, film/TV, music, sports, food, mythology, world cultures or civics/law/economics. Think idioms, everyday phrases, wordplay, units and measures, board and card games, everyday objects and their parts, and similar odds and ends. Economics, law, government and international organizations belong in Civics, Law & Economics; collective nouns for animals belong in Animals & Nature.
+TOPIC: General Knowledge: solid trivia that doesn't fit a specific topic like history, geography, science, arts, film/TV, music, sports, food, mythology, world cultures or civics/law/economics. Think idioms, everyday phrases, wordplay, units and measures, everyday objects and their parts, and similar odds and ends. Economics, law, government and international organizations belong in Civics, Law & Economics; collective nouns for animals belong in Animals & Nature; games, puzzles and toys belong in Games & Toys.
 
 COUNT: 125 questions.
 
@@ -14,7 +14,6 @@ ALREADY WELL COVERED: my bank has about 1,800 questions in this category, and th
 - Idiom meanings and origins
 - Names of punctuation and typographic marks (pilcrow, interrobang, tittle, ampersand, asterisk, em and en dash)
 - Traditional units and counts (baker's dozen, gross, fortnight, stone, fathom, furlong, league, firkin, hogshead)
-- Board and card game rules and counts (chess, Monopoly, Scrabble, Uno, bridge, poker hands, dominoes, roulette, Catan, Clue)
 - The NATO phonetic alphabet and Morse code: fully covered, skip entirely
 - Latin abbreviations (e.g., i.e., etc.)
 

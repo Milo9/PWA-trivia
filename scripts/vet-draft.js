@@ -28,6 +28,7 @@ const facts = require("./second-opinion.js");
 const reads = require("./quality-read.js");
 const { answerKey, PROMPT: REPEAT_PROMPT, SCHEMA: REPEAT_SCHEMA } = require("./dupe-hunt.js");
 const { logEvent, teeConsole, claim } = require("./run-log.js");
+const { templateCategories } = require("./draft-from-article.js");
 
 const ROOT = path.join(__dirname, "..");
 const FACT_BATCH = 40, READ_BATCH = 50, REPEAT_BATCH = 120, JUDGE_BATCH = 20;
@@ -39,7 +40,7 @@ function loadDraft(file) {
   delete require.cache[full];
   const list = require(full);
   if (!Array.isArray(list)) throw new Error(`${file} must export an array`);
-  const cats = new Set(JSON.parse(fs.readFileSync(path.join(ROOT, "data", "categories.json"), "utf8")).map((c) => c.id));
+  const cats = templateCategories();
   return list.map((q, i) => {
     const id = `draft-${String(i + 1).padStart(3, "0")}`;
     const problem = !cats.has(q.category) ? `unknown category "${q.category}"`
