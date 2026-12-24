@@ -1,0 +1,41 @@
+# Scripts a person starts by hand, for a script menu on the PC. Not tests, generators, ship or model runs.
+# A new script meant to be started by hand gets its entry here in the same commit. This file is public:
+# generic wording, no keys, addresses or local paths.
+v = 1
+project = "Offline Trivia"
+
+[[script]]
+id = "health"
+title = "Question bank health"
+does = "Show how well the questions are checked and what is still waiting"
+run = ["node", "scripts/health.js"]
+mark = "looks"
+
+[[script]]
+id = "can-run"
+title = "Free calls left"
+does = "Show each free model's calls left today and the checks that are waiting"
+run = ["node", "scripts/can-run.js"]
+mark = "looks"
+
+[[script]]
+id = "runs"
+title = "Latest runs"
+does = "List the latest drafting and checking runs and how each one ended"
+run = ["node", "scripts/run-log.js"]
+mark = "looks"
+
+[[script]]
+id = "bank"
+title = "Question counts"
+does = "Show the questions per category, their difficulty and the thin spots"
+run = ["node", "scripts/analyze.js"]
+mark = "looks"
+
+[[script]]
+id = "feedback"
+title = "Player feedback"
+does = "Fetch the players' reports and list them, most reported first"
+run = ["node", "scripts/feedback-pull.js"]
+mark = "changes"
+warn = "Also saves the players' 'no idea' marks in the project, for the next update."

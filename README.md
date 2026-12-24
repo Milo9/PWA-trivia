@@ -95,6 +95,7 @@ audit/backlog.json               — parked duplicate leads (audit.js note/backl
 audit/exam.json                  — past flaws, for testing a check
 audit/history/                   — archived completed audit passes
 audit/app-audit-*.md             — app/tooling audit reports
+run-menu.toml                    — the scripts a person starts by hand; a new one is listed there in the same commit
 CLAUDE.md                        — concise rules for Claude sessions (auto-loaded)
 docs/lessons-learned.md          — the incidents behind those rules (not auto-loaded)
 data/topics.json                 — dev-only subject lists for analyze/find-gaps
