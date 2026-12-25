@@ -1,7 +1,7 @@
 // Stamped by scripts/stamp-version.js — do not edit by hand.
 // Changes automatically whenever app shell or question data changes,
 // which forces old cached data to be replaced next time we're online.
-const CACHE_VERSION = "v1-d6a69950";
+const CACHE_VERSION = "v1-4e3f1abe";
 
 // Per-file content hashes for everything CACHE_VERSION covers. Lets
 // precache() tell which files actually changed and copy the rest forward
@@ -15,29 +15,29 @@ const FILE_HASHES = {
   "feedback-queue.js": "0f9dff1864cd05b6",
   "app.js": "f78e8a2ec4e5c69c",
   "manifest.webmanifest": "0095442db9e18c94",
-  "version.json": "1be7c98c185ad7fb",
-  "data/categories.json": "449369862598cf62",
+  "version.json": "536166d73c1df219",
+  "data/categories.json": "bce8438ecf80ea1a",
   "data/daily.json": "9c768a12afa8d150",
-  "data/questions/animals-nature.json": "a68fec0568ce153d",
-  "data/questions/arts-literature.json": "5488936eba58291a",
+  "data/questions/animals-nature.json": "7403d49010ef2da7",
+  "data/questions/arts-literature.json": "84a6ab235a9f6dcc",
   "data/questions/big-bang-theory.json": "aa4ef622651a9a78",
-  "data/questions/business-brands.json": "75a3ae991f8dc317",
+  "data/questions/business-brands.json": "3f8175ec6702024d",
   "data/questions/catchphrases.json": "f79e4f4ee7b3bd58",
-  "data/questions/civics-law-economics.json": "089da46b48dd91cf",
-  "data/questions/film-tv.json": "0dcb98e1839a8837",
-  "data/questions/food-drink.json": "121705543c011576",
+  "data/questions/civics-law-economics.json": "3db6d15f05da7a3e",
+  "data/questions/film-tv.json": "917998ea62952203",
+  "data/questions/food-drink.json": "22e2f7b823b289af",
   "data/questions/friends.json": "0be448868e2c245c",
-  "data/questions/games-toys.json": "2ebc37c37005e596",
-  "data/questions/general.json": "01703339d39b389e",
-  "data/questions/geography.json": "5a2f064529f3c8bc",
-  "data/questions/history.json": "e2ddf8c9c048ef85",
-  "data/questions/music.json": "7946ad2f66179ac3",
-  "data/questions/mythology-religion.json": "f318b6d0b5b3512e",
-  "data/questions/science-technology.json": "896cd76012519db5",
-  "data/questions/space-astronomy.json": "ab9accba7e5cf7a5",
-  "data/questions/sports.json": "a7b9be2e00389758",
+  "data/questions/games-toys.json": "9161adcfc000fa2f",
+  "data/questions/general.json": "490dbc241e8f18f5",
+  "data/questions/geography.json": "693c92c43dbdcf6f",
+  "data/questions/history.json": "377eefa9a36de1d9",
+  "data/questions/music.json": "d10238e79a0edbb6",
+  "data/questions/mythology-religion.json": "fdd193ededd4bf20",
+  "data/questions/science-technology.json": "4534733e08686f97",
+  "data/questions/space-astronomy.json": "87302cbd13bf982b",
+  "data/questions/sports.json": "0e3c289ae1edafe0",
   "data/questions/tv-catchphrases.json": "2b584ea586dd4965",
-  "data/questions/world-cultures.json": "55369b5ce87d3044"
+  "data/questions/world-cultures.json": "8a4d70fca8e56390"
 };
 
 const CACHE_NAME = `trivia-cache-${CACHE_VERSION}`;

@@ -34,8 +34,8 @@
     "difficultyCounts": {
       "easy": 184,
       "medium": 288,
-      "tricky": 318,
-      "hard": 262,
+      "tricky": 319,
+      "hard": 261,
       "expert": 192
     }
   },
@@ -44,13 +44,13 @@
     "name": "Geography",
     "file": "questions/geography.json",
     "dupeGroup": "general",
-    "questionCount": 1343,
+    "questionCount": 1341,
     "difficultyCounts": {
       "easy": 258,
       "medium": 367,
-      "tricky": 384,
+      "tricky": 383,
       "hard": 257,
-      "expert": 77
+      "expert": 76
     }
   },
   {
@@ -62,9 +62,9 @@
     "difficultyCounts": {
       "easy": 323,
       "medium": 478,
-      "tricky": 424,
+      "tricky": 425,
       "hard": 265,
-      "expert": 99
+      "expert": 98
     }
   },
   {
@@ -72,11 +72,11 @@
     "name": "Animals & Nature",
     "file": "questions/animals-nature.json",
     "dupeGroup": "general",
-    "questionCount": 1435,
+    "questionCount": 1434,
     "difficultyCounts": {
       "easy": 113,
       "medium": 235,
-      "tricky": 383,
+      "tricky": 382,
       "hard": 457,
       "expert": 247
     }
@@ -86,13 +86,13 @@
     "name": "Space & Astronomy",
     "file": "questions/space-astronomy.json",
     "dupeGroup": "general",
-    "questionCount": 1182,
+    "questionCount": 1180,
     "difficultyCounts": {
       "easy": 117,
       "medium": 241,
-      "tricky": 339,
-      "hard": 308,
-      "expert": 177
+      "tricky": 340,
+      "hard": 307,
+      "expert": 175
     }
   },
   {
@@ -100,11 +100,11 @@
     "name": "Arts & Literature",
     "file": "questions/arts-literature.json",
     "dupeGroup": "general",
-    "questionCount": 1590,
+    "questionCount": 1589,
     "difficultyCounts": {
       "easy": 218,
       "medium": 338,
-      "tricky": 409,
+      "tricky": 408,
       "hard": 369,
       "expert": 256
     }
@@ -114,10 +114,10 @@
     "name": "Film & TV",
     "file": "questions/film-tv.json",
     "dupeGroup": "general",
-    "questionCount": 1482,
+    "questionCount": 1481,
     "difficultyCounts": {
-      "easy": 548,
-      "medium": 492,
+      "easy": 549,
+      "medium": 490,
       "tricky": 271,
       "hard": 135,
       "expert": 36
@@ -128,13 +128,13 @@
     "name": "Music",
     "file": "questions/music.json",
     "dupeGroup": "general",
-    "questionCount": 1122,
+    "questionCount": 1121,
     "difficultyCounts": {
-      "easy": 226,
+      "easy": 227,
       "medium": 331,
-      "tricky": 247,
+      "tricky": 246,
       "hard": 216,
-      "expert": 102
+      "expert": 101
     }
   },
   {
@@ -156,11 +156,11 @@
     "name": "Food & Drink",
     "file": "questions/food-drink.json",
     "dupeGroup": "general",
-    "questionCount": 1424,
+    "questionCount": 1423,
     "difficultyCounts": {
       "easy": 202,
       "medium": 356,
-      "tricky": 377,
+      "tricky": 376,
       "hard": 320,
       "expert": 169
     }
@@ -172,9 +172,9 @@
     "dupeGroup": "general",
     "questionCount": 1174,
     "difficultyCounts": {
-      "easy": 173,
+      "easy": 174,
       "medium": 264,
-      "tricky": 313,
+      "tricky": 312,
       "hard": 275,
       "expert": 149
     }
@@ -187,8 +187,8 @@
     "questionCount": 1464,
     "difficultyCounts": {
       "easy": 119,
-      "medium": 213,
-      "tricky": 378,
+      "medium": 214,
+      "tricky": 377,
       "hard": 467,
       "expert": 287
     }
@@ -198,11 +198,11 @@
     "name": "General Knowledge",
     "file": "questions/general.json",
     "dupeGroup": "general",
-    "questionCount": 1434,
+    "questionCount": 1433,
     "difficultyCounts": {
       "easy": 363,
       "medium": 294,
-      "tricky": 287,
+      "tricky": 286,
       "hard": 303,
       "expert": 187
     }
@@ -211,13 +211,13 @@
     "id": "business-brands",
     "name": "Business & Brands",
     "file": "questions/business-brands.json",
-    "questionCount": 1747,
+    "questionCount": 1745,
     "difficultyCounts": {
       "easy": 152,
       "medium": 235,
-      "tricky": 404,
+      "tricky": 403,
       "hard": 508,
-      "expert": 448
+      "expert": 447
     }
   },
   {
@@ -268,9 +268,9 @@
     "dupeGroup": "general",
     "questionCount": 1110,
     "difficultyCounts": {
-      "easy": 182,
-      "medium": 298,
-      "tricky": 322,
+      "easy": 183,
+      "medium": 296,
+      "tricky": 323,
       "hard": 240,
       "expert": 68
     }
