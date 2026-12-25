@@ -71,6 +71,7 @@ scripts/second-opinion.js        — another model answers blind (fact check)
 scripts/grade-difficulty.js      — another model grades difficulty, 1 to 5
 scripts/quality-read.js          — another model reads against a checklist
 scripts/fan-wiki.js              — looks for the fan-wiki sentence behind each show question
+scripts/wiki-check.js            — the same for the other categories, from Wikipedia passages
 scripts/health.js                — one report on all checks (npm run health)
 scripts/stamp-version.js         — updates the offline cache version and
                                     the per-category counts in categories.json

@@ -29,6 +29,7 @@ Add a row whenever something is tried, above all when it fails. Details are in
 | Comparing every pair of questions with the same answer (`repeats.js`) | About 1,900 pairs to read; 540 repeats cut, which `validate` had missed because it skips answers shared by more than two questions | Keep; run it after every batch |
 | Comparing show questions with fan-wiki episode pages (December 2026: a free model reads each page beside its 40 closest questions and must quote the sentence that contradicts one) | 476 pages, 54 of about 2,000 Big Bang and Friends questions flagged: 28 had a wrong fact and 7 needed clearer wording, after earlier checks had passed them | Keep, for any category with a detailed source; read each flag against the page |
 | Looking for the fan-wiki sentence that backs up each show question (`fan-wiki.js`, December 2026) | All 2,292 Friends and Big Bang questions read in one evening, free: 326 to look at, 48 changed and 21 cut, after every earlier check had passed them | Keep; run it on new and changed show questions. How, and which models: "Fan wiki check" below |
+| The same against Wikipedia for the other categories (`wiki-check.js`, December 2026) | Trial of 300 older questions, free: 26 to read, 3 wrong facts and 1 with two right answers, after every earlier check had passed them | Keep. Full run on the older questions started 2026-12-24; how: "Wikipedia check" below |
 | Fixing by hand every question that gives away another's answer | Over 1,200 possible pairs, and new batches add more | Don't; `buildRound` now keeps such pairs out of the same round |
 
 `validate.js` and `check-draft.js` only catch schema problems and
@@ -408,6 +409,25 @@ beat thousands of small ones. A "busy" reply (503) uses up a call too: expect 8 
 
 **Titles as answers.** The Big Bang template bans episode titles as answers, but older questions had them (24 cut, 5
 reworded). `check-draft.js` now refuses them for that show. Friends titles are fine: they describe the episode.
+
+## Wikipedia check (facts every model "remembers" wrongly)
+
+`node scripts/wiki-check.js` (`find`, `run`, `status`, `leads`, `resolve`) is the open-book check for everything but the two shows
+that have a fan wiki. A model names the articles, this PC picks the passages, and two models answer from those alone.
+They see the options but never which one is ours.
+
+- **Use both Flash-Lites** (3.5 and 3.1, `--batch=10 --jobs=2`): each found a mistake that the other missed. On 80 questions
+  from the fact exam each caught 18 of 40 bad ones, with 5 and 6 false alarms on the 40 fixed ones. The bigger free
+  models were too busy to finish.
+- **Read the "not found" ones too.** One of the trial's four mistakes was there: the answer was right, but the question had
+  the wrong year, and nobody could confirm it.
+- A match with a shortened quote is not a flag: all 53 in the trial were fine.
+- **Look the fact up in the article before changing anything.** Usual false alarms: a less exact name for the same thing,
+  two articles that give different figures, and a passage about something similar (another treaty, another war).
+- Not worth running on questions drafted from an article (they carry their source sentence) or on idioms. TV quotes are
+  mostly "not found", so they go last.
+- **Limits:** Wikipedia takes about ten requests a minute without an account, so `find` needs about 2.5 minutes for
+  150 questions. Reading costs one call for every 10 questions and model.
 
 ## Health, rechecks and the ship reminder
 

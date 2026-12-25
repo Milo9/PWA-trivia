@@ -1,0 +1,37 @@
+const test = require("node:test"), assert = require("node:assert");
+const { passagesOf, searcher, pick, verdictOf, openLeads, hash } = require("../scripts/wiki-check.js");
+
+const q = { id: "a-1", question: "Which country borders both Norway and Finland?", options: ["Sweden", "Russia", "Denmark", "Estonia"], answer: "Sweden" };
+const x = (o) => ({ n: 1, quote: "", answer: "not shown", option: "none", also: "none", problem: "none", ...o });
+
+test("wiki-check: each kind of answer gets its verdict", () => {
+  assert.equal(verdictOf(q, x({ answer: "Sweden", option: "sweden" })), "supported");
+  assert.equal(verdictOf(q, x({ answer: "Russia", option: "Russia" })), "contradicted");
+  assert.equal(verdictOf(q, x({ answer: "Sweden", option: "Sweden", also: "Russia" })), "also right");
+  assert.equal(verdictOf(q, x({ answer: "Sweden", option: "Sweden", also: "Sweden" })), "supported");
+  assert.equal(verdictOf(q, x({ answer: "Sweden", option: "Sweden", problem: "It was 1936, not 1955" })), "detail differs");
+  assert.equal(verdictOf(q, x({ problem: "It was London" })), "detail differs");
+  assert.equal(verdictOf(q, x({ answer: "Lapland" })), "other answer");
+  assert.equal(verdictOf(q, x({})), "not found");
+});
+
+test("wiki-check: wiki markup is removed and the best passage comes first", () => {
+  const pages = { Norway: "'''Norway''' borders [[Sweden|the Swedes]] and [[Russia]].<ref>x</ref>\nIts capital is [[Oslo]], a city on a fjord in the south.", Cheese: "Cheese is made from milk, by Norway's farmers too, as everywhere else." };
+  assert.equal(passagesOf("Norway", pages.Norway)[0].text, "Norway borders the Swedes and Russia . Its capital is Oslo, a city on a fjord in the south.".replace("Russia . ", "Russia.  "));
+  const search = searcher(pages);
+  assert.equal(search(["Norway", "Cheese"], "Which country borders Norway?", 1)[0].title, "Norway");
+  assert.deepEqual(search(["Cheese"], "borders Sweden", 3), []);
+  assert.ok(pick(search, ["Norway"], q).length === 1);
+});
+
+test("wiki-check: leads wait for enough readers and leave out judged and edited questions", () => {
+  const flagged = { hash: hash(q), verdict: "also right" }, fine = { hash: hash(q), verdict: "supported" }, lost = { hash: hash(q), verdict: "not found" };
+  const kinds = (reads, resolved = {}) => openLeads(reads, [q], resolved, 2).map((l) => l.kind);
+  assert.deepEqual(kinds([["m1", { "a-1": flagged }]]), []);
+  assert.deepEqual(kinds([["m1", { "a-1": flagged }], ["m2", { "a-1": fine }]]), ["flagged by one"]);
+  assert.deepEqual(kinds([["m1", { "a-1": flagged }], ["m2", { "a-1": flagged }]]), ["flagged by more than one"]);
+  assert.deepEqual(kinds([["m1", { "a-1": lost }], ["m2", { "a-1": lost }]]), ["not found"]);
+  assert.deepEqual(kinds([["m1", { "a-1": lost }], ["m2", { "a-1": fine }]]), []);
+  assert.deepEqual(kinds([["m1", { "a-1": flagged }], ["m2", { "a-1": flagged }]], { "a-1": { hash: hash(q) } }), []);
+  assert.deepEqual(openLeads([["m1", { "a-1": flagged }], ["m2", { "a-1": flagged }]], [{ ...q, question: "Edited?" }], {}, 2), []);
+});
