@@ -42,7 +42,7 @@
  "arts-literature-1161 arts-literature-772": "bbe9b4eac9c5 ee6c3fa87b30",
  "sports-518 sports-660": "19f8f9144677 9d3588a4983a",
  "animals-nature-054 science-technology-193": "a3a500407efc fd6ac4b15b96",
- "music-166 music-436": "b22fe5d7fcbf b8336fa1c7ca",
+ "music-166 music-436": "b22fe5d7fcbf 3fc1c8b3db2f",
  "general-170 general-1922": "fe9b1b378717 df859e449535",
  "big-bang-theory-211 friends-376": "1954d174332e 39f1b4cf3ebe",
  "geography-166 geography-439": "856f83b4794c 6f192562eedb",
@@ -1073,7 +1073,6 @@
  "big-bang-theory-094 big-bang-theory-095": "0915e8e43c34 e8fbf460a5cc",
  "science-technology-137 science-technology-361": "c7b9469b42c1 3d7ee369a87c",
  "space-astronomy-1118 space-astronomy-662": "86c6c63e82a3 160907a9e4dd",
- "business-brands-1121 business-brands-634": "e37b0bd4ed49 43238bac65c1",
  "science-technology-588 science-technology-589": "ab5e6fbb8921 758a583001ce",
  "geography-145 geography-549": "4baf05439082 e2502cb3849e",
  "business-brands-1818 business-brands-857": "4f9634f76b03 530254a9f581",
@@ -1340,5 +1339,14 @@
  "general-113 space-astronomy-1303": "d82da0538712 5df104fcdc6b",
  "business-brands-1744 geography-504": "6fb425936ceb 2e4155f95ee4",
  "arts-literature-1011 arts-literature-165": "6b2bc249791f 8b68dd37258a",
- "general-3446 sports-111": "01cbd44b6bb1 6f1d2203528e"
+ "general-3446 sports-111": "01cbd44b6bb1 6f1d2203528e",
+ "business-brands-009 general-593": "a5915208645c 8fae594dcf0b",
+ "business-brands-724 general-593": "a3c91b3553bd 8fae594dcf0b",
+ "business-brands-1183 general-593": "c64993d3ce19 8fae594dcf0b",
+ "business-brands-1247 general-593": "7b6fd896c985 8fae594dcf0b",
+ "business-brands-009 business-brands-724": "a5915208645c a3c91b3553bd",
+ "business-brands-009 business-brands-1183": "a5915208645c c64993d3ce19",
+ "business-brands-009 business-brands-1247": "a5915208645c 7b6fd896c985",
+ "business-brands-1183 business-brands-724": "c64993d3ce19 a3c91b3553bd",
+ "business-brands-1247 business-brands-724": "7b6fd896c985 a3c91b3553bd"
 }

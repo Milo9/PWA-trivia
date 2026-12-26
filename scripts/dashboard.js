@@ -9,10 +9,11 @@ const fs = require("fs");
 const path = require("path");
 const os = require("os");
 const { execFile } = require("child_process");
-const { readEvents, LOG_FILE } = require("./run-log.js");
+const { readEvents, plansNow, LOG_FILE } = require("./run-log.js");
 const { loadQuestions, freeAgentScript } = require("./second-opinion.js");
 const { loadState, readAsIs } = require("./quality-read.js");
 const checkHistory = require("./check-history.js");
+const wiki = require("./wiki-check.js");
 
 const PORT = Number(process.argv[2] || 8795);
 const PAGE = path.join(__dirname, "dashboard.html");
@@ -96,6 +97,13 @@ function coverage() {
   return value;
 }
 
+// How far the whole Wikipedia check is: counted again only when it has saved something or a question changed.
+function wikiProgress() {
+  const stamp = wiki.progressStamp() + questionStamp();
+  if (cache.wiki?.stamp !== stamp) cache.wiki = { stamp, value: wiki.progress(loadQuestions()) };
+  return cache.wiki.value;
+}
+
 // The cumulative record of checks: rebuilt only when an audit file, a question file or the git HEAD changes (it takes a few seconds).
 function history() {
   const audit = path.join(__dirname, "..", "audit");
@@ -118,7 +126,7 @@ function runsNow() {
   const events = [...all.filter((e) => e.type !== "out"), ...outs].sort((a, b) => (a.ts < b.ts ? -1 : a.ts > b.ts ? 1 : 0));
   // Every kind of start: a kind left out here shows as "no summary" while it is still working.
   const pids = [...new Set(events.filter((e) => /_start$/.test(e.type)).map((e) => e.pid))];
-  return { events, alive: Object.fromEntries(pids.map((p) => {
+  return { events, plans: plansNow(events), alive: Object.fromEntries(pids.map((p) => {
     // Windows reuses process ids: a run silent for over 45 min (longer than any call's time limit) is gone.
     const last = events.filter((e) => e.pid === p).pop();
     return [p, alive(p) && !!last && Date.now() - new Date(last.ts) < 45 * 60 * 1000];
@@ -138,7 +146,9 @@ async function snapshot() {
   try { cov = coverage(); } catch (e) { cov = { error: e.message }; }
   let hist;
   try { hist = history(); } catch (e) { hist = { error: e.message }; }
-  return { now: new Date().toISOString(), log: LOG_FILE, ...runsNow(), usage: { local, gemini, openrouter, groq, nvidia, claude, codex }, coverage: cov, history: hist };
+  let wikiNow = null;
+  try { wikiNow = wikiProgress(); } catch (e) { wikiNow = { error: e.message }; }
+  return { now: new Date().toISOString(), page: fs.statSync(PAGE).mtimeMs, wiki: wikiNow, log: LOG_FILE, ...runsNow(), usage: { local, gemini, openrouter, groq, nvidia, claude, codex }, coverage: cov, history: hist };
 }
 
 const server = http.createServer(async (req, res) => {

@@ -55,9 +55,12 @@ function writeLog() {
 
 const reset = new Date(now + 5 * 3600000).toISOString();
 const models = (names, limit) => Object.fromEntries(names.map((m, i) => [m, { calls: 10 + i, ok: 9, limit_per_day: limit, left: limit && limit - 10 - i }]));
+// A real day's Gemini use: three models well used, two hardly (those fold into one line).
+const gemini = models(["gemini-3.1-flash-lite", "gemini-3.5-flash-lite", "gemini-3.8-flash", "gemini-3.6-flash", "gemma-4-31b-it"], 500);
+Object.values(gemini).slice(0, 3).forEach((v, i) => { v.calls = v.ok = 300 - 90 * i; v.left = 500 - v.calls; });
 const usage = {
   local: { models: [], ramFreeGb: 12, ramTotalGb: 32, gpu: null },
-  gemini: { resets_at: reset, models: models(["gemini-3.1-flash-lite", "gemini-3.5-flash-lite", "gemini-3.8-flash", "gemini-3.6-flash", "gemma-4-31b-it"], 500) },
+  gemini: { resets_at: reset, models: gemini },
   openrouter: { resets_at: reset, account: { used: 50, limit_per_day: 50, left: 0 } },
   // One model whose last answer said "none left" two days ago (all back by now), one that said so 12 hours ago.
   groq: { models: Object.fromEntries([["openai/gpt-oss-120b", 48], ["openai/gpt-oss-20b", 12]].map(([m, h]) => [m, { calls: 0, ok: 0, limit_per_day: 100, left: 100, groq_said: { requests_per_day: 100, requests_left: 0, full_again_in_s: 86400, at: new Date(now - h * 3600000).toISOString() } }])) },
@@ -189,7 +192,7 @@ async function main() {
       check(recent.includes("failed"), `${at}the failed run isn't in Recent runs`);
       const health = await text("#health");
       check(health.includes("both on track"), `${at}the header should say both runs are on track, not "${health}"`);
-      check(/left · done around \d/.test(running), `${at}no finish time beside the time left`);
+      check(/left · ends about \d/.test(running), `${at}no finish time beside the time left`);
       check(!/min left/.test(output), `${at}the output still prints a second estimate of the time left`);
       check((waiting.match(/agent: /g) || []).length === 3 && waiting.includes("quality read, 91 left"), `${at}a waiting row doesn't say who acts and on what`);
       check(/4 × quality read · \S+\s+320 done · 8 flagged\s+12 m 00 s/.test(recent), `${at}like runs in a row aren't one line with their time`);
@@ -199,6 +202,7 @@ async function main() {
       const spend = await text("#usage");
       check(/gpt-oss-20b\s+50\s+50 of 100/.test(spend) && !/gpt-oss-120b/.test(spend), `${at}Groq's calls don't count what has come back`);
       check(/running out\s+openrouter used up/.test(spend), `${at}the used-up allowance isn't named at the top of Calls and spend`);
+      check(/gemini-3.1-flash-lite\s+300\s+200 of 500/.test(spend) && spend.includes("2 more hardly used"), `${at}Gemini's used models aren't listed, or the hardly used ones aren't folded`);
       check(recent.includes("no summary"), `${at}the run that died isn't in Recent runs`);
       check(waiting.includes("gemini-3.8-flash"), `${at}the busy model isn't under Waiting to retry`);
       check(waiting.includes("unfinished") && waiting.includes("400 left"), `${at}the run that died with work left isn't under Waiting to retry`);

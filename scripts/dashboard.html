@@ -50,10 +50,12 @@
      fits: the output sets the height, the cards under Running now take what is left, and Recent runs scrolls. */
   @media (min-width: 1900px) and (max-height: 1200px) {
     main { grid-template-rows: auto 1fr auto; padding-bottom: 16px; }
+    #usage { height: 0; min-height: 100%; overflow: auto; scrollbar-width: thin; scrollbar-color: var(--line) transparent; } /* as tall as the cards beside it; what runs out is on top */
     #history { min-height: 130px; } #history th:nth-child(2) { width: 100%; } #history th, #history td { white-space: nowrap; } #history td:nth-child(2) { max-width: 0; overflow: hidden; text-overflow: ellipsis; } #history .item { display: inline; }
   }
   /* In a narrow column, long names and results wrap instead of running off the side. */
   @media (max-width: 1899px) { #history td.num { white-space: normal; } #history .item { white-space: normal; overflow-wrap: anywhere; } #history th, #history td { padding-left: 5px; padding-right: 5px; } }
+  @media (max-width: 600px) { #history td:first-child { white-space: normal; } } /* "Dec 25, 10:38 p.m." takes two lines on a phone */
 
   .bar { height: 6px; background: #232d38; border-radius: 99px; overflow: hidden; }
   .bar > i { display: block; height: 100%; background: var(--blue); border-radius: 99px; }
@@ -63,9 +65,13 @@
   .tag.note { border-color: var(--blue); color: var(--blue); }
 
   /* Runs side by side; the rules between them are drawn in the gaps, and those on the outside are clipped. */
-  .runs { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(400px, 100%), 1fr)); gap: 32px; overflow: hidden; }
+  .runs { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 32px; overflow: hidden; }
+  .job { margin-bottom: 16px; padding-bottom: 14px; border-bottom: 1px solid var(--line); font-variant-numeric: tabular-nums; } .job .big { margin-top: 0; }
+  .job .item { display: inline; white-space: normal; }
+  .job .bar { position: relative; } .job .bar > i + i { position: absolute; top: 0; left: 0; } .job .bar > i.ready { background: #3a4a5a; }
   .run { position: relative; min-width: 0; font-variant-numeric: tabular-nums; }
   .run::before { content: ""; position: absolute; inset: -16px 0 0 -16px; border: solid var(--line); border-width: 1px 0 0 1px; pointer-events: none; }
+  .run { container-type: inline-size; } @container (max-width: 420px) { .run .big b { font-size: 20px; } .run .big { gap: 4px 10px; } }
   .runhead { display: flex; justify-content: space-between; align-items: baseline; gap: 2px 12px; flex-wrap: wrap; }
   .runhead b { font-size: 15px; font-weight: 600; }
   .big { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 12px; margin: 10px 0 8px; }
@@ -189,10 +195,10 @@ function runName(r) {
   const st = r.start || r.end || {};
   if (isExam(r)) return st.check === "fact" ? "Fact exam" : "Quality exam";
   if (isJudge(r)) return st.check === "fact" ? "Judging fact flags" : "Judging quality flags";
-  return { "dupe-hunt": "Duplicate hunt", "grade-difficulty": "Difficulty grading", "vet-draft": "Draft vetting", "draft-from-article": "Drafting questions" }[st.tool] || (st.check === "fact" ? "Fact recheck" : "Quality read");
+  return { "dupe-hunt": "Duplicate hunt", "grade-difficulty": "Difficulty grading", "vet-draft": "Draft vetting", "draft-from-article": "Drafting questions", "wiki-find": "Wikipedia prep", "wiki-check": "Wikipedia read" }[st.tool] || (st.check === "fact" ? "Fact recheck" : "Quality read");
 }
 const kindOf = (r) => runName(r).toLowerCase();
-const flagWord = (r) => (r.start?.tool === "dupe-hunt" ? "pairs" : r.start?.tool === "draft-from-article" ? "dropped" : r.start?.tool === "vet-draft" ? "flags" : r.start?.tool === "grade-difficulty" ? null : "flagged");
+const flagWord = (r) => (r.start?.tool === "dupe-hunt" ? "pairs" : r.start?.tool === "draft-from-article" ? "dropped" : r.start?.tool === "vet-draft" ? "flags" : ["grade-difficulty", "wiki-find"].includes(r.start?.tool) ? null : "flagged");
 const isLive = (r, s) => !!(r.start && !r.end && !r.problem && s.alive[r.pid]);
 const runCost = (r) => (isExam(r) || isJudge(r) ? r.end?.usd || 0 : r.end?.tokens?.usd ?? r.events.filter((x) => x.type === "batch").reduce((a, x) => a + (x.tokens?.usd || 0), 0));
 
@@ -235,6 +241,7 @@ function retryAt(name, text, ts, daily, s) {
   if (!daily) return new Date(new Date(ts).getTime() + BUSY_WAIT_MIN * 60000).toISOString();
   const m = text.match(/try again in (?:(\d+)h)?(?:(\d+)m)?(?:([\d.]+)s)?/i);
   if (m && (m[1] || m[2] || m[3])) return new Date(new Date(ts).getTime() + ((+m[1] || 0) * 3600 + (+m[2] || 0) * 60 + (+m[3] || 0)) * 1000).toISOString();
+  if (name === "groq") return new Date(new Date(ts).getTime() + BUSY_WAIT_MIN * 60000).toISOString(); // its day rolls, so some comes back within the hour
   const reset = s.usage?.[name]?.resets_at;
   if (reset) return new Date(reset).toISOString();
   const d = new Date(ts); d.setHours(24, 0, 0, 0); return d.toISOString(); // no reset known: local midnight
@@ -279,8 +286,8 @@ function renderStrip(s) {
   const quality = row("Quality read"), second = row("Quality read, second"), fact = row("Blind answer");
   if (!quality || !fact) return esc(s.history?.error || "");
   const sec = (second?.covered || 0) / quality.of, left = [[fact.of - fact.covered, "fact"], [quality.of - quality.covered, "quality"]].filter(([c]) => c > 0);
-  return `<span><b>${n(quality.of)}</b> questions</span><span>read by a second model <b>${(100 * sec).toFixed(1)}%</b>${bar(sec)}</span>
-    <span title="New or edited since that check">${left.length ? `to recheck: ${left.map(([c, w]) => `<b>${n(c)}</b> ${w}`).join(", ")}` : "nothing to recheck"}</span>`;
+  return `<span><b>${n(quality.of)}</b> questions</span><span>second quality read <b>${(100 * sec).toFixed(1)}%</b>${bar(sec)}</span>
+    <span title="New or edited since that check">${left.length ? `to recheck: ${left.map(([c, w]) => `<b>${n(c)}</b> ${w}`).join(", ")}` : "no edits to recheck"}</span>`;
 }
 
 // A local (LM Studio) run: what the PC is doing. Local models have no allowance, so they stay out of "Calls and spend".
@@ -302,10 +309,12 @@ function healthOf(r, s) {
   const isStep = (e) => ["batch", "exam_part"].includes(e.type), at = (e) => new Date(e.ts).getTime(), now = new Date(s.now).getTime();
   const steps = r.events.filter(isStep), from = Math.max(at(r.start), ...steps.map(at)), since = (now - from) / 1000, quiet = (now - Math.max(...r.events.map(at))) / 1000;
   const limit = r.start.timeoutS || 600, usual = steps.length ? steps.reduce((a, e) => a + (e.secs || 0), 0) / steps.length : null;
-  const tries = r.events.filter((e) => e.type === "out" && at(e) > from && /retrying in \d|splitting \d+ in half/.test(e.text)).length;
+  const tries = r.events.filter((e) => e.type === "out" && at(e) > from && /retrying in \d|splitting \d+ in half|^batch failed|^asking again/.test(e.text)).length;
   if (quiet > limit + 60) return { level: 2, why: `nothing heard for ${dur(quiet)}, past its time limit` };
+  const failed = r.events.filter((e) => e.type === "out" && at(e) > from && /^(batch failed|asking again)/.test(e.text)).length;
   if (tries >= 4) return { level: 2, why: `${tries} failed tries in a row` };
   if (since > 1.5 * limit + (usual || 0)) return { level: 2, why: `no progress for ${dur(since)}` };
+  if (failed >= 2) return { level: 1, why: `${failed} failed calls in a row` };
   if (usual && since > Math.max(180, 3 * usual)) return { level: 1, why: `no batch for ${dur(since)}, usually ${dur(usual)}` };
   return { level: 0 };
 }
@@ -313,7 +322,7 @@ function renderHealth(live, s) {
   if (!live.length) return "";
   const bad = live.map((r) => ({ r, ...healthOf(r, s) })).filter((x) => x.level).sort((a, b) => b.level - a.level), ok = live.length - bad.length;
   if (!bad.length) return live.length === 1 ? "on track" : live.length === 2 ? "both on track" : `all ${live.length} on track`;
-  return bad.map((x) => `<span class="tag flag">${x.level === 2 ? "stuck" : "slow"}</span> ${kindOf(x.r)} <span class="muted">${x.why}</span>`).join(" · ") + (ok ? ` <span class="muted">· ${ok === 1 ? "the other is" : `${ok} others are`} on track</span>` : "");
+  return bad.map((x) => `<span class="tag flag">${x.level === 2 ? "stuck" : "slow"}</span> ${kindOf(x.r)}${live.filter((r) => kindOf(r) === kindOf(x.r)).length > 1 ? `, ${esc(shortModel(x.r.start.model))}` : ""}: <span class="muted">${x.why}</span>`).join(" · ") + (ok ? ` <span class="muted">· ${ok === 1 ? "the other is" : `${ok} others are`} on track</span>` : "");
 }
 
 const factLine = (parts, cls = "") => `<div class="facts ${cls}">${parts.filter(Boolean).map((p) => `<span class="item">${p}</span>`).join(' <span class="muted">·</span> ')}</div>`;
@@ -324,11 +333,11 @@ function renderRun(run, s) {
   const st = run.start || {}, batches = run.events.filter((e) => e.type === "batch"), last = batches[batches.length - 1];
   const live = isLive(run, s), exam = isExam(run), e = run.end, usd = (x) => x && `<b>$${x.toFixed(3)}</b> spent`;
   const state = run.problem ? `<span class="tag flag">${run.problem.type === "error" ? "failed" : "stopped"}</span> ${clip(run.problem.reason || run.problem.message, 140)}`
-    : e ? `<span class="tag note">finished</span> ${ago(e.ts, s.now)}` : live ? '<span class="tag note">running</span>' : '<span class="tag">ended without a summary</span>';
-  const head = `<div class="runhead"><div><b>${runName(run)}</b> <span class="muted">${esc(shortModel(st.model || e?.model))} · ${esc(st.name || e?.name || "")}</span></div>
+    : e ? `<span class="tag note">finished</span> ${ago(e.ts, s.now)}` : live ? "" : '<span class="tag">ended without a summary</span>';
+  const head = `<div class="runhead"><div><b>${runName(run)}</b> <span class="muted">${esc(shortModel(st.model || e?.model))}${String(st.model || e?.model).startsWith(st.name || e?.name) ? "" : ` · ${esc(st.name || e?.name || "")}`}</span></div>
     <div class="muted small">${live ? "" : `started ${st.ts ? ago(st.ts, s.now) : "?"} · `}${state}</div></div>`;
   const big = (a, b, c, d) => `<div class="big"><div><b>${a}</b> <span>${b}</span></div>${c == null ? "" : `<div><b>${c}</b> <span>${d}</span></div>`}</div>`;
-  const elapsed = ((e ? new Date(e.ts) : new Date(s.now)) - new Date(st.ts)) / 60000, sofar = st.ts && `${mins(elapsed)} ${live ? "so far" : "in all"}`;
+  const elapsed = (new Date(live ? s.now : (e || run.problem || run.events[run.events.length - 1]).ts) - new Date(st.ts)) / 60000, sofar = st.ts && `${mins(elapsed)} ${live ? "so far" : "in all"}`;
   if (isJudge(run)) return head + big(n(st.todo), e ? "flags judged" : "flags to judge") + factLine([e && `<b>${e.real}</b> called real`, e && `<b>${e.doubted}</b> doubted`, e && usd(e.usd)]) + factLine([sofar], "muted small");
   if (exam) return head + (e ? big(`${e.caught} of ${e.of}`, "flaws caught") + factLine([`<b>${e.falseAlarms}</b> of ${e.good} false alarms`, usd(e.usd)])
     : (isLocal(run) && live ? localLine(s) : "") + `<p class="muted" style="margin:8px 0 0">First read in two halves, then a second look at its giveaway flags. The score appears when it ends; the Output shows each call.</p>`);
@@ -341,11 +350,13 @@ function renderRun(run, s) {
   const perItem = done ? (new Date(last.ts) - new Date(st.ts)) / done : null, next = last ? Math.min(done / batches.length, todo - done) : 0;
   const finish = perItem && Math.max(new Date(last.ts).getTime() + (todo - done) * perItem, new Date(s.now).getTime() + (todo - done - next) * perItem + 60000);
   const leftMin = finish && Math.max(1, (finish - new Date(s.now)) / 60000);
-  const verb = { "grade-difficulty": "graded", "draft-from-article": "subjects done", "dupe-hunt": "compared", "vet-draft": "vetted" }[st.tool] || "read";
-  return head + big(`${pct > 0 && pct < 10 ? pct.toFixed(1) : Math.floor(pct)}%`, `${n(done)} of ${n(todo)} ${verb}`, live ? (finish ? mins(leftMin) : "–") : null, finish && live ? `left · done around ${when(finish, s.now)}` : "left") + bar(pct / 100)
-    + factLine([flagWord(run) && `<b>${n(flagged)}</b> ${flagWord(run)}${done ? ` (${((100 * flagged) / done).toFixed(1)}%)` : ""}`, ...Object.entries(kinds).sort((a, b) => b[1] - a[1]).map(([k, v]) => `${esc(k)} ${v}`),
+  // A run told when to stop won't get through everything it could do.
+  const now = new Date(s.now).getTime(), stopAt = st.until ? new Date(st.until).getTime() : Infinity, early = live && finish > stopAt && stopAt > now, byThen = early ? Math.min(todo, done + Math.floor((stopAt - now) / perItem / (done / batches.length)) * (done / batches.length)) : 0;
+  const verb = { "grade-difficulty": "graded", "draft-from-article": "subjects done", "dupe-hunt": "compared", "vet-draft": "vetted", "wiki-find": "prepared" }[st.tool] || "read";
+  return head + big(`${pct > 0 && pct < 10 ? pct.toFixed(1) : Math.floor(pct)}%`, `${n(done)} of ${n(todo)} ${verb}`, live && finish ? mins(early ? (stopAt - now) / 60000 : leftMin) : null, early ? `until it stops at ${when(st.until, s.now)}, about ${n(byThen)} by then` : `left · ends about ${finish && when(finish, s.now)}`) + bar(pct / 100)
+    + factLine(live && !done ? [`<span class="muted">nothing back yet${st.until ? ` · stops at ${when(st.until, s.now)}` : ""}</span>`] : [flagWord(run) && `<b>${n(flagged)}</b> ${flagWord(run)}${done ? ` (${((100 * flagged) / done).toFixed(1)}%)` : ""}`, ...Object.entries(kinds).sort((a, b) => b[1] - a[1]).map(([k, v]) => `${esc(k)} ${v}`),
       `<b>${rate < 10 ? rate.toFixed(1) : rate.toFixed(0)}</b> a minute`, tok.usd ? `${usd(tok.usd)}${done ? `, $${((tok.usd / done) * 1000).toFixed(3)} per 1,000` : ""}` : ""])
-    + factLine([sofar, avgSecs != null && `${dur(avgSecs)} a batch, ${n(batches.length)} done`, `${n(tok.input + tok.output)} tokens${tok.thinking ? `, ${n(tok.thinking)} thinking` : ""}`], "muted small")
+    + factLine([sofar, avgSecs != null && `${dur(avgSecs)} a batch, ${n(batches.length)} done`, tok.input + tok.output > 0 && `${n(tok.input + tok.output)} tokens${tok.thinking ? `, ${n(tok.thinking)} thinking` : ""}`], "muted small")
     + (isLocal(run) && live ? localLine(s) : "");
 }
 
@@ -355,6 +366,7 @@ function renderRun(run, s) {
 const dur = (s) => { const x = Math.round(s); return x < 60 ? `${x} s` : `${Math.floor(x / 60)} m ${String(x % 60).padStart(2, "0")} s`; };
 function liveStatus(run, lines, s) {
   const now = new Date(s.now), ago = (t) => (now - new Date(t)) / 1000;
+  if (!lines.length) lines = [{ ts: run.start.ts, text: "Asking for the first answer" }]; // it has printed nothing yet
   const texts = lines.map((e) => e.text.trim());
   const askAt = texts.map((t, i) => (/^Asking /.test(t) ? i : -1)).filter((i) => i >= 0);
   const took = [...texts.map((t) => +(t.match(/answered in (\d+) s/) || [])[1]).filter(Boolean),
@@ -362,7 +374,7 @@ function liveStatus(run, lines, s) {
   const avg = took.length ? took.reduce((a, b) => a + b, 0) / took.length : null;
   const typical = took.length ? `usually ${dur(avg)}` : "no answer yet in this run";
   // Some tools print no "Asking" line per call: there the next call starts when a batch line prints.
-  const batchAt = texts.map((t, i) => (/^\d+\/\d+ (\||graded in)/.test(t) ? i : -1)).filter((i) => i >= 0), lastBatch = batchAt.length ? batchAt[batchAt.length - 1] : -1;
+  const batchAt = texts.map((t, i) => (/^\d+\/\d+(, \d+ flagged| (\||graded in|ready))/.test(t) ? i : -1)).filter((i) => i >= 0), lastBatch = batchAt.length ? batchAt[batchAt.length - 1] : -1;
   const from = Math.max(askAt.length ? askAt[askAt.length - 1] : -1, lastBatch);
   const callNo = Math.max(askAt.length, batchAt.length + 1), ask = from >= 0 ? lines[from] : null;
   const limit = run.start?.timeoutS, inFlight = ask ? ago(ask.ts) : null;
@@ -374,7 +386,9 @@ function liveStatus(run, lines, s) {
     const wait = +(m[1] || m[2]), fire = new Date(new Date(last.ts).getTime() + wait * 1000);
     const tries = lines.slice(Math.max(from, 0)).filter((e) => /retrying in|waiting \d+s/.test(e.text)).length;
     warn = fire > now; state = (fire > now ? `Retry ${tries} in ${dur((fire - now) / 1000)}` : `Retry ${tries}: waiting for the answer, ${dur((now - fire) / 1000)}`);
-  } else if (ask && from === lines.length - 1) state = `Call ${callNo}: waiting for the answer, ${dur(inFlight)}`;
+  } else if (/^(batch failed|asking again)/.test(last.text.trim())) { warn = true; state = `A call failed ${dur(ago(last.ts))} ago, asking again`; }
+  else if (ask && from === lines.length - 1) state = `Call ${callNo}: waiting for the answer, ${dur(inFlight)}`;
+  else if (run.start?.tool === "wiki-find" && /^(articles chosen|getting the pages)/.test(last.text.trim())) state = `${last.text.trim().replace(/^./, (c) => c.toUpperCase())}, ${dur(ago(last.ts))} ago`;
   else state = `Working · last line ${dur(ago(last.ts))} ago`;
   const local = isLocal(run) ? localNow(s) : null;
   const more = [left, typical, local && `LM Studio: ${local.m ? local.m.status : "no model loaded"}${local.fresh ? `, ${n(local.g.tokens)} tokens in this answer at ${local.g.perSec.toFixed(1)}/s` : ""}`,
@@ -393,14 +407,16 @@ function compact(lines) {
     const asking = t.match(/^Asking \S+: (.*)\.\.\.$/), took = t.match(/^answered in (\d+) s/), g = t.match(/^(\d+)\/(\d+) graded in (\d+)s/); // grading's own "min left" was a guess at that moment
     const b = t.match(/^(\d+)\/(\d+) \| \+(\d+) in (\d+)s, (\d+) flagged(?: \(([^)]*)\))?/), d = t.match(/^(\d+)\/(\d+) \| this call: (\d+) pair\(s\) in (\d+)s/); // the duplicate hunt's
     if (asking) { ask = { e, what: asking[1] }; continue; }
-    if (d) put({ text: `${n(+d[1])} of ${n(+d[2])} · ${dur(+d[4])}`, hit: +d[3] ? `${d[3]} pair${d[3] === "1" ? "" : "s"}` : "" });
+    const w = t.match(/^(\d+)\/(\d+)(?:, (\d+) flagged| ready, (\d+) pages in this block)$/); // the Wikipedia check's
+    if (w) put({ text: `${n(+w[1])} of ${n(+w[2])} ${w[3] ? `read · ${n(+w[3])} flagged so far` : `prepared · ${n(+w[4])} pages`}` });
+    else if (d) put({ text: `${n(+d[1])} of ${n(+d[2])} · ${dur(+d[4])}`, hit: +d[3] ? `${d[3]} pair${d[3] === "1" ? "" : "s"}` : "" });
     else if (g) put({ text: `${n(+g[1])} of ${n(+g[2])} · ${dur(+g[3])}` });
     else if (took) put({ text: `${ask ? ask.what : "answered"} · ${dur(+took[1])}` }, ask ? [ask.e, e] : [e]);
     else if (b) put({ text: `${n(+b[1])} of ${n(+b[2])} · +${b[3]} in ${dur(+b[4])}`, hit: +b[5] ? `${b[5]} flagged${b[6] ? `: ${b[6]}` : ""}` : "" });
     else {
-      const text = t.replace(/free-agent unavailable: no answer within --timeout \((\d+) s\); the model may still have been working[^:]*: use a smaller batch, less thinking or a longer --timeout/, "no answer in $1 s")
-        .replace(/: splitting (\d+) in half$/, ", splitting $1 in half").replace(/^runner: HTTP None/, "connection dropped").replace(/^runner: HTTP (\d+)/, "provider error (HTTP $1)").replace(/retrying in (\d+)s/, "retrying in $1 s");
-      put({ text, cls: e.stream !== "err" ? "" : /retrying in \d+ s|splitting \d+ in half$/.test(text) ? "soft" : "err" }); // orange is for what won't fix itself
+      const text = t.replace(/free-agent unavailable: no answer within --timeout \((\d+) s\); the model may still have been working.*?(?=: splitting|$)/, "no answer in $1 s")
+        .replace(/: splitting (\d+) in half$/, ", splitting $1 in half").replace(/free-agent quota: daily limit.*/, "out of calls for today").replace(/^runner: .*?per-minute limit.*: waiting (\d+)s$/, "at its per-minute limit, waiting $1 s").replace(/^batch failed: (.*)/, "a call failed: $1").replace(/^runner: HTTP None/, "connection dropped").replace(/^runner: HTTP (\d+)/, "provider error (HTTP $1)").replace(/retrying in (\d+)s/, "retrying in $1 s");
+      put({ text, cls: e.stream !== "err" ? "" : /retrying in \d+ s|waiting \d+ s|splitting \d+ in half$/.test(text) ? "soft" : "err" }); // orange is for what won't fix itself
     }
   }
   return out;
@@ -569,7 +585,8 @@ function renderFlags(s) {
   const c = s.coverage, rows = s.history?.checks?.rows;
   if (c.error || !rows) return `<h2>Flags</h2><p class="muted" style="margin:0">${esc(c.error || s.history?.error || "loading")}</p>`;
   const sum = (label, ...names) => { const rs = rows.filter((r) => names.includes(r.check)), add = (k) => rs.reduce((a, r) => a + (r[k] || 0), 0); return { label, open: add("open"), settled: add("flagged"), real: add("real") }; };
-  const checks = [sum("Quality", "Quality read"), sum("Facts", "Blind answer", "Blind answer, again"), sum("Repeats", "Same meaning")]; // the second quality read's flags are in the first row's count
+  const w = s.wiki && !s.wiki.error ? [{ label: "Wikipedia", ...s.wiki }] : [];
+  const checks = [...w, sum("Quality", "Quality read"), sum("Facts", "Blind answer", "Blind answer, again"), sum("Repeats", "Same meaning")]; // the second quality read's flags are in the first row's count
   const open = checks.reduce((a, r) => a + r.open, 0), judged = c.leads.filter((l) => l.judge), real = judged.filter((l) => l.judge.real).length;
   const kinds = {}; c.leads.forEach((l) => { kinds[l.flaw] = (kinds[l.flaw] || 0) + 1; });
   const list = Object.entries(kinds).sort((a, b) => b[1] - a[1]);
@@ -597,7 +614,7 @@ function renderHistory(runs, s) {
   const lineOf = (g) => { const r = g[0], first = g[g.length - 1], e = r.end, b = (x) => x.events.filter((y) => y.type === "batch").pop(), usd = sum(g, runCost), secs = sum(g, took);
     const result = (isJudge(r) ? (e ? `${e.judged} judged · ${e.real} real` : "–") : isExam(r) ? (e ? `${e.caught}/${e.of} · ${e.falseAlarms} false` : examProgress(r))
       : `${n(sum(g, (x) => (x.end ? x.end.done : b(x)?.done)))} done${flagWord(r) ? ` · ${n(sum(g, (x) => (x.end ? x.end.flagged : b(x)?.totalFlagged)))} ${flagWord(r)}` : ""}`) + (usd ? ` <span class="muted">· $${usd.toFixed(3)}</span>` : "");
-    const ended = r.problem ? `<span class="tag flag" title="${esc(r.problem.message || r.problem.reason)}" style="cursor:help">${r.problem.type === "error" ? "failed" : esc(r.problem.kind || "stopped")} ⓘ</span>`
+    const ended = r.problem ? `<span class="tag flag" title="${esc(r.problem.message || r.problem.reason)}" style="cursor:help">${r.problem.type === "error" ? "failed" : esc({ quota: "out of calls", bad_answer: "bad answer", unavailable: "model busy" }[r.problem.kind] || r.problem.kind || "stopped")} ⓘ</span>`
       : e ? '<span class="tag note">done</span>' : '<span class="tag" title="Stopped by hand or crashed" style="cursor:help">no summary</span>';
     return `<tr><td class="muted nowrap">${first.start ? when(first.start.ts, s.now) : "?"}</td><td title="${esc(`${kindOf(r)} · ${modelOf(r)}`)}">${g.length > 1 ? `<b>${g.length} ×</b> ` : ""}${kindOf(r)} · <span class="item">${esc(modelOf(r))}</span></td><td class="num">${result}</td><td class="num">${secs < 1 ? "–" : secs < 5400 ? dur(secs) : mins(secs / 60)}</td><td class="nowrap">${ended}</td></tr>`; };
   return `<h2>Recent runs</h2><div class="scroll"><table><tr><th>started</th><th>run</th><th class="num">result</th><th class="num">took</th><th>ended</th></tr>
@@ -624,9 +641,10 @@ function renderUsage(u, s) {
   } else if (u.claude?.error) group("Claude API", "paid", [], [line(esc(u.claude.error))]);
   const g = u.gemini || {};
   if (g.models) {
-    const all = byCalls(g.models), idle = all.filter(([, v]) => !v.calls);
-    group("Gemini", ["free", resets(g.resets_at)], all.filter(([, v]) => v.calls > 0).map(([m, v]) => row(esc(m), n(v.calls), v.limit_per_day ? `${n(v.left)} of ${n(v.limit_per_day)}` : "?", v.limit_per_day ? v.left / v.limit_per_day : null)),
-      idle.length ? [line(idleLine(idle.map(([m]) => m), all.length))] : []);
+    // Up to a twentieth of a day's calls is a test, not a use: those fold too.
+    const all = byCalls(g.models), idle = all.filter(([, v]) => !v.calls), few = all.filter(([, v]) => v.calls && v.limit_per_day && v.calls <= v.limit_per_day / 20);
+    group("Gemini", ["free", resets(g.resets_at)], all.filter((x) => x[1].calls > 0 && !few.includes(x)).map(([m, v]) => row(esc(m), n(v.calls), v.limit_per_day ? `${n(v.left)} of ${n(v.limit_per_day)}` : "?", v.limit_per_day ? v.left / v.limit_per_day : null)),
+      [few.length && line(`<span title="${esc(few.map(([m, v]) => `${m}: ${v.calls} of ${v.limit_per_day}`).join(", "))}">${few.length} more hardly used, over 90% left</span>`), idle.length && line(idleLine(idle.map(([m]) => m), all.length))].filter(Boolean));
   } else if (g.error) group("Gemini", "free", [], [line(esc(g.error))]);
   const gq = u.groq || {};
   // Groq's own count from its last answer's headers is the truer one, but it is as old as that answer and its day rolls:
@@ -731,20 +749,33 @@ function renderRecords() {
 try { $("records").open = localStorage.getItem("records") === "open"; } catch (e) { /* private window */ }
 $("records").addEventListener("toggle", () => { try { localStorage.setItem("records", $("records").open ? "open" : ""); } catch (e) { /* private window */ } renderRecords(); });
 
+// The job all these runs are part of, and what starts by itself next. Two bars in one: read, over ready to read.
+function renderJob(s, live) {
+  const w = s.wiki, next = (s.plans || []).map((p) => p.waiting ? `next: <b>${esc(p.what)}</b> starts by itself at <b>${when(p.at, s.now)}</b>, in ${countdown(p.at, s.now)}`
+    : `<span class="tag flag">timer gone</span> <b>${esc(p.what)}</b> was due at ${when(p.at, s.now)}, but what would start it is no longer running`);
+  if (!w || w.error || w.read >= w.of && !w.open) return next.length ? `<div class="job">${factLine(next)}</div>` : "";
+  const pct = (x) => (100 * x / w.of).toFixed(1);
+  return `<div class="job"><div class="big"><div><b>${Math.floor(pct(w.read))}%</b> <span>of the whole Wikipedia check · ${n(w.read)} of ${n(w.of)} questions read by two models</span></div></div>
+    <div class="bar" title="Bright: read by two models. Grey: articles ready, waiting to be read."><i class="ready" style="width:${pct(w.ready)}%"></i><i style="width:${pct(w.read)}%"></i></div>
+    ${factLine([`<b>${n(Math.max(0, w.ready - w.read))}</b> more have their articles ready (grey)`, `<b>${n(w.of - w.ready)}</b> still need articles`, `<b>${n(w.open)}</b> flags for the lead to judge`, ...next, !next.length && !live.length && '<span class="tag flag">nothing scheduled</span>'])}</div>`;
+}
+
 async function tick() {
   try {
     const s = await (await fetch("/api/state")).json();
+    if (state && s.page !== state.page) return location.reload(); // the page itself was changed
     const runs = groupRuns(s.events);
     const live = runs.filter((r) => isLive(r, s));
     const shown = live[live.length - 1] || runs.filter((r) => r.start).pop();
     $("status").className = "status" + (live.length ? " live" : "");
-    $("status").textContent = live.length ? (live.length > 1 ? `LIVE · ${live.length} runs` : "LIVE") : "idle";
-    $("health").innerHTML = renderHealth(live, s); $("health").title = $("health").textContent;
+    $("status").textContent = live.length ? (live.length > 1 ? `LIVE · ${live.length} runs` : "LIVE") : s.plans?.some((p) => p.waiting) ? `waiting · next run ${when(s.plans.filter((p) => p.waiting).map((p) => p.at).sort()[0], s.now)}` : "idle";
+    const gone = (s.plans || []).filter((p) => !p.waiting).map((p) => `<span class="tag flag">timer gone</span> ${esc(p.what)} won't start by itself at ${when(p.at, s.now)}`);
+    $("health").innerHTML = [renderHealth(live, s), ...gone].filter(Boolean).join(" · "); $("health").title = $("health").textContent;
     $("updated").textContent = "updated " + new Date(s.now).toLocaleTimeString([], { hour: "numeric", minute: "2-digit", second: "2-digit" });
     $("strip").innerHTML = renderStrip(s);
     // Every live run gets its own panel, with its call in flight at the foot; when none is live, the last one.
-    const callNow = (r) => { const o = live.includes(r) ? s.events.filter((e) => e.type === "out" && e.run === r.id) : []; return o.length ? liveStatus(r, o, s) : ""; };
-    $("run").innerHTML = `<h2>${live.length ? "Running now" : "Last run"}</h2><div class="runs">` + (shown ? (live.length ? live.slice().reverse() : [shown]).map((r) => `<div class="run">${renderRun(r, s)}${callNow(r)}</div>`).join("")
+    const callNow = (r) => { const o = live.includes(r) ? s.events.filter((e) => e.type === "out" && e.run === r.id) : []; return live.includes(r) ? liveStatus(r, o, s) : ""; };
+    $("run").innerHTML = renderJob(s, live) + `<h2>${live.length ? "Running now" : "Last run"}</h2><div class="runs">` + (shown ? (live.length ? live : [shown]).map((r) => `<div class="run">${renderRun(r, s)}${callNow(r)}</div>`).join("")
       : '<p class="muted">No runs logged yet. Runs appear here as soon as <code>quality-read.js</code> starts.</p>') + "</div>";
     renderOutput(runs, s);
     $("flags").innerHTML = renderFlags(s);
@@ -753,7 +784,7 @@ async function tick() {
     $("timers").innerHTML = renderTimers(runs, s);
     state = s; renderRecords();
     const lastBatch = shown?.events.filter((e) => e.type === "batch").pop();
-    document.title = live.length ? `▶ ${lastBatch ? n(lastBatch.done) + " read · " : ""}Offline Trivia` : "Offline Trivia: checking runs";
+    document.title = live.length ? `▶ ${live.length > 1 ? `${live.length} runs · ` : lastBatch ? `${n(lastBatch.done)} done · ` : ""}Offline Trivia` : "Offline Trivia: checking runs";
   } catch (e) { $("status").textContent = "dashboard server not reachable"; $("status").className = "status"; }
 }
 tick();

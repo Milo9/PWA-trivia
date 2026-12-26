@@ -30,13 +30,13 @@
     "name": "History",
     "file": "questions/history.json",
     "dupeGroup": "general",
-    "questionCount": 1244,
+    "questionCount": 1243,
     "difficultyCounts": {
       "easy": 184,
       "medium": 288,
-      "tricky": 319,
-      "hard": 261,
-      "expert": 192
+      "tricky": 320,
+      "hard": 260,
+      "expert": 191
     }
   },
   {
@@ -46,9 +46,9 @@
     "dupeGroup": "general",
     "questionCount": 1341,
     "difficultyCounts": {
-      "easy": 258,
+      "easy": 256,
       "medium": 367,
-      "tricky": 383,
+      "tricky": 385,
       "hard": 257,
       "expert": 76
     }
@@ -72,13 +72,13 @@
     "name": "Animals & Nature",
     "file": "questions/animals-nature.json",
     "dupeGroup": "general",
-    "questionCount": 1434,
+    "questionCount": 1433,
     "difficultyCounts": {
       "easy": 113,
-      "medium": 235,
+      "medium": 237,
       "tricky": 382,
-      "hard": 457,
-      "expert": 247
+      "hard": 456,
+      "expert": 245
     }
   },
   {
@@ -91,8 +91,8 @@
       "easy": 117,
       "medium": 241,
       "tricky": 340,
-      "hard": 307,
-      "expert": 175
+      "hard": 308,
+      "expert": 174
     }
   },
   {
@@ -104,9 +104,9 @@
     "difficultyCounts": {
       "easy": 218,
       "medium": 338,
-      "tricky": 408,
-      "hard": 369,
-      "expert": 256
+      "tricky": 407,
+      "hard": 372,
+      "expert": 254
     }
   },
   {
@@ -117,10 +117,10 @@
     "questionCount": 1481,
     "difficultyCounts": {
       "easy": 549,
-      "medium": 490,
-      "tricky": 271,
-      "hard": 135,
-      "expert": 36
+      "medium": 494,
+      "tricky": 270,
+      "hard": 136,
+      "expert": 32
     }
   },
   {
@@ -145,8 +145,8 @@
     "questionCount": 1020,
     "difficultyCounts": {
       "easy": 339,
-      "medium": 339,
-      "tricky": 233,
+      "medium": 338,
+      "tricky": 234,
       "hard": 91,
       "expert": 18
     }
@@ -156,13 +156,13 @@
     "name": "Food & Drink",
     "file": "questions/food-drink.json",
     "dupeGroup": "general",
-    "questionCount": 1423,
+    "questionCount": 1420,
     "difficultyCounts": {
       "easy": 202,
-      "medium": 356,
-      "tricky": 376,
-      "hard": 320,
-      "expert": 169
+      "medium": 357,
+      "tricky": 378,
+      "hard": 322,
+      "expert": 161
     }
   },
   {
@@ -184,13 +184,13 @@
     "name": "World Cultures & Languages",
     "file": "questions/world-cultures.json",
     "dupeGroup": "general",
-    "questionCount": 1464,
+    "questionCount": 1463,
     "difficultyCounts": {
       "easy": 119,
       "medium": 214,
       "tricky": 377,
-      "hard": 467,
-      "expert": 287
+      "hard": 468,
+      "expert": 285
     }
   },
   {
@@ -198,26 +198,26 @@
     "name": "General Knowledge",
     "file": "questions/general.json",
     "dupeGroup": "general",
-    "questionCount": 1433,
+    "questionCount": 1431,
     "difficultyCounts": {
-      "easy": 363,
-      "medium": 294,
-      "tricky": 286,
+      "easy": 362,
+      "medium": 295,
+      "tricky": 285,
       "hard": 303,
-      "expert": 187
+      "expert": 186
     }
   },
   {
     "id": "business-brands",
     "name": "Business & Brands",
     "file": "questions/business-brands.json",
-    "questionCount": 1745,
+    "questionCount": 1734,
     "difficultyCounts": {
       "easy": 152,
-      "medium": 235,
-      "tricky": 403,
-      "hard": 508,
-      "expert": 447
+      "medium": 233,
+      "tricky": 406,
+      "hard": 504,
+      "expert": 439
     }
   },
   {
@@ -269,10 +269,10 @@
     "questionCount": 1110,
     "difficultyCounts": {
       "easy": 183,
-      "medium": 296,
-      "tricky": 323,
+      "medium": 297,
+      "tricky": 324,
       "hard": 240,
-      "expert": 68
+      "expert": 66
     }
   }
 ]

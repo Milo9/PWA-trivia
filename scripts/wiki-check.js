@@ -1,6 +1,7 @@
 // Open-book check: a free model answers each question from Wikipedia passages alone, never told our answer.
 // Finds wrong facts that every model "remembers". Results, limits and how to read the flags: docs/auditing.md, "Wikipedia check".
 //   node scripts/wiki-check.js find --provider=<p> --model=<m> [--limit=1000] [--ids-file=f]   # get the passages ready
+//        [--ask=50] [--jobs=1] [--until=02:50]: questions a call, calls at once, and when to start no new block (local time, within a day)
 //   node scripts/wiki-check.js run --provider=<p> --model=<m> [--limit=n] [--batch=10] [--jobs=2]   # read them; once for each model
 //   node scripts/wiki-check.js status
 //   node scripts/wiki-check.js leads [--readers=2]        # flags still to judge, once that many models have read the question
@@ -84,6 +85,13 @@ function pick(search, titles, q) {
   for (const p of search(titles, q.question, 8)) if (got.size < 9) got.add(p);
   return [...got].map((p) => ({ title: p.title, text: p.text.replace(/\s+/g, " ") }));
 }
+// "02:50" is the next time the clock shows that; without a time, never.
+function untilTime(hhmm, now) {
+  if (!hhmm) return Infinity;
+  const [h, m] = hhmm.split(":").map(Number), d = new Date(now); d.setHours(h, m, 0, 0);
+  if (!(d.getTime() > 0)) throw new Error("--until=HH:MM");
+  return d.getTime() > now ? d.getTime() : d.setDate(d.getDate() + 1);
+}
 const blockFiles = () => (fs.existsSync(BLOCKS) ? fs.readdirSync(BLOCKS).filter((f) => f.endsWith(".json")).sort() : []);
 async function find() {
   claim([path.join(DIR, "blocks")]);
@@ -94,21 +102,33 @@ async function find() {
   const ids = flag("ids-file") ? fs.readFileSync(flag("ids-file"), "utf8").split(/\s+/).filter(Boolean) : [...bank.keys()];
   const waiting = ids.map((id) => bank.get(id)).filter((q) => q && !ready.has(`${q.id} ${hash(q)}`)), todo = waiting.slice(0, +(flag("limit") || 1000));
   let next = files.length ? parseInt(files[files.length - 1], 10) + 1 : 1, done = 0;
-  for (let i = 0; i < todo.length; i += BLOCK) {
-    const qs = todo.slice(i, i + BLOCK), titles = new Map();
-    for (let k = 0; k < qs.length; k += 50) {
-      const b = qs.slice(k, k + 50);
-      const got = await S.askModel(`For each trivia question, name the 4 English Wikipedia articles most likely to state the fact asked about. Exact article titles, most specific first. Don't judge whether the question is right. Return one result per question, with its number as "n".\n\n${b.map((q, n) => `${n + 1}. ${q.question} [${q.options.join(" / ")}]`).join("\n")}`,
-        { schema: listOf({ n: int, titles: { type: "array", items: str } }), effort: "low" });
+  const start = Date.now(), { name, model } = S.currentProvider();
+  const ask = +(flag("ask") || 50), stopAt = untilTime(flag("until"), start), meter = S.usageMeter();
+  if (todo.length) logEvent("run_start", { tool: "wiki-find", name, model, todo: todo.length, ...(stopAt < Infinity ? { until: new Date(stopAt).toISOString() } : {}) });
+  for (let i = 0; i < todo.length && Date.now() < stopAt; i += BLOCK) {
+    const qs = todo.slice(i, i + BLOCK), titles = new Map(), t0 = Date.now();
+    const chunks = []; let failed = 0;
+    for (let k = 0; k < qs.length; k += ask) chunks.push(qs.slice(k, k + ask));
+    const work = async () => { for (let b; (b = chunks.shift());) {
+      let got;
+      // A slow or busy call is asked again; three in one block, or no allowance left, end the run.
+      try { got = await S.askModel(`For each trivia question, name the 4 English Wikipedia articles most likely to state the fact asked about. Exact article titles, most specific first. Don't judge whether the question is right. Return one result per question, with its number as "n".\n\n${b.map((q, n) => `${n + 1}. ${q.question} [${q.options.join(" / ")}]`).join("\n")}`,
+        { schema: listOf({ n: int, titles: { type: "array", items: str } }), effort: "low", onUsage: meter.add }); }
+      catch (e) { if (e.kind === "quota" || ++failed >= 3) throw e; console.log(`asking again: ${e.message.slice(0, 120)}`); chunks.push(b); continue; }
       for (const x of got) if (b[x.n - 1]) titles.set(b[x.n - 1].id, x.titles.slice(0, 4).map((t) => t.replace(/[|[\]{}#<>]/g, " ").trim()).filter(Boolean));
-    }
+      console.log(`articles chosen for ${titles.size} of these ${qs.length}`);
+    } };
+    await Promise.all(Array.from({ length: +(flag("jobs") || 1) }, work));
+    console.log("getting the pages from Wikipedia");
     const { pages, at } = await fetchPages([...new Set([...titles.values()].flat())]), search = searcher(pages);
     writeJson(path.join(BLOCKS, `${String(next++).padStart(4, "0")}.json`), qs.map((q) => {
       const own = [...new Set((titles.get(q.id) || []).map((t) => at[t]).filter(Boolean))];
       return { id: q.id, hash: hash(q), question: q.question, options: q.options, answer: q.answer, passages: pick(search, own, q) };
     }));
     done += qs.length; console.log(`${done}/${todo.length} ready, ${Object.keys(pages).length} pages in this block`);
+    logEvent("batch", { done, todo: todo.length, size: qs.length, secs: (Date.now() - t0) / 1000, tokens: meter.take(), model, totalFlagged: 0, perMin: done / (Math.max(1, Date.now() - start) / 60000) });
   }
+  if (todo.length) logEvent("run_end", { done, flagged: 0, left: waiting.length - done, mins: +((Date.now() - start) / 60000).toFixed(1) });
   console.log(`${waiting.length - done} questions still without passages`);
 }
 
@@ -137,18 +157,22 @@ async function run() {
   claim([file]); warnSameModel({ name, model });
   const st = readJson(file, {}), size = +(flag("batch") || 10), bank = new Map(S.onlyPublic(S.loadQuestions()).map((q) => [q.id, q]));
   let todo = blockFiles().flatMap((f) => readJson(path.join(BLOCKS, f))).filter((q) => st[q.id]?.hash !== q.hash && bank.has(q.id) && hash(bank.get(q.id)) === q.hash);
+  // Two other models are enough for a question.
+  const others = allReads().filter(([m]) => `${m}.json` !== path.basename(file));
+  todo = todo.filter((q) => others.filter(([, r]) => r[q.id]?.hash === q.hash).length < 2);
   // A question without any passage has nothing to read; it counts as not found.
   for (const q of todo.filter((x) => !x.passages.length)) st[q.id] = { hash: q.hash, verdict: "not found" };
   todo = todo.filter((q) => q.passages.length).slice(0, +(flag("limit") || Infinity));
   const batches = [], start = Date.now(), total = todo.length;
   for (let i = 0; i < total; i += size) batches.push(todo.slice(i, i + size));
   let done = 0, flagged = 0, failed = 0, stop = "";
-  logEvent("run_start", { tool: "wiki-check", provider: name, model, todo: total });
+  const meter = S.usageMeter();
+  logEvent("run_start", { tool: "wiki-check", ...S.currentProvider(), todo: total });
   const work = async () => {
     for (let b; !stop && (b = batches.shift());) {
       const t0 = Date.now();
       try {
-        const by = new Map((await S.askModel(prompt(b), { schema: READ, effort: "low" })).map((x) => [x.n, x]));
+        const by = new Map((await S.askModel(prompt(b), { schema: READ, effort: "low", onUsage: meter.add })).map((x) => [x.n, x]));
         if (b.some((q, i) => !by.has(i + 1))) throw Object.assign(new Error("an answer is missing"), { kind: "bad_answer" });
         b.forEach((q, i) => {
           const x = by.get(i + 1), verdict = verdictOf(q, x);
@@ -156,12 +180,12 @@ async function run() {
           if (verdict !== "supported" && verdict !== "not found") flagged++;
         });
         writeJson(file, st); done += b.length; failed = 0;
-        logEvent("batch", { done, todo: total, size: b.length, secs: (Date.now() - t0) / 1000, model, totalFlagged: flagged, perMin: done / (Math.max(1, Date.now() - start) / 60000) });
+        logEvent("batch", { done, todo: total, size: b.length, secs: (Date.now() - t0) / 1000, tokens: meter.take(), model, totalFlagged: flagged, perMin: done / (Math.max(1, Date.now() - start) / 60000) });
         console.log(`${done}/${total}, ${flagged} flagged`);
       } catch (e) {
         console.log(`batch failed: ${e.message.slice(0, 160)}`);
         if (S.tooBig(e) && b.length > 4) { const m = b.length >> 1; batches.push(b.slice(0, m), b.slice(m)); }
-        else if (++failed >= 4 || e.kind === "quota") { stop = e.message.slice(0, 200); logEvent("stop", { reason: stop, kind: e.kind }); }
+        else if (++failed >= 4 || e.kind === "quota") { stop = e.message.slice(0, 600); logEvent("stop", { reason: stop, kind: e.kind }); }
         else { batches.push(b); await sleep(20000); }
       }
     }
@@ -203,6 +227,22 @@ function resolve(verdict, ids) {
   for (const id of ids) resolved[id] = { hash: hash(bank.get(id)), verdict, date: S.today() };
   writeJson(RESOLVED, resolved); console.log(`${ids.length} marked ${verdict}`);
 }
+// The whole check for the dashboard: ready = has passages, read = two models have read it as it stands today.
+// Finished block files never change, so each is parsed once.
+const seenBlocks = new Map();
+function progress(questions) {
+  const bank = new Map(questions.map((q) => [q.id, { q, h: hash(q) }])), idsFile = path.join(DIR, "ids.txt");
+  if (!fs.existsSync(idsFile)) return null;
+  for (const f of blockFiles()) if (!seenBlocks.has(f)) seenBlocks.set(f, readJson(path.join(BLOCKS, f)).map((q) => [q.id, q.hash]));
+  const ids = [...new Set(fs.readFileSync(idsFile, "utf8").split(/\s+/))].filter((id) => bank.has(id)), current = (r, id) => r?.[id]?.hash === bank.get(id).h;
+  const ready = new Set(); for (const list of seenBlocks.values()) for (const [id, h] of list) if (bank.get(id)?.h === h) ready.add(id);
+  const reads = allReads(), resolved = readJson(RESOLVED, {}), settled = Object.values(resolved);
+  return { of: ids.length, ready: ids.filter((id) => ready.has(id)).length, read: ids.filter((id) => reads.filter(([, r]) => current(r, id)).length >= 2).length,
+    open: openLeads(reads, ids.map((id) => bank.get(id).q), resolved, 2).length, settled: settled.length, real: settled.filter((x) => x.verdict === "real").length };
+}
+// What progress() depends on: changes when a block, a reading or a verdict is saved.
+const progressStamp = () => [RESOLVED, ...allReadFiles()].map((f) => (fs.existsSync(f) ? fs.statSync(f).mtimeMs : 0)).join() + blockFiles().length;
+const allReadFiles = () => (fs.existsSync(READS) ? fs.readdirSync(READS).filter((f) => f.endsWith(".json")).map((f) => path.join(READS, f)) : []);
 function status() {
   const ready = blockFiles().reduce((n, f) => n + readJson(path.join(BLOCKS, f)).length, 0), r = Object.values(readJson(RESOLVED, {}));
   console.log(`${ready} questions have passages`);
@@ -210,7 +250,7 @@ function status() {
   console.log(`judged: ${r.filter((x) => x.verdict === "real").length} real, ${r.filter((x) => x.verdict === "false").length} false`);
 }
 
-module.exports = { passagesOf, searcher, pick, verdictOf, openLeads, hash };
+module.exports = { passagesOf, searcher, pick, verdictOf, openLeads, hash, untilTime, progress, progressStamp };
 if (require.main === module) (async () => {
   const [cmd, ...rest] = process.argv.slice(2);
   if (cmd === "status") return status();
@@ -219,4 +259,4 @@ if (require.main === module) (async () => {
   if (cmd !== "find" && cmd !== "run") { console.log("find, run, status, leads or resolve: see the top of scripts/wiki-check.js"); process.exitCode = 1; return; }
   teeConsole();
   return cmd === "find" ? find() : run();
-})().catch((e) => { console.error(e.message); process.exitCode = 1; });
+})().catch((e) => { console.error(e.message); logEvent("stop", { reason: e.message.slice(0, 600), kind: e.kind }); process.exitCode = 1; });

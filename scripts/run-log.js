@@ -6,6 +6,7 @@
 const fs = require("fs");
 const os = require("os");
 const path = require("path");
+const { execFileSync } = require("child_process");
 
 const LOG_FILE = process.env.RUN_LOG || path.join(os.homedir(), ".offline-trivia", "runs.jsonl");
 const runId = `${Date.now().toString(36)}-${process.pid}`;
@@ -67,10 +68,16 @@ function liveRuns(events = readEvents(20000), now = Date.now()) {
 // Two such commands may run together unless `clash(the other's name)` says otherwise, or
 // both have the same name; one that saves its own whole copy still has the file to itself.
 let exitLogged = false;
+// Windows can answer for a process that was killed, while a handle to it is open or its id is reused.
+// Only its task list tells for sure; it takes a moment, so it is asked only before refusing.
+function reallyRuns(pid) {
+  if (process.platform !== "win32") return true;
+  try { return /^"node\.exe"/im.test(execFileSync("tasklist", ["/FI", `PID eq ${pid}`, "/FO", "CSV", "/NH"], { encoding: "utf8", timeout: 15000 })); } catch (e) { return true; }
+}
 function claim(files, { shared, clash = () => false, events, now } = {}) {
   const names = files.map(stateName);
   const blocks = (r) => !(shared && r.shared) || (shared !== "resolve" && r.shared === shared) || clash(r.shared);
-  const other = liveRuns(events, now).find((r) => names.some((f) => r.files.has(f)) && blocks(r));
+  const other = liveRuns(events, now).find((r) => names.some((f) => r.files.has(f)) && blocks(r) && reallyRuns(r.pid));
   if (other) throw new Error(`audit/${names.find((f) => other.files.has(f))} is being saved by another run (${other.model || "no model"}, pid ${other.pid}), and saving it twice would lose work: wait for that run or stop it`);
   if (!exitLogged) process.on("exit", () => logEvent("exit"));
   exitLogged = true;
@@ -121,6 +128,22 @@ function printLatest(count) {
     console.log(`${what} on ${start.model}: ${batch ? `${batch.done} of ${batch.todo}, ${batch.totalFlagged} flagged, ` : ""}${state}`);
   }
 }
-if (require.main === module) printLatest(Number(process.argv[2]) || 6);
+// `node scripts/run-log.js plan "2026-12-26 03:10" <pid> <what>`: tells the dashboard that the waiting process <pid>
+// will start <what> then. A later plan for the same thing replaces it.
+function plan(at, pid, what) {
+  const t = new Date(at.replace(" ", "T"));
+  if (!(t > 0) || !Number(pid) || !what) throw new Error('plan "YYYY-MM-DD HH:MM" <pid> <what>');
+  logEvent("plan", { at: t.toISOString(), waiting: Number(pid), what });
+}
+// The latest plan for each thing until it is due, and whether its process is still there to start it.
+function plansNow(events, now = Date.now()) {
+  const byWhat = new Map(events.filter((e) => e.type === "plan").map((e) => [e.what, e]));
+  return [...byWhat.values()].filter((e) => new Date(e.at) > now).map((e) => {
+    let waiting = true;
+    try { process.kill(e.waiting, 0); } catch (err) { waiting = err.code === "EPERM"; }
+    return { what: e.what, at: e.at, waiting };
+  });
+}
+if (require.main === module) { if (process.argv[2] === "plan") plan(process.argv[3] || "", process.argv[4], process.argv.slice(5).join(" ")); else printLatest(Number(process.argv[2]) || 6); }
 
-module.exports = { LOG_FILE, logEvent, readEvents, teeConsole, liveRuns, claim, changeFile, warnSameModel };
+module.exports = { LOG_FILE, logEvent, readEvents, teeConsole, liveRuns, claim, changeFile, warnSameModel, plansNow };

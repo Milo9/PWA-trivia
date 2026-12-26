@@ -63,6 +63,9 @@ task. Run `git status`. Start `npm run dashboard` in the background if
 http://localhost:8795 doesn't answer (you own that server: rule 6), and watch `npm run dashboard-watch` with the Monitor tool (it
 expires after 30 minutes: start it again while a run is live).
 
+**After a PC restart**, before anything else: start the dashboard server and any waiting timer again, and register the
+timer's plan (`node scripts/run-log.js plan "YYYY-MM-DD HH:MM" <Windows pid> <what>`).
+
 **A sweep, start to finish.** The lead's message names the check, model, batch size, limit and the doc sections to read.
 1. Start it in the background, then confirm that the first batch came back. A command that was started is not
    yet a run that works.

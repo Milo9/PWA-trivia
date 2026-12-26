@@ -35,3 +35,11 @@ test("wiki-check: leads wait for enough readers and leave out judged and edited 
   assert.deepEqual(kinds([["m1", { "a-1": flagged }], ["m2", { "a-1": flagged }]], { "a-1": { hash: hash(q) } }), []);
   assert.deepEqual(openLeads([["m1", { "a-1": flagged }], ["m2", { "a-1": flagged }]], [{ ...q, question: "Edited?" }], {}, 2), []);
 });
+
+test("wiki-check: --until is the next time the clock shows it", () => {
+  const { untilTime } = require("../scripts/wiki-check.js"), at = (d, h, m) => new Date(2026, 0, d, h, m).getTime();
+  assert.equal(untilTime("02:50", at(5, 21, 0)), at(6, 2, 50));
+  assert.equal(untilTime("02:50", at(5, 1, 0)), at(5, 2, 50));
+  assert.equal(untilTime("", 0), Infinity);
+  assert.throws(() => untilTime("soon", at(5, 1, 0)));
+});

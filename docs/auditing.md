@@ -416,9 +416,13 @@ reworded). `check-draft.js` now refuses them for that show. Friends titles are f
 that have a fan wiki. A model names the articles, this PC picks the passages, and two models answer from those alone.
 They see the options but never which one is ours.
 
-- **Use both Flash-Lites** (3.5 and 3.1, `--batch=10 --jobs=2`): each found a mistake that the other missed. On 80 questions
+- **Use both Flash-Lites** (3.5 and 3.1, `--batch=20 --jobs=2`): each found a mistake that the other missed. On 80 questions
   from the fact exam each caught 18 of 40 bad ones, with 5 and 6 false alarms on the 40 fixed ones. The bigger free
   models were too busy to finish.
+- **Twenty questions a call is as good as ten** (100 known questions, half with real errors): 3.5 flagged 27 against 25,
+  3.1 31 of 50 against 26 of 40, with at most one false alarm.
+- **Naming articles can use Groq `openai/gpt-oss-120b`** (`find`), which spares the readers’ allowance: on 50 questions it
+  shared an article with the stored passages every time, in 4 s. Not `gpt-oss-20b`: it invents titles (112 of 204 exist).
 - **Read the "not found" ones too.** One of the trial's four mistakes was there: the answer was right, but the question had
   the wrong year, and nobody could confirm it.
 - A match with a shortened quote is not a flag: all 53 in the trial were fine.
@@ -427,7 +431,7 @@ They see the options but never which one is ours.
 - Not worth running on questions drafted from an article (they carry their source sentence) or on idioms. TV quotes are
   mostly "not found", so they go last.
 - **Limits:** Wikipedia takes about ten requests a minute without an account, so `find` needs about 2.5 minutes for
-  150 questions. Reading costs one call for every 10 questions and model.
+  150 questions. Reading costs one call for every 20 questions and model, naming articles one for every 50.
 
 ## Health, rechecks and the ship reminder
 
