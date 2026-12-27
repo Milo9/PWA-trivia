@@ -17,7 +17,7 @@ and the usual rules in `CLAUDE.md` apply unchanged.
 
 | Lead | Runner |
 |---|---|
-| Decides what runs next, on which model, how many questions | Starts, watches and restarts those runs |
+| Decides what is checked, and which models are good enough (`SUITS` in `scripts/can-run.js`) | Starts, watches and restarts the runs; free ones without asking (rule 7) |
 | Final verdict on every flag, repeat and new question | Runs the judge and the draft checks; gathers the results |
 | Writes the fix: new wording, or cut | Applies it exactly as written, then the checks after it |
 | Reads the whole draft before a merge | Generates drafts; merges the approved entries |
@@ -45,6 +45,11 @@ and the usual rules in `CLAUDE.md` apply unchanged.
 6. **The runner owns the dashboard server (port 8795).** The lead never stops or starts it: it asks the runner for a restart,
    and tries server changes on another port (`node scripts/dashboard.js 8796`). The runner starts it again as soon as it stops,
    so two sessions restarting it race for the port. A change to `dashboard.html` alone needs no restart, only a page reload.
+7. **Free runs need no "go", and free models don't sit idle while work waits.** For checks of public questions, every
+   `START NOW` line of `npm run can-run` is a standing "go" (the user, 2026-12-27). The runner starts it, then tells the lead in one line.
+   Whenever it has nothing else to do, it keeps `node scripts/can-run.js --wait` running in the background: that ends, and so wakes the
+   session, as soon as something can start. `--not="<work>"` leaves out what the lead has put on hold. The lead adds a new kind of
+   check to `can-run` before its first run, and neither says "waiting for a reset" without having just run `can-run`.
 
 ## The runner's job
 
@@ -88,7 +93,7 @@ as a background command: its end wakes you. Do this for every "wait" below.
 | What you see | What to do |
 |---|---|
 | Model busy (503, 429) | Wait an hour, then start it again, unless the lead said "hold starts". After three tries, tell the lead |
-| Daily allowance used up | Leave that model until its reset. Run `npm run can-run`: if another free model the lead allowed for this task has calls left, carry on with it. If not, send the lead the list; never offer a paid run in its place |
+| Daily allowance used up | Leave that model until its reset. Run `npm run can-run` and start what it says (rule 7). If it says nothing, start it with `--wait`; never offer a paid run in its place |
 | "being saved by another run" | Wait for that run |
 | Timeouts | Check that no other run is using that model, then halve `--batch` once. Then ask |
 | A quiet run | Compare the current call with its time limit before calling it stuck |

@@ -53,7 +53,7 @@ function liveRuns(events = readEvents(20000), now = Date.now()) {
     if (!runs.has(e.run)) runs.set(e.run, { run: e.run, pid: e.pid, files: new Set() });
     const r = runs.get(e.run);
     r.last = e.ts;
-    if (e.type === "run_start" || e.type === "exam_start" || e.type === "judge_start") { r.name = e.name; r.model = e.model; }
+    if (e.type === "run_start" || e.type === "exam_start" || e.type === "judge_start") { r.name = e.name; r.model = e.model; r.tool = e.tool; }
     if (e.type === "run_end" || e.type === "exam_end" || e.type === "judge_end" || e.type === "stop" || e.type === "error") r.ended = true;
     if (e.type === "exit") r.exited = true;
     if (e.type === "saving") e.files.forEach((f) => { r.files.add(f); r.shared = e.shared; });

@@ -280,6 +280,16 @@ function progress(questions) {
   return { of: ids.length, ready: ids.filter((id) => ready.has(id)).length, read: ids.filter((id) => reads.filter(([, r]) => current(r, id)).length >= 2).length,
     open: openLeads(reads, ids.map((id) => bank.get(id).q), resolved, 2).length, settled: settled.length, real: settled.filter((x) => x.verdict === "real").length };
 }
+// What the check still needs: questions without passages, and for each model those it may still read
+// (as `run` picks them: not read by it, and by fewer than two others).
+function waiting(questions, models) {
+  const p = progress(questions); if (!p) return null;
+  const bank = new Map(questions.map((q) => [q.id, hash(q)])), reads = allReads(), ready = new Map();
+  for (const list of seenBlocks.values()) for (const [id, h] of list) if (bank.get(id) === h) ready.set(id, h);
+  const left = (model) => { const own = path.basename(readsFile(model), ".json");
+    return [...ready].filter(([id, h]) => { const by = reads.filter(([, r]) => r[id]?.hash === h).map(([m]) => m); return !by.includes(own) && by.length < 2; }).length; };
+  return { find: p.of - p.ready, read: Object.fromEntries(models.map((m) => [m, left(m)])) };
+}
 // What progress() depends on: changes when a block, a reading or a verdict is saved.
 const progressStamp = () => [RESOLVED, ...allReadFiles()].map((f) => (fs.existsSync(f) ? fs.statSync(f).mtimeMs : 0)).join() + blockFiles().length;
 const allReadFiles = () => (fs.existsSync(READS) ? fs.readdirSync(READS).filter((f) => f.endsWith(".json")).map((f) => path.join(READS, f)) : []);
@@ -290,7 +300,7 @@ function status() {
   console.log(`judged: ${r.filter((x) => x.verdict === "real").length} real, ${r.filter((x) => x.verdict === "false").length} false`);
 }
 
-module.exports = { emptyProblem, passagesOf, searcher, pick, verdictOf, openLeads, hash, untilTime, progress, progressStamp };
+module.exports = { emptyProblem, passagesOf, searcher, pick, verdictOf, openLeads, hash, untilTime, progress, progressStamp, waiting };
 if (require.main === module) (async () => {
   const [cmd, ...rest] = process.argv.slice(2);
   if (cmd === "status") return status();

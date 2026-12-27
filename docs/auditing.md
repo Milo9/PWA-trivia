@@ -299,7 +299,7 @@ for Claude Code's Monitor tool to watch. "Waiting to retry" lists models whose r
 A run that ended with work left and no summary (stopped by hand, crashed) is listed there too, as "unfinished", for a day or until the same kind of run ends properly or is going on the same model.
 After changing the page, run `npm run dashboard-check`: it draws a made-up log with two live runs, a failed one and a dead one, and checks that each shows, that the layout holds at six widths, and that Running now, Waiting to retry and Calls and spend need no scrolling at 2194x1073, the page area of the screen it is watched on (`USER_SCREEN` in the script). The header says "on track", or which run is slow (no batch for 3 times its usual) or stuck (4 failed tries in a row, silence past the time limit, or no batch for 1.5 time limits): `healthOf` in the page. `--page=<file>` checks a copy, so the live page stays up while you work on it.
 The output on the right is a read-only console (`?` lists its keys: search, follow, filters, the line as printed, `:grep`, `:runs`). It adds lines and never redraws them, so a selection or a search survives the refresh; older lines come from `/api/output` on request. `dashboard-check` presses every key.
-`npm run can-run` lists each free model's calls left beside the work that is waiting.
+`npm run can-run` lists each free model's calls left beside the work that is waiting, and says what to start now (`--wait`: ends as soon as something can). A new check or a newly tested model goes into `SUITS` and `waitingWork` there: until 2026-12-27 the Wikipedia check was missing, so it said "nothing" while 4,000 questions waited.
 
 **Gemini instead of Codex:** add `--provider=gemini` (to `run`, `confirm` or `exam`). It
 goes through the local free-agent runner, kept outside this repo (its path is in
@@ -426,6 +426,10 @@ They see the options but never which one is ours.
   | Model | Caught | False alarms | Batch and speed |
   |---|---|---|---|
   | `nvidia/nemotron-3.5-super-vl-120b-a12b` | 20 of 25 known mistakes | 1 of 50 good | `--batch=5 --jobs=2`, about 6 questions a minute, no failed calls, no known daily limit |
+  | `particle-ai/particle-1:free` (OpenRouter) | 4 of 5 known mistakes (small test) | 0 of 30 good | `--batch=20 --jobs=1`, about 95 s a call: `ASK_TIMEOUT_S=180` |
+  | `prime-intellect/intellect-4:free` (OpenRouter) | 17 of 21 known mistakes | 6 of 39 good | the same, 40 to 90 s a call |
+
+  OpenRouter's 50 calls a day are shared by all its free models; one call at a time, or they answer "busy". GLM 5.3 was busy on every try.
 
   Gemma 4 31B was busy and Qwen 4 35B gave no answer within 60 s that day.
 - **Paid: `claude-haiku-5-5`** (`--provider=claude --batch=20`, 2026-12-26) caught 43 of 50 known mistakes, the most of any

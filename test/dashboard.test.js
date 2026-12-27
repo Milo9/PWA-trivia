@@ -64,6 +64,22 @@ test("can-run counts Groq calls that have come back since its last answer", () =
   assert.deepEqual([left(0), left(12), left(48)], [[], [50], [100]]);
 });
 
+test("can-run lists the tested OpenRouter models before their first call of the day", () => {
+  const { modelsLeft } = require("../scripts/can-run.js");
+  const rows = modelsLeft({ openrouter: { account: { left: 50 }, models: {} } }, [], []);
+  assert.ok(rows.length >= 2 && rows.every((r) => r.left === 50 && r.note === "free"));
+});
+
+test("can-run says what to start: free models only, that suit the work, with calls to spare", () => {
+  const { startNow } = require("../scripts/can-run.js");
+  const row = (model, left, note = "free") => ({ name: "p", model, left, note });
+  const work = [["facts, first", 7, "facts"], ["Wikipedia, read", 9, "read", { "gemini-3.5-flash-lite": 9, "gemini-3.8-flash": 0, "gemini-3.6-flash": 4 }]];
+  const got = (rows, not) => startNow(rows, work, not).map((l) => l.replace("START NOW: ", "").split(":")[0]);
+  assert.deepEqual(got([row("gemini-3.1-flash-lite", 100), row("gemini-3.6-flash", 9), row("gemini-3.8-flash", 9)]), ["facts, first, 7 questions, on p gemini-3.1-flash-lite", "Wikipedia, read, 4 questions, on p gemini-3.6-flash"]);
+  assert.deepEqual(got([row("gemini-3.1-flash-lite", 20), row("gemini-3.6-flash", 9, "in use now"), row("gemma-4-31b-it", 9000)]), []);
+  assert.deepEqual(got([row("gemini-3.5-flash-lite", null)], ["facts, first"]), ["Wikipedia, read, 9 questions, on p gemini-3.5-flash-lite"]);
+});
+
 test("can-run finds drafts with subjects left", () => {
   const { openDrafts } = require("../scripts/can-run.js");
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "drafts-"));
