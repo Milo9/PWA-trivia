@@ -412,7 +412,7 @@ reworded). `check-draft.js` now refuses them for that show. Friends titles are f
 
 ## Wikipedia check (facts every model "remembers" wrongly)
 
-`node scripts/wiki-check.js` (`find`, `run`, `status`, `leads`, `resolve`) is the open-book check for everything but the two shows
+`node scripts/wiki-check.js` (`find`, `run`, `judge`, `status`, `leads`, `resolve`) is the open-book check for everything but the two shows
 that have a fan wiki. A model names the articles, this PC picks the passages, and two models answer from those alone.
 They see the options but never which one is ours.
 
@@ -421,6 +421,23 @@ They see the options but never which one is ours.
   models were too busy to finish.
 - **Twenty questions a call is as good as ten** (100 known questions, half with real errors): 3.5 flagged 27 against 25,
   3.1 31 of 50 against 26 of 40, with at most one false alarm.
+- **Other readers, as an extra pair of eyes beside the Flash-Lites** (2026-12-26):
+
+  | Model | Caught | False alarms | Batch and speed |
+  |---|---|---|---|
+  | `nvidia/nemotron-3.5-super-vl-120b-a12b` | 20 of 25 known mistakes | 1 of 50 good | `--batch=5 --jobs=2`, about 6 questions a minute, no failed calls, no known daily limit |
+
+  Gemma 4 31B was busy and Qwen 4 35B gave no answer within 60 s that day.
+- **Paid: `claude-haiku-5-5`** (`--provider=claude --batch=20`, 2026-12-26) caught 43 of 50 known mistakes, the most of any
+  reader, with 7 false alarms on 50 good ones, for about $0.25 per 1,000 questions. On the bank it flags about 1 in 5, mostly by
+  filling in "problem" to say that nothing is wrong. `leads` drops the plain cases; have `judge` weigh the rest before anyone reads them.
+- **`judge --provider=claude --model=claude-sonnet-5-6 --max-usd=n`** weighs the open flags against the same passages, about half a cent
+  each. 2026-12-26: 1,065 judged for about $5, 148 called real, nearly all worth a fix or a cut. Of the roughly 150 doubted ones the
+  lead read, one needed a change, so read only those whose reason sounds unsure.
+- **Web search for what Wikipedia does not cover** (`not found` from two readers): Haiku 5.5 with one web search a question, about
+  1.1 cents each. 2026-12-26: 671 questions, 115 flagged, 57 changed or cut, though all had passed earlier checks. Its flags are often
+  quibbles and its sources weak: read each one, and check a surprising claim in a second place.
+- After rewording a batch, run `node scripts/repeats.js list` on the copy: a clearer question often turns out to repeat another.
 - **Naming articles can use Groq `openai/gpt-oss-120b`** (`find`), which spares the readers’ allowance: on 50 questions it
   shared an article with the stored passages every time, in 4 s. Not `gpt-oss-20b`: it invents titles (112 of 204 exist).
 - **Read the "not found" ones too.** One of the trial's four mistakes was there: the answer was right, but the question had

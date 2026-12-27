@@ -43,3 +43,13 @@ test("wiki-check: --until is the next time the clock shows it", () => {
   assert.equal(untilTime("", 0), Infinity);
   assert.throws(() => untilTime("soon", at(5, 1, 0)));
 });
+
+test("wiki-check: a problem that only says the excerpts are silent or agree is not a flag", () => {
+  const { emptyProblem } = require("../scripts/wiki-check.js");
+  for (const p of ["The excerpts do not name the refrigerant replaced by water.", "The question says it was founded in the year listed; excerpts say founded 1948, consistent.", "The excerpts do not show this, no contradiction is found."]) assert.equal(emptyProblem(p), true, p);
+  for (const p of ["The excerpts say it was 1936, not 1955", "The excerpts do not say 1932; they say 1935.", "The excerpts do not mention him as founder but name his brother.", "This is inconsistent with the excerpt", "The excerpts do not state gold; the medal was bronze, however", ""]) assert.equal(emptyProblem(p), false, p);
+  const said = (problem) => ({ hash: hash(q), verdict: "detail differs", found: "not shown", problem }), lost = { hash: hash(q), verdict: "not found" };
+  const kinds = (a, b) => openLeads([["m1", { "a-1": a }], ["m2", { "a-1": b }]], [q], {}, 2).map((l) => l.kind);
+  assert.deepEqual(kinds(said("The excerpts do not say which."), lost), ["not found"]);
+  assert.deepEqual(kinds(said("It was London"), lost), ["flagged by one"]);
+});

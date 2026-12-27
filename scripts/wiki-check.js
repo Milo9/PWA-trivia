@@ -3,8 +3,10 @@
 //   node scripts/wiki-check.js find --provider=<p> --model=<m> [--limit=1000] [--ids-file=f]   # get the passages ready
 //        [--ask=50] [--jobs=1] [--until=02:50]: questions a call, calls at once, and when to start no new block (local time, within a day)
 //   node scripts/wiki-check.js run --provider=<p> --model=<m> [--limit=n] [--batch=10] [--jobs=2]   # read them; once for each model
+//        [--skip=n]: leave the first n to other models running at the same time, so that they don't all read the same ones
 //   node scripts/wiki-check.js status
 //   node scripts/wiki-check.js leads [--readers=2]        # flags still to judge, once that many models have read the question
+//   node scripts/wiki-check.js judge --provider=<p> --model=<m> [--limit=n] [--max-usd=3]   # a stronger model weighs the open flags; leads then shows REAL first
 //   node scripts/wiki-check.js resolve <real|false> <id> ...    # before editing the question
 // Every command carries on where it stopped. State is in ~/.offline-trivia/wiki-check/; only public questions are sent.
 const fs = require("fs"), path = require("path"), os = require("os");
@@ -162,7 +164,7 @@ async function run() {
   todo = todo.filter((q) => others.filter(([, r]) => r[q.id]?.hash === q.hash).length < 2);
   // A question without any passage has nothing to read; it counts as not found.
   for (const q of todo.filter((x) => !x.passages.length)) st[q.id] = { hash: q.hash, verdict: "not found" };
-  todo = todo.filter((q) => q.passages.length).slice(0, +(flag("limit") || Infinity));
+  todo = todo.filter((q) => q.passages.length).slice(+(flag("skip") || 0)).slice(0, +(flag("limit") || Infinity));
   const batches = [], start = Date.now(), total = todo.length;
   for (let i = 0; i < total; i += size) batches.push(todo.slice(i, i + size));
   let done = 0, flagged = 0, failed = 0, stop = "";
@@ -199,24 +201,62 @@ async function run() {
 // ---- results ----
 const RESOLVED = path.join(DIR, "resolved.json");
 const allReads = () => (fs.existsSync(READS) ? fs.readdirSync(READS).filter((f) => f.endsWith(".json")).map((f) => [f.slice(0, -5), readJson(path.join(READS, f))]) : []);
+// Haiku fills in "problem" to say that nothing is wrong or that the excerpts are silent. Only a plain case is
+// dropped: anything that also gives the excerpts' own version ("but", "say", a number) stays a flag.
+function emptyProblem(p) {
+  const t = String(p || "").trim();
+  if (/\b(no contradiction|not a contradiction|consistent)\b(?![^.]*\bnot\b)/i.test(t) && !/\b(inconsistent|not consistent|but|however|only)\b/i.test(t)) return true;
+  return /^(the )?(excerpts?|text|passages?) (do|does)(n't| not) (say|state|show|name|mention|describe|give|specify|explain|confirm|identify)\b/i.test(t)
+    && !/\b(but|however|instead|rather|while|whereas|only|they (say|state|give|show)|(excerpts?|it) (says|states|gives|shows))\b|\d/i.test(t);
+}
+const isFlag = (x) => x.verdict !== "supported" && x.verdict !== "not found" && !(x.verdict === "detail differs" && emptyProblem(x.problem));
+// Set aside, such a reading counts as "not found" when it gave no answer.
+const sawNothing = (x) => x.verdict === "not found" || (x.verdict === "detail differs" && !isFlag(x) && none(x.found));
 // A flag from any reader counts; "not found" only when nobody found it.
 function openLeads(reads, bank, resolved, readers) {
   const out = [];
   for (const q of bank) {
     const h = hash(q), seen = reads.map(([m, st]) => [m, st[q.id]]).filter(([, x]) => x?.hash === h);
     if (seen.length < readers || resolved[q.id]?.hash === h) continue;
-    const flags = seen.filter(([, x]) => x.verdict !== "supported" && x.verdict !== "not found");
+    const flags = seen.filter(([, x]) => isFlag(x));
     if (flags.length) out.push({ q, kind: flags.length > 1 ? "flagged by more than one" : "flagged by one", flags });
-    else if (seen.every(([, x]) => x.verdict === "not found")) out.push({ q, kind: "not found", flags: [] });
+    else if (seen.every(([, x]) => sawNothing(x))) out.push({ q, kind: "not found", flags: [] });
   }
   return out;
 }
+// ---- a stronger model weighs the flags ----
+const JUDGED = path.join(DIR, "judged.json");
+const JUDGE = listOf({ n: int, why: str, real: { type: "boolean" } });
+const judgePrompt = (b) => `Weaker models checked trivia questions against Wikipedia EXCERPTS and raised the flags below. Many flags are false alarms. For each question, decide whether it needs changing.
+"real" is true when the stored answer is wrong, when another listed option is also right as the question is worded, or when the question states something as fact that the excerpts show to be false or seriously disputed.
+"real" is false when the excerpts are merely silent, when it is the same thing in other words or rounded, or when the flag misreads the question or the excerpts.
+First "why": one short sentence with the excerpt's version. Return one result for every question, with its number as "n".
+
+${b.map(({ q, flags, passages }, i) => `QUESTION ${i + 1}: ${q.question}\nSTORED ANSWER: ${q.answer}\nOTHER OPTIONS: ${q.options.filter((o) => o !== q.answer).join(" | ")}\n${flags.map(([, x]) => `FLAG: [${x.verdict}] answer "${x.found}"${x.also ? `; also right: ${x.also}` : ""}${x.problem ? `; ${x.problem}` : ""}`).join("\n")}\nEXCERPTS:\n${passages.map((x) => `[${x.title}] ${x.text}`).join("\n")}`).join("\n\n")}`;
+async function judge() {
+  S.useProvider(flag("provider"), flag("model")); claim([JUDGED]); warnSameModel(S.currentProvider());
+  const judged = readJson(JUDGED, {}), passages = new Map(), cap = +(flag("max-usd") || 3);
+  for (const f of blockFiles()) for (const q of readJson(path.join(BLOCKS, f))) passages.set(`${q.id} ${q.hash}`, q.passages);
+  const todo = openLeads(allReads(), S.onlyPublic(S.loadQuestions()), readJson(RESOLVED, {}), +(flag("readers") || 2))
+    .filter(({ q, flags }) => flags.length && judged[q.id]?.hash !== hash(q)).map((l) => ({ ...l, passages: passages.get(`${l.q.id} ${hash(l.q)}`) || [] })).slice(0, +(flag("limit") || Infinity));
+  const size = +(flag("batch") || 10), meter = S.usageMeter(); let real = 0, done = 0;
+  logEvent("judge_start", { ...S.currentProvider(), check: "wiki", todo: todo.length });
+  for (let i = 0; i < todo.length && (meter.total.usd || 0) < cap; i += size) {
+    const b = todo.slice(i, i + size), by = new Map((await S.askModel(judgePrompt(b), { schema: JUDGE, effort: "low", onUsage: meter.add })).map((x) => [x.n, x]));
+    b.forEach(({ q }, k) => { const x = by.get(k + 1); if (!x) return; judged[q.id] = { hash: hash(q), real: x.real, why: x.why.slice(0, 300), model: S.currentProvider().model }; done++; if (x.real) real++; });
+    writeJson(JUDGED, judged);
+    console.log(`${done}/${todo.length} judged, ${real} real, $${(meter.total.usd || 0).toFixed(3)}`);
+  }
+  logEvent("judge_end", { ...S.currentProvider(), check: "wiki", judged: done, real, doubted: done - real, usd: meter.total.usd || 0 });
+  if (done < todo.length) console.log(`${todo.length - done} left: ${(meter.total.usd || 0) >= cap ? `stopped at $${cap}` : "an answer was missing"}; run it again`);
+}
 function leads() {
-  const found = openLeads(allReads(), S.loadQuestions(), readJson(RESOLVED, {}), +(flag("readers") || 2));
+  const judged = readJson(JUDGED, {}), verdict = (q) => (judged[q.id]?.hash === hash(q) ? judged[q.id] : null), rank = ({ q }) => { const v = verdict(q); return !v ? 1 : v.real ? 0 : 2; };
+  const found = openLeads(allReads(), S.loadQuestions(), readJson(RESOLVED, {}), +(flag("readers") || 2)).sort((a, b) => rank(a) - rank(b));
   for (const kind of ["flagged by more than one", "flagged by one", "not found"]) {
     const l = found.filter((x) => x.kind === kind);
     if (l.length) console.log(`\n== ${kind}: ${l.length}`);
-    for (const { q, flags } of l) console.log(`${q.id} ${q.question} => ${q.answer} | ${q.options.filter((o) => o !== q.answer).join(" / ")}${flags.map(([m, x]) => `\n   ${m} [${x.verdict}] ${x.found}${x.also ? ` | ALSO ${x.also}` : ""}${x.problem ? ` | PROBLEM ${x.problem}` : ""} | "${x.quote.slice(0, 260)}"`).join("")}`);
+    for (const { q, flags } of l) console.log(`${verdict(q) ? (verdict(q).real ? "REAL " : "doubt ") : ""}${q.id} ${q.question} => ${q.answer} | ${q.options.filter((o) => o !== q.answer).join(" / ")}${flags.map(([m, x]) => `\n   ${m} [${x.verdict}] ${x.found}${x.also ? ` | ALSO ${x.also}` : ""}${x.problem ? ` | PROBLEM ${x.problem}` : ""} | "${x.quote.slice(0, 260)}"`).join("")}${verdict(q) ? `\n   judge: ${verdict(q).why}` : ""}`);
   }
   console.log(`\n${found.length} to judge`);
 }
@@ -250,13 +290,13 @@ function status() {
   console.log(`judged: ${r.filter((x) => x.verdict === "real").length} real, ${r.filter((x) => x.verdict === "false").length} false`);
 }
 
-module.exports = { passagesOf, searcher, pick, verdictOf, openLeads, hash, untilTime, progress, progressStamp };
+module.exports = { emptyProblem, passagesOf, searcher, pick, verdictOf, openLeads, hash, untilTime, progress, progressStamp };
 if (require.main === module) (async () => {
   const [cmd, ...rest] = process.argv.slice(2);
   if (cmd === "status") return status();
   if (cmd === "leads") return leads();
   if (cmd === "resolve") return resolve(rest[0], rest.slice(1));
-  if (cmd !== "find" && cmd !== "run") { console.log("find, run, status, leads or resolve: see the top of scripts/wiki-check.js"); process.exitCode = 1; return; }
+  if (!["find", "run", "judge"].includes(cmd)) { console.log("find, run, judge, status, leads or resolve: see the top of scripts/wiki-check.js"); process.exitCode = 1; return; }
   teeConsole();
-  return cmd === "find" ? find() : run();
+  return { find, run, judge }[cmd]();
 })().catch((e) => { console.error(e.message); logEvent("stop", { reason: e.message.slice(0, 600), kind: e.kind }); process.exitCode = 1; });

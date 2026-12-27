@@ -195,7 +195,7 @@ function runName(r) {
   const st = r.start || r.end || {};
   if (isExam(r)) return st.check === "fact" ? "Fact exam" : "Quality exam";
   if (isJudge(r)) return st.check === "fact" ? "Judging fact flags" : "Judging quality flags";
-  return { "dupe-hunt": "Duplicate hunt", "grade-difficulty": "Difficulty grading", "vet-draft": "Draft vetting", "draft-from-article": "Drafting questions", "wiki-find": "Wikipedia prep", "wiki-check": "Wikipedia read" }[st.tool] || (st.check === "fact" ? "Fact recheck" : "Quality read");
+  return { "dupe-hunt": "Duplicate hunt", "grade-difficulty": "Difficulty grading", "vet-draft": "Draft vetting", "draft-from-article": "Drafting questions", "wiki-find": "Wikipedia prep", "wiki-check": "Wikipedia read", "wiki-web": "Web search check" }[st.tool] || (st.check === "fact" ? "Fact recheck" : "Quality read");
 }
 const kindOf = (r) => runName(r).toLowerCase();
 const flagWord = (r) => (r.start?.tool === "dupe-hunt" ? "pairs" : r.start?.tool === "draft-from-article" ? "dropped" : r.start?.tool === "vet-draft" ? "flags" : ["grade-difficulty", "wiki-find"].includes(r.start?.tool) ? null : "flagged");
