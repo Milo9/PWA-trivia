@@ -44,12 +44,12 @@
     "name": "Geography",
     "file": "questions/geography.json",
     "dupeGroup": "general",
-    "questionCount": 1337,
+    "questionCount": 1336,
     "difficultyCounts": {
       "easy": 255,
       "medium": 369,
       "tricky": 387,
-      "hard": 251,
+      "hard": 250,
       "expert": 75
     }
   },
@@ -60,8 +60,8 @@
     "dupeGroup": "general",
     "questionCount": 1587,
     "difficultyCounts": {
-      "easy": 323,
-      "medium": 478,
+      "easy": 324,
+      "medium": 477,
       "tricky": 421,
       "hard": 268,
       "expert": 97
@@ -75,10 +75,10 @@
     "questionCount": 1427,
     "difficultyCounts": {
       "easy": 113,
-      "medium": 241,
-      "tricky": 381,
-      "hard": 455,
-      "expert": 237
+      "medium": 240,
+      "tricky": 382,
+      "hard": 457,
+      "expert": 235
     }
   },
   {
@@ -89,9 +89,9 @@
     "questionCount": 1177,
     "difficultyCounts": {
       "easy": 117,
-      "medium": 236,
+      "medium": 235,
       "tricky": 341,
-      "hard": 310,
+      "hard": 311,
       "expert": 173
     }
   },
@@ -117,8 +117,8 @@
     "questionCount": 1481,
     "difficultyCounts": {
       "easy": 549,
-      "medium": 492,
-      "tricky": 274,
+      "medium": 491,
+      "tricky": 275,
       "hard": 135,
       "expert": 31
     }
@@ -144,8 +144,8 @@
     "dupeGroup": "general",
     "questionCount": 1020,
     "difficultyCounts": {
-      "easy": 338,
-      "medium": 339,
+      "easy": 339,
+      "medium": 338,
       "tricky": 234,
       "hard": 91,
       "expert": 18
@@ -159,9 +159,9 @@
     "questionCount": 1415,
     "difficultyCounts": {
       "easy": 202,
-      "medium": 356,
-      "tricky": 384,
-      "hard": 318,
+      "medium": 357,
+      "tricky": 385,
+      "hard": 316,
       "expert": 155
     }
   },
@@ -172,8 +172,8 @@
     "dupeGroup": "general",
     "questionCount": 1173,
     "difficultyCounts": {
-      "easy": 174,
-      "medium": 264,
+      "easy": 173,
+      "medium": 265,
       "tricky": 312,
       "hard": 275,
       "expert": 148
@@ -184,13 +184,13 @@
     "name": "World Cultures & Languages",
     "file": "questions/world-cultures.json",
     "dupeGroup": "general",
-    "questionCount": 1460,
+    "questionCount": 1459,
     "difficultyCounts": {
       "easy": 119,
       "medium": 213,
-      "tricky": 377,
-      "hard": 471,
-      "expert": 280
+      "tricky": 378,
+      "hard": 470,
+      "expert": 279
     }
   },
   {
@@ -198,13 +198,13 @@
     "name": "General Knowledge",
     "file": "questions/general.json",
     "dupeGroup": "general",
-    "questionCount": 1428,
+    "questionCount": 1426,
     "difficultyCounts": {
       "easy": 360,
-      "medium": 298,
-      "tricky": 283,
-      "hard": 303,
-      "expert": 184
+      "medium": 299,
+      "tricky": 285,
+      "hard": 299,
+      "expert": 183
     }
   },
   {
@@ -214,9 +214,9 @@
     "questionCount": 1729,
     "difficultyCounts": {
       "easy": 150,
-      "medium": 233,
+      "medium": 234,
       "tricky": 410,
-      "hard": 508,
+      "hard": 507,
       "expert": 428
     }
   },
@@ -230,8 +230,8 @@
       "easy": 50,
       "medium": 188,
       "tricky": 348,
-      "hard": 428,
-      "expert": 308
+      "hard": 429,
+      "expert": 307
     }
   },
   {
@@ -252,12 +252,12 @@
     "id": "tv-catchphrases",
     "name": "TV Show Catchphrases",
     "file": "questions/tv-catchphrases.json",
-    "questionCount": 1029,
+    "questionCount": 1028,
     "difficultyCounts": {
       "easy": 202,
       "medium": 406,
       "tricky": 284,
-      "hard": 119,
+      "hard": 118,
       "expert": 18
     }
   },
