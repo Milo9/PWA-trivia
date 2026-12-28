@@ -200,7 +200,8 @@ use judgment for the obviously fine.
   next` lead. Answers padded with parentheticals, Latin names or reasons
   ("Monotremes (egg-laying mammals)") are the usual cause.
 - **Answer-leak via a discriminating word in the stem** that appears in the answer
-  but no distractor. Reword the stem.
+  but no distractor. Reword the stem. The same goes for a hint only the answer fits:
+  a logo that hides a "C" needs wrong options that start with C.
 
 ## Duplicate detection: what the tools catch and what they miss
 

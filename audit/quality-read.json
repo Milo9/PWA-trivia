@@ -13838,7 +13838,7 @@
   "friends-1070": "a7c61e9e79e3 v1 2026-12-20 claude-haiku-5-5",
   "general-2099": "b1be75537886 v1 2026-12-20 claude-haiku-5-5",
   "arts-literature-1074": "6e26b83edd22 v1 2026-12-20 claude-haiku-5-5",
-  "business-brands-213": "48736e3f71a0 v1 2026-12-27 gemini-3.1-flash-lite",
+  "business-brands-213": "8b7ce264d87b v1 2026-12-27 gemini-3.1-flash-lite",
   "geography-632": "22db0cebce41 v1 2026-12-20 claude-haiku-5-5",
   "general-217": "005407baa906 v1 2026-12-20 claude-haiku-5-5",
   "general-1455": "eac9b25ae489 v1 2026-12-20 claude-haiku-5-5",
@@ -40754,6 +40754,14 @@
    "confirmed": true,
    "verdict": "real",
    "date": "2026-12-27"
+  },
+  {
+   "id": "business-brands-213",
+   "flaw": "options",
+   "note": "Champion not a supermarket chain",
+   "reread": true,
+   "verdict": "false",
+   "date": "2026-12-27"
   }
  ],
  "reread": {
@@ -42481,7 +42489,7 @@
   "friends-1070": "a7c61e9e79e3 v1 2026-12-21 private/nvidia/nemotron-3.5-super-120b-a12b",
   "general-2099": "b1be75537886 v1 2026-12-21 private/nvidia/nemotron-3.5-super-120b-a12b",
   "arts-literature-1074": "6e26b83edd22 v1 2026-12-21 private/nvidia/nemotron-3.5-super-120b-a12b",
-  "business-brands-213": "48736e3f71a0 v1 2026-12-27 openai/gpt-oss-120b",
+  "business-brands-213": "8b7ce264d87b v1 2026-12-27 openai/gpt-oss-120b",
   "geography-632": "22db0cebce41 v1 2026-12-21 private/nvidia/nemotron-3.5-super-120b-a12b",
   "general-217": "005407baa906 v1 2026-12-21 private/nvidia/nemotron-3.5-super-120b-a12b",
   "general-1455": "eac9b25ae489 v1 2026-12-21 private/nvidia/nemotron-3.5-super-120b-a12b",

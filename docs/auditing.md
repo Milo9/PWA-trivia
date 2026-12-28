@@ -439,8 +439,8 @@ They see the options but never which one is ours.
   each. 2026-12-26: 1,065 judged for about $5, 148 called real, nearly all worth a fix or a cut. Of the roughly 150 doubted ones the
   lead read, one needed a change, so read only those whose reason sounds unsure.
 - **Web search for what Wikipedia does not cover** (`not found` from two readers): Haiku 5.5 with one web search a question, about
-  1.1 cents each. 2026-12-26: 671 questions, 115 flagged, 57 changed or cut, though all had passed earlier checks. Its flags are often
-  quibbles and its sources weak: read each one, and check a surprising claim in a second place.
+  1.1 cents each. 2026-12-26 and 27: all 1,444 questions, 183 flagged, 90 changed or cut, though all had passed earlier checks. Its flags
+  are often quibbles and its sources weak: read each one, and check a surprising claim in a second place.
 - After rewording a batch, run `node scripts/repeats.js list` on the copy: a clearer question often turns out to repeat another.
 - **Naming articles can use Groq `openai/gpt-oss-120b`** (`find`), which spares the readers’ allowance: on 50 questions it
   shared an article with the stored passages every time, in 4 s. Not `gpt-oss-20b`: it invents titles (112 of 204 exist).
