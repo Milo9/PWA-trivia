@@ -218,12 +218,13 @@ feature Y" are the usual false alarms.
 the pairs in which one question prints the other's answer (free and local, 2,074 on 2026-12-27; under half are real), and a model sorts them:
 
 ```
-node scripts/dupe-hunt.js run --mirror --provider=gemini --model=gemini-3.1-flash-lite   # then once more on 3.5
+node scripts/dupe-hunt.js run --mirror --provider=groq --model=qwen/qwen3.8-27b --batch=40   # then Flash-Lite 3.1
 node scripts/dupe-hunt.js leads
 ```
 
-- **Models**, on 80 pairs the lead judged first (35 real): Flash-Lite 3.1 found 30 with 1 wrong, 3.5 found 26 with none, both together 32.
-  gpt-oss-120b found 24 with 5 wrong. Nemotron read 20 pairs in 3 minutes, too slow. The two runs share a state file: one after the other.
+- **Models**, on 80 pairs the lead judged first (35 real): Qwen 3.8 27b found 31 with none wrong, Flash-Lite 3.1 found 30 with 1 wrong, 3.5 found 26 with none, both together 32.
+  gpt-oss-120b found 24 with 5 wrong. Gemma 4 31b was as careful but very slow. Test every free model, also those `can-run` does not
+  list for a check: Qwen was found only after a day of waiting had been planned. Nemotron read 20 pairs in 3 minutes, too slow. The two runs share a state file: one after the other.
 - A year against a name isn't a repeat (knowing the battle isn't knowing its date), and the search leaves those out. Nor is a second
   question that asks something new: the author of a book, and its narrator.
 

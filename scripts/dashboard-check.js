@@ -192,7 +192,7 @@ async function main() {
       check(recent.includes("failed"), `${at}the failed run isn't in Recent runs`);
       const health = await text("#health");
       check(health.includes("both on track"), `${at}the header should say both runs are on track, not "${health}"`);
-      check(/left · ends about \d/.test(running), `${at}no finish time beside the time left`);
+      check(/left · ends about (\w+ \d+, )?\d/.test(running), `${at}no finish time beside the time left`);
       check(!/min left/.test(output), `${at}the output still prints a second estimate of the time left`);
       check((waiting.match(/agent: /g) || []).length === 3 && waiting.includes("quality read, 91 left"), `${at}a waiting row doesn't say who acts and on what`);
       check(/4 × quality read · \S+\s+320 done · 8 flagged\s+12 m 00 s/.test(recent), `${at}like runs in a row aren't one line with their time`);

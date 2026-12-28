@@ -67,7 +67,7 @@ const WIKI_READERS = [LITE35, LITE31, NEMOTRON, PARTICLE, INTELLECT, "gemini-3.8
 const SUITS = {
   "facts, first": [LITE31, LITE35], "facts, second": [OSS],
   "quality read, first": [LITE31], "quality read, second": [OSS],
-  "difficulty, first": [LITE31], "reversed repeats": [LITE31, LITE35],
+  "difficulty, first": [LITE31], "reversed repeats": ["qwen/qwen3.8-27b", LITE31, LITE35],
   "Wikipedia, find articles": [OSS, LITE35], "Wikipedia, read": WIKI_READERS,
 };
 // OpenRouter only counts models that were called today, so these are listed even when it names none.
