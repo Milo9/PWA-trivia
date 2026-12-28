@@ -1,8 +1,8 @@
 # Two sessions in this repo: the lead and the runner
 
-On 2026-12-21 the user decided on a trial with an Opus **lead**, in charge and doing the work that
-needs judgement, and a Sonnet **runner** for the routine work, so that long runs don't keep waking the
-lead's long chat. The rules below are the lead's design for it.
+An Opus **lead** is in charge and does the work that needs judgement; a Sonnet **runner** does the routine
+work, so that long runs don't keep waking the lead's long chat. Tried for a week from 2026-12-21, and made
+permanent by the user on 2026-12-27.
 
 **Which one are you?** The session name decides, since it survives `/clear`: the first line of `ListAgents`
 gives yours. The project's plain name is the lead; the same name followed by "Sonnet" is the runner. Check it when you start and
@@ -129,19 +129,9 @@ The lead sends **one complete task per message**: the command, the limit, what t
 Nobody is woken if the runner dies. So while a task is out, each time the user speaks to it the lead checks
 `ListAgents` and `node scripts/run-log.js`, which lists the latest runs and how each one ended.
 
-## The trial
+## Is it still working?
 
-It lasts one week: started 2026-12-21, ends 2026-12-28.
-
-The lead checks every applied fix against its verdict, and the question diff before each "go". The user agreed this
-pass mark on 2026-12-21 and decides at the end, from the lead's numbers. It passes if:
-- **no unsafe slip:** nothing shipped without "go", no half-finished file swept into a commit, no lost audit work, no
-  unapproved spending. One of these pauses the trial
-- **few mistakes:** at most 1 in 50 applied fixes differs from the lead's verdict
-- **fewer wake-ups:** at most 3 messages to the lead per run. On 2026-12-21, without a runner, the lead got more than 15 notices about runs
-  in two hours
-
-If it fails, delete this file and its two lines in `CLAUDE.md`. Also do the end-of-trial step in `runner-session.md`. If only names and restarts are the trouble, try a
-Sonnet subagent for each job instead. One line per mistake, with its date:
-
-- none yet
+In the trial week, about 50 ships: nothing shipped without "go", no lost work, no unapproved spending, and no applied fix that differed
+from the lead's verdict. Tell the user if one of these happens, or if more than 1 in 50 applied fixes is wrong. The lead still checks
+every applied fix against its verdict, and the question diff before each "go". If the user ends the setup, delete this file and its two
+lines in `CLAUDE.md`, and do the last step in `runner-session.md`.

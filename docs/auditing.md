@@ -212,6 +212,21 @@ prompt missed one real pair (the Tommy rock opera), so it trades some recall
 for far less reading. Catchphrase pairs and "capital of X" against "city with
 feature Y" are the usual false alarms.
 
+### One fact asked both ways round (`--mirror`)
+
+"Who painted X?" and "What did Y paint?" have different answers, so the two checks above don't see them. `repeats.js mirror` finds
+the pairs in which one question prints the other's answer (free and local, 2,074 on 2026-12-27; under half are real), and a model sorts them:
+
+```
+node scripts/dupe-hunt.js run --mirror --provider=gemini --model=gemini-3.1-flash-lite   # then once more on 3.5
+node scripts/dupe-hunt.js leads
+```
+
+- **Models**, on 80 pairs the lead judged first (35 real): Flash-Lite 3.1 found 30 with 1 wrong, 3.5 found 26 with none, both together 32.
+  gpt-oss-120b found 24 with 5 wrong. Nemotron read 20 pairs in 3 minutes, too slow. The two runs share a state file: one after the other.
+- A year against a name isn't a repeat (knowing the battle isn't knowing its date), and the search leaves those out. Nor is a second
+  question that asks something new: the author of a book, and its narrator.
+
 ## Quality read (Codex with a checklist)
 
 `scripts/quality-read.js` has Codex read questions for being guessable, unclear,

@@ -106,6 +106,42 @@ test("repeats are found across wordings, and differing answers are kept apart", 
   assert.deepEqual(ids("clash"), ["3 4 5"]);
 });
 
+test("one fact asked both ways round is found; a date or a new fact about the same thing isn't", () => {
+  const { findMirrors } = require("../scripts/repeats.js");
+  const ask = (n, question, answer, category = "general") => ({ ...make(n), question, answer, category });
+  const bank = [
+    ask(1, "Who painted The Massacre at Chios?", "Eugène Delacroix"),
+    ask(2, "Which 1824 Eugene Delacroix painting shows suffering civilians on an island?", "The Massacre at Chios"),
+    ask(3, "What is the adumu in Maasai culture?", "A jumping dance performed by warriors"),
+    ask(4, "What is the Maasai ceremonial jumping dance called?", "Adumu"),
+    ask(5, "In which year did Constantinople fall?", "1453"),
+    ask(6, "Which city fell to the Ottomans in 1453?", "Constantinople"),
+    ask(7, "Who says 'Bazinga' on The Big Bang Theory?", "Sheldon", "catchphrases"),
+    ask(8, "Which show is Sheldon's 'Bazinga' from?", "The Big Bang Theory", "tv-catchphrases"),
+    ask(9, "Which country borders Peru and Bolivia, and has the driest desert?", "Chile"),
+  ];
+  const ids = (ok) => findMirrors(bank, 0.3, ok).map(({ a, b }) => [a, b].map((q) => bank.indexOf(q) + 1).sort().join(" ")).sort();
+  assert.deepEqual(ids({}), ["1 2", "3 4"]);
+  const hash = [bank[0], bank[1]].sort((x, y) => (x.id < y.id ? -1 : 1));
+  assert.deepEqual(ids({ [hash.map((q) => q.id).join(" ")]: hash.map(contentHash).join(" ") }), ["3 4"]); // read before
+});
+
+test("the reversed-pairs hunt asks about each pair on its own, and can-run counts what is unread", async () => {
+  const { hunt, mirrorsWaiting } = require("../scripts/dupe-hunt.js");
+  const questions = [
+    { ...make(1), question: "Whose painting is The Massacre at Chios?", answer: "Delacroix" },
+    { ...make(2), question: "Which Delacroix painting shows a massacre?", answer: "The Massacre at Chios" },
+    { ...make(3), question: "Which Chios painting did Delacroix finish in Paris?", answer: "The Massacre at Chios" },
+  ];
+  const pushed = new Map(questions.map((q) => [q.id, contentHash(q)])), state = { checked: {}, leads: {}, done: [] };
+  assert.equal(mirrorsWaiting(questions, state, {}), 2);
+  const ask = async (prompt) => { assert.match(prompt, /BOTH WAYS ROUND/); return [{ a: 1, b: 2, why: "artist and work" }, { a: 2, b: 3, why: "across pairs" }]; };
+  await hunt({ batch: 100, limit: 1e9, mirror: true, questions, pushed, state, ok: {}, ask, save() {}, log() {} });
+  assert.equal(Object.keys(state.leads).length, 1);
+  assert.equal(mirrorsWaiting(questions, state, {}), 0);
+  assert.equal(mirrorsWaiting([{ ...questions[0], question: "Whose 1824 painting is The Massacre at Chios?" }, ...questions.slice(1)], state, {}), 2); // edited: read again
+});
+
 test("two runs can't save the same state file, but a reused process id doesn't block one", () => {
   const { claim } = require("../scripts/run-log.js");
   const file = (name) => path.join(__dirname, "..", "audit", name);

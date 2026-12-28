@@ -67,7 +67,7 @@ const WIKI_READERS = [LITE35, LITE31, NEMOTRON, PARTICLE, INTELLECT, "gemini-3.8
 const SUITS = {
   "facts, first": [LITE31, LITE35], "facts, second": [OSS],
   "quality read, first": [LITE31], "quality read, second": [OSS],
-  "difficulty, first": [LITE31],
+  "difficulty, first": [LITE31], "reversed repeats": [LITE31, LITE35],
   "Wikipedia, find articles": [OSS, LITE35], "Wikipedia, read": WIKI_READERS,
 };
 // OpenRouter only counts models that were called today, so these are listed even when it names none.
@@ -86,13 +86,14 @@ function startNow(rows, work, not = []) {
 }
 
 function waitingWork(live = []) {
-  const facts = require("./second-opinion.js"), reads = require("./quality-read.js"), { loadChecks } = require("./health.js");
+  const facts = require("./second-opinion.js"), reads = require("./quality-read.js"), { loadChecks } = require("./health.js"), { mirrorsWaiting } = require("./dupe-hunt.js");
   const bank = facts.onlyPublic(facts.loadQuestions()), work = [], wiki = require("./wiki-check.js").waiting(bank, WIKI_READERS);
   for (const c of loadChecks()) work.push([`${c.name}, first`, bank.filter((q) => !c.current(q)).length, `node scripts/${c.command} run`]);
   const state = reads.loadState(), dir = path.join(__dirname, "..", "audit", "fact-recheck");
   work.push(["quality read, second", bank.filter((q) => reads.readAsIs(state, q) && !reads.rereadAsIs(state, q)).length, "node scripts/quality-read.js run --reread"]);
   const again = fs.readdirSync(dir).map((f) => JSON.parse(fs.readFileSync(path.join(dir, f), "utf8")));
   work.push(["facts, second", bank.filter((q) => !again.some((s) => facts.checkedAsIs({ checked: s.checked || {} }, q))).length, "node scripts/second-opinion.js run --recheck"]);
+  work.push(["reversed repeats", mirrorsWaiting(bank), "node scripts/dupe-hunt.js run --mirror"]);
   if (wiki) {
     // Only one run at a time may look for articles.
     if (!live.some((r) => !r.ended && r.tool === "wiki-find")) work.push(["Wikipedia, find articles", wiki.find, "node scripts/wiki-check.js find --ids-file=<ids.txt>"]);
