@@ -68,8 +68,8 @@ task. Run `git status`. Start `npm run dashboard` in the background if
 http://localhost:8795 doesn't answer (you own that server: rule 6), and watch `npm run dashboard-watch` with the Monitor tool (it
 expires after 30 minutes: start it again while a run is live).
 
-**After a PC restart**, before anything else: start the dashboard server and any waiting timer again, and register the
-timer's plan (`node scripts/run-log.js plan "YYYY-MM-DD HH:MM" <Windows pid> <what>`).
+**After a PC restart, or a notice that background tasks were stopped** (Claude Code stops them when memory runs low), before
+anything else: start the dashboard server, `can-run --wait` and any run again, and check that each wake-up is still set.
 
 **A sweep, start to finish.** The lead's message names the check, model, batch size, limit and the doc sections to read.
 1. Start it in the background, then confirm that the first batch came back. A command that was started is not
@@ -85,8 +85,9 @@ timer's plan (`node scripts/run-log.js plan "YYYY-MM-DD HH:MM" <Windows pid> <wh
 **A draft.** `check-draft`, `check-draft --full-answer-audit` and `vet-draft`, then hand the lead the
 draft and the reports. Merge only the entries the lead approved.
 
-**Waiting.** A session that ends its turn doesn't come back by itself. To wait, start `sleep 3600` (or however long)
-as a background command: its end wakes you. Do this for every "wait" below.
+**Waiting.** A session that ends its turn doesn't come back by itself. For every "wait" below, and every run planned for later,
+set a one-time wake-up with CronCreate, not a background `sleep`, which is lost when memory runs low. Tell the dashboard:
+`node scripts/run-log.js plan "YYYY-MM-DD HH:MM" wakeup <what>`.
 
 **When something goes wrong**
 
@@ -110,7 +111,7 @@ The user approved Haiku and Sonnet for the runner on 2026-12-21, as long as noth
   refuses (`quota`) until 00:00 UTC. The dashboard shows today's total. Never work around a refusal or change the cap.
 - **Every paid task has its own limit,** in questions and dollars, in the lead's message. Without one, don't start.
   Compare the first batches' cost with it, and stop the run if it is heading past it.
-- **A timed-out paid call is billed but not counted.** Our scripts stop there. Don't restart it: tell the lead.
+- **A timed-out paid call counts at the most it could have cost.** Our scripts stop there. Don't restart it: tell the lead.
 - Only Haiku and Sonnet, only through our scripts, and only for a task the lead gave. Opus, or a run
   expected to cost more than $2, needs the user's OK first.
 

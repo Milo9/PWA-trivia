@@ -35,7 +35,7 @@ const usage = (provider) => new Promise((resolve) => {
   let script;
   try { script = freeAgentScript(); } catch (e) { return resolve({ error: e.message }); }
   execFile(process.env.FREE_AGENT_PYTHON || "python", [script, "usage", "--provider", provider], { timeout: 20000 }, (err, out) => {
-    try { resolve(JSON.parse(out)); } catch (e) { resolve({ error: err ? err.message : "no answer" }); }
+    try { const u = JSON.parse(out); resolve(u.error ? { ...u, error: u.message || u.error } : u); } catch (e) { resolve({ error: err ? err.message : "no answer" }); }
   });
 });
 

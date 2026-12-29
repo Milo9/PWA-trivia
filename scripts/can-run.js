@@ -34,7 +34,7 @@ function modelsLeft(usage, events, live, now = Date.now()) {
     for (const e of events) if (e.run === run.run && ["batch", "stop", "error"].includes(e.type)) { const k = `${run.name} ${run.model}`; if (!last.has(k) || last.get(k).ts <= e.ts) last.set(k, e); }
   const rows = [];
   for (const [name, u] of Object.entries(usage)) {
-    if (!u || !u.models) { rows.push({ name, model: "?", left: null, note: `no count: ${(u && u.error) || "no answer"}` }); continue; }
+    if (!u || !u.models) { rows.push({ name, model: "?", left: null, note: `no count: ${(u && (u.message || u.error)) || "no answer"}` }); continue; }
     for (const [model, v] of Object.entries(name === "openrouter" ? { ...Object.fromEntries(OPENROUTER.map((m) => [m, {}])), ...u.models } : u.models)) {
       const left = u.account ? u.account.left : (v.groq_said ? groqLeft(v.groq_said, now) : v.left);
       if (left === 0 || (left == null && !v.ok && !Object.values(SUITS).flat().includes(model))) continue; // used up, or untested and silent today
@@ -68,7 +68,7 @@ const SUITS = {
   "facts, first": [LITE31, LITE35], "facts, second": [OSS],
   "quality read, first": [LITE31], "quality read, second": [OSS],
   "difficulty, first": [LITE31], "reversed repeats": ["qwen/qwen3.8-27b", LITE31, LITE35],
-  "Wikipedia, find articles": [OSS, LITE35], "Wikipedia, read": WIKI_READERS, "every option": [LITE31, LITE35, PARTICLE],
+  "Wikipedia, find articles": [OSS, LITE35], "Wikipedia, read": WIKI_READERS, "every option": [LITE31, LITE35, PARTICLE, "gemini-helium", "gemini-3.6-flash"],
 };
 // OpenRouter only counts models that were called today, so these are listed even when it names none.
 const OPENROUTER = [PARTICLE, INTELLECT];

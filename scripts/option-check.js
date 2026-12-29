@@ -72,7 +72,8 @@ function flagOf(q, r) {
 async function check({ batch, limit, questions, pushed, state, others = () => new Set(), ask = askModel, save, log = logEvent }) {
   const { model } = currentProvider(), start = sha(model);
   const place = new Map(questions.map((q) => [q.id, sha(q.id)])), order = (a, b) => (place.get(a.id) < place.get(b.id) ? -1 : 1);
-  const all = unread(onlyPublic(questions, pushed), readBy([state])).filter((q) => !others().has(keyOf(q))).sort(order);
+  const taken = others(); // once: it reads every saved file
+  const all = unread(onlyPublic(questions, pushed), readBy([state])).filter((q) => !taken.has(keyOf(q))).sort(order);
   const todo = [...all.filter((q) => place.get(q.id) >= start), ...all.filter((q) => place.get(q.id) < start)].slice(0, limit), total = todo.length;
   console.log(`Judging every option with ${model}: ${total} questions, ${batch} per call`);
   log("run_start", { tool: "option-check", ...currentProvider(), todo: total });
@@ -131,12 +132,17 @@ async function exam({ batch, part }) {
     if (b && !SKIP.has(a.category) && a.question === b.question && a.answer === b.answer && gone.length === 1) faults.set(id, gone[0]);
   }
   const clean = loadQuestions().filter((q) => !SKIP.has(q.category) && before.has(q.id) && contentHash(before.get(q.id)) === contentHash(q)).sort((a, b) => (sha(a.id) < sha(b.id) ? -1 : 1)).slice(0, faults.size);
-  const [nth, of] = part.split("/").map(Number);
-  const questions = [...[...faults.keys()].map((id) => before.get(id)), ...clean].filter((_, i) => i % of === nth - 1), state = { checked: {}, leads: {} }, t = Date.now();
-  await check({ batch, limit: 1e9, questions, pushed: new Map(questions.map((q) => [q.id, contentHash(q)])), state, save() {}, log() {} });
+  const [nth, parts] = part.split("/").map(Number);
+  const questions = [...[...faults.keys()].map((id) => before.get(id)), ...clean].filter((_, i) => i % parts === nth - 1), state = { checked: {}, leads: {} }, t = Date.now();
+  let stopped = false; // in the run log as an exam, so the dashboard shows it, also when the model was too busy
+  const log = (type, d) => { if (type === "stop") stopped = true;
+    if (type === "run_start") logEvent("exam_start", { ...d, check: "options", questions: d.todo }); else if (type === "batch") logEvent("exam_part", { done: d.done, of: d.todo, secs: d.secs }); else if (type !== "run_end") logEvent(type, d); };
+  await check({ batch, limit: 1e9, questions, pushed: new Map(questions.map((q) => [q.id, contentHash(q)])), state, save() {}, log });
   const read = (id) => state.checked[id], hit = [...faults].filter(([id, o]) => state.leads[id]?.also.some((x) => x === o || x === `${o} (arguable)`));
   const noise = clean.filter((q) => state.leads[q.id]);
-  console.log(`Exam: ${hit.length} of ${[...faults.keys()].filter(read).length} known second answers found; ${noise.length} of ${clean.filter((q) => read(q.id)).length} other questions flagged; ${Math.round((Date.now() - t) / 1000)} s`);
+  const of = [...faults.keys()].filter(read).length, good = clean.filter((q) => read(q.id)).length;
+  if (!stopped) logEvent("exam_end", { ...currentProvider(), check: "options", caught: hit.length, of, falseAlarms: noise.length, good });
+  console.log(`Exam: ${hit.length} of ${of} known second answers found; ${noise.length} of ${good} other questions flagged; ${Math.round((Date.now() - t) / 1000)} s`);
 }
 
 // Open: flagged, not settled, and the question still as it was read. A flag that calls our own answer false is
@@ -155,10 +161,12 @@ function leads(idsOnly) {
   }
 }
 
-// Works on questions already fixed or cut too: the flag's own hash is what counts.
+// Works on questions already fixed or cut too: the flag's own hash is what counts. A question reworded between two
+// models' reads has a flag from each: the open one goes first, then the newest.
+const flagsById = (states, open) => new Map([...states.flatMap((s) => Object.entries(s.leads)).sort(([, a], [, b]) => (a.date < b.date ? -1 : a.date > b.date ? 1 : 0)), ...open.map((l) => [l.id, l])]);
 function settle(ids, verdict) {
   claim([SETTLED]);
-  const flags = new Map(files().flatMap((f) => Object.entries(loadState(f).leads))), wrong = ids.filter((id) => !flags.has(id));
+  const flags = flagsById(files().map(loadState), openLeads()), wrong = ids.filter((id) => !flags.has(id));
   if (wrong.length) throw new Error(`no flag for ${wrong.join(" ")}`);
   saveState(SETTLED, { ...loadSettled(), ...Object.fromEntries(ids.map((id) => [id, `${flags.get(id).hash} ${today()} ${verdict}`])) });
 }
@@ -177,13 +185,13 @@ async function main() {
   if (command === "run" || command === "exam") {
     if (!flag("provider")) throw new Error(`${command} needs --provider and --model`);
     useProvider(flag("provider"), flag("model"), { loose: rest.includes("--loose") });
-    if (command === "run") teeConsole();
+    teeConsole();
     await (command === "run" ? run : exam)({ batch: Number(flag("batch") || 10), limit: Number(flag("limit") || 1e9), part: flag("part") || "1/1" });
   } else if (command === "leads") leads(rest.includes("--ids"));
   else if ((command === "done" || command === "fine") && rest.length) settle(rest, command === "done" ? "real" : "fine");
   else throw new Error("usage: option-check.js run|exam|leads|done|fine (see the top of this file)");
 }
 
-module.exports = { check, flagOf, shown, unread, openLeads, progress, loadState, saveState };
+module.exports = { check, flagOf, flagsById, shown, unread, openLeads, progress, loadState, saveState };
 
 if (require.main === module) main().catch((e) => { console.error(e.message); process.exit(1); });

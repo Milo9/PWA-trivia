@@ -487,7 +487,8 @@ node scripts/option-check.js fine <id> ...    # nothing wrong
 
 - **Models**, on 67 questions from which we once took a second right option: Flash-Lite 3.1 found 43 of 67, 3.5 found 32
   of 59; each flagged 5 to 10% of the others. Particle (OpenRouter, 50 calls a day,
-  `ASK_TIMEOUT_S=180`, about a minute a call) found 15 of 23 and flagged 0 of 22. Test another one with `exam` (`--part=1/3` side by side is quicker).
+  `ASK_TIMEOUT_S=180`, about a minute a call) found 15 of 23 and flagged 0 of 22. On the same 23 and 22, Gemini Helium
+  found 18 and 3.6 Flash 15, both with no false flags (20 calls a day each, same timeout). Test another one with `exam` (`--part=1/3` side by side is quicker).
 - **10 questions per call.** With 20 the same model found 25 instead of about 40. gpt-oss-120b and Qwen run into
   Groq's per-minute limit or cut their answers short; Gemma 4 26b and 31b (HTTP 503), Gemini 4 Hydrogen
   (timeouts) and Intellect 4 (busy) gave no answers on 2026-12-28; Gemma 31b, with 14,400 calls a day, is worth another try.

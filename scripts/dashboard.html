@@ -193,7 +193,7 @@ const isJudge = (r) => r.start?.type === "judge_start";
 // What a run was, from what its start event says about itself.
 function runName(r) {
   const st = r.start || r.end || {};
-  if (isExam(r)) return st.check === "fact" ? "Fact exam" : "Quality exam";
+  if (isExam(r)) return { fact: "Fact exam", options: "Every-option exam" }[st.check] || "Quality exam";
   if (isJudge(r)) return st.check === "fact" ? "Judging fact flags" : "Judging quality flags";
   return { "dupe-hunt": "Duplicate hunt", "grade-difficulty": "Difficulty grading", "vet-draft": "Draft vetting", "draft-from-article": "Drafting questions", "wiki-find": "Wikipedia prep", "wiki-check": "Wikipedia read", "wiki-web": "Web search check", "option-check": "Every option" }[st.tool] || (st.check === "fact" ? "Fact recheck" : "Quality read");
 }
@@ -340,7 +340,7 @@ function renderRun(run, s) {
   const elapsed = (new Date(live ? s.now : (e || run.problem || run.events[run.events.length - 1]).ts) - new Date(st.ts)) / 60000, sofar = st.ts && `${mins(elapsed)} ${live ? "so far" : "in all"}`;
   if (isJudge(run)) return head + big(n(st.todo), e ? "flags judged" : "flags to judge") + factLine([e && `<b>${e.real}</b> called real`, e && `<b>${e.doubted}</b> doubted`, e && usd(e.usd)]) + factLine([sofar], "muted small");
   if (exam) return head + (e ? big(`${e.caught} of ${e.of}`, "flaws caught") + factLine([`<b>${e.falseAlarms}</b> of ${e.good} false alarms`, usd(e.usd)])
-    : (isLocal(run) && live ? localLine(s) : "") + `<p class="muted" style="margin:8px 0 0">First read in two halves, then a second look at its giveaway flags. The score appears when it ends; the Output shows each call.</p>`);
+    : (isLocal(run) && live ? localLine(s) : "") + `<p class="muted" style="margin:8px 0 0">${st.check === "options" ? "Each option judged on its own." : "First read in two halves, then a second look at its giveaway flags."} The score appears when it ends; the Output shows each call.</p>`);
   const done = last ? last.done : 0, todo = st.todo || (last && last.todo) || 0;
   const tok = batches.reduce((t, b) => { for (const k of ["input", "output", "thinking", "usd"]) t[k] += (b.tokens && b.tokens[k]) || 0; return t; }, { input: 0, output: 0, thinking: 0, usd: 0 });
   const flagged = last ? last.totalFlagged : 0, rate = done / Math.max(elapsed, 0.01), pct = todo ? (100 * done) / todo : 0;
@@ -672,8 +672,9 @@ function renderUsage(u, s) {
 // One board per check; one row per model; each run is a dot on a track, so the spread between runs shows.
 function renderExams(events) {
   const ends = events.filter((x) => x.type === "exam_end");
-  return `<div class="boards"><div>${renderBoard(ends.filter((e) => e.check !== "fact"), "Quality-read exam", "50 real past flaws, 49 repaired versions", false)}</div>
-    <div>${renderBoard(ends.filter((e) => e.check === "fact"), "Fact-check exam", "120 past fact errors, 120 fixed versions", true)}</div></div>`;
+  return `<div class="boards"><div>${renderBoard(ends.filter((e) => !["fact", "options"].includes(e.check)), "Quality-read exam", "50 real past flaws, 49 repaired versions", false)}</div>
+    <div>${renderBoard(ends.filter((e) => e.check === "fact"), "Fact-check exam", "120 past fact errors, 120 fixed versions", true)}</div>
+    <div>${renderBoard(ends.filter((e) => e.check === "options"), "Every-option exam", "wrong options that were also right, and good questions; often one third of the exam", true)}</div></div>`;
 }
 function renderBoard(ends, title, what, hideEmpty) {
   if (hideEmpty && !ends.length) return "";

@@ -94,6 +94,6 @@ test("can-run finds drafts with subjects left", () => {
 test("a planned run shows until it is due, the latest plan counts, and a dead timer is told apart", () => {
   const { plansNow } = require("../scripts/run-log.js"), at = (min) => new Date(Date.now() + min * 60000).toISOString();
   const plan = (what, min, waiting) => ({ type: "plan", what, at: at(min), waiting });
-  const list = plansNow([plan("night", 5, 99999999), plan("night", 60, process.pid), plan("past", -1, process.pid), plan("lost", 60, 99999999), { type: "out" }]);
-  assert.deepEqual(list.map((p) => [p.what, p.waiting]), [["night", true], ["lost", false]]);
+  const list = plansNow([plan("night", 5, 99999999), plan("night", 60, process.pid), plan("past", -1, process.pid), plan("lost", 60, 99999999), plan("wake-up", 70, null), { type: "out" }]);
+  assert.deepEqual(list.map((p) => [p.what, p.waiting]), [["night", true], ["lost", false], ["wake-up", true]]);
 });

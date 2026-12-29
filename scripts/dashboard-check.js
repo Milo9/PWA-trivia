@@ -33,6 +33,9 @@ function writeLog() {
   }
   add(400, "exam", DEAD, "exam_start", { name: "gemini", model: "gemini-3.1-flash-lite", questions: 99 });
   add(390, "exam", DEAD, "exam_end", { name: "gemini", model: "gemini-3.1-flash-lite", caught: 38, of: 50, falseAlarms: 4, good: 49 });
+  add(380, "optexam", DEAD, "exam_start", { tool: "option-check", check: "options", name: "gemini", model: "gemini-helium", questions: 45 });
+  add(376, "optexam", DEAD, "exam_part", { done: 45, of: 45, secs: 60 });
+  add(375, "optexam", DEAD, "exam_end", { check: "options", name: "gemini", model: "gemini-helium", caught: 18, of: 23, falseAlarms: 0, good: 22 });
   add(300, "died", DEAD, "run_start", { tool: "grade-difficulty", name: "gemini", model: "gemma-4-31b-it", todo: 500 });
   add(290, "died", DEAD, "batch", { done: 100, todo: 500, totalFlagged: 0, secs: 80, tokens: {} });
   add(200, "failed", DEAD, "run_start", { tool: "quality-read", name: "nvidia", model: "qwen/qwen4-35b-a3b", todo: 91 });
@@ -114,7 +117,7 @@ async function consoleProblems(browser, page, state) {
   for (let i = 0; i < 120; i++) s.events.push(line(140 - i, `plain line ${i}`));
   s.events.push(line(19, LONG, "err"), line(18, '<img src=x onerror="document.title=1"> tag', "err"));
   let asked = "";
-  await tab.route("**/*", (r) => { const u = r.request().url(); if (u.includes("/api/output")) { asked = u; return r.fulfill({ contentType: "application/json", body: JSON.stringify({ lines: [line(9000, "an old line", "out", "old5")], more: false }) }); }
+  await tab.route("**/*", (r) => { const u = r.request().url(); if (u.includes("/api/output")) { asked = u; return r.fulfill({ contentType: "application/json", body: JSON.stringify({ lines: [line(9000, "an old line", "out", "old7")], more: false }) }); }
     return r.fulfill(u.endsWith("/api/state") ? { contentType: "application/json", body: JSON.stringify(s) } : { contentType: "text/html", body: page }); });
   await tab.goto("http://dashboard.localhost/"); await tab.waitForFunction(() => document.querySelectorAll(".ln").length > 100);
   const foot = () => tab.locator("#outmode").innerText(), count = () => tab.locator(".ln:not([hidden])").count(), key = (k) => tab.keyboard.press(k), all = await count();
@@ -153,8 +156,8 @@ async function consoleProblems(browser, page, state) {
   // Time column, runs, help, full window
   const lastTime = () => tab.locator(".ln .t").last().innerText(); await key("t"); ok("t doesn't show gaps", (await lastTime()).startsWith("+")); await key("t"); ok("t doesn't show time into the run", /^\d:\d\d:\d\d$/.test(await lastTime())); await key("t");
   await key("?"); ok("? doesn't show the keys", (await tab.locator("#outpop").innerText()).includes("older match")); if (SHOTS) await tab.screenshot({ path: path.join(SHOTS, "console-keys.png") }); await key("Escape"); ok("Esc doesn't close the keys", !(await tab.locator("#outpop").isVisible()));
-  await type("runs", ":"); ok(":runs lists no runs", (await tab.locator("#outpop .pick").count()) > 5); await tab.locator("#outpop .pick[data-run=old5]").click(); await tab.waitForTimeout(200);
-  ok("an older run's output isn't fetched", asked.includes("runs=old5") && (await count()) === 1); await key("Escape"); ok("Esc doesn't leave the older run", (await count()) === all + 3);
+  await type("runs", ":"); ok(":runs lists no runs", (await tab.locator("#outpop .pick").count()) > 5); await tab.locator("#outpop .pick[data-run=old7]").click(); await tab.waitForTimeout(200);
+  ok("an older run's output isn't fetched", asked.includes("runs=old7") && (await count()) === 1); await key("Escape"); ok("Esc doesn't leave the older run", (await count()) === all + 3);
   await key("z"); const size = await tab.locator("#outsec").boundingBox(); ok("z doesn't fill the window", size.width === USER_SCREEN[0] && size.height === USER_SCREEN[1] && (await atEnd())); await key("Escape"); ok("Esc doesn't leave the full window", (await tab.locator("#outsec").boundingBox()).width < 700);
   ok("a command that doesn't exist says nothing", (await type("rm x", ":"), (await foot()).includes('no command "rm"')));
   // A run that printed more than the page is sent: o loads the rest above, once.

@@ -206,9 +206,11 @@ test("the option check hides the key, flags a second right option or a false cla
     return here.map((q) => ({ n: +prompt.match(new RegExp(`(\\d+)\\. Which one is number ${q.question.match(/\d+/)[0]}`))[1],
       ...(q === questions[0] ? verdicts(q, [q.answer, q.options.find((o) => o !== q.answer)]) : q === questions[1] ? verdicts(q, [q.answer], "not the only one") : verdicts(q, [q.answer], "none")) }));
   };
-  const others = () => new Set([`${questions[3].id} ${contentHash(questions[3])}`]);
+  let looks = 0;
+  const others = () => { looks++; return new Set([`${questions[3].id} ${contentHash(questions[3])}`]); };
   await check({ batch: 2, limit: 1e9, questions, pushed, state, others, ask, save() {}, log() {} });
   assert.deepEqual(asked.sort(), questions.slice(0, 3).map((q) => q.id).sort()); // not the one another model read, nor a show question
+  assert.equal(looks, 3); // once to pick and once a call: a look reads every saved file, and one for each question took minutes
   assert.deepEqual(Object.keys(state.leads).sort(), [questions[0].id, questions[1].id].sort());
   assert.equal(state.leads[questions[0].id].also.length, 1);
   assert.equal(state.leads[questions[1].id].claim, "not the only one");
@@ -220,6 +222,13 @@ test("the option check hides the key, flags a second right option or a false cla
   const seen = new Set(Object.entries(state.checked).map(([id, v]) => `${id} ${v.split(" ")[0]}`));
   assert.deepEqual(unread(questions, seen).map((q) => q.id), [questions[3].id]);
   assert.equal(unread([{ ...questions[0], question: "Which one is number one?" }], seen).length, 1); // edited: read again
+});
+
+test("settling a flag takes the open one, else the newest, when two models flagged a question", () => {
+  const { flagsById } = require("../scripts/option-check.js");
+  const now = { leads: { q1: { hash: "new", date: "2026-12-29" } } }, before = { leads: { q1: { hash: "old", date: "2026-12-28" } } };
+  assert.equal(flagsById([now, before], []).get("q1").hash, "new");
+  assert.equal(flagsById([now, before], [{ id: "q1", hash: "old" }]).get("q1").hash, "old");
 });
 
 test("one option-check run can read another's file while it is being saved", async () => {

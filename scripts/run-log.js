@@ -129,18 +129,18 @@ function printLatest(count) {
   }
 }
 // `node scripts/run-log.js plan "2026-12-26 03:10" <pid> <what>`: tells the dashboard that the waiting process <pid>
-// will start <what> then. A later plan for the same thing replaces it.
+// will start <what> then; `wakeup` in place of the pid when the session has a wake-up set and no process waits. A later plan for the same thing replaces it.
 function plan(at, pid, what) {
   const t = new Date(at.replace(" ", "T"));
-  if (!(t > 0) || !Number(pid) || !what) throw new Error('plan "YYYY-MM-DD HH:MM" <pid> <what>');
-  logEvent("plan", { at: t.toISOString(), waiting: Number(pid), what });
+  if (!(t > 0) || !(Number(pid) || pid === "wakeup") || !what) throw new Error('plan "YYYY-MM-DD HH:MM" <pid|wakeup> <what>');
+  logEvent("plan", { at: t.toISOString(), waiting: Number(pid) || null, what });
 }
 // The latest plan for each thing until it is due, and whether its process is still there to start it.
 function plansNow(events, now = Date.now()) {
   const byWhat = new Map(events.filter((e) => e.type === "plan").map((e) => [e.what, e]));
   return [...byWhat.values()].filter((e) => new Date(e.at) > now).map((e) => {
     let waiting = true;
-    try { process.kill(e.waiting, 0); } catch (err) { waiting = err.code === "EPERM"; }
+    try { if (e.waiting) process.kill(e.waiting, 0); } catch (err) { waiting = err.code === "EPERM"; }
     return { what: e.what, at: e.at, waiting };
   });
 }

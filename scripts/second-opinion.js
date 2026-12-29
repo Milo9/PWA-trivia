@@ -132,7 +132,7 @@ async function askModel(prompt, opts = {}) {
   for (let attempt = 0; ; attempt++) {
     try { return await askOnce(prompt, opts); }
     catch (e) {
-      const perMinute = /per minute|\b[TR]PM\b|try again in [\d.]+m?s/i.test(e.message), malformed = e.kind === "bad_answer";
+      const perMinute = e.per === "minute" || /per minute|\b[TR]PM\b|try again in [\d.]+m?s/i.test(e.message), malformed = e.kind === "bad_answer";
       if (attempt >= 2 || !(perMinute || (malformed && attempt < 1))) throw e;
       const wait = perMinute ? 20000 : 3000;
       console.log(`  ${perMinute ? "per-minute limit" : "malformed answer"}: asking again in ${wait / 1000} s`);
@@ -142,8 +142,8 @@ async function askModel(prompt, opts = {}) {
 }
 
 // Cut off, blocked, or too slow to answer in time: a smaller batch may go through. Not after a
-// timeout on paid Claude: it is probably billed, but the runner's daily spending cap can't count it,
-// so carrying on could spend past the cap unseen. The run stops instead.
+// timeout on paid Claude: it is probably billed, and the runner counts it toward the daily cap at the most it
+// could have cost, so asking again in halves could use up the day for nothing. The run stops instead.
 const tooBig = (e) => e.kind === "bad_answer" || (e.kind === "unavailable" && /no answer within/.test(e.message) && currentProvider().name !== "claude");
 
 // Adds up token use: `total` for the whole run, take() for what came in since the last
@@ -226,7 +226,7 @@ function askFreeAgent(prompt, { schema = SCHEMA, effort = "medium", onUsage = ()
       let answer;
       try { answer = JSON.parse(out.trim().split("\n").pop()); }
       catch (e) { return reject(new Error(`free-agent exited ${code} with no answer: ${err.slice(-300)}`)); }
-      if (!answer.ok) return reject(Object.assign(new Error(`free-agent ${answer.error}: ${answer.message}${answer.resets_at ? `; resets ${answer.resets_at}` : ""}`), { kind: answer.error }));
+      if (!answer.ok) return reject(Object.assign(new Error(`free-agent ${answer.error}: ${answer.message}${answer.resets_at ? `; resets ${answer.resets_at}` : ""}`), { kind: answer.error, per: answer.per }));
       if (answer.usage) onUsage(answer.usage);
       onModel(String(answer.model || provider.model).replace(/\s+/g, "-"));
       let json = answer.json;
