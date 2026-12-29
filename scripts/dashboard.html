@@ -195,7 +195,7 @@ function runName(r) {
   const st = r.start || r.end || {};
   if (isExam(r)) return st.check === "fact" ? "Fact exam" : "Quality exam";
   if (isJudge(r)) return st.check === "fact" ? "Judging fact flags" : "Judging quality flags";
-  return { "dupe-hunt": "Duplicate hunt", "grade-difficulty": "Difficulty grading", "vet-draft": "Draft vetting", "draft-from-article": "Drafting questions", "wiki-find": "Wikipedia prep", "wiki-check": "Wikipedia read", "wiki-web": "Web search check" }[st.tool] || (st.check === "fact" ? "Fact recheck" : "Quality read");
+  return { "dupe-hunt": "Duplicate hunt", "grade-difficulty": "Difficulty grading", "vet-draft": "Draft vetting", "draft-from-article": "Drafting questions", "wiki-find": "Wikipedia prep", "wiki-check": "Wikipedia read", "wiki-web": "Web search check", "option-check": "Every option" }[st.tool] || (st.check === "fact" ? "Fact recheck" : "Quality read");
 }
 const kindOf = (r) => runName(r).toLowerCase();
 const flagWord = (r) => (r.start?.tool === "dupe-hunt" ? "pairs" : r.start?.tool === "draft-from-article" ? "dropped" : r.start?.tool === "vet-draft" ? "flags" : ["grade-difficulty", "wiki-find"].includes(r.start?.tool) ? null : "flagged");
@@ -586,7 +586,7 @@ function renderFlags(s) {
   if (c.error || !rows) return `<h2>Flags</h2><p class="muted" style="margin:0">${esc(c.error || s.history?.error || "loading")}</p>`;
   const sum = (label, ...names) => { const rs = rows.filter((r) => names.includes(r.check)), add = (k) => rs.reduce((a, r) => a + (r[k] || 0), 0); return { label, open: add("open"), settled: add("flagged"), real: add("real") }; };
   const w = s.wiki && !s.wiki.error ? [{ label: "Wikipedia", ...s.wiki }] : [];
-  const checks = [...w, sum("Quality", "Quality read"), sum("Facts", "Blind answer", "Blind answer, again"), sum("Repeats", "Same meaning")]; // the second quality read's flags are in the first row's count
+  const checks = [...w, sum("Quality", "Quality read"), sum("Facts", "Blind answer", "Blind answer, again"), sum("Repeats", "Same meaning"), sum("Options", "Every option")]; // the second quality read's flags are in the first row's count
   const open = checks.reduce((a, r) => a + r.open, 0), judged = c.leads.filter((l) => l.judge), real = judged.filter((l) => l.judge.real).length;
   const kinds = {}; c.leads.forEach((l) => { kinds[l.flaw] = (kinds[l.flaw] || 0) + 1; });
   const list = Object.entries(kinds).sort((a, b) => b[1] - a[1]);

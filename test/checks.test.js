@@ -190,9 +190,67 @@ test("a run that claimed a file logs its exit, even when it fails", () => {
 test("every command that saves a shared state file claims it first", () => {
   const source = (name) => fs.readFileSync(path.join(__dirname, "..", "scripts", name), "utf8");
   for (const [name, functions] of [["quality-read.js", ["run", "judge", "resolveLeads"]], ["second-opinion.js", ["run", "resolveLeads", "judgeRecheck"]],
-    ["grade-difficulty.js", ["run", "settle"]], ["dupe-hunt.js", ["run", "settle"]], ["vet-draft.js", ["record"]]]) {
+    ["grade-difficulty.js", ["run", "settle"]], ["dupe-hunt.js", ["run", "settle"]], ["option-check.js", ["run", "settle"]], ["vet-draft.js", ["record"]]]) {
     for (const f of functions) assert.match(source(name).split(new RegExp(`function ${f}\\(`))[1].split("\n}\n")[0], /\bclaim\(\[?/, `${name} ${f}`);
   }
+});
+
+test("the option check hides the key, flags a second right option or a false claim, and leaves what others read", async () => {
+  const { check, shown, unread, openLeads } = require("../scripts/option-check.js");
+  const questions = [1, 2, 3, 4].map((n) => ({ ...make(n), question: `Which one is number ${n}?` })).concat({ ...make(5), category: "friends" });
+  const pushed = new Map(questions.map((q) => [q.id, contentHash(q)])), state = { checked: {}, leads: {} }, asked = [];
+  const verdicts = (q, right, claim = "") => ({ ...Object.fromEntries(shown(q).map((o, i) => ["abcd"[i], right.includes(o) ? "true" : "false"])), why: "", false_claim: claim });
+  const ask = async (prompt) => {
+    assert.match(prompt, /don't tell you which one is keyed/);
+    const here = questions.filter((q) => prompt.includes(q.question)); asked.push(...here.map((q) => q.id));
+    return here.map((q) => ({ n: +prompt.match(new RegExp(`(\\d+)\\. Which one is number ${q.question.match(/\d+/)[0]}`))[1],
+      ...(q === questions[0] ? verdicts(q, [q.answer, q.options.find((o) => o !== q.answer)]) : q === questions[1] ? verdicts(q, [q.answer], "not the only one") : verdicts(q, [q.answer], "none")) }));
+  };
+  const others = () => new Set([`${questions[3].id} ${contentHash(questions[3])}`]);
+  await check({ batch: 2, limit: 1e9, questions, pushed, state, others, ask, save() {}, log() {} });
+  assert.deepEqual(asked.sort(), questions.slice(0, 3).map((q) => q.id).sort()); // not the one another model read, nor a show question
+  assert.deepEqual(Object.keys(state.leads).sort(), [questions[0].id, questions[1].id].sort());
+  assert.equal(state.leads[questions[0].id].also.length, 1);
+  assert.equal(state.leads[questions[1].id].claim, "not the only one");
+  const open = (settled = {}, bank = questions) => openLeads(bank, settled, [["m", state]]).map((l) => l.id).sort();
+  assert.equal(open().length, 2);
+  assert.deepEqual(open({ [questions[0].id]: `${contentHash(questions[0])} 2026-12-28 fine` }), [questions[1].id]);
+  state.leads[questions[1].id].key = "false"; // our answer called false: a mix-up of letters
+  assert.deepEqual(open(), [questions[0].id]);
+  const seen = new Set(Object.entries(state.checked).map(([id, v]) => `${id} ${v.split(" ")[0]}`));
+  assert.deepEqual(unread(questions, seen).map((q) => q.id), [questions[3].id]);
+  assert.equal(unread([{ ...questions[0], question: "Which one is number one?" }], seen).length, 1); // edited: read again
+});
+
+test("one option-check run can read another's file while it is being saved", async () => {
+  const { loadState } = require("../scripts/option-check.js");
+  const dir = fs.mkdtempSync(path.join(require("os").tmpdir(), "opt-")), file = path.join(dir, "m.json"), script = path.join(__dirname, "..", "scripts", "option-check.js");
+  const child = require("child_process").spawn(process.execPath, ["-e", `const { saveState } = require(process.argv[1]);
+    const checked = Object.fromEntries(Array.from({ length: 5000 }, (_, i) => ["general-" + i, "hash date"]));
+    for (let n = 0; n < 150; n++) saveState(process.argv[2], { checked, leads: {}, n });`, script, file]);
+  let code = null, reads = 0;
+  child.on("exit", (c) => { code = c; });
+  while (code === null) {
+    if (fs.existsSync(file)) { assert.equal(Object.keys(loadState(file).checked).length, 5000); reads++; }
+    await new Promise((r) => setImmediate(r));
+  }
+  assert.equal(code, 0);
+  assert.ok(reads > 20, `only ${reads} reads`);
+  fs.rmSync(dir, { recursive: true });
+});
+
+test("the option check asks a slow call again in halves, then goes back to full calls", async () => {
+  const { check } = require("../scripts/option-check.js");
+  const questions = Array.from({ length: 12 }, (_, i) => ({ ...make(i + 1), question: `Which one is number ${i + 1}?` })), sizes = [];
+  const pushed = new Map(questions.map((q) => [q.id, contentHash(q)])), state = { checked: {}, leads: {} };
+  const ask = async (prompt) => {
+    const n = (prompt.match(/^\d+\. Which/gm) || []).length; sizes.push(n);
+    if (sizes.length === 1) throw Object.assign(new Error("no answer within 170 s"), { kind: "unavailable" });
+    return Array.from({ length: n }, (_, i) => ({ n: i + 1, a: "false", b: "false", c: "false", d: "false", why: "", false_claim: "" }));
+  };
+  await check({ batch: 4, limit: 1e9, questions, pushed, state, ask, save() {}, log() {} });
+  assert.deepEqual(sizes, [4, 2, 4, 4, 2]);
+  assert.equal(Object.keys(state.checked).length, 12);
 });
 
 test("the duplicate hunt sends only pushed questions, logs each call's own tokens, and splits a slow call", async () => {

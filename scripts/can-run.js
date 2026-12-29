@@ -68,7 +68,7 @@ const SUITS = {
   "facts, first": [LITE31, LITE35], "facts, second": [OSS],
   "quality read, first": [LITE31], "quality read, second": [OSS],
   "difficulty, first": [LITE31], "reversed repeats": ["qwen/qwen3.8-27b", LITE31, LITE35],
-  "Wikipedia, find articles": [OSS, LITE35], "Wikipedia, read": WIKI_READERS,
+  "Wikipedia, find articles": [OSS, LITE35], "Wikipedia, read": WIKI_READERS, "every option": [LITE31, LITE35],
 };
 // OpenRouter only counts models that were called today, so these are listed even when it names none.
 const OPENROUTER = [PARTICLE, INTELLECT];
@@ -86,7 +86,7 @@ function startNow(rows, work, not = []) {
 }
 
 function waitingWork(live = []) {
-  const facts = require("./second-opinion.js"), reads = require("./quality-read.js"), { loadChecks } = require("./health.js"), { mirrorsWaiting } = require("./dupe-hunt.js");
+  const facts = require("./second-opinion.js"), reads = require("./quality-read.js"), { loadChecks } = require("./health.js"), { mirrorsWaiting } = require("./dupe-hunt.js"), options = require("./option-check.js");
   const bank = facts.onlyPublic(facts.loadQuestions()), work = [], wiki = require("./wiki-check.js").waiting(bank, WIKI_READERS);
   for (const c of loadChecks()) work.push([`${c.name}, first`, bank.filter((q) => !c.current(q)).length, `node scripts/${c.command} run`]);
   const state = reads.loadState(), dir = path.join(__dirname, "..", "audit", "fact-recheck");
@@ -99,6 +99,7 @@ function waitingWork(live = []) {
     if (!live.some((r) => !r.ended && r.tool === "wiki-find")) work.push(["Wikipedia, find articles", wiki.find, "node scripts/wiki-check.js find --ids-file=<ids.txt>"]);
     work.push(["Wikipedia, read", Math.max(...Object.values(wiki.read)), "node scripts/wiki-check.js run", wiki.read]);
   }
+  work.push(["every option", options.unread(bank).length, "node scripts/option-check.js run"]);
   return work.filter(([, count]) => count);
 }
 

@@ -30,6 +30,7 @@ Add a row whenever something is tried, above all when it fails. Details are in
 | Comparing show questions with fan-wiki episode pages (December 2026: a free model reads each page beside its 40 closest questions and must quote the sentence that contradicts one) | 476 pages, 54 of about 2,000 Big Bang and Friends questions flagged: 28 had a wrong fact and 7 needed clearer wording, after earlier checks had passed them | Keep, for any category with a detailed source; read each flag against the page |
 | Looking for the fan-wiki sentence that backs up each show question (`fan-wiki.js`, December 2026) | All 2,292 Friends and Big Bang questions read in one evening, free: 326 to look at, 48 changed and 21 cut, after every earlier check had passed them | Keep; run it on new and changed show questions. How, and which models: "Fan wiki check" below |
 | The same against Wikipedia for the other categories (`wiki-check.js`, December 2026) | Trial of 300 older questions, free: 26 to read, 3 wrong facts and 1 with two right answers, after every earlier check had passed them | Keep. Full run on the older questions started 2026-12-24; how: "Wikipedia check" below |
+| Judging every option on its own, without saying which is keyed (`option-check.js`, December 2026) | Trial of 190 questions: 6 flags, 3 worth fixing, after every earlier check had passed them. On 67 faults we had fixed before, 10 questions per call found about 60%, 20 per call about 40% | Keep. How: "Every option on its own" below |
 | Fixing by hand every question that gives away another's answer | Over 1,200 possible pairs, and new batches add more | Don't; `buildRound` now keeps such pairs out of the same round |
 
 `validate.js` and `check-draft.js` only catch schema problems and
@@ -469,6 +470,29 @@ They see the options but never which one is ours.
   mostly "not found", so they go last.
 - **Limits:** Wikipedia takes about ten requests a minute without an account, so `find` needs about 2.5 minutes for
   150 questions. Reading costs one call for every 20 questions and model, naming articles one for every 50.
+
+## Every option on its own (`option-check.js`)
+
+The other checks ask for the best answer, which hides a second right one. Here a free model gets the question
+without the key, judges each option true, false or arguable, and names false claims in the question itself
+(a flag question had passed every check with "only two flags have purple" and with Spain, whose arms have a
+purple lion, as a wrong option).
+
+```
+node scripts/option-check.js run --provider=gemini --model=gemini-3.1-flash-lite   # and 3.5 beside it
+node scripts/option-check.js leads
+node scripts/option-check.js done <id> ...    # fixed or cut
+node scripts/option-check.js fine <id> ...    # nothing wrong
+```
+
+- **Models**, on 67 questions from which we once took a second right option: Flash-Lite 3.1 found 43 of 67, 3.5 found 32
+  of 59; each flagged 5 to 10% of the others. Test another one with `exam` (`--part=1/3` side by side is quicker).
+- **10 questions per call.** With 20 the same model found 25 instead of about 40. gpt-oss-120b and Qwen run into
+  Groq's per-minute limit or cut their answers short; Gemma 4 26b gave no answers in time (HTTP 503).
+- Each question is read by one model. Friends, Big Bang and the catchphrases are left out: models invent scenes.
+- **First 2,156 questions:** 132 flags. In 46 the model called our answer false: all mix-ups, now left out of `leads`. Of the
+  other 86, about one in four led to a fix, nearly always one replaced option.
+- A flag is a lead: an "arguable" option is often fine. Fix the option first, the question second, cut last.
 
 ## Health, rechecks and the ship reminder
 

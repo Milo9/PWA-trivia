@@ -104,17 +104,19 @@ function wikiProgress() {
   return cache.wiki.value;
 }
 
-// The cumulative record of checks: rebuilt only when an audit file, a question file or the git HEAD changes (it takes a few seconds).
+// The cumulative record of checks. The bank day by day comes from git alone and takes 4 s: counted again only after a
+// commit. The table of checks takes 1 s: again when an audit or question file changed, but at most once a minute,
+// because a run saves its file every few seconds (rebuilding each time froze the page).
+const CHECKS_EVERY = 60000;
 function history() {
   const audit = path.join(__dirname, "..", "audit");
   const files = fs.readdirSync(audit, { recursive: true }).filter((f) => String(f).endsWith(".json"));
   let head = "";
   try { head = fs.readFileSync(path.join(__dirname, "..", ".git", "HEAD"), "utf8"); const ref = head.match(/ref: (.*)/); if (ref) head = fs.readFileSync(path.join(__dirname, "..", ".git", ref[1].trim()), "utf8"); } catch (e) { /* no git */ }
+  if (cache.days?.head !== head) cache.days = { head, value: checkHistory.bankHistory() };
   const stamp = head + questionStamp() + files.map((f) => fs.statSync(path.join(audit, f)).mtimeMs).join(",");
-  if (cache.hist && cache.hist.stamp === stamp) return cache.hist.value;
-  const value = { checks: checkHistory.summary(), days: checkHistory.bankHistory() };
-  cache.hist = { stamp, value };
-  return value;
+  if (cache.checks?.stamp !== stamp && !(Date.now() - cache.checks?.at < CHECKS_EVERY)) cache.checks = { stamp, value: checkHistory.summary(), at: Date.now() };
+  return { checks: cache.checks.value, days: cache.days.value };
 }
 
 const alive = (pid) => { try { process.kill(pid, 0); return true; } catch (e) { return e.code === "EPERM"; } };

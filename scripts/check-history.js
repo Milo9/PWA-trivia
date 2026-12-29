@@ -79,6 +79,11 @@ function summary() {
     covered: rCovered, of: eligible.length, flagged: rFlagged, real: rReal, last: lastDate(rDates), open: rOpen,
     note: `coverage of the ${eligible.length.toLocaleString()} outside ${SKIPPED_CATEGORIES.join(" and ")}, which it leaves out by design; a question counts once, whichever model checked it` });
 
+  // Every option judged on its own, without the key.
+  const oc = require("./option-check.js").progress(questions);
+  if (oc.last) rows.push({ group: "Facts", check: "Every option", what: "a second true option, a false claim in the question", by: byText(Object.fromEntries(Object.entries(oc.by).map(([m, c]) => [short(m), c]))),
+    covered: oc.covered, of: oc.of, flagged: oc.flagged, real: oc.real, last: oc.last, open: oc.open, note: "shows and catchphrases are left out by design" });
+
   // 3. The quality read: badly made, not wrong.
   const qr = loadQualityState(), qrBy = {}, qrDates = [];
   for (const q of questions) if (readAsIs(qr, q)) { const [, , date, model] = qr.checked[q.id].split(" "); qrBy[model] = (qrBy[model] || 0) + 1; qrDates.push(date); }
