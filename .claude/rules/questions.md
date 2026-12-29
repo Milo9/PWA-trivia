@@ -248,7 +248,7 @@ use judgment for the obviously fine.
   entries.
 - **Badly made questions** (`audit.js quality`, see `docs/auditing.md`): fix the
   options or stem first, cut second, and mark the fine ones `quality-ok`. Add "as of" only to facts that
-  can change, never to rivers, rules or definitions. Being
+  can change, never to rivers, rules, headquarters or definitions. Being
   obscure isn't a reason to cut on its own.
 - **Rewording to a new angle:** grep the new fact and answer across the whole
   corpus first; the new angle often already exists (a TKO, Gunther's Dutch). A

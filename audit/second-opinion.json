@@ -4417,7 +4417,7 @@
   "science-technology-928": "682cffaaf15b 2026-12-19 gpt-6-luna",
   "science-technology-325": "9792df52e4ab 2026-12-22 gemini-3.1-flash-lite",
   "food-drink-998": "49a9a6e8b4f8 2026-12-19 gpt-6-luna",
-  "sports-256": "c5831be48a90 2026-12-27 gemini-3.1-flash-lite",
+  "sports-256": "cbcf9e44aa1e 2026-12-28 gemini-3.1-flash-lite",
   "animals-nature-1365": "b3d25db04094 2026-12-19 gpt-6-luna",
   "mythology-religion-679": "add1b101798a 2026-12-19 gpt-6-luna",
   "world-cultures-1241": "0f1237f68f62 2026-12-19 gpt-6-luna",
@@ -22352,7 +22352,7 @@
   "friends-889": "507307d81c8d 2026-12-19 gpt-6-luna",
   "friends-608": "376b97b41315 2026-12-20 gpt-6-luna",
   "friends-125": "108c640a8748 2026-12-19 gpt-6-luna",
-  "friends-722": "77e8eadadf22 2026-12-27 gemini-3.1-flash-lite",
+  "friends-722": "5a1435eb44c7 2026-12-28 gemini-3.1-flash-lite",
   "friends-436": "90172ecd29cc 2026-12-24 gemini-3.5-flash-lite",
   "friends-1001": "599da2de1587 2026-12-19 gpt-6-luna",
   "friends-037": "15d1113b7b98 2026-12-19 gpt-6-luna",
@@ -48789,6 +48789,16 @@
    "note": "",
    "verdict": "false",
    "date": "2026-12-27"
+  },
+  {
+   "id": "friends-722",
+   "kind": "mismatch",
+   "picked": "His ring",
+   "also": [],
+   "confidence": "high",
+   "note": "",
+   "verdict": "false",
+   "date": "2026-12-28"
   }
  ]
 }
