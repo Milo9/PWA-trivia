@@ -486,9 +486,11 @@ node scripts/option-check.js fine <id> ...    # nothing wrong
 ```
 
 - **Models**, on 67 questions from which we once took a second right option: Flash-Lite 3.1 found 43 of 67, 3.5 found 32
-  of 59; each flagged 5 to 10% of the others. Test another one with `exam` (`--part=1/3` side by side is quicker).
+  of 59; each flagged 5 to 10% of the others. Particle (OpenRouter, 50 calls a day,
+  `ASK_TIMEOUT_S=180`, about a minute a call) found 15 of 23 and flagged 0 of 22. Test another one with `exam` (`--part=1/3` side by side is quicker).
 - **10 questions per call.** With 20 the same model found 25 instead of about 40. gpt-oss-120b and Qwen run into
-  Groq's per-minute limit or cut their answers short; Gemma 4 26b gave no answers in time (HTTP 503).
+  Groq's per-minute limit or cut their answers short; Gemma 4 26b and 31b (HTTP 503), Gemini 4 Hydrogen
+  (timeouts) and Intellect 4 (busy) gave no answers on 2026-12-28; Gemma 31b, with 14,400 calls a day, is worth another try.
 - Each question is read by one model. Friends, Big Bang and the catchphrases are left out: models invent scenes.
 - **First 2,156 questions:** 132 flags. In 46 the model called our answer false: all mix-ups, now left out of `leads`. Of the
   other 86, about one in four led to a fix, nearly always one replaced option.
