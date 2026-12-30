@@ -11274,7 +11274,7 @@
   "qwen/qwen3.8-27b|mirror general-1366 general-1745": "18d76ae252ce 2026-12-27 qwen/qwen3.8-27b",
   "qwen/qwen3.8-27b|mirror animals-nature-405 animals-nature-512": "a88485675314 2026-12-27 qwen/qwen3.8-27b",
   "qwen/qwen3.8-27b|mirror film-tv-049 film-tv-068": "3e720430b8f7 2026-12-27 qwen/qwen3.8-27b",
-  "qwen/qwen3.8-27b|mirror general-822 music-1004": "574ec4fcbc59 2026-12-27 qwen/qwen3.8-27b",
+  "qwen/qwen3.8-27b|mirror general-822 music-1004": "e35c1b5b625b 2026-12-30 qwen/qwen3.8-27b",
   "qwen/qwen3.8-27b|mirror geography-1204 geography-936": "dd55ad8a6fa0 2026-12-27 qwen/qwen3.8-27b",
   "qwen/qwen3.8-27b|mirror geography-158 geography-936": "5a0c3ca5828f 2026-12-28 qwen/qwen3.8-27b",
   "qwen/qwen3.8-27b|mirror general-4061 general-4274": "04d23656ae4d 2026-12-27 qwen/qwen3.8-27b",
@@ -11543,7 +11543,7 @@
   "qwen/qwen3.8-27b|mirror general-1570 mythology-religion-083": "66eb1849057a 2026-12-27 qwen/qwen3.8-27b",
   "qwen/qwen3.8-27b|mirror general-1671 music-840": "22b5e53ac0f1 2026-12-27 qwen/qwen3.8-27b",
   "qwen/qwen3.8-27b|mirror big-bang-theory-043 big-bang-theory-113": "79769508ae6f 2026-12-27 qwen/qwen3.8-27b",
-  "qwen/qwen3.8-27b|mirror animals-nature-476 geography-1013": "1abf26cfab28 2026-12-27 qwen/qwen3.8-27b",
+  "qwen/qwen3.8-27b|mirror animals-nature-476 geography-1013": "ba5f286cc42c 2026-12-30 qwen/qwen3.8-27b",
   "qwen/qwen3.8-27b|mirror general-434 science-technology-407": "bbf7e7b3eadb 2026-12-27 qwen/qwen3.8-27b",
   "qwen/qwen3.8-27b|mirror friends-034 friends-905": "0979c01d235d 2026-12-27 qwen/qwen3.8-27b",
   "qwen/qwen3.8-27b|mirror friends-915 friends-916": "71c1d7e0f014 2026-12-27 qwen/qwen3.8-27b",
@@ -12101,7 +12101,7 @@
   "qwen/qwen3.8-27b|mirror food-drink-024 food-drink-1117": "d35b6793a6ad 2026-12-27 qwen/qwen3.8-27b",
   "qwen/qwen3.8-27b|mirror general-394 general-582": "9000333c9418 2026-12-27 qwen/qwen3.8-27b",
   "qwen/qwen3.8-27b|mirror arts-literature-219 arts-literature-265": "5156c9d03630 2026-12-27 qwen/qwen3.8-27b",
-  "qwen/qwen3.8-27b|mirror animals-nature-558 animals-nature-815": "89cf07f8a1e6 2026-12-27 qwen/qwen3.8-27b",
+  "qwen/qwen3.8-27b|mirror animals-nature-558 animals-nature-815": "41a0b447739e 2026-12-30 qwen/qwen3.8-27b",
   "qwen/qwen3.8-27b|mirror geography-163 geography-731": "89cf3aeb1413 2026-12-27 qwen/qwen3.8-27b",
   "qwen/qwen3.8-27b|mirror arts-literature-066 general-2249": "240036a02451 2026-12-27 qwen/qwen3.8-27b",
   "qwen/qwen3.8-27b|mirror general-708 geography-810": "d47b4690ad0d 2026-12-27 qwen/qwen3.8-27b",
@@ -12172,9 +12172,24 @@
   "qwen/qwen3.8-27b|mirror games-toys-472 space-astronomy-134": "01bd6d4e5137 2026-12-29 qwen/qwen3.8-27b",
   "qwen/qwen3.8-27b|mirror space-astronomy-244 space-astronomy-563": "0ce038c31f7b 2026-12-29 qwen/qwen3.8-27b",
   "qwen/qwen3.8-27b|mirror general-2829 general-961": "de61fc8ae5f8 2026-12-29 qwen/qwen3.8-27b",
-  "qwen/qwen3.8-27b|mirror general-1220 general-284": "d10b1f775f6d 2026-12-29 qwen/qwen3.8-27b"
+  "qwen/qwen3.8-27b|mirror general-1220 general-284": "d10b1f775f6d 2026-12-29 qwen/qwen3.8-27b",
+  "qwen/qwen3.8-27b|mirror general-348 sports-113": "d7355f8bb2e4 2026-12-30 qwen/qwen3.8-27b",
+  "qwen/qwen3.8-27b|mirror science-technology-170 science-technology-399": "eb486286306d 2026-12-30 qwen/qwen3.8-27b",
+  "qwen/qwen3.8-27b|mirror arts-literature-1184 general-480": "5df87aec065e 2026-12-30 qwen/qwen3.8-27b",
+  "qwen/qwen3.8-27b|mirror general-3389 general-3470": "7dba66608a45 2026-12-30 qwen/qwen3.8-27b",
+  "qwen/qwen3.8-27b|mirror food-drink-331 food-drink-743": "0c5bb3b70357 2026-12-30 qwen/qwen3.8-27b"
  },
- "leads": {},
+ "leads": {
+  "science-technology-170 science-technology-399": {
+   "ids": [
+    "science-technology-170",
+    "science-technology-399"
+   ],
+   "why": "Links the word 'eardrum' to 'tympanic membrane' in opposite directions.",
+   "model": "qwen/qwen3.8-27b",
+   "date": "2026-12-30"
+  }
+ },
  "done": [
   "animals-nature-761 geography-769",
   "geography-1183 geography-726",

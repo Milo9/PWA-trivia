@@ -33,10 +33,10 @@
     "questionCount": 1199,
     "difficultyCounts": {
       "easy": 175,
-      "medium": 274,
-      "tricky": 311,
-      "hard": 253,
-      "expert": 186
+      "medium": 273,
+      "tricky": 312,
+      "hard": 252,
+      "expert": 187
     }
   },
   {
@@ -58,12 +58,12 @@
     "name": "Science & Technology",
     "file": "questions/science-technology.json",
     "dupeGroup": "general",
-    "questionCount": 1530,
+    "questionCount": 1529,
     "difficultyCounts": {
-      "easy": 304,
-      "medium": 459,
-      "tricky": 411,
-      "hard": 262,
+      "easy": 305,
+      "medium": 457,
+      "tricky": 412,
+      "hard": 261,
       "expert": 94
     }
   },
@@ -74,11 +74,11 @@
     "dupeGroup": "general",
     "questionCount": 1401,
     "difficultyCounts": {
-      "easy": 111,
-      "medium": 238,
+      "easy": 112,
+      "medium": 240,
       "tricky": 384,
-      "hard": 445,
-      "expert": 223
+      "hard": 443,
+      "expert": 222
     }
   },
   {
@@ -91,8 +91,8 @@
       "easy": 112,
       "medium": 236,
       "tricky": 345,
-      "hard": 308,
-      "expert": 167
+      "hard": 307,
+      "expert": 168
     }
   },
   {
@@ -103,8 +103,8 @@
     "questionCount": 1470,
     "difficultyCounts": {
       "easy": 196,
-      "medium": 302,
-      "tricky": 376,
+      "medium": 301,
+      "tricky": 377,
       "hard": 356,
       "expert": 240
     }
@@ -116,9 +116,9 @@
     "dupeGroup": "general",
     "questionCount": 1451,
     "difficultyCounts": {
-      "easy": 529,
-      "medium": 478,
-      "tricky": 277,
+      "easy": 530,
+      "medium": 476,
+      "tricky": 278,
       "hard": 136,
       "expert": 31
     }
@@ -130,9 +130,9 @@
     "dupeGroup": "general",
     "questionCount": 1097,
     "difficultyCounts": {
-      "easy": 220,
+      "easy": 221,
       "medium": 333,
-      "tricky": 243,
+      "tricky": 242,
       "hard": 206,
       "expert": 95
     }
@@ -156,13 +156,13 @@
     "name": "Food & Drink",
     "file": "questions/food-drink.json",
     "dupeGroup": "general",
-    "questionCount": 1352,
+    "questionCount": 1351,
     "difficultyCounts": {
-      "easy": 190,
+      "easy": 193,
       "medium": 342,
-      "tricky": 362,
-      "hard": 306,
-      "expert": 152
+      "tricky": 360,
+      "hard": 305,
+      "expert": 151
     }
   },
   {
@@ -174,8 +174,8 @@
     "difficultyCounts": {
       "easy": 169,
       "medium": 259,
-      "tricky": 309,
-      "hard": 269,
+      "tricky": 310,
+      "hard": 268,
       "expert": 146
     }
   },
@@ -188,9 +188,9 @@
     "difficultyCounts": {
       "easy": 108,
       "medium": 199,
-      "tricky": 356,
-      "hard": 455,
-      "expert": 264
+      "tricky": 357,
+      "hard": 453,
+      "expert": 265
     }
   },
   {
@@ -216,8 +216,8 @@
       "easy": 150,
       "medium": 224,
       "tricky": 398,
-      "hard": 501,
-      "expert": 419
+      "hard": 500,
+      "expert": 420
     }
   },
   {
@@ -228,10 +228,10 @@
     "questionCount": 1313,
     "difficultyCounts": {
       "easy": 48,
-      "medium": 188,
-      "tricky": 341,
-      "hard": 437,
-      "expert": 299
+      "medium": 189,
+      "tricky": 345,
+      "hard": 433,
+      "expert": 298
     }
   },
   {
