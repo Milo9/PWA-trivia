@@ -489,12 +489,16 @@ node scripts/option-check.js fine <id> ...    # nothing wrong
   of 59; each flagged 5 to 10% of the others. Particle (OpenRouter, 50 calls a day,
   `ASK_TIMEOUT_S=180`, about a minute a call) found 15 of 23 and flagged 0 of 22. On the same 23 and 22, Gemini Helium
   found 18 and 3.6 Flash 15, both with no false flags (20 calls a day each, same timeout). Test another one with `exam` (`--part=1/3` side by side is quicker).
-- **10 questions per call.** With 20 the same model found 25 instead of about 40. gpt-oss-120b and Qwen run into
-  Groq's per-minute limit or cut their answers short; Gemma 4 26b and 31b (HTTP 503), Gemini 4 Hydrogen
-  (timeouts) and Intellect 4 (busy) gave no answers on 2026-12-28; Gemma 31b, with 14,400 calls a day, is worth another try.
+- **10 questions per call** for the models above. With 20 the same model found 25 instead of about 40.
+- **Failed, on the same 23 and 22, with 4 or 5 a call** (2026-12-29): Nemotron found 7 and flagged 3, gpt-oss-120b 8 and 4,
+  Qwen 9 and 6. All three answer at that size; at 15 or 20 a call they gave nothing, which had looked like the reason to drop them.
+  So test a new model with 5 a call before writing it off. Hydrogen times out. The two Gemmas (14,400 calls a day each)
+  mostly answer HTTP 503: test them in small parts (`--batch=5 --part=1/9`).
 - Each question is read by one model. Friends, Big Bang and the catchphrases are left out: models invent scenes.
 - **First 2,156 questions:** 132 flags. In 46 the model called our answer false: all mix-ups, now left out of `leads`. Of the
   other 86, about one in four led to a fix, nearly always one replaced option.
+- **Finished 2026-12-30:** about 20,950 questions, 930 with a flag the lead read, 284 of them changed or cut (31%). The yield
+  held to the end: 83 of the last 280. It is free, so run it on every new batch.
 - A flag is a lead: an "arguable" option is often fine. Fix the option first, the question second, cut last.
 
 ## Health, rechecks and the ship reminder
