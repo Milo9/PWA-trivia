@@ -3,6 +3,7 @@
 // Look here before calling the day finished because one model is out. Read-only, no model calls.
 //
 //   npm run can-run
+//   node scripts/can-run.js --plain     for a person: no commands, no START NOW lines
 //   node scripts/can-run.js --wait [--every=10] [--not="<work>;<work>"]
 //
 // It ends with one START NOW line for each free model that suits waiting work. --wait looks every 10 minutes and
@@ -28,7 +29,7 @@ function groqLeft(g, now) {
 }
 
 // One row per model that can still be called. `events` tell which are in use or were busy lately.
-function modelsLeft(usage, events, live, now = Date.now()) {
+function modelsLeft(usage, events, live, now = Date.now(), usedUp = []) {
   const last = new Map();
   for (const run of new Map(events.filter((e) => /_start$/.test(e.type)).map((e) => [e.run, e])).values())
     for (const e of events) if (e.run === run.run && ["batch", "stop", "error"].includes(e.type)) { const k = `${run.name} ${run.model}`; if (!last.has(k) || last.get(k).ts <= e.ts) last.set(k, e); }
@@ -37,6 +38,7 @@ function modelsLeft(usage, events, live, now = Date.now()) {
     if (!u || !u.models) { rows.push({ name, model: "?", left: null, note: `no count: ${(u && (u.message || u.error)) || "no answer"}` }); continue; }
     for (const [model, v] of Object.entries(name === "openrouter" ? { ...Object.fromEntries(OPENROUTER.map((m) => [m, {}])), ...u.models } : u.models)) {
       const left = u.account ? u.account.left : (v.groq_said ? groqLeft(v.groq_said, now) : v.left);
+      if (left === 0) usedUp.push(`${name} ${model}`);
       if (left === 0 || (left == null && !v.ok && !Object.values(SUITS).flat().includes(model))) continue; // used up, or untested and silent today
       const e = last.get(`${name} ${model}`), age = e && (now - new Date(e.ts)) / 60000, why = e && (e.reason || e.message || "");
       rows.push({ name, model, left: left ?? null, note: live.some((r) => !r.ended && r.name === name && r.model === model) ? "in use now"
@@ -111,18 +113,20 @@ const usageOf = (provider) => new Promise((resolve) => {
   });
 });
 
-async function look(not) {
+async function look(not, plain) {
   const usage = Object.fromEntries(await Promise.all(PROVIDERS.map(async (p) => [p, await usageOf(p)])));
   const events = readEvents(50000), live = liveRuns(events);
-  const rows = modelsLeft(usage, events, live);
+  const usedUp = [], rows = modelsLeft(usage, events, live, Date.now(), usedUp);
   console.log("Free models with calls left today:");
   for (const r of rows) console.log(`  ${`${r.name} ${r.model}`.padEnd(54)}${r.left == null ? "no limit known" : `${r.left} left`.padEnd(14)}  ${r.note}`);
+  if (usedUp.length) console.log(`Used up for now: ${usedUp.join(", ")}`);
   const work = waitingWork(live), drafts = openDrafts(path.join(os.homedir(), ".offline-trivia", "drafts"));
   console.log("\nWaiting to be done:");
-  for (const [what, count, command] of work) console.log(`  ${what.padEnd(24)}${String(count).padStart(6)} questions  ${command}`);
+  for (const [what, count, command] of work) console.log(`  ${what.padEnd(24)}${String(count).padStart(6)} questions${plain ? "" : `  ${command}`}`);
   for (const d of drafts) console.log(`  ${"draft".padEnd(24)}${String(d.left).padStart(6)} of ${d.total} subjects  ${d.name}`);
   if (!work.length && !drafts.length) console.log("  nothing");
   const start = startNow(rows, work, not);
+  if (plain) return console.log(start.length ? "\nSome of this can run now. The agents start it; there is nothing to do here." : work.length ? "\nNothing can run now: no suitable free model has calls to spare." : "\nNothing is waiting, so nothing needs to run.");
   console.log(`\n${start.join("\n") || "Nothing to start: no free model that suits the waiting work has calls to spare."}`);
   return start.length > 0;
 }
@@ -130,7 +134,7 @@ async function look(not) {
 async function main() {
   const opt = (k) => (process.argv.find((a) => a.startsWith(`--${k}=`)) || "").split("=").slice(1).join("=");
   const not = opt("not").split(";").filter(Boolean), log = console.log;
-  if (!process.argv.includes("--wait")) return look(not);
+  if (!process.argv.includes("--wait")) return look(not, process.argv.includes("--plain"));
   for (let said; ; await new Promise((r) => setTimeout(r, (+opt("every") || 10) * 60000))) {
     said = []; console.log = (s) => said.push(s);
     let found = false;

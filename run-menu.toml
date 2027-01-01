@@ -15,7 +15,7 @@ mark = "looks"
 id = "can-run"
 title = "Free calls left"
 does = "Show each free model's calls left today and the checks that are waiting"
-run = ["node", "scripts/can-run.js"]
+run = ["node", "scripts/can-run.js", "--plain"]
 mark = "looks"
 
 [[script]]
@@ -38,4 +38,4 @@ title = "Player feedback"
 does = "Fetch the players' reports and list them, most reported first"
 run = ["node", "scripts/feedback-pull.js"]
 mark = "changes"
-warn = "Also saves the players' 'no idea' marks in the project, for the next update."
+warn = "Also saves the players' 'no idea' marks: each marked question becomes the hardest level with the next update."

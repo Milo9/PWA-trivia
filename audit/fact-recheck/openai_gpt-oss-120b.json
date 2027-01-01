@@ -952,8 +952,8 @@
   "science-technology-170": "1fb66e8be883 2026-12-30 openai/gpt-oss-120b",
   "general-3399": "0465b0e3723e 2026-12-30 openai/gpt-oss-120b",
   "food-drink-694": "a8a058f7ae94 2026-12-30 openai/gpt-oss-120b",
-  "world-cultures-1593": "5ba9f2ffca0b 2026-12-30 openai/gpt-oss-120b",
-  "business-brands-125": "fe2b3f9d3a53 2026-12-30 openai/gpt-oss-120b",
+  "world-cultures-1593": "5430369656a1 2026-12-30 openai/gpt-oss-120b",
+  "business-brands-125": "af2a049e0e25 2026-12-30 openai/gpt-oss-120b",
   "general-4419": "1c731417a710 2026-12-30 openai/gpt-oss-120b",
   "general-3841": "74be2341f37a 2026-12-30 openai/gpt-oss-120b",
   "general-3034": "ed2d0535c21a 2026-12-30 openai/gpt-oss-120b",
@@ -967,32 +967,6 @@
   "animals-nature-1072": "2071dd96bfa3 2026-12-30 openai/gpt-oss-120b"
  },
  "leads": {
-  "business-brands-744": {
-   "id": "business-brands-744",
-   "kind": "mismatch",
-   "picked": "Circuit City",
-   "also": [],
-   "confidence": "high",
-   "note": ""
-  },
-  "civics-law-economics-1404": {
-   "id": "civics-law-economics-1404",
-   "kind": "also-correct",
-   "picked": "Christmas tree bill",
-   "also": [
-    "Kitchen sink bill"
-   ],
-   "confidence": "medium",
-   "note": ""
-  },
-  "business-brands-118": {
-   "id": "business-brands-118",
-   "kind": "mismatch",
-   "picked": "A mechanical calculator",
-   "also": [],
-   "confidence": "high",
-   "note": ""
-  },
   "business-brands-705": {
    "id": "business-brands-705",
    "kind": "note",
@@ -1594,6 +1568,38 @@
    "note": "",
    "verdict": "real",
    "date": "2026-12-29"
+  },
+  {
+   "id": "business-brands-118",
+   "kind": "mismatch",
+   "picked": "A mechanical calculator",
+   "also": [],
+   "confidence": "high",
+   "note": "",
+   "verdict": "false",
+   "date": "2026-12-30"
+  },
+  {
+   "id": "business-brands-744",
+   "kind": "mismatch",
+   "picked": "Circuit City",
+   "also": [],
+   "confidence": "high",
+   "note": "",
+   "verdict": "false",
+   "date": "2026-12-30"
+  },
+  {
+   "id": "civics-law-economics-1404",
+   "kind": "also-correct",
+   "picked": "Christmas tree bill",
+   "also": [
+    "Kitchen sink bill"
+   ],
+   "confidence": "medium",
+   "note": "",
+   "verdict": "false",
+   "date": "2026-12-30"
   }
  ]
 }

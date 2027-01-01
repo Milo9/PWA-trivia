@@ -10891,8 +10891,8 @@
   "science-technology-170": "1fb66e8be883 2026-12-30",
   "space-astronomy-892": "00939a2d1fa3 2026-12-30",
   "food-drink-694": "a8a058f7ae94 2026-12-30",
-  "world-cultures-1593": "5ba9f2ffca0b 2026-12-30",
-  "business-brands-125": "fe2b3f9d3a53 2026-12-30",
+  "world-cultures-1593": "5430369656a1 2026-12-30",
+  "business-brands-125": "af2a049e0e25 2026-12-30",
   "general-4419": "1c731417a710 2026-12-30",
   "general-3841": "74be2341f37a 2026-12-30",
   "general-3034": "ed2d0535c21a 2026-12-30",
@@ -16122,16 +16122,6 @@
    "hash": "a8a058f7ae94",
    "date": "2026-12-30"
   },
-  "business-brands-125": {
-   "also": [
-    "A hair tonic"
-   ],
-   "key": "true",
-   "claim": "",
-   "why": "Listerine was marketed for many uses including surgical antiseptic and hair tonic in the late 19th century.",
-   "hash": "fe2b3f9d3a53",
-   "date": "2026-12-30"
-  },
   "film-tv-833": {
    "also": [],
    "key": "true",
@@ -16169,6 +16159,17 @@
    "claim": "",
    "why": "d: Holes allowed bakers to string and display bagels on dowels for easy transport.",
    "hash": "89710c7e9ca5",
+   "date": "2026-12-30"
+  },
+  "business-brands-125": {
+   "also": [
+    "A furniture polish",
+    "A hand sanitizer"
+   ],
+   "key": "true",
+   "claim": "",
+   "why": "Listerine was marketed for many uses, including surgical antisepsis, floor cleaning, and disinfecting surfaces.",
+   "hash": "af2a049e0e25",
    "date": "2026-12-30"
   }
  }

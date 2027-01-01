@@ -12179,17 +12179,7 @@
   "qwen/qwen3.8-27b|mirror general-3389 general-3470": "7dba66608a45 2026-12-30 qwen/qwen3.8-27b",
   "qwen/qwen3.8-27b|mirror food-drink-331 food-drink-743": "0c5bb3b70357 2026-12-30 qwen/qwen3.8-27b"
  },
- "leads": {
-  "science-technology-170 science-technology-399": {
-   "ids": [
-    "science-technology-170",
-    "science-technology-399"
-   ],
-   "why": "Links the word 'eardrum' to 'tympanic membrane' in opposite directions.",
-   "model": "qwen/qwen3.8-27b",
-   "date": "2026-12-30"
-  }
- },
+ "leads": {},
  "done": [
   "animals-nature-761 geography-769",
   "geography-1183 geography-726",
@@ -13136,6 +13126,7 @@
   "world-cultures-230 world-cultures-318",
   "world-cultures-193 world-cultures-976",
   "geography-158 geography-936",
-  "animals-nature-310 animals-nature-969"
+  "animals-nature-310 animals-nature-969",
+  "science-technology-170 science-technology-399"
  ]
 }

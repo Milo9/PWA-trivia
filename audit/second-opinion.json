@@ -15888,7 +15888,7 @@
   "world-cultures-1216": "66e94b166da1 2026-12-19 gpt-6-luna",
   "arts-literature-1576": "c88b94dfcd5c 2026-12-19 gpt-6-luna",
   "geography-953": "1285678351c4 2026-12-19 gpt-6-luna",
-  "world-cultures-1593": "5ba9f2ffca0b 2026-12-30 gemini-3.1-flash-lite",
+  "world-cultures-1593": "5430369656a1 2026-12-30 gemini-3.1-flash-lite",
   "animals-nature-791": "99f857168e09 2026-12-19 gpt-6-luna",
   "general-2462": "c55f96f10f69 2026-12-19 gpt-6-luna",
   "general-1629": "095ae5364d6c 2026-12-19 gpt-6-luna",
@@ -15969,7 +15969,7 @@
   "food-drink-487": "c3a9ebdca43e 2026-12-20 gpt-6-luna",
   "business-brands-540": "c08cca1a56fa 2026-12-19 gpt-6-luna",
   "general-1724": "f3db3d91e9ba 2026-12-21 gpt-6-luna",
-  "business-brands-125": "fe2b3f9d3a53 2026-12-30 gemini-3.1-flash-lite",
+  "business-brands-125": "af2a049e0e25 2026-12-30 gemini-3.1-flash-lite",
   "catchphrases-938": "a124e25fae1c 2026-12-19 gpt-6-luna",
   "science-technology-1237": "a77fc0066874 2026-12-19 gpt-6-luna",
   "film-tv-662": "ba62009aa114 2026-12-19 gpt-6-luna",
@@ -48889,6 +48889,18 @@
    "note": "",
    "verdict": "false",
    "date": "2026-12-29"
+  },
+  {
+   "id": "business-brands-125",
+   "kind": "also-correct",
+   "picked": "A surgical antiseptic",
+   "also": [
+    "A furniture polish"
+   ],
+   "confidence": "high",
+   "note": "It was marketed as both a surgical antiseptic and floor cleaner in early history.",
+   "verdict": "false",
+   "date": "2026-12-30"
   }
  ]
 }

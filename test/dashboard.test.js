@@ -42,9 +42,10 @@ test("can-run lists models that can still be called, and says which are busy or 
     other: { error: "no counter" },
   };
   const events = [event(9, "r", 1, "run_start", { name: "gemini", model: "busy" }), event(5, "r", 1, "stop", { reason: "HTTP 503" })];
-  const live = [{ name: "nvidia", model: "works" }];
-  assert.deepEqual(modelsLeft(usage, events, live).map((r) => [r.model, r.left, r.note]), [
+  const live = [{ name: "nvidia", model: "works" }], usedUp = [];
+  assert.deepEqual(modelsLeft(usage, events, live, Date.now(), usedUp).map((r) => [r.model, r.left, r.note]), [
     ["open", 9, "free"], ["busy", 8, "stopped 5 min ago: busy"], ["g", 3, "free"], ["works", null, "in use now"], ["?", null, "no count: no counter"]]);
+  assert.ok(usedUp.includes("gemini out") && usedUp.includes("openrouter m:free") && !usedUp.includes("gemini open"));
 });
 
 test("the console's earlier lines: only the runs asked for, the newest up to a time, and whether there are more", () => {
