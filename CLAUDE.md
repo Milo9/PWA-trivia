@@ -57,7 +57,7 @@ Don't turn any of them into a batch changelog; that's `git log`.
   side, about a minute; any failure stops the ship) → bump the build *only if a served
   file changed* (app shell, `sw.js`, `icons/`, `data/categories.json`,
   `data/daily.json`, `data/questions/`) → stamp → `git add -A` → commit → push. A docs-, template-,
-  tooling- or audit-only ship keeps the build number, so phones see no update.
+  tooling- or audit-only ship keeps the build number, so phones see no update, unless a grading run is in it: stamp copies new grades into `data/questions/`.
   If a push failed, rerunning ship pushes the unpushed commit.
 - **Run `git status` before shipping.** `git add -A` sweeps every stray file into
   the commit, so move or delete strays first.
