@@ -35,7 +35,7 @@
   "general-3755": "475dc27edf0a 2026-12-29",
   "world-cultures-820": "dbac5f0fd82c 2026-12-29",
   "animals-nature-1395": "3f9271a05c4b 2026-12-29",
-  "general-1293": "875c6786cfed 2026-12-29",
+  "general-1293": "d6f7448dbbd0 2027-01-01",
   "games-toys-497": "08397556aa4a 2026-12-29",
   "sports-835": "a6f6ccf6e891 2026-12-29",
   "space-astronomy-410": "4e8af5b1d24b 2026-12-29",
@@ -179,7 +179,7 @@
   "animals-nature-382": "0d1b3d25cc8b 2026-12-30",
   "general-4790": "659a981131cc 2026-12-30",
   "music-701": "e118d3e7431b 2026-12-30",
-  "film-tv-663": "f5958906f324 2026-12-30",
+  "film-tv-663": "c5f7ac0f70b5 2027-01-01",
   "world-cultures-174": "a71028afd53d 2026-12-30",
   "film-tv-625": "8380f319c590 2026-12-30",
   "food-drink-1010": "440014695087 2026-12-30",
@@ -227,7 +227,51 @@
   "general-2434": "d301db1c6e5a 2026-12-30",
   "world-cultures-785": "685ad8d652f8 2026-12-30",
   "mythology-religion-120": "087d0c47c74c 2026-12-30",
-  "world-cultures-1313": "de9e52174f42 2026-12-30"
+  "world-cultures-1313": "de9e52174f42 2026-12-30",
+  "science-technology-642": "8741f2af9b0c 2027-01-01",
+  "general-1168": "42f6a2fd108d 2027-01-01",
+  "business-brands-1731": "b4f5ff41e55e 2027-01-01",
+  "space-astronomy-377": "a9a98d0621d5 2027-01-01",
+  "music-923": "863aff4982f8 2027-01-01",
+  "general-1004": "e99bf490d1e2 2027-01-01",
+  "geography-540": "75b24af61834 2027-01-01",
+  "business-brands-1552": "016cfe8d3a34 2027-01-01",
+  "history-017": "4aab12ca1aef 2027-01-01",
+  "general-2390": "189be3bbbe96 2027-01-01",
+  "music-918": "bf1b89263d83 2027-01-01",
+  "general-411": "eec762982185 2027-01-01",
+  "history-121": "f7ee19491884 2027-01-01",
+  "general-1759": "5ff82ae72124 2027-01-01",
+  "geography-533": "ea8108dc71fa 2027-01-01",
+  "geography-534": "85283e7df5e9 2027-01-01",
+  "business-brands-1819": "4576cf22236b 2027-01-01",
+  "civics-law-economics-205": "c29fc1821ee3 2027-01-01",
+  "geography-124": "9dae4347c7e2 2027-01-01",
+  "world-cultures-088": "f7f801cd6476 2027-01-01",
+  "animals-nature-213": "00a061771a0d 2027-01-01",
+  "geography-271": "15af61a4c809 2027-01-01",
+  "mythology-religion-980": "67436e75f85b 2027-01-01",
+  "general-523": "98ea1127ecbb 2027-01-01",
+  "music-922": "8e9b307bb02f 2027-01-01",
+  "music-985": "f6621ef685b7 2027-01-01",
+  "geography-430": "310acb3d4514 2027-01-01",
+  "general-1847": "124cbb7e3a35 2027-01-01",
+  "general-2415": "fd831f5f8112 2027-01-01",
+  "general-752": "6282dbe10ade 2027-01-01",
+  "general-2370": "14485776a155 2027-01-01",
+  "film-tv-083": "d113c9b58015 2027-01-01",
+  "space-astronomy-163": "45fbe53ddbce 2027-01-01",
+  "space-astronomy-490": "1e982f8fbcfb 2027-01-01",
+  "geography-541": "3e66690a34ba 2027-01-01",
+  "geography-1234": "9793f1a8d296 2027-01-01",
+  "business-brands-1767": "fe58c691e274 2027-01-01",
+  "general-331": "5c2ef620784f 2027-01-01",
+  "geography-137": "8d3b52228109 2027-01-01",
+  "general-760": "9c471dde618f 2027-01-01",
+  "general-2165": "b748615f91c2 2027-01-01",
+  "general-1858": "7003e99fa018 2027-01-01",
+  "general-2908": "4a6e3e2ecec6 2027-01-01",
+  "geography-535": "0e4012bb0383 2027-01-01"
  },
  "leads": {
   "general-1896": {
@@ -289,6 +333,53 @@
    "why": "Nullification claims states can invalidate laws; interposition is a closely related state-rights doctrine.",
    "hash": "26a49cfb4bd9",
    "date": "2026-12-30"
+  },
+  "general-1168": {
+   "also": [],
+   "key": "arguable",
+   "claim": "Avengers: Endgame surpassed Avatar in 2019, not 2026, and Avatar later reclaimed the top spot.",
+   "why": "Avengers: Endgame re-released and briefly overtook Avatar in 2019, not 2026.",
+   "hash": "42f6a2fd108d",
+   "date": "2027-01-01"
+  },
+  "space-astronomy-377": {
+   "also": [],
+   "key": "arguable",
+   "claim": "Gaia data revealed the closest known black hole in 2022, not December 2026.",
+   "why": "Data from the Gaia space telescope revealed the closest known black hole in 2022.",
+   "hash": "a9a98d0621d5",
+   "date": "2027-01-01"
+  },
+  "music-923": {
+   "also": [
+    "Old Town Road",
+    "A Bar Song (Tipsy)"
+   ],
+   "key": "false",
+   "claim": "",
+   "why": "Both Old Town Road and A Bar Song (Tipsy) share the record with 19 weeks at No. 1.",
+   "hash": "863aff4982f8",
+   "date": "2027-01-01"
+  },
+  "general-2390": {
+   "also": [
+    "France (arguable)"
+   ],
+   "key": "true",
+   "claim": "",
+   "why": "Italy is typically the top producer, though France occasionally holds first place depending on annual harvest.",
+   "hash": "189be3bbbe96",
+   "date": "2027-01-01"
+  },
+  "geography-533": {
+   "also": [
+    "India (arguable)"
+   ],
+   "key": "true",
+   "claim": "",
+   "why": "Brazil is usually the top sugar producer, though India occasionally surpasses it depending on harvest years.",
+   "hash": "ea8108dc71fa",
+   "date": "2027-01-01"
   }
  }
 }
