@@ -126,7 +126,7 @@ async function look(not, plain) {
   for (const d of drafts) console.log(`  ${"draft".padEnd(24)}${String(d.left).padStart(6)} of ${d.total} subjects  ${d.name}`);
   if (!work.length && !drafts.length) console.log("  nothing");
   const start = startNow(rows, work, not);
-  if (plain) return console.log(start.length ? "\nSome of this can run now. The agents start it; there is nothing to do here." : work.length ? "\nNothing can run now: no suitable free model has calls to spare." : "\nNothing is waiting, so nothing needs to run.");
+  if (plain) return console.log(start.length ? "\nSome of this can run now. The agents start it; there is nothing to do here." : work.length ? "\nNothing can run now: no suitable free model has calls to spare." : drafts.length ? "\nOnly unfinished drafts are waiting. The agents go on with them; there is nothing to do here." : "\nNothing is waiting, so nothing needs to run.");
   console.log(`\n${start.join("\n") || "Nothing to start: no free model that suits the waiting work has calls to spare."}`);
   return start.length > 0;
 }
